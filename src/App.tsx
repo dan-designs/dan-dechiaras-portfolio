@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
   Eye, Keyboard, Zap, ArrowRight, CheckCircle2, Code2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
-  Minus, Plus, RefreshCw
+  Minus, Plus, RefreshCw, Pause, Play
 } from 'lucide-react';
+import lighthouse from './data/lighthouse.json';
 
 // --- DATA ---
 
@@ -759,12 +760,24 @@ const LighthouseGauge = ({ score, label }: { score: number, label: string }) => 
   );
 };
 
+// Scores and report date come from src/data/lighthouse.json, written by `npm run audit`
+const LIGHTHOUSE_CATEGORIES = [
+  { id: 'performance', label: 'Performance' },
+  { id: 'accessibility', label: 'Accessibility' },
+  { id: 'best-practices', label: 'Best Practices' },
+  { id: 'seo', label: 'SEO' },
+] as const;
+
+const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+});
+
 const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
   return (
     <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} w-full`}>
       <div className="w-full flex flex-col gap-6">
         <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1`}>
-          <h4 className="text-sm font-bold text-[#f5f5f5]">Audited via Google Lighthouse [Report from Mar 20, 2026, 5:16:08 PM]</h4>
+          <h2 className="text-sm font-bold text-[#f5f5f5]">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
           <p className={`text-sm text-[#a3a3a3] text-center ${showA11y ? 'lg:text-left' : 'md:text-left'}`}>
             <span className={`hidden ${showA11y ? 'lg:inline' : 'md:inline'}`}>Metrics based on desktop performance.</span>
             <span className={showA11y ? 'lg:hidden' : 'md:hidden'}>Metrics based on mobile performance.</span>
@@ -772,15 +785,16 @@ const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
         </div>
         
         <div className={`grid grid-cols-2 gap-y-8 gap-x-4 ${showA11y ? 'lg:flex lg:flex-row lg:justify-between lg:gap-4' : 'md:flex md:flex-row md:justify-between md:gap-4'} w-full`}>
-          <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
-            <LighthouseGauge score={95} label="Performance" />
-          </div>
-          <div className={`flex ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
-            <LighthouseGauge score={71} label="Performance" />
-          </div>
-          <LighthouseGauge score={100} label="Accessibility" />
-          <LighthouseGauge score={100} label="Best Practices" />
-          <LighthouseGauge score={100} label="SEO" />
+          {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
+            <React.Fragment key={id}>
+              <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
+                <LighthouseGauge score={lighthouse.desktop[id]} label={label} />
+              </div>
+              <div className={`flex ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
+                <LighthouseGauge score={lighthouse.mobile[id]} label={label} />
+              </div>
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </div>
@@ -936,29 +950,34 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
         }
       };
 
+      // Remember the control that opened the sheet so focus can return to it on close
+      const trigger = document.activeElement as HTMLElement | null;
       document.addEventListener('keydown', handleTab);
       firstElement?.focus();
-      return () => document.removeEventListener('keydown', handleTab);
+      return () => {
+        document.removeEventListener('keydown', handleTab);
+        trigger?.focus();
+      };
     }
   }, [isMobile, isActive]);
 
   const renderSummaryItems = () => (
     <div className="grid grid-cols-2 gap-3 mb-6">
       <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">12</span>
-        <span className="text-[#a3a3a3] text-xs">Semantic Headings</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.mobile.accessibility}</span>
+        <span className="text-[#a3a3a3] text-xs">Lighthouse A11y Score</span>
       </div>
       <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">5</span>
-        <span className="text-[#a3a3a3] text-xs">ARIA Landmarks</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.passed}/{lighthouse.accessibilityChecks.total}</span>
+        <span className="text-[#a3a3a3] text-xs">Automated Checks Passed</span>
       </div>
       <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">4.5:1+</span>
-        <span className="text-[#a3a3a3] text-xs">Contrast Ratio</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.colorContrast ? 'Pass' : 'Fail'}</span>
+        <span className="text-[#a3a3a3] text-xs">Color Contrast</span>
       </div>
       <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">100%</span>
-        <span className="text-[#a3a3a3] text-xs">Keyboard Nav</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.headingOrder ? 'Pass' : 'Fail'}</span>
+        <span className="text-[#a3a3a3] text-xs">Heading Order</span>
       </div>
     </div>
   );
@@ -1037,6 +1056,72 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
   }
 
   return null;
+}
+
+// Serves a small Cloudinary WebM/MP4 (q_auto, 800px wide) instead of the raw upload.
+// Loads nothing until on-screen, never autoplays under reduced motion, and pairs with VideoToggle.
+function useProjectVideo(src?: string) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isOnScreen, setIsOnScreen] = useState(false);
+  const [isPausedByUser, setIsPausedByUser] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const [baseUrl, assetPath = ''] = (src || '').split('/upload/');
+  const assetId = assetPath.replace(/\.[a-z0-9]+$/i, '');
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!src || !video) return;
+    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(entry.isIntersecting), { threshold: 0.25 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!src || !video) return;
+    if (isOnScreen && !prefersReducedMotion && !isPausedByUser) {
+      video.play().catch(() => setIsPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [src, isOnScreen, prefersReducedMotion, isPausedByUser]);
+
+  const toggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = ref.current;
+    if (!video) return;
+    if (isPlaying) {
+      setIsPausedByUser(true);
+      video.pause();
+    } else {
+      setIsPausedByUser(false);
+      video.play().catch(() => setIsPlaying(false));
+    }
+  };
+
+  return {
+    ref,
+    isPlaying,
+    toggle,
+    poster: `${baseUrl}/upload/so_0,f_auto,q_auto,w_800/${assetId}.jpg`,
+    sourceUrl: (format: 'webm' | 'mp4') => `${baseUrl}/upload/q_auto,w_800/${assetId}.${format}`,
+    onPlay: () => setIsPlaying(true),
+    onPause: () => setIsPlaying(false),
+  };
+}
+
+function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boolean, onToggle: (e: React.MouseEvent) => void, className?: string }) {
+  return (
+    <button
+      onClick={onToggle}
+      className={`absolute z-10 flex items-center justify-center w-11 h-11 rounded-full bg-[#0C0D00]/90 border border-[#737373] text-[#f5f5f5] hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      aria-label={isPlaying ? 'Pause video' : 'Play video'}
+    >
+      {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+    </button>
+  );
 }
 
 function OptimizedImage({
@@ -1244,18 +1329,40 @@ export default function App() {
     window.location.reload();
   };
 
+  // Rotating title freezes on one title when the user prefers reduced motion
+  const prefersReducedMotion = useReducedMotion();
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const interval = setInterval(() => {
       setTitleIndex((prev) => (prev + 1) % TITLES.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [prefersReducedMotion]);
 
   // Scroll to top on page change
   useEffect(() => {
     window.scrollTo(0, 0);
     setIsMobileMenuOpen(false);
     setIsMobileWorkOpen(false);
+  }, [currentPage, selectedProject]);
+
+  // Announce page changes: update the document title and move focus to the new page's h1
+  const isFirstPageRender = useRef(true);
+  useEffect(() => {
+    const projectTitle = PROJECTS.find(p => p.id === selectedProject)?.title;
+    const pageTitles: Record<string, string> = {
+      welcome: 'Dan Dechiara | Product Designer',
+      about: 'About | Dan Dechiara',
+      work: projectTitle ? `${projectTitle} | Dan Dechiara` : 'Work | Dan Dechiara',
+      connect: 'Connect | Dan Dechiara',
+    };
+    document.title = pageTitles[currentPage] || pageTitles.welcome;
+
+    if (isFirstPageRender.current) {
+      isFirstPageRender.current = false;
+      return;
+    }
+    document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [currentPage, selectedProject]);
 
   const navigateTo = (page: string) => {
@@ -1271,7 +1378,7 @@ export default function App() {
       {/* Skip to main content link for keyboard users */}
       <a 
         href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-[#111202] px-4 py-2 font-bold z-50 rounded-sm"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-[#111202] px-4 py-2 font-bold z-[60] rounded-sm"
       >
         Skip to main content
       </a>
@@ -1339,9 +1446,9 @@ export default function App() {
                   className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
-                  Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+                  Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </button>
-                <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
                   <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl shadow-xl flex flex-col">
                     <button
                       onClick={() => navigateTo('work')}
@@ -1415,7 +1522,7 @@ export default function App() {
             >
               {!showA11yFeatures && (
                 <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
                 </span>
               )}
@@ -1424,7 +1531,7 @@ export default function App() {
                 A11Y X-RAY
               </span>
               <div 
-                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-[#404040] group-hover:bg-[#555]'}`}
+                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-[#737373] group-hover:bg-[#8a8a8a]'}`}
               >
                 <span className={`inline-block h-3 w-3 transform rounded-full bg-[#111202] transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
               </div>
@@ -1656,7 +1763,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             {!showA11yFeatures && (
               <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
               </span>
             )}
@@ -1687,11 +1794,15 @@ export default function App() {
 // --- MODALS ---
 
 function ToolModal({ tool, onClose }: { tool: any, onClose: () => void }) {
+  // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     if (!tool) return;
     
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       
       if (e.key === 'Tab') {
         const modal = document.getElementById('tool-modal');
@@ -1715,14 +1826,19 @@ function ToolModal({ tool, onClose }: { tool: any, onClose: () => void }) {
       }
     };
 
+    // Remember the control that opened the modal so focus can return to it on close
+    const trigger = document.activeElement as HTMLElement | null;
     document.addEventListener('keydown', handleKeyDown);
     
     // Focus the modal when it opens
     const modal = document.getElementById('tool-modal');
     if (modal) modal.focus();
 
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [tool, onClose]);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      trigger?.focus();
+    };
+  }, [tool]);
 
   if (!tool) return null;
   return (
@@ -1773,9 +1889,13 @@ function ToolModal({ tool, onClose }: { tool: any, onClose: () => void }) {
 }
 
 function WorkflowModal({ onClose }: { onClose: () => void }) {
+  // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       
       if (e.key === 'Tab') {
         const modal = document.getElementById('workflow-modal');
@@ -1799,14 +1919,19 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
       }
     };
 
+    // Remember the control that opened the modal so focus can return to it on close
+    const trigger = document.activeElement as HTMLElement | null;
     document.addEventListener('keydown', handleKeyDown);
     
     // Focus the modal when it opens
     const modal = document.getElementById('workflow-modal');
     if (modal) modal.focus();
 
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      trigger?.focus();
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-300" role="dialog" aria-modal="true" aria-labelledby="workflow-modal-title">
@@ -1942,7 +2067,7 @@ function WelcomePage({ showA11y, navigateTo }: { showA11y: boolean, navigateTo: 
 
           {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
-            <h1 id="hero-heading" className="sr-only">
+            <h1 id="hero-heading" className="sr-only" tabIndex={-1}>
               Founding Product Designer and Design Leader building 0-to-1 products, design systems, and growth strategy.
             </h1>
             <h2 className="heading-2 mb-6 text-[#f5f5f5]">
@@ -2083,7 +2208,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
             </div>
             <div>
-              <h2 className="heading-4">Dan Dechiara</h2>
+              <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
               <p className="label-base text-accent">My Story</p>
             </div>
           </div>
@@ -2257,6 +2382,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
 }
 
 function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y: boolean, selectedProject: number | null, setSelectedProject: (id: number | null) => void }) {
+  const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
   
   // Listen for custom event from Welcome page
   useEffect(() => {
@@ -2289,7 +2415,7 @@ function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y:
               </span>
             ))}
           </div>
-          <h1 className="heading-1 mb-6">{project.title}</h1>
+          <h1 className="heading-1 mb-6" tabIndex={-1}>{project.title}</h1>
           <div className="inline-block bg-accent/10 border border-accent/30 text-accent px-4 py-2 font-mono text-sm mb-8">
             {project.metric}
           </div>
@@ -2298,15 +2424,22 @@ function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y:
             {project.videoUrl ? (
               <>
                 <video 
-                  src={project.videoUrl} 
+                  ref={heroVideo.ref}
+                  poster={heroVideo.poster}
+                  preload="none"
                   className="w-full h-full object-cover" 
-                  autoPlay 
                   loop 
                   muted 
                   playsInline
                   aria-label={project.ariaLabel}
                   aria-describedby={project.ariaDescribedBy ? `${project.ariaDescribedBy}-hero` : undefined}
-                />
+                  onPlay={heroVideo.onPlay}
+                  onPause={heroVideo.onPause}
+                >
+                  <source src={heroVideo.sourceUrl('webm')} type="video/webm" />
+                  <source src={heroVideo.sourceUrl('mp4')} type="video/mp4" />
+                </video>
+                <VideoToggle isPlaying={heroVideo.isPlaying} onToggle={heroVideo.toggle} className="bottom-3 right-3" />
                 {project.ariaDescription && (
                   <p id={`${project.ariaDescribedBy}-hero`} className="sr-only">{project.ariaDescription}</p>
                 )}
@@ -2434,7 +2567,7 @@ function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y:
             position="top-center"
           />
         )}
-        <h1 className="heading-2 mb-4 text-[#f5f5f5]">Latest Projects</h1>
+        <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Latest Projects</h1>
       </div>
 
       <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8`}>
@@ -2473,7 +2606,7 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
         <div className="w-24 h-24 rounded-full mx-auto mb-6 overflow-hidden border border-[#262626]" aria-hidden="true">
            <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
         </div>
-        <h1 className="heading-3 mb-2">Dan Dechiara</h1>
+        <h1 className="heading-3 mb-2" tabIndex={-1}>Dan Dechiara</h1>
       </div>
 
       <div className={`w-full max-w-2xl grid grid-cols-1 ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-4`}>
@@ -2541,6 +2674,7 @@ function PrincipleCard({ icon, title, description, showA11y, a11yNote }: { icon:
 }
 
 function PreviewCard({ project, onClick, showA11y }: { project: any, onClick: () => void, showA11y: boolean }) {
+  const video = useProjectVideo(project.videoUrl);
   return (
     <article className="bg-[#0C0D00] border border-[#262626] rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={onClick}>
       {showA11y && project.id === 1 && (
@@ -2561,15 +2695,21 @@ function PreviewCard({ project, onClick, showA11y }: { project: any, onClick: ()
         {project.videoUrl ? (
           <>
             <video 
-              src={project.videoUrl} 
+              ref={video.ref}
+              poster={video.poster}
+              preload="none"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
-              autoPlay 
               loop 
               muted 
               playsInline
               aria-label={project.ariaLabel}
               aria-describedby={project.ariaDescribedBy ? `${project.ariaDescribedBy}-preview` : undefined}
-            />
+              onPlay={video.onPlay}
+              onPause={video.onPause}
+            >
+              <source src={video.sourceUrl('webm')} type="video/webm" />
+              <source src={video.sourceUrl('mp4')} type="video/mp4" />
+            </video>
             {project.ariaDescription && (
               <p id={`${project.ariaDescribedBy}-preview`} className="sr-only">{project.ariaDescription}</p>
             )}
@@ -2597,6 +2737,7 @@ function PreviewCard({ project, onClick, showA11y }: { project: any, onClick: ()
           </>
         )}
       </div>
+      {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       <div className="p-6 flex flex-col flex-grow">
         <div className="text-accent font-mono text-xs mb-4 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
@@ -2620,21 +2761,28 @@ function PreviewCard({ project, onClick, showA11y }: { project: any, onClick: ()
 }
 
 function ProjectGridCard({ project, onClick, showA11y }: { project: any, onClick: () => void, showA11y: boolean }) {
+  const video = useProjectVideo(project.videoUrl);
   return (
     <article className="group relative flex flex-col bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={onClick}>
       <div className="aspect-video bg-[#171717] border-b border-[#262626] relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
             <video 
-              src={project.videoUrl} 
+              ref={video.ref}
+              poster={video.poster}
+              preload="none"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" 
-              autoPlay 
               loop 
               muted 
               playsInline
               aria-label={project.ariaLabel}
               aria-describedby={project.ariaDescribedBy ? `${project.ariaDescribedBy}-grid` : undefined}
-            />
+              onPlay={video.onPlay}
+              onPause={video.onPause}
+            >
+              <source src={video.sourceUrl('webm')} type="video/webm" />
+              <source src={video.sourceUrl('mp4')} type="video/mp4" />
+            </video>
             {project.ariaDescription && (
               <p id={`${project.ariaDescribedBy}-grid`} className="sr-only">{project.ariaDescription}</p>
             )}
@@ -2662,18 +2810,19 @@ function ProjectGridCard({ project, onClick, showA11y }: { project: any, onClick
           </>
         )}
       </div>
+      {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       
       <div className="p-8 flex flex-col flex-grow">
         <div className="text-accent font-mono text-xs mb-3 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
-        <h3 className="heading-4 mb-4">
+        <h2 className="heading-4 mb-4">
           <button 
             className="text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
           >
             {project.title}
           </button>
-        </h3>
+        </h2>
         <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
