@@ -21,7 +21,7 @@ const template = readFileSync(join(dist, 'index.html'), 'utf-8');
 const ROOT_DIV = '<div id="root"></div>';
 if (!template.includes(ROOT_DIV)) throw new Error('dist/index.html has no empty #root to fill');
 
-const { render, PRERENDER_ROUTES, getPageMeta, renderHeadTags, SITE_URL } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, PRERENDER_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 // index.html carries a default <title> and description for the dev server; each page gets its own here
 const TITLE_RE = /\s*<title>[\s\S]*?<\/title>/;
@@ -59,5 +59,13 @@ const sitemap = [
 ].join('\n');
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 console.log(`wrote dist/sitemap.xml (${PRERENDER_ROUTES.length} URLs)`);
+
+// Agent-facing guides (src/agentic.ts): real files, so nothing can answer these URLs with HTML
+writeFileSync(join(dist, 'llms.txt'), renderLlmsTxt());
+mkdirSync(join(dist, '.well-known'), { recursive: true });
+const ard = renderArdManifest();
+JSON.parse(ard); // fail the build rather than ship invalid JSON
+writeFileSync(join(dist, '.well-known', 'ard.json'), ard);
+console.log('wrote dist/llms.txt and dist/.well-known/ard.json');
 
 rmSync(serverDir, { recursive: true, force: true });
