@@ -1383,10 +1383,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 I'm a designer, big wall climber, techno DJ, and maker.
               </p>
               <p>
-                I take products from a blank canvas to launch, then build the systems, growth levers, and team practices that scale them.
+                I make complicated systems legible enough to act on. Pricing engines operators will actually switch on. Analytics a non-analyst can read without a meeting. AI output a team can ship without rewriting it first.
               </p>
               <p>
-                With 13 years of design experience, I align IC leadership and business strategy to drive product systems that deliver measurable impact.
+                Thirteen years of that, starting with defense research on whether operators should trust an algorithm and landing in AI-native product work. The habit goes back further, to jailbreaking iPhones so I could load my own interfaces onto them.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -1412,7 +1412,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
       <section className="py-20 border-t border-[#262626] relative" aria-labelledby="ethos-heading">
         <div className="mb-12 flex flex-col items-start">
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
-            <h2 id="ethos-heading" className="heading-3 m-0">Design & Leadership Ethos</h2>
+            <h2 id="ethos-heading" className="heading-3 m-0">One problem, sixteen years</h2>
             <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
               <a 
                 href="https://www.deque.com/en-301-549-compliance/"
@@ -1433,29 +1433,32 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </div>
           </div>
           <p className="body-base text-[#a3a3a3] max-w-3xl text-left">
-            I work across three areas. Each one is about making design a driver of the business rather than a service to it.
+            In 2016 I designed a system that told cyber operators how much to trust an automated threat recommendation. Today the question is whether a campground owner turns on dynamic pricing, or whether a design team ships generated code without rewriting it. The surfaces change. The question doesn't.
+          </p>
+          <p className="body-base text-[#a3a3a3] max-w-3xl text-left mt-4">
+            Every system worth building eventually asks a person to act on something they can't fully see inside. My job is making that moment survivable: understand how the thing actually works, then build the surface that lets someone else decide with confidence and defend the decision afterward.
           </p>
         </div>
 
         <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-8`}>
           <PrincipleCard 
             icon={<BarChart3 className="text-accent" size={24} aria-hidden="true" />}
-            title="Product & Growth Strategy"
-            description="I align products with the business behind them and build the frameworks that let them grow. Every design decision should trace back to a commercial outcome someone can measure."
+            title="Legible systems"
+            description="I build the surfaces that turn complexity into a decision. A pricing engine nobody trusts is shelfware. A dashboard that shows everything answers nothing. The work is deciding what a person needs to see at the moment they have to act."
             showA11y={showA11y}
             a11yNote="Icons are hidden from screen readers using aria-hidden='true' to reduce noise."
           />
           <PrincipleCard 
             icon={<Layers className="text-accent" size={24} aria-hidden="true" />}
-            title="Design Systems & Operations"
-            description="I scale design teams by turning craft into systems. A design system is not a library. It is an operating model, and it sets the velocity, the consistency, and the standard everything else is held to."
+            title="Infrastructure that compounds"
+            description="Design systems, AI pipelines, and the connective tissue between them. Built right, each one makes the next thing cheaper to build. That compounding is how a year of planned work turns into a two-week sprint."
             showA11y={showA11y}
             a11yNote="High contrast ratios (#f5f5f5 on #0C0D00) exceed WCAG AAA requirements."
           />
           <PrincipleCard 
             icon={<Accessibility className="text-accent" size={24} aria-hidden="true" />}
-            title="Inclusive Design"
-            description="I build WCAG AA, Section 508, and EN 301 549 into the product itself instead of auditing for them later. Accessibility is a quality standard, not a checkbox. It removes legal risk and makes the product work for everyone."
+            title="Trust as a quality standard"
+            description="WCAG 2.1 AA, Section 508, and EN 301 549, built into the system rather than audited afterward. Accessibility and explainability are the same discipline: both decide who is allowed to act."
             showA11y={showA11y}
             a11yNote="Semantic markup ensures this grid is read as a list of principles by assistive tech."
           />
@@ -1464,7 +1467,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
 
       {/* Work Preview Section */}
       <section className="py-20 border-t border-[#262626] relative" aria-labelledby="preview-heading">
-        <div className="flex items-center justify-between mb-12">
+        <div className="flex items-center justify-between mb-6">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
           <Link
             href={pagePath('work')}
@@ -1473,6 +1476,9 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             View All <ArrowRight size={16} strokeWidth={2.5} />
           </Link>
         </div>
+        <p className="body-base text-[#a3a3a3] max-w-3xl text-left mb-12">
+          Six projects, in the order they built on each other.
+        </p>
 
         <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
           {PROJECTS.map(project => (
@@ -1514,25 +1520,29 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
           <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
             <p>
-              With 13 years of experience, I am a founding and staff-level product designer focused on creating and scaling complex SaaS ecosystems and consumer marketplaces. I take products from blank canvas to launch, then build the design systems, growth levers, and design-org practices that scale them. My roots are in industrial design and self-taught engineering (A+, CCNA, early iOS jailbreaking and custom development): the throughline behind a designer who thinks in systems and ships in code.
+              I started by taking things apart.
             </p>
             <p>
-              Through my career, I’ve found that the most successful products are those that are built at the intersection of strategic business goals and high-impact design. Whether I’m leading a multi-phase, full-stack platform transformation, modernizing front-end architecture to unlock i18n and public-sector procurement, or reducing customer attrition by 77% annually through the 0-to-1 delivery of new features, my goal is always to translate complex data and user insights into operational, high-impact interfaces that service the org's strategic initiatives.
+              Before I had a design title, I was SSHing into iPod Touches and iPhones to load custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. That meant learning the system underneath well enough to change it, which turned out to be the only professional habit I've ever needed.
             </p>
-            <p className="font-bold text-[#f5f5f5] pt-2">Core Areas of Expertise:</p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li><strong className="text-white">Revenue Management System:</strong> Architected a complex dynamic pricing engine, transforming static data into an automated growth lever. I assisted in the training of the proprietary ML model to bolster security and ensure that we could verify its trust and accuracy. Secured 86% upsell adoption rate among enterprise clients pre-launch, enabling a projected 3% booking fee revenue lift per reservation booked.</li>
-              <li><strong className="text-white">Data Analytics Platform:</strong> Designed a robust analytics dashboard to visualize critical business metrics. Optimization of these tools drove weekly user engagement from 0% at launch to 93% year-over-year.</li>
-              <li><strong className="text-white">Design Systems & Operations:</strong> Led the rollout of a comprehensive design system integrated with Storybook. Resulted in a ~56% reduction in design-to-development handoff time and improved QA consistency.</li>
-              <li><strong className="text-white">Integration Suite:</strong> Led the UX strategy for the "Integration Suite," filling functional gaps and unlocking 15+ new integrations. Reduced churn by 77% by allowing seamless third-party connections.</li>
-              <li><strong className="text-white">Strategic Roadmapping:</strong> Partnered directly with Product VP to define the long-term product vision, prioritizing features that balanced high user value with engineering feasibility.</li>
-              <li><strong className="text-white">Accessibility Leadership:</strong> Championed inclusive design standards; embedded WCAG compliance into the QA process and led team training to achieve 508/ADA standards.</li>
-            </ul>
-            <p className="font-bold text-[#f5f5f5] pt-2">When I’m not building design systems or mentoring teams, you can usually find me:</p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Producing & DJing in the world of Hardgroove, Techno, and UK Garage and often tinkering with my DAWless synthesizer setup.</li>
-              <li>Working on accessibility-focused web projects for non-profits like the Little Giant Society.</li>
-            </ul>
+            <p>
+              By 2010, sophomore year, I was building websites for money. In 2013 I finished a degree in Industrial and Product Design at James Madison and took my first design job, at a company founded by Rosetta Stone's former CTO. Industrial design teaches you that how a thing is made and how it works are the same problem, which is a useful thing to believe when the industry spends the next decade insisting designers and engineers are different species.
+            </p>
+            <p>
+              At Perceptronics I spent three years designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for communicating how much an operator should trust an automated recommendation. In 2016 that was a research problem. It is now most of the industry.
+            </p>
+            <p>
+              Everything since has been a version of it. Two founding-designer runs, a healthcare marketplace for Medavie Blue Cross, four years at Campspot building revenue management, analytics, and the design system that ties them together. Lately that means AI infrastructure: a component library that stays in sync across Figma, GitHub, and Claude, and a multi-agent pipeline my team adopted.
+            </p>
+            <p>
+              In 2026 I started building my own things in earnest. Infolines went from blank Figma canvas to the App Store in four weeks, solo. Tight Knit, the Richmond electronic music brand my partners and I had been running informally since 2018, became an actual company. And Patch began, a platform for music agencies built on everything booking shows taught me about how broken that work is.
+            </p>
+            <p>
+              Outside of it I DJ and produce as Dan Knots, book talent at Pandora, climb big wall, and cook for people. My cats are named Mei and Puppet.
+            </p>
+            <p>
+              Still taking things apart. The things are just bigger now.
+            </p>
           </div>
         </div>
 
