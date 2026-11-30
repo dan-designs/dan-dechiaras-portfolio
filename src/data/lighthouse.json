@@ -1,17 +1,17 @@
 {
   "url": "https://www.dandesigns.io/",
-  "fetchTime": "2026-11-30T22:10:27.063Z",
+  "fetchTime": "2026-11-30T23:56:13.069Z",
   "lighthouseVersion": "13.6.0",
   "mobile": {
-    "performance": 83,
+    "performance": 90,
     "accessibility": 100,
-    "best-practices": 96,
+    "best-practices": 100,
     "seo": 100
   },
   "desktop": {
-    "performance": 99,
+    "performance": 100,
     "accessibility": 100,
-    "best-practices": 96,
+    "best-practices": 100,
     "seo": 100
   },
   "accessibilityChecks": {
@@ -22,11 +22,11 @@
   },
   "agenticBrowsing": {
     "mobile": {
-      "passed": 2,
+      "passed": 4,
       "total": 4
     },
     "desktop": {
-      "passed": 2,
+      "passed": 4,
       "total": 4
     }
   }
