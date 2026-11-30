@@ -36,10 +36,12 @@ const getInitialLanguage = () => {
   return 'English';
 };
 
-const LighthouseGauge = ({ score, label }: { score: number, label: string }) => {
+// `fraction` renders a passed/total count (e.g. Agentic Browsing "2/4") instead of a 0-100 score
+const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: string, fraction?: { passed: number, total: number } }) => {
   const radius = 36;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (score / 100) * circumference;
+  const ratio = fraction ? (fraction.total ? fraction.passed / fraction.total : 0) : (score ?? 0) / 100;
+  const strokeDashoffset = circumference - ratio * circumference;
 
   return (
     <div className="flex flex-col items-center gap-3 w-full">
@@ -67,7 +69,7 @@ const LighthouseGauge = ({ score, label }: { score: number, label: string }) => 
             cy="50"
           />
         </svg>
-        <span className="absolute text-accent font-bold text-xl">{score}</span>
+        <span className="absolute text-accent font-bold text-xl">{fraction ? `${fraction.passed}/${fraction.total}` : score}</span>
       </div>
       <span className="text-xs font-mono text-[#a3a3a3] uppercase tracking-wider text-center leading-tight">{label}</span>
     </div>
@@ -109,6 +111,12 @@ const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
               </div>
             </React.Fragment>
           ))}
+          <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
+            <LighthouseGauge fraction={lighthouse.agenticBrowsing.desktop} label="Agentic Browsing" />
+          </div>
+          <div className={`flex col-span-2 ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
+            <LighthouseGauge fraction={lighthouse.agenticBrowsing.mobile} label="Agentic Browsing" />
+          </div>
         </div>
       </div>
     </div>
@@ -1023,9 +1031,9 @@ export default function App() {
               <LighthouseFooter showA11y={showA11yFeatures} />
 
               {/* Bottom row of right column: Copyright & Social */}
-              <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row lg:items-start' : 'md:flex-row md:items-start'} justify-between items-center gap-8`}>
-                {/* Copyright section */}
-                <div className={`flex flex-col justify-start items-center ${showA11yFeatures ? 'lg:items-start lg:text-left lg:order-none lg:pt-0 lg:border-t-0' : 'md:items-start md:text-left md:order-none md:pt-0 md:border-t-0'} text-[#a3a3a3] text-sm text-center order-last w-full ${showA11yFeatures ? 'lg:w-auto' : 'md:w-auto'} pt-8 border-t border-[#262626]`}>
+              <div className="flex flex-col gap-8">
+                {/* Copyright section: centered on its own line at every width */}
+                <div className="flex flex-col justify-start items-center text-[#a3a3a3] text-sm text-center order-last w-full pt-8 border-t border-[#262626]">
                   <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
                   <span>Built with accessibility in mind.</span>
                 </div>

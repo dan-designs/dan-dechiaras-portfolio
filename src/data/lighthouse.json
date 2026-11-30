@@ -19,5 +19,15 @@
     "total": 23,
     "colorContrast": true,
     "headingOrder": true
+  },
+  "agenticBrowsing": {
+    "mobile": {
+      "passed": 2,
+      "total": 4
+    },
+    "desktop": {
+      "passed": 2,
+      "total": 4
+    }
   }
 }
