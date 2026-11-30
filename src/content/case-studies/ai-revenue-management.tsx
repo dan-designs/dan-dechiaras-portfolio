@@ -1,0 +1,91 @@
+import type { CaseStudy } from '../types';
+
+const caseStudy: CaseStudy = {
+  id: 2, 
+  title: "AI-Driven Revenue Management", 
+  metric: "Core Product • AI/ML UX • Education", 
+  tags: ["AI", "Revenue Management", "Growth Strategy"],
+  problem: "Users were leaving significant revenue on the table due to unintelligence dynamic pricing, while existing tools were not built for campgrounds.",
+  solution: "A dual-interface system with a 'Strategic Dashboard' for high-literacy managers and a 'Guided Action' flow for novice owners, focusing on Explainable AI.",
+  process: "Conducted intensive usability sessions focused on 'Trust Benchmarks'. Pivoted from a purely automated system to a 'Human-in-the-Loop' model based on feedback.",
+  impact: "70% projected adoption rate within the first 6 months of the beta. $0 external API costs by utilizing our proprietary ML model.",
+  imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1773082886/Revnue_Management_k5jrlb.png",
+  altText: "A layered presentation of the Campspot Revenue Management dashboard. It includes an inventory grid for campsite management, performance charts showing occupancy and revenue impact, and the \"Campspot Compass\" AI side panel, which provides automated suggestions for adjusting base rates and stay lengths.",
+  ariaLabel: "Campspot Revenue Management dashboard with AI-powered pricing suggestions.",
+  ariaDescribedBy: "revenue-desc",
+  ariaDescription: "Interface showing an inventory grid and the Campspot Compass AI panel for automated rate optimizations.",
+  figmaLink: "https://www.figma.com/deck/OBQiUAlZSqj1ACnmfuwk6E",
+  content: [
+    {
+      title: "1. The Strategic Context",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Role:</strong> I acted as the Lead Product Strategist, bridging the gap between Data Science and the end-user.</li>
+          <li><strong className="text-white">The Team:</strong> 1 PM, 1 Product Designer, 2 Data Scientists, 2 Engineers 1, QA.</li>
+          <li><strong className="text-white">The Timeline:</strong> 0-to-1 build over 8 months Jan 2025 - Aug 2025, moving from raw data models to a live, predictive feedback loop.</li>
+          <li><strong className="text-white">The Mission:</strong> To democratize sophisticated revenue management for campground owners, moving them from "gut-feeling" pricing to data-backed strategy.</li>
+        </ul>
+      )
+    },
+    {
+      title: "2. Identifying the Opportunity",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The "Silent" Problem:</strong> Our users were leaving significant revenue on the table due to static pricing, while external revenue management tools were too expensive and were built to work hotels vs campgrounds which have different setups and needs.</li>
+          <li><strong className="text-white">More Details:</strong> Market research showed that "Novice" users were intimidated by revenue management, while "Pro" users felt handcuffed by our existing system's lack of granular control.</li>
+          <li><strong className="text-white">The Gap:</strong> Most revenue management tools and competing AI features provide a "Price" without the "Why." I identified that building trust through Explainable AI was the only way to drive adoption in a risk-averse industry.</li>
+          <li><strong className="text-white">Selling the Vision:</strong> I pitched this as "The Revenue Co-Pilot," framing it as a tool that doesn't just change prices but educates the user on market trends to maximize ROI.</li>
+        </ul>
+      )
+    },
+    {
+      title: "3. Solution & Execution",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Hypothesis:</strong> If we visualize the expected return and the logic behind an AI suggestion, users will feel confident enough to automate their most critical business lever.</li>
+          <li><strong className="text-white">Systemic Thinking:</strong> I designed a dual-interface system: a "Strategic Dashboard" for high-literacy managers and a "Guided Action" flow for novice owners.</li>
+          <li><strong className="text-white">Simplifying the Journey:</strong> We focused on real-time feedback loops where every manual override helped the proprietary ML model learn the user's specific business goals.</li>
+        </ul>
+      )
+    },
+    {
+      title: "4. Validation & Iteration",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Testing:</strong> We conducted intensive usability sessions focused on "Trust Benchmarks"-measuring how much information was required before a user felt safe clicking "Apply."</li>
+          <li><strong className="text-white">The Feedback:</strong> Users initially felt overwhelmed by the data density. I led a pivot to "Progressive Disclosure," hiding the math unless the user explicitly asked to see the "Why."</li>
+          <li><strong className="text-white">The Pivot:</strong> We shifted from a purely automated system to a "Human-in-the-Loop" model, allowing users to set guardrails that the AI had to respect.</li>
+        </ul>
+      )
+    },
+    {
+      title: "5. Business Impact & Results",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">Primary Metric:</strong> 86% upsell adoption rate among enterprise clients pre-launch.</li>
+          <li><strong className="text-white">Revenue Metric:</strong> Projected 3% booking fee revenue lift per reservation booked.</li>
+          <li><strong className="text-white">Efficiency Metric:</strong> $0 external API costs by utilizing our proprietary ML model instead of 3rd party services.</li>
+          <li><strong className="text-white">Secondary Metric:</strong> A significant increase in user confidence scores, with 85% of testers stating they felt "more in control" of their business.</li>
+          <li><strong className="text-white">The Human Connection:</strong> We moved the needle from user anxiety to user empowerment, turning a complex financial task into a competitive advantage.</li>
+        </ul>
+      )
+    },
+    {
+      title: "6. Retrospective & Leadership Growth",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">What Didn’t Go Well:</strong> The initial data visualizations were too academic. I had to learn to "speak hospitality" rather than "speak data science" to make the tool resonate.</li>
+          <li><strong className="text-white">Next Steps:</strong> Enhancing the ML model to include hyper-local event data (festivals, weather) to further refine predictive accuracy.</li>
+          <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved I can lead in the "AI/ML" space by focusing on Human-Centric Trust rather than just technical capability.</li>
+        </ul>
+      )
+    }
+  ],
+  metrics: [
+    { label: "Adoption Rate", value: "86%", description: "Upsell adoption rate among enterprise clients pre-launch." },
+    { label: "Revenue Lift", value: "+3%", description: "Projected booking fee revenue lift per reservation booked." },
+    { label: "API Costs", value: "$0", description: "Utilized proprietary ML model instead of 3rd party services." }
+  ]
+};
+
+export default caseStudy;

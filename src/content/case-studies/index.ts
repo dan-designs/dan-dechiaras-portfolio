@@ -1,0 +1,28 @@
+import type { CaseStudy } from '../types';
+import infolines from './infolines';
+import globalScaleEngine from './global-scale-engine';
+import aiRevenueManagement from './ai-revenue-management';
+import integrationMarketplace from './integration-marketplace';
+import bulkUtilityMetering from './bulk-utility-metering';
+
+/**
+ * Case studies in display order. Every list on the site (home previews, Work
+ * grid, nav dropdowns, footer site map) renders from this array, so adding a
+ * case study means adding one file here and one entry below.
+ *
+ * The site is sized for up to MAX_CASE_STUDIES. Only published case studies
+ * belong in this list; there are no placeholder entries.
+ */
+export const MAX_CASE_STUDIES = 7;
+
+export const CASE_STUDIES: CaseStudy[] = [
+  infolines,
+  globalScaleEngine,
+  aiRevenueManagement,
+  integrationMarketplace,
+  bulkUtilityMetering,
+];
+
+if (CASE_STUDIES.length > MAX_CASE_STUDIES) {
+  throw new Error(`CASE_STUDIES has ${CASE_STUDIES.length} entries; the site is sized for ${MAX_CASE_STUDIES}.`);
+}
