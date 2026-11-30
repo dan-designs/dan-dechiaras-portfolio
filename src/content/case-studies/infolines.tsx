@@ -88,14 +88,14 @@ const caseStudy: CaseStudy = {
               <div className="bg-accent/10 border border-accent rounded-lg p-4 w-32 text-center">
                 <div className="font-mono text-[10px] uppercase text-accent mb-1">Backbone</div>
                 <div className="text-sm font-medium text-white mb-2">Supabase</div>
-                <div className="text-xs text-[#888] leading-tight space-y-1 mt-2">
+                <div className="text-xs text-[#a3a3a3] leading-tight space-y-1 mt-2">
                   <div>Postgres</div>
                   <div>Auth</div>
                   <div>Real-time</div>
                   <div>Storage</div>
                 </div>
               </div>
-              <div className="text-xs text-[#888] font-mono whitespace-pre-wrap text-center mt-1">
+              <div className="text-xs text-[#a3a3a3] font-mono whitespace-pre-wrap text-center mt-1">
                 {'+ Resend\n+ Namecheap'}
               </div>
             </div>
@@ -162,10 +162,10 @@ const caseStudy: CaseStudy = {
               { step: 4, who: 'Human + AI', title: 'Validation loop', body: 'Live testing in Expo simulator. Human audits the output, corrects context drift, enforces architectural integrity.', bg: 'bg-accent/5' },
             ].map((item) => (
               <div key={item.step} className={'p-6 relative ' + item.bg}>
-                <div className="font-sans font-bold text-5xl text-accent/20 leading-none mb-3">0{item.step}</div>
+                <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">0{item.step}</div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-accent mb-2">{item.who}</div>
                 <div className="text-sm font-medium text-white mb-2">{item.title}</div>
-                <div className="text-xs text-[#888] leading-relaxed">{item.body}</div>
+                <div className="text-xs text-[#a3a3a3] leading-relaxed">{item.body}</div>
               </div>
             ))}
           </div>
@@ -217,12 +217,12 @@ const caseStudy: CaseStudy = {
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-[10px] text-accent tracking-widest uppercase mb-2">For Promoters</div>
               <div className="text-lg font-medium text-white mb-2">Zero friction broadcasting</div>
-              <p className="text-[13px] text-[#888] leading-relaxed">A web-native dashboard means a promoter can list an event from any device, in any browser, without downloading an app. Events populate the attendee feed instantly. No gatekeeping. No algorithm deciding who sees it.</p>
+              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A web-native dashboard means a promoter can list an event from any device, in any browser, without downloading an app. Events populate the attendee feed instantly. No gatekeeping. No algorithm deciding who sees it.</p>
             </div>
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-[10px] text-accent tracking-widest uppercase mb-2">For Attendees</div>
               <div className="text-lg font-medium text-white mb-2">Curated, local, chronological</div>
-              <p className="text-[13px] text-[#888] leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening - ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
+              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening - ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
             </div>
           </div>
 
@@ -233,10 +233,10 @@ const caseStudy: CaseStudy = {
             <table className="w-full min-w-[600px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-[#1e1e1e]">
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#888] p-4 text-left">Phase</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#888] p-4 text-left">Focus</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#888] p-4 text-left">Target Outcome</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#888] p-4 text-right">Status</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Phase</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Focus</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Target Outcome</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -252,7 +252,7 @@ const caseStudy: CaseStudy = {
                     <td className="text-[13px] text-[#999] p-4 align-top">{row.focus}</td>
                     <td className="text-[13px] text-[#999] p-4 align-top">{row.target}</td>
                     <td className="p-4 align-top text-right w-[120px]">
-                      <span className={'inline-block font-mono text-[10px] px-2 py-1 rounded-[3px] ' + (row.active ? 'bg-accent/10 text-accent' : row.status.includes('PROGRESS') || row.status.includes('REVIEW') ? 'bg-[#ffaa00]/10 text-[#ffaa00]' : 'bg-white/5 text-[#888]')}>{row.status}</span>
+                      <span className={'inline-block font-mono text-[10px] px-2 py-1 rounded-[3px] ' + (row.active ? 'bg-accent/10 text-accent' : row.status.includes('PROGRESS') || row.status.includes('REVIEW') ? 'bg-[#ffaa00]/10 text-[#ffaa00]' : 'bg-white/5 text-[#a3a3a3]')}>{row.status}</span>
                     </td>
                   </tr>
                 ))}
@@ -272,9 +272,9 @@ const caseStudy: CaseStudy = {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6 sm:p-8">
-              <div className="font-sans font-bold text-5xl text-accent/15 leading-none mb-3">01</div>
+              <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">01</div>
               <div className="text-xl font-bold tracking-tight text-accent mb-3">The Product Journey</div>
-              <p className="text-[13px] text-[#888] mb-6">What shipping a B2B2C marketplace solo actually teaches you.</p>
+              <p className="text-[13px] text-[#a3a3a3] mb-6">What shipping a B2B2C marketplace solo actually teaches you.</p>
               <ul className="space-y-4">
                 {[
                   'Technical decisions are business decisions. Expo over native = cross-platform inclusion. Vite over Next.js = eliminating friction at the deployment layer. Every choice had downstream product consequences.',
@@ -292,9 +292,9 @@ const caseStudy: CaseStudy = {
             </div>
 
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6 sm:p-8">
-              <div className="font-sans font-bold text-5xl text-accent/15 leading-none mb-3">02</div>
+              <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">02</div>
               <div className="text-xl font-bold tracking-tight text-accent mb-3">The AI Methodology</div>
-              <p className="text-[13px] text-[#888] mb-6">What this experiment proved about AI-assisted development at scale.</p>
+              <p className="text-[13px] text-[#a3a3a3] mb-6">What this experiment proved about AI-assisted development at scale.</p>
               <ul className="space-y-4">
                 {[
                   'AI does not lower the bar for technical knowledge. It raises the ceiling for what one technical person can ship. The gap between what AI can generate and what a live product needs to do is bridged by architectural judgment - not prompting skill.',

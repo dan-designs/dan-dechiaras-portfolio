@@ -1387,10 +1387,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 I'm a designer, big wall climber, techno DJ, and maker.
               </p>
               <p>
-                I make complicated systems legible enough to act on. Pricing engines operators will actually switch on. Analytics a non-analyst can read without a meeting. AI output a team can ship without rewriting it first.
+                I make complicated systems legible enough to act on. Pricing engines operators actually turn on. AI output teams ship without rewriting.
               </p>
               <p>
-                Thirteen years of that, starting with defense research on whether operators should trust an algorithm and landing in AI-native product work. The habit goes back further, to jailbreaking iPhones so I could load my own interfaces onto them.
+                Sixteen years of it, starting with jailbroken iPhones.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -1437,10 +1437,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </div>
           </div>
           <p className="body-base text-[#a3a3a3] max-w-3xl text-left">
-            In 2016 I designed a system that told cyber operators how much to trust an automated threat recommendation. Today the question is whether a campground owner turns on dynamic pricing, or whether a design team ships generated code without rewriting it. The surfaces change. The question doesn't.
+            In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.
           </p>
           <p className="body-base text-[#a3a3a3] max-w-3xl text-left mt-4">
-            Every system worth building eventually asks a person to act on something they can't fully see inside. My job is making that moment survivable: understand how the thing actually works, then build the surface that lets someone else decide with confidence and defend the decision afterward.
+            Every system eventually asks someone to act on what they can't see inside. I make that moment survivable.
           </p>
         </div>
 
@@ -1481,7 +1481,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
           </Link>
         </div>
         <p className="body-base text-[#a3a3a3] max-w-3xl text-left mb-12">
-          Six projects, in the order they built on each other.
+          Projects, in the order they built on each other.
         </p>
 
         <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
