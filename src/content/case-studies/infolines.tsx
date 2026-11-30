@@ -2,6 +2,7 @@ import type { CaseStudy } from '../types';
 
 const caseStudy: CaseStudy = {
   id: 0,
+  slug: "infolines",
   title: "INFOLINES",
   metric: "Design Architecture · AI Prototyping",
   metrics: [

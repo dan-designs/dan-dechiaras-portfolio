@@ -11,6 +11,7 @@ import lighthouse from './data/lighthouse.json';
 import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
 import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from './content/types';
+import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 
 // --- MAIN APP COMPONENT ---
 const TITLES = ['/ Founding Designer', '/ Design Leader', '/ Product Strategist', '/ Design Engineer'];
@@ -79,7 +80,7 @@ const LIGHTHOUSE_CATEGORIES = [
 ] as const;
 
 const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en-US', {
-  month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
 });
 
 const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
@@ -497,33 +498,23 @@ function OptimizedImage({
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(() => {
-    const path = window.location.pathname.replace(/^\/+/g, '').replace(/\/$/, '');
-    if (['about', 'work', 'connect'].includes(path)) return path;
-    return 'welcome';
-  });
+  // The URL is the source of truth for the current page and case study
+  const { path } = useRouter();
+  const { page: currentPage, projectId: selectedProject } = parseRoute(path);
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
   const [titleIndex, setTitleIndex] = useState(0);
-  
-  const [language, setLanguage] = useState(getInitialLanguage);
+
+  // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
+  const [language, setLanguage] = useState('English');
+  useEffect(() => setLanguage(getInitialLanguage()), []);
   const [isI18nOpen, setIsI18nOpen] = useState(false);
   const [selectedTool, setSelectedTool] = useState<ProcessTool | null>(null);
   const [showWorkflowModal, setShowWorkflowModal] = useState(false);
 
   const isTablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
   const isMobile = useMediaQuery('(max-width: 767px)');
-
-  useEffect(() => {
-    const handlePopState = () => {
-      const path = window.location.pathname.replace(/^\/+/g, '').replace(/\/$/, '');
-      setCurrentPage(['about', 'work', 'connect'].includes(path) ? path : 'welcome');
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -665,6 +656,7 @@ export default function App() {
       about: 'About | Dan Dechiara',
       work: projectTitle ? `${projectTitle} | Dan Dechiara` : 'Work | Dan Dechiara',
       connect: 'Connect | Dan Dechiara',
+      'not-found': 'Page not found | Dan Dechiara',
     };
     document.title = pageTitles[currentPage] || pageTitles.welcome;
 
@@ -674,14 +666,6 @@ export default function App() {
     }
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [currentPage, selectedProject]);
-
-  const navigateTo = (page: string) => {
-    setCurrentPage(page);
-    setSelectedProject(null);
-    setIsMobileMenuOpen(false);
-    const route = page === 'welcome' ? '/' : `/${page}`;
-    window.history.pushState(null, '', route);
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#111202] text-[#f5f5f5] selection:bg-accent selection:text-[#111202] font-sans">
@@ -697,8 +681,8 @@ export default function App() {
       <header className="h-[57px] border-b border-[#262626] sticky top-0 bg-[#111202]/90 backdrop-blur-md z-50">
         <div className="w-full px-8 h-full flex justify-between items-center relative">
           <div className="relative flex items-center">
-            <button 
-              onClick={() => navigateTo('welcome')}
+            <Link
+              href={pagePath('welcome')}
               aria-label="Dan Dechiara, Founding Designer, Design Leader, Product Strategist, Design Engineer - Home"
               className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
             >
@@ -720,7 +704,7 @@ export default function App() {
                   </AnimatePresence>
                 </div>
               </span>
-            </button>
+            </Link>
             {showA11yFeatures && (
               <A11yTooltip 
                 title="Accessible Animation" 
@@ -733,63 +717,60 @@ export default function App() {
           <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none">
             <ul className="flex space-x-8 text-sm pointer-events-auto">
               <li>
-                <button 
-                  onClick={() => navigateTo('welcome')} 
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                <Link
+                  href={pagePath('welcome')}
+                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   Home
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigateTo('about')} 
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                <Link
+                  href={pagePath('about')}
+                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   About
-                </button>
+                </Link>
               </li>
               <li className="relative group">
-                <button 
-                  onClick={() => navigateTo('work')} 
+                <Link
+                  href={pagePath('work')}
                   className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
-                </button>
+                </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
                   <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl shadow-xl flex flex-col">
-                    <button
-                      onClick={() => navigateTo('work')}
-                      className="w-full text-left px-4 py-3 text-sm font-bold text-[#f5f5f5] hover:text-accent hover:bg-[#1a1a1a] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-[#262626] cursor-pointer"
+                    <Link
+                      href={pagePath('work')}
+                      className="inline-block w-full text-left px-4 py-3 text-sm font-bold text-[#f5f5f5] hover:text-accent hover:bg-[#1a1a1a] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-[#262626] cursor-pointer"
                     >
                       All Work ({PROJECTS.length})
-                    </button>
+                    </Link>
                     {PROJECTS.map(p => (
-                      <button
+                      <Link
                         key={p.id}
-                        onClick={() => {
-                          navigateTo('work');
-                          setTimeout(() => window.dispatchEvent(new CustomEvent('open-project', { detail: p.id })), 50);
-                        }}
+                        href={caseStudyPath(p.slug)}
                         className="w-full text-left px-4 py-3 pl-8 text-sm font-bold text-[#f5f5f5] hover:text-accent hover:bg-[#1a1a1a] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-[#262626] last:border-0 cursor-pointer flex items-center gap-2"
                       >
                         <span className="font-bold shrink-0">-</span>
                         {p.title}
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 </div>
               </li>
               <li>
-                <button 
-                  onClick={() => navigateTo('connect')} 
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                <Link
+                  href={pagePath('connect')}
+                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   Connect
-                </button>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -868,37 +849,38 @@ export default function App() {
           aria-modal="true" 
           aria-label="Mobile Menu"
           className="fixed inset-0 top-[57px] bg-[#111202] z-40 lg:hidden flex flex-col px-6 py-8 border-t border-[#262626] animate-in slide-in-from-top-2 duration-200 overflow-y-auto focus:outline-none"
+          onClick={(e) => { if ((e.target as HTMLElement).closest('a[href]')) setIsMobileMenuOpen(false); }}
         >
           <nav aria-label="Mobile Navigation">
             <ul className="flex flex-col space-y-6 text-xl font-bold">
               <li>
-                <button 
-                  onClick={() => navigateTo('welcome')} 
-                  className={`w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                <Link
+                  href={pagePath('welcome')}
+                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   Home
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigateTo('about')} 
-                  className={`w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                <Link
+                  href={pagePath('about')}
+                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   About
-                </button>
+                </Link>
               </li>
               <li>
                 <div className="flex flex-col">
                   <div className="flex items-center justify-between">
-                    <button 
-                      onClick={() => navigateTo('work')} 
-                      className={`text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                    <Link
+                      href={pagePath('work')}
+                      className={`inline-block text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                       aria-current={currentPage === 'work' ? 'page' : undefined}
                     >
                       Work
-                    </button>
+                    </Link>
                     <button 
                       onClick={() => setIsMobileWorkOpen(!isMobileWorkOpen)}
                       className="p-2 text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
@@ -910,37 +892,34 @@ export default function App() {
                   </div>
                   {isMobileWorkOpen && (
                     <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-[#262626] animate-in slide-in-from-top-2 duration-200">
-                      <button
-                        onClick={() => navigateTo('work')}
-                        className="text-left text-lg font-bold text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                      <Link
+                        href={pagePath('work')}
+                        className="inline-block text-left text-lg font-bold text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
                       >
                         All Work ({PROJECTS.length})
-                      </button>
+                      </Link>
                       {PROJECTS.map(p => (
-                        <button
+                        <Link
                           key={p.id}
-                          onClick={() => {
-                            navigateTo('work');
-                            setTimeout(() => window.dispatchEvent(new CustomEvent('open-project', { detail: p.id })), 50);
-                          }}
+                          href={caseStudyPath(p.slug)}
                           className="text-left text-lg font-bold text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 pl-4"
                         >
                           <span className="font-bold shrink-0">-</span>
                           {p.title}
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   )}
                 </div>
               </li>
               <li>
-                <button 
-                  onClick={() => navigateTo('connect')} 
-                  className={`w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                <Link
+                  href={pagePath('connect')}
+                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   Connect
-                </button>
+                </Link>
               </li>
               <li className="pt-4 border-t border-[#262626]">
                 <div className="flex flex-col">
@@ -985,10 +964,11 @@ export default function App() {
 
       <main id="main-content" className={`flex-grow w-full max-w-6xl mx-auto px-6 flex flex-col transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''}`}>
         {showA11yFeatures && <A11yExplainerCard />}
-        {currentPage === 'welcome' && <WelcomePage showA11y={showA11yFeatures} navigateTo={navigateTo} />}
+        {currentPage === 'welcome' && <WelcomePage showA11y={showA11yFeatures} />}
         {currentPage === 'about' && <AboutPage showA11y={showA11yFeatures} />}
-        {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} setSelectedProject={setSelectedProject} />}
+        {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
+        {currentPage === 'not-found' && <NotFoundPage />}
       </main>
 
       {/* Footer */}
@@ -997,26 +977,23 @@ export default function App() {
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
-              <button onClick={() => navigateTo('welcome')} className="text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Home</button>
-              <button onClick={() => navigateTo('about')} className="text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">About</button>
+              <Link href={pagePath('welcome')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Home</Link>
+              <Link href={pagePath('about')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">About</Link>
               <div className="flex flex-col items-start gap-2">
-                <button onClick={() => navigateTo('work')} className="text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Work</button>
+                <Link href={pagePath('work')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Work</Link>
                 <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-[#262626] ml-2 mt-2">
                   {PROJECTS.map(p => (
-                    <button 
+                    <Link
                       key={p.id} 
-                      onClick={() => {
-                        navigateTo('work');
-                        setTimeout(() => window.dispatchEvent(new CustomEvent('open-project', { detail: p.id })), 50);
-                      }} 
-                      className="text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-xs text-left"
+                      href={caseStudyPath(p.slug)}
+                      className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-xs text-left"
                     >
                       {p.title}
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
-              <button onClick={() => navigateTo('connect')} className="text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</button>
+              <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
             </div>
 
             {/* Right Column: Lighthouse, Copyright, Social */}
@@ -1348,7 +1325,7 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
 
 // --- PAGE COMPONENTS ---
 
-function WelcomePage({ showA11y, navigateTo }: { showA11y: boolean, navigateTo: (page: string) => void }) {
+function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className="animate-in fade-in duration-500 flex flex-col">
       {/* Hero Section */}
@@ -1395,13 +1372,13 @@ function WelcomePage({ showA11y, navigateTo }: { showA11y: boolean, navigateTo: 
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <button 
-                onClick={() => navigateTo('work')}
+              <Link
+                href={pagePath('work')}
                 className="inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
               >
                 View Work
                 <ArrowRight size={18} aria-hidden="true" />
-              </button>
+              </Link>
               <button 
                 onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}
                 className="inline-flex items-center gap-2 border-2 border-accent bg-transparent px-6 py-3 font-semibold hover:bg-accent/10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
@@ -1471,12 +1448,12 @@ function WelcomePage({ showA11y, navigateTo }: { showA11y: boolean, navigateTo: 
       <section className="py-20 border-t border-[#262626] relative" aria-labelledby="preview-heading">
         <div className="flex items-center justify-between mb-12">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
-          <button 
-            onClick={() => navigateTo('work')}
+          <Link
+            href={pagePath('work')}
             className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
           >
             View All <ArrowRight size={16} strokeWidth={2.5} />
-          </button>
+          </Link>
         </div>
 
         <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
@@ -1485,11 +1462,6 @@ function WelcomePage({ showA11y, navigateTo }: { showA11y: boolean, navigateTo: 
               key={project.id}
               project={project}
               showA11y={showA11y}
-              onClick={() => {
-                navigateTo('work');
-                // We need a slight delay to allow the page to switch before setting the project
-                setTimeout(() => window.dispatchEvent(new CustomEvent('open-project', { detail: project.id })), 50);
-              }}
             />
           ))}
         </div>
@@ -1691,18 +1663,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
-function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y: boolean, selectedProject: number | null, setSelectedProject: (id: number | null) => void }) {
+function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
-  
-  // Listen for custom event from Welcome page
-  useEffect(() => {
-    const handleOpenProject = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      setSelectedProject(customEvent.detail);
-    };
-    window.addEventListener('open-project', handleOpenProject);
-    return () => window.removeEventListener('open-project', handleOpenProject);
-  }, [setSelectedProject]);
 
   if (selectedProject !== null) {
     const project = PROJECTS.find(p => p.id === selectedProject);
@@ -1710,12 +1672,12 @@ function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y:
 
     return (
       <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'} animate-in slide-in-from-right-8 duration-500`}>
-        <button 
-          onClick={() => setSelectedProject(null)}
+        <Link
+          href={pagePath('work')}
           className="flex items-center gap-2 text-[#a3a3a3] hover:text-accent font-mono text-sm mb-8 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1 -ml-2"
         >
           <ArrowLeft size={16} aria-hidden="true" /> Back to Work
-        </button>
+        </Link>
 
         <div className="mb-12">
           <div className="flex flex-wrap gap-2 mb-4">
@@ -1885,11 +1847,24 @@ function WorkPage({ showA11y, selectedProject, setSelectedProject }: { showA11y:
           <ProjectGridCard 
             key={project.id} 
             project={project} 
-            onClick={() => setSelectedProject(project.id)}
             showA11y={showA11y}
           />
         ))}
       </div>
+    </div>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <div className="w-full min-h-[calc(100svh-57px)] flex flex-col items-center justify-center text-center py-12">
+      <p className="label-base text-accent mb-4">404</p>
+      <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Page not found</h1>
+      <p className="body-base text-[#a3a3a3] mb-8">That page doesn't exist or has moved.</p>
+      <Link href={pagePath('welcome')} className="inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm">
+        Back to Home
+        <ArrowRight size={18} aria-hidden="true" />
+      </Link>
     </div>
   );
 }
@@ -1983,10 +1958,13 @@ function PrincipleCard({ icon, title, description, showA11y, a11yNote }: { icon:
   );
 }
 
-function PreviewCard({ project, onClick, showA11y }: { project: CaseStudy, onClick: () => void, showA11y: boolean }) {
+function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: boolean }) {
   const video = useProjectVideo(project.videoUrl);
+  const { navigate } = useRouter();
+  // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
+  const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="bg-[#0C0D00] border border-[#262626] rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={onClick}>
+    <article className="bg-[#0C0D00] border border-[#262626] rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
       {showA11y && project.id === 1 && (
         <A11yTooltip 
           title="Focus Management" 
@@ -2053,11 +2031,12 @@ function PreviewCard({ project, onClick, showA11y }: { project: CaseStudy, onCli
           {project.metric}
         </div>
         <h3 className="heading-5 mb-4">
-          <button 
-            className="text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
+          <Link
+            href={caseStudyPath(project.slug)}
+            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
           >
             {project.title}
-          </button>
+          </Link>
         </h3>
         <p className="body-sm text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
@@ -2070,10 +2049,13 @@ function PreviewCard({ project, onClick, showA11y }: { project: CaseStudy, onCli
   );
 }
 
-function ProjectGridCard({ project, onClick, showA11y }: { project: CaseStudy, onClick: () => void, showA11y: boolean }) {
+function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: boolean }) {
   const video = useProjectVideo(project.videoUrl);
+  const { navigate } = useRouter();
+  // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
+  const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="group relative flex flex-col bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={onClick}>
+    <article className="group relative flex flex-col bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
       <div className="aspect-video bg-[#171717] border-b border-[#262626] relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
@@ -2127,11 +2109,12 @@ function ProjectGridCard({ project, onClick, showA11y }: { project: CaseStudy, o
           {project.metric}
         </div>
         <h2 className="heading-4 mb-4">
-          <button 
-            className="text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
+          <Link
+            href={caseStudyPath(project.slug)}
+            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
           >
             {project.title}
-          </button>
+          </Link>
         </h2>
         <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}

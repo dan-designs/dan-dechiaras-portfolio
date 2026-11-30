@@ -2,6 +2,7 @@ import type { CaseStudy } from '../types';
 
 const caseStudy: CaseStudy = {
   id: 3, 
+  slug: "integration-marketplace",
   title: "The Integration Marketplace", 
   metric: "Growth Design • Platform Strategy", 
   tags: ["Marketplace", "Integrations", "Growth Strategy"],

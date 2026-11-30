@@ -2,6 +2,7 @@ import type { CaseStudy } from '../types';
 
 const caseStudy: CaseStudy = {
   id: 4, 
+  slug: "bulk-utility-metering",
   title: "Bulk Utility Metering & Pro Workflows", 
   metric: "Core Product • Optimization", 
   tags: ["Utility Metering", "Pro Workflows", "Feature Improvement"],

@@ -18,6 +18,8 @@ export interface CaseStudyImage {
 
 export interface CaseStudy {
   id: number;
+  /** URL segment: /work/<slug> */
+  slug: string;
   title: string;
   /** Short label shown on cards, e.g. "Design Architecture · AI Prototyping" */
   metric: string;

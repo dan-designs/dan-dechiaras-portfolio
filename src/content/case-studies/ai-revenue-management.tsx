@@ -2,6 +2,7 @@ import type { CaseStudy } from '../types';
 
 const caseStudy: CaseStudy = {
   id: 2, 
+  slug: "ai-revenue-management",
   title: "AI-Driven Revenue Management", 
   metric: "Core Product • AI/ML UX • Education", 
   tags: ["AI", "Revenue Management", "Growth Strategy"],
