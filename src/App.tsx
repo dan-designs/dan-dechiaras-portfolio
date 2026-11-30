@@ -12,6 +12,7 @@ import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
 import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from './content/types';
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
+import { getPageMeta } from './seo';
 
 // --- MAIN APP COMPONENT ---
 const TITLES = ['/ Founding Designer', '/ Design Leader', '/ Product Strategist', '/ Design Engineer'];
@@ -650,22 +651,18 @@ export default function App() {
   // Announce page changes: update the document title and move focus to the new page's h1
   const isFirstPageRender = useRef(true);
   useEffect(() => {
-    const projectTitle = PROJECTS.find(p => p.id === selectedProject)?.title;
-    const pageTitles: Record<string, string> = {
-      welcome: 'Dan Dechiara | Product Designer',
-      about: 'About | Dan Dechiara',
-      work: projectTitle ? `${projectTitle} | Dan Dechiara` : 'Work | Dan Dechiara',
-      connect: 'Connect | Dan Dechiara',
-      'not-found': 'Page not found | Dan Dechiara',
-    };
-    document.title = pageTitles[currentPage] || pageTitles.welcome;
+    // Same source as the prerendered <head>, so in-app navigation keeps title, description, and canonical in sync
+    const meta = getPageMeta(path);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    if (meta.canonical) document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
 
     if (isFirstPageRender.current) {
       isFirstPageRender.current = false;
       return;
     }
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
-  }, [currentPage, selectedProject]);
+  }, [path]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#111202] text-[#f5f5f5] selection:bg-accent selection:text-[#111202] font-sans">
