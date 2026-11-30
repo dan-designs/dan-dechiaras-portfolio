@@ -50,7 +50,10 @@ for (const { route, file } of pages) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...PRERENDER_ROUTES.map((route) => `  <url><loc>${SITE_URL}${route}</loc></url>`),
+  ...PRERENDER_ROUTES.map((route) => {
+    const { publishedTime } = getPageMeta(route);
+    return `  <url><loc>${SITE_URL}${route}</loc>${publishedTime ? `<lastmod>${publishedTime}</lastmod>` : ''}</url>`;
+  }),
   '</urlset>',
   '',
 ].join('\n');

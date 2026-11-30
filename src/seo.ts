@@ -1,4 +1,5 @@
 import { CASE_STUDIES } from './content/case-studies';
+import { BLOG_POSTS } from './content/blog';
 import { parseRoute, normalizePath } from './router';
 
 export const SITE_URL = 'https://www.dandesigns.io';
@@ -14,6 +15,8 @@ export interface PageMeta {
   imageAlt: string;
   /** Adds <meta name="robots" content="noindex"> */
   noindex?: boolean;
+  /** YYYY-MM-DD for blog posts: article:published_time and sitemap <lastmod> */
+  publishedTime?: string;
 }
 
 const CLOUDINARY = 'https://res.cloudinary.com/datad8tms';
@@ -47,6 +50,11 @@ const PAGES = {
     description: 'Case studies by Dan Dechiara in product strategy, design systems, revenue management, integrations, and AI-native product work, from 0-to-1 launches to platform transformations.',
     ogType: 'website',
   },
+  blog: {
+    title: 'Blog | Dan Dechiara',
+    description: 'Writing by Dan Dechiara on product design, accessibility, and building with AI.',
+    ogType: 'website',
+  },
   connect: {
     title: 'Connect | Dan Dechiara',
     description: 'Contact Dan Dechiara by email, phone, or LinkedIn, or download his resume.',
@@ -57,7 +65,7 @@ const PAGES = {
 /** Metadata for any path: used for prerendered <head> tags and for document.title after in-app navigation */
 export function getPageMeta(pathname: string): PageMeta {
   const path = normalizePath(pathname);
-  const { page, projectId } = parseRoute(path);
+  const { page, projectId, postSlug } = parseRoute(path);
   const canonical = `${SITE_URL}${path === '/' ? '/' : path}`;
 
   if (page === 'not-found') {
@@ -68,6 +76,19 @@ export function getPageMeta(pathname: string): PageMeta {
       image: DEFAULT_IMAGE,
       imageAlt: DEFAULT_IMAGE_ALT,
       noindex: true,
+    };
+  }
+
+  const post = postSlug ? BLOG_POSTS.find(p => p.slug === postSlug) : undefined;
+  if (post) {
+    return {
+      title: `${post.title} | ${SITE_NAME}`,
+      description: post.description,
+      canonical,
+      ogType: 'article',
+      image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
+      publishedTime: post.date,
     };
   }
 
@@ -105,6 +126,7 @@ export function renderHeadTags(meta: PageMeta): string {
     `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     meta.canonical ? `<meta property="og:url" content="${meta.canonical}" />` : '',
+    meta.publishedTime ? `<meta property="article:published_time" content="${meta.publishedTime}" />` : '',
     `<meta property="og:image" content="${meta.image}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',

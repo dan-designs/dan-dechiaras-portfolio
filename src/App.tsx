@@ -13,6 +13,7 @@ import { CASE_STUDIES as PROJECTS } from './content/case-studies';
 import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from './content/types';
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
+import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 
 // --- MAIN APP COMPONENT ---
 const TITLES = ['/ Founding Designer', '/ Design Leader', '/ Product Strategist', '/ Design Engineer'];
@@ -501,7 +502,7 @@ function OptimizedImage({
 export default function App() {
   // The URL is the source of truth for the current page and case study
   const { path } = useRouter();
-  const { page: currentPage, projectId: selectedProject } = parseRoute(path);
+  const { page: currentPage, projectId: selectedProject, postSlug } = parseRoute(path);
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
@@ -646,7 +647,7 @@ export default function App() {
     window.scrollTo(0, 0);
     setIsMobileMenuOpen(false);
     setIsMobileWorkOpen(false);
-  }, [currentPage, selectedProject]);
+  }, [path]);
 
   // Announce page changes: update the document title and move focus to the new page's h1
   const isFirstPageRender = useRef(true);
@@ -712,7 +713,7 @@ export default function App() {
           </div>
           
           <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none">
-            <ul className="flex space-x-8 text-sm pointer-events-auto">
+            <ul className="flex space-x-6 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
                   href={pagePath('welcome')}
@@ -759,6 +760,15 @@ export default function App() {
                     ))}
                   </div>
                 </div>
+              </li>
+              <li>
+                <Link
+                  href={pagePath('blog')}
+                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  aria-current={currentPage === 'blog' ? 'page' : undefined}
+                >
+                  Blog
+                </Link>
               </li>
               <li>
                 <Link
@@ -911,6 +921,15 @@ export default function App() {
               </li>
               <li>
                 <Link
+                  href={pagePath('blog')}
+                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'blog' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  aria-current={currentPage === 'blog' ? 'page' : undefined}
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={pagePath('connect')}
                   className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
@@ -964,6 +983,7 @@ export default function App() {
         {currentPage === 'welcome' && <WelcomePage showA11y={showA11yFeatures} />}
         {currentPage === 'about' && <AboutPage showA11y={showA11yFeatures} />}
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
+        {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
@@ -990,6 +1010,7 @@ export default function App() {
                   ))}
                 </div>
               </div>
+              <Link href={pagePath('blog')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Blog</Link>
               <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
             </div>
 
