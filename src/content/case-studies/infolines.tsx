@@ -229,7 +229,7 @@ const caseStudy: CaseStudy = {
           <h3 className="heading-4 mt-8 text-white">The Scale Roadmap</h3>
           <p className="text-[#d4d4d4]">The immediate strategy is deliberate localization. Anchor deeply in <strong>Richmond, VA</strong> - build real density, real trust, real usage before expanding the geographic footprint. A platform with 200 active users in one city is more valuable than 2,000 passive installs spread across 20 cities.</p>
 
-          <div className="overflow-x-auto my-8 border border-white/10 rounded-lg">
+          <div className="overflow-x-auto my-8 border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Scale roadmap table">
             <table className="w-full min-w-[600px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-[#1e1e1e]">
