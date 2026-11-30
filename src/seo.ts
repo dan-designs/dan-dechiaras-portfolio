@@ -1,6 +1,7 @@
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
 import { parseRoute, normalizePath } from './router';
+import { cloudinarySrcSet, HERO_PORTRAIT } from './images';
 
 export const SITE_URL = 'https://www.dandesigns.io';
 const SITE_NAME = 'Dan Dechiara';
@@ -17,6 +18,8 @@ export interface PageMeta {
   noindex?: boolean;
   /** YYYY-MM-DD for blog posts: article:published_time and sitemap <lastmod> */
   publishedTime?: string;
+  /** Above-the-fold image to fetch early; must match the <picture> AVIF source srcset and sizes exactly */
+  preloadImage?: { srcset: string; sizes: string };
 }
 
 const CLOUDINARY = 'https://res.cloudinary.com/datad8tms';
@@ -108,7 +111,8 @@ export function getPageMeta(pathname: string): PageMeta {
     };
   }
 
-  return { ...PAGES[page], canonical, image: DEFAULT_IMAGE, imageAlt: DEFAULT_IMAGE_ALT };
+  const preloadImage = page === 'welcome' ? { srcset: cloudinarySrcSet(HERO_PORTRAIT.src, 'avif'), sizes: HERO_PORTRAIT.sizes } : undefined;
+  return { ...PAGES[page], canonical, image: DEFAULT_IMAGE, imageAlt: DEFAULT_IMAGE_ALT, preloadImage };
 }
 
 const escapeAttr = (value: string) =>
@@ -120,6 +124,9 @@ export function renderHeadTags(meta: PageMeta): string {
     `<title>${escapeAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`,
     meta.noindex ? '<meta name="robots" content="noindex" />' : '',
+    meta.preloadImage
+      ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${meta.preloadImage.srcset}" imagesizes="${meta.preloadImage.sizes}" fetchpriority="high" />`
+      : '',
     meta.canonical ? `<link rel="canonical" href="${meta.canonical}" />` : '',
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:type" content="${meta.ogType}" />`,

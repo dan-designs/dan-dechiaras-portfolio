@@ -1,6 +1,6 @@
 import {StrictMode} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
-import {MotionConfig} from 'motion/react';
+import {LazyMotion, MotionConfig, domAnimation} from 'motion/react';
 import App from './App.tsx';
 import {Router} from './router';
 import './index.css';
@@ -8,9 +8,11 @@ import './index.css';
 const app = (
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <Router>
-        <App />
-      </Router>
+      <LazyMotion features={domAnimation} strict>
+        <Router>
+          <App />
+        </Router>
+      </LazyMotion>
     </MotionConfig>
   </StrictMode>
 );
