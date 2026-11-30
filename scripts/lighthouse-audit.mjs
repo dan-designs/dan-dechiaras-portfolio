@@ -13,6 +13,7 @@ const LIGHTHOUSE_CLI = require.resolve('lighthouse/cli/index.js');
 const TARGET_URL = process.argv[2] || 'https://www.dandesigns.io/';
 const OUT = new URL('../src/data/lighthouse.json', import.meta.url);
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
+const AGENTIC = 'agentic-browsing';
 
 function runLighthouse(formFactor) {
   const args = [
@@ -21,7 +22,7 @@ function runLighthouse(formFactor) {
     '--output=json',
     '--output-path=stdout',
     '--quiet',
-    `--only-categories=${CATEGORIES.join(',')}`,
+    `--only-categories=${[...CATEGORIES, AGENTIC].join(',')}`,
     '--chrome-flags=--headless=new',
   ];
   if (formFactor === 'desktop') args.push('--preset=desktop');
@@ -34,6 +35,15 @@ function scores(lhr) {
   return Object.fromEntries(
     CATEGORIES.map((id) => [id, Math.round(lhr.categories[id].score * 100)])
   );
+}
+
+// Agentic Browsing is reported as passed/total scored audits (Lighthouse treats >= 0.9 as passing)
+function agenticBrowsing(lhr) {
+  const scored = lhr.categories[AGENTIC].auditRefs
+    .filter((ref) => ref.weight > 0)
+    .map((ref) => lhr.audits[ref.id])
+    .filter((audit) => audit.score !== null && !['notApplicable', 'manual', 'informative', 'error'].includes(audit.scoreDisplayMode));
+  return { passed: scored.filter((audit) => audit.score >= 0.9).length, total: scored.length };
 }
 
 function accessibilityChecks(lhr) {
@@ -60,6 +70,7 @@ const result = {
   mobile: scores(mobile),
   desktop: scores(desktop),
   accessibilityChecks: accessibilityChecks(mobile),
+  agenticBrowsing: { mobile: agenticBrowsing(mobile), desktop: agenticBrowsing(desktop) },
 };
 
 mkdirSync(new URL('.', OUT), { recursive: true });

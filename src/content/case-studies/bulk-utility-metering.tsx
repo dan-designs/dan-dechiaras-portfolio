@@ -1,0 +1,91 @@
+import type { CaseStudy } from '../types';
+
+const caseStudy: CaseStudy = {
+  id: 4, 
+  slug: "bulk-utility-metering",
+  title: "Bulk Utility Metering & Pro Workflows", 
+  metric: "Core Product • Optimization", 
+  tags: ["Utility Metering", "Pro Workflows", "Feature Improvement"],
+  problem: "Early architecture relied on 'Wizards' that were great for beginners but a nightmare for pros who had to enter hundreds of utility readings daily.",
+  solution: "A custom, high-density grid system that supported keyboard shortcuts, bulk-pasting, and real-time validation.",
+  process: "Ran 'Speed Trials' against the old Wizard vs. the New Sheet UI. Added 'Bulk Error Highlighting' based on feedback.",
+  impact: "65% reduction in time-on-task for monthly utility billing. 80% reduction in manual data entry errors.",
+  videoUrl: "https://res.cloudinary.com/datad8tms/video/upload/v1773080160/Screen_Recording_2026-03-09_at_2.15.01_PM_oqvyxp.mov",
+  altText: "A screen recording demonstrating the Utility Metering workflow within the Campspot platform. The video shows a user selecting a \"Reading Date\" (February 27, 2023) to load a list of campsites and their corresponding electric meter data. It highlights two methods of data entry: manual input, where a user types a new value directly into the \"New Reading\" column, and bulk import, where a CSV file titled \"2-27-23.csv\" is uploaded to automatically populate the entire grid with updated readings and calculated costs.",
+  ariaLabel: "Interactive demo of manual and bulk CSV utility metering workflows.",
+  ariaDescribedBy: "utility-desc",
+  ariaDescription: "A screen recording demonstrating how users select dates, enter meter readings manually, and perform bulk updates via CSV import.",
+  figmaLink: "https://www.figma.com/deck/uxi3oVr1gMolCYCF2bbJev",
+  content: [
+    {
+      title: "1. The Strategic Context",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Role:</strong> I served as the design lead for our "Power User" tools.</li>
+          <li><strong className="text-white">The Team:</strong> I worked with front-end engineers to implement high-performance, keyboard-first UI patterns.</li>
+          <li><strong className="text-white">The Timeline:</strong> A 6-month overhaul of legacy "Wizard" architectures.</li>
+          <li><strong className="text-white">The Mission:</strong> To eliminate the "Click-Tax" on repetitive, high-density professional workflows.</li>
+        </ul>
+      )
+    },
+    {
+      title: "2. Identifying the Opportunity",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The "Silent" Problem:</strong> Our early architecture relied on "Wizards" that were great for beginners but a nightmare for pros who had to enter hundreds of utility readings daily.</li>
+          <li><strong className="text-white">The Proof:</strong> User shadowing showed that park managers were literally keeping Excel sheets on the side because our UI was too slow to use directly.</li>
+          <li><strong className="text-white">The Gap:</strong> The "Wizard" model forced a linear, one-by-one path. The "Pro" user needed a non-linear, Bulk-Entry environment.</li>
+          <li><strong className="text-white">Selling the Vision:</strong> I pitched the "Sheet-First Paradigm," moving away from "hand-holding" and toward "professional efficiency."</li>
+        </ul>
+      )
+    },
+    {
+      title: "3. Solution & Execution",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Hypothesis:</strong> If we provide a familiar, spreadsheet-like interface within the app, we can reduce time-on-task by over 50% and virtually eliminate "Excel Shadow-Work."</li>
+          <li><strong className="text-white">Systemic Thinking:</strong> I designed a custom, high-density grid system that supported keyboard shortcuts, bulk-pasting, and real-time validation.</li>
+          <li><strong className="text-white">Simplifying the Journey:</strong> I future-proofed the architecture to allow for Wild Energy IoT integration, where the "Sheet" would auto-populate via hardware.</li>
+        </ul>
+      )
+    },
+    {
+      title: "4. Validation & Iteration",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">The Testing:</strong> We ran "Speed Trials" against the old Wizard vs. the New Sheet UI, measuring both speed and error rates in high-stress environments.</li>
+          <li><strong className="text-white">The Feedback:</strong> Pros loved the speed but missed the "safety" of the wizard. I added "Bulk Error Highlighting" to show exactly which row had an issue without stopping the flow.</li>
+          <li><strong className="text-white">The Pivot:</strong> We added a "Hardware Sync" toggle early in the UI to prepare users for the transition to automated metering.</li>
+        </ul>
+      )
+    },
+    {
+      title: "5. Business Impact & Results",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">Primary Metric:</strong> 65% reduction in time-on-task for monthly utility billing.</li>
+          <li><strong className="text-white">Efficiency Metric:</strong> 80% reduction in manual data entry errors through real-time validation.</li>
+          <li><strong className="text-white">Secondary Metric:</strong> Significant increase in "NPS" from our highest-value, high-density park customers.</li>
+          <li><strong className="text-white">The Human Connection:</strong> We gave park managers hours of their lives back, removing the most hated part of their monthly operational cycle.</li>
+        </ul>
+      )
+    },
+    {
+      title: "6. Retrospective & Leadership Growth",
+      body: (
+        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <li><strong className="text-white">What Didn’t Go Well:</strong> The "Keyboard-First" focus had a steep learning curve for our less technical users, requiring the addition of a "Hint Mode" toggle.</li>
+          <li><strong className="text-white">Next Steps:</strong> Fully automating the sheet via the Wild Energy API to move from "Efficient Entry" to "Zero Entry."</li>
+          <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved that Senior Design isn't just about simplification; it's about providing the right level of complexity and power for the professional user.</li>
+        </ul>
+      )
+    }
+  ],
+  metrics: [
+    { label: "Time-on-Task", value: "-65%", description: "Reduction in time for monthly utility billing." },
+    { label: "Data Entry Errors", value: "-80%", description: "Reduction in errors through real-time validation." },
+    { label: "NPS", value: "Increased", description: "Significant increase from high-value customers." }
+  ]
+};
+
+export default caseStudy;
