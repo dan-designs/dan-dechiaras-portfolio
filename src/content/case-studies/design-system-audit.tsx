@@ -1,5 +1,16 @@
 import type { CaseStudy } from '../types';
 
+// Benchmark results: one source for both the stacked phone layout and the table
+const BENCHMARK_CAPTION = "Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.";
+const BENCHMARK_SETUPS = ["Pre-Intro", "MVP", "V2"];
+const BENCHMARK_ROWS = [
+  { measure: "First-pass adherence", description: "Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.", values: ["40.4%", "53.9%", "94.8%"] },
+  { measure: "Accepted first turn", description: "Sessions, out of 30 per setup, accepted on the first turn. Higher is better.", values: ["0/30", "6/30", "23/30"] },
+  { measure: "Invented names", description: "Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.", values: ["16", "131", "0"] },
+  { measure: "Input tokens", description: "Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.", values: ["13.8M", "24.5M", "10.2M"] },
+  { measure: "Cost at list price", description: "Total cost of the 30 sessions at list price. Lower is better.", values: ["$29.25", "$29.76", "$11.89"] },
+];
+
 const caseStudy: CaseStudy = {
   id: 6,
   slug: "design-system-audit",
@@ -56,66 +67,50 @@ const caseStudy: CaseStudy = {
           <p>
             In the controlled 90-session benchmark, the current guidance was worse than no guidance at all.
           </p>
-          <div className="overflow-x-auto border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Benchmark results table">
-            <table className="w-full min-w-[640px] border-collapse text-left">
-              <caption className="text-left text-sm text-[#d4d4d4] p-4 border-b border-white/10">Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.</caption>
+          <figure className="border border-white/10 rounded-lg">
+            <figcaption id="benchmark-caption" className="text-sm text-[#d4d4d4] p-4 border-b border-white/10">{BENCHMARK_CAPTION}</figcaption>
+            {/* Phones and tablets: one card per measure, no sideways scrolling */}
+            <ul aria-labelledby="benchmark-caption" className="lg:hidden divide-y divide-white/10">
+              {BENCHMARK_ROWS.map(row => (
+                <li key={row.measure} className="p-4">
+                  <p className="text-sm font-medium text-[#f5f5f5]">{row.measure}</p>
+                  <p className="mt-1 text-xs text-[#d4d4d4] leading-relaxed">{row.description}</p>
+                  <dl className="mt-3 grid grid-cols-3 gap-2">
+                    {BENCHMARK_SETUPS.map((setup, i) => (
+                      <div key={setup} className={'rounded-md p-2 ' + (i === 2 ? 'bg-accent/10 border border-accent/30' : 'bg-[#1e1e1e] border border-transparent')}>
+                        <dt className="font-mono text-xs uppercase tracking-wide text-[#d4d4d4]">{setup}</dt>
+                        <dd className={'mt-1 text-sm ' + (i === 2 ? 'font-bold text-accent' : 'text-[#d4d4d4]')}>{row.values[i]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            {/* From lg up the case study column is wide enough for the full table */}
+            <table aria-labelledby="benchmark-caption" className="hidden lg:table w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-[#1e1e1e]">
                   <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-left">Measure</th>
-                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">Pre-Intro</th>
-                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">MVP</th>
-                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">V2</th>
+                  {BENCHMARK_SETUPS.map(setup => (
+                    <th key={setup} scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">{setup}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
-                      First-pass adherence
-                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.</span>
+                {BENCHMARK_ROWS.map(row => (
+                  <tr key={row.measure} className="border-b border-white/10 last:border-0">
+                    <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left align-top">
+                      {row.measure}
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">{row.description}</span>
                     </th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">40.4%</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">53.9%</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right align-top">94.8%</td>
-                </tr>
-                <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
-                      Accepted first turn
-                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Sessions, out of 30 per setup, accepted on the first turn. Higher is better.</span>
-                    </th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">0/30</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">6/30</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right align-top">23/30</td>
-                </tr>
-                <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
-                      Invented names
-                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.</span>
-                    </th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">16</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">131</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right align-top">0</td>
-                </tr>
-                <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
-                      Input tokens
-                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.</span>
-                    </th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">13.8M</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">24.5M</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right align-top">10.2M</td>
-                </tr>
-                <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
-                      Cost at list price
-                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Total cost of the 30 sessions at list price. Lower is better.</span>
-                    </th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.25</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.76</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right align-top">$11.89</td>
-                </tr>
+                    {row.values.map((value, i) => (
+                      <td key={i} className={'p-4 text-sm text-right align-top ' + (i === 2 ? 'font-bold text-accent' : 'text-[#d4d4d4]')}>{value}</td>
+                    ))}
+                  </tr>
+                ))}
               </tbody>
             </table>
-          </div>
+          </figure>
           <p>
             Pointing Claude at names that do not exist made it invent 131 of them, then burn 1.8 times the input tokens of an empty context thrashing to reconcile its own fabrications. The thing I had built to reduce claudification was causing it.
           </p>
