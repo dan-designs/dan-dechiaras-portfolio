@@ -58,20 +58,20 @@ const caseStudy: CaseStudy = {
           </p>
           <div className="overflow-x-auto border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Benchmark results table">
             <table className="w-full min-w-[640px] border-collapse text-left">
-              <caption className="text-left text-sm text-[#a3a3a3] p-4 border-b border-white/10">Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.</caption>
+              <caption className="text-left text-sm text-[#d4d4d4] p-4 border-b border-white/10">Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.</caption>
               <thead>
                 <tr className="border-b border-white/10 bg-[#1e1e1e]">
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Measure</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">Pre-Intro</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">MVP</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">V2</th>
+                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-left">Measure</th>
+                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">Pre-Intro</th>
+                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">MVP</th>
+                  <th scope="col" className="font-mono text-xs tracking-widest uppercase text-[#d4d4d4] p-4 text-right whitespace-nowrap">V2</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-white/10 last:border-0">
                   <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
                       First-pass adherence
-                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.</span>
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.</span>
                     </th>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">40.4%</td>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">53.9%</td>
@@ -80,7 +80,7 @@ const caseStudy: CaseStudy = {
                 <tr className="border-b border-white/10 last:border-0">
                   <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
                       Accepted first turn
-                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Sessions, out of 30 per setup, accepted on the first turn. Higher is better.</span>
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Sessions, out of 30 per setup, accepted on the first turn. Higher is better.</span>
                     </th>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">0/30</td>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">6/30</td>
@@ -89,7 +89,7 @@ const caseStudy: CaseStudy = {
                 <tr className="border-b border-white/10 last:border-0">
                   <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
                       Invented names
-                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.</span>
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.</span>
                     </th>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">16</td>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">131</td>
@@ -98,7 +98,7 @@ const caseStudy: CaseStudy = {
                 <tr className="border-b border-white/10 last:border-0">
                   <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
                       Input tokens
-                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.</span>
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.</span>
                     </th>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">13.8M</td>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">24.5M</td>
@@ -107,7 +107,7 @@ const caseStudy: CaseStudy = {
                 <tr className="border-b border-white/10 last:border-0">
                   <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
                       Cost at list price
-                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Total cost of the 30 sessions at list price. Lower is better.</span>
+                      <span className="block mt-1 text-xs font-normal text-[#d4d4d4] leading-relaxed">Total cost of the 30 sessions at list price. Lower is better.</span>
                     </th>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.25</td>
                   <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.76</td>
