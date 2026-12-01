@@ -1002,6 +1002,7 @@ export default function App() {
       {/* Footer */}
       <footer className={`border-t border-[#262626] bg-[#111202] pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
+          {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
@@ -1025,45 +1026,48 @@ export default function App() {
               <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
             </div>
 
-            {/* Right Column: Lighthouse, Copyright, Social */}
-            <div className={`flex flex-col gap-12 ${showA11yFeatures ? 'lg:w-2/3' : 'md:w-2/3'} w-full`}>
-              {/* Lighthouse Scores */}
+            <div className={`${showA11yFeatures ? 'lg:w-2/3' : 'md:w-2/3'} w-full`}>
               <LighthouseFooter showA11y={showA11yFeatures} />
-
-              {/* Bottom row of right column: Copyright & Social */}
-              <div className="flex flex-col gap-8">
-                {/* Copyright section: centered on its own line at every width */}
-                <div className="flex flex-col justify-start items-center text-[#a3a3a3] text-sm text-center order-last w-full pt-8 border-t border-[#262626]">
-                  <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
-                  <span>Built with accessibility in mind.</span>
-                </div>
-
-                {/* Link farm */}
-                <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-end' : 'md:justify-end'} gap-4 font-mono text-sm`}>
-                  <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
-                    <Linkedin size={20} aria-hidden="true" />
-                  </a>
-                  <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
-                    <Github size={20} aria-hidden="true" />
-                  </a>
-                  <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
-                    <Download size={20} aria-hidden="true" />
-                  </a>
-                  <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
-                    <Mail size={20} aria-hidden="true" />
-                  </a>
-                  <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
-                    <Phone size={20} aria-hidden="true" />
-                  </a>
-                  <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
-                    <Youtube size={20} aria-hidden="true" />
-                  </a>
-                  <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
-                    <Instagram size={20} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
             </div>
+          </div>
+
+          {/* Row 2: social links */}
+          <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm pt-8 border-t border-[#262626]`}>
+            <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
+              <Linkedin size={20} aria-hidden="true" />
+            </a>
+            <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
+              <Github size={20} aria-hidden="true" />
+            </a>
+            <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
+              <Download size={20} aria-hidden="true" />
+            </a>
+            <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
+              <Mail size={20} aria-hidden="true" />
+            </a>
+            <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
+              <Phone size={20} aria-hidden="true" />
+            </a>
+            <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
+              <Youtube size={20} aria-hidden="true" />
+            </a>
+            <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
+              <Instagram size={20} aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Row 3: copyright and micro CTA */}
+          <div className={`flex flex-col items-center text-center gap-4 ${showA11yFeatures ? 'lg:flex-row lg:justify-between lg:items-end lg:text-left' : 'md:flex-row md:justify-between md:items-end md:text-left'} pt-8 border-t border-[#262626] text-sm text-[#a3a3a3]`}>
+            <p className="flex flex-col">
+              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+              <span>Built with accessibility in mind.</span>
+            </p>
+            <Link
+              href={pagePath('connect')}
+              className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+            >
+              Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </footer>

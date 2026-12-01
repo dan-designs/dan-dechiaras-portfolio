@@ -2,6 +2,11 @@
 title: "Lighthouse gave my site 100 on accessibility. A real audit found eleven failures."
 date: "2026-11-30"
 description: "I audited my own portfolio, including the part of it that demonstrates accessibility practice. It did not go well, and that turned out to be the useful part."
+author: "Dan Dechiara"
+image: "https://images.unsplash.com/photo-1761901364448-98d25941332e"
+imageAlt: "A lighthouse on a rocky coast at night, its beam cutting across a dark blue sky."
+imageCredit: "Evgeni Tcherkasski"
+imageCreditUrl: "https://unsplash.com/photos/lighthouse-shining-light-on-a-rocky-coast-at-night-WuHZXhs_4ZQ"
 ---
 
 My portfolio has an accessibility dashboard built into it. You toggle it on and

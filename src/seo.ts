@@ -1,5 +1,5 @@
 import { CASE_STUDIES } from './content/case-studies';
-import { BLOG_POSTS } from './content/blog';
+import { BLOG_POSTS, postImageUrl } from './content/blog';
 import { parseRoute, normalizePath } from './router';
 import { cloudinarySrcSet, HERO_PORTRAIT } from './images';
 
@@ -18,6 +18,8 @@ export interface PageMeta {
   noindex?: boolean;
   /** YYYY-MM-DD for blog posts: article:published_time and sitemap <lastmod> */
   publishedTime?: string;
+  /** Byline for blog posts: <meta name="author"> and article:author */
+  author?: string;
   /** Above-the-fold image to fetch early; must match the <picture> AVIF source srcset and sizes exactly */
   preloadImage?: { srcset: string; sizes: string };
 }
@@ -89,9 +91,10 @@ export function getPageMeta(pathname: string): PageMeta {
       description: post.description,
       canonical,
       ogType: 'article',
-      image: DEFAULT_IMAGE,
-      imageAlt: DEFAULT_IMAGE_ALT,
+      image: post.image ? `${postImageUrl(post.image.src, 1200, 630)}&fm=jpg` : DEFAULT_IMAGE,
+      imageAlt: post.image?.alt || DEFAULT_IMAGE_ALT,
       publishedTime: post.date,
+      author: post.author,
     };
   }
 
@@ -134,14 +137,16 @@ export function renderHeadTags(meta: PageMeta): string {
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     meta.canonical ? `<meta property="og:url" content="${meta.canonical}" />` : '',
     meta.publishedTime ? `<meta property="article:published_time" content="${meta.publishedTime}" />` : '',
-    `<meta property="og:image" content="${meta.image}" />`,
+    meta.author ? `<meta name="author" content="${escapeAttr(meta.author)}" />` : '',
+    meta.author ? `<meta property="article:author" content="${escapeAttr(meta.author)}" />` : '',
+    `<meta property="og:image" content="${escapeAttr(meta.image)}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     `<meta property="og:image:alt" content="${escapeAttr(meta.imageAlt)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
-    `<meta name="twitter:image" content="${meta.image}" />`,
+    `<meta name="twitter:image" content="${escapeAttr(meta.image)}" />`,
     `<meta name="twitter:image:alt" content="${escapeAttr(meta.imageAlt)}" />`,
   ];
   return tags.filter(Boolean).map(t => `    ${t}`).join('\n');
