@@ -86,14 +86,24 @@ And the Lighthouse numbers in the footer, which had been typed in by hand with a
 report date of March 20, are generated from a real audit now. A typed-in score
 is a claim. A measured one is evidence.
 
+Then the structural work: case studies moved out of the 2,800-line component
+into one file each, prerendering so every URL serves actual HTML instead of an
+empty shell, per-page metadata, Open Graph tags, a sitemap. On the performance
+side, responsive image sizing, fonts no longer chained behind the stylesheet,
+Google Translate loaded only when someone picks another language, and a 120 KB
+animation library that was powering exactly two animations, trimmed by 34 KB.
+Mobile page weight went from 770 to 393 KiB and JavaScript from 259 to 131.
+
+One thing I hadn't planned for. Lighthouse scores an Agentic Browsing
+category, and mine was 2/4, because llms.txt and the ARD manifest were both
+being served the HTML page instead of their contents. A site built by someone
+who works on AI tooling, illegible to AI agents. Same shape as the keyboard
+navigation problem: a claim nobody had tested.
+
 ## Coming next
 
-Case study content moves out of a single 2,800-line component into proper data
-files. Real routing with prerendering, so the site stops serving an empty shell
-to crawlers and link previews. Per-page metadata, a sitemap, and Open Graph
-tags, none of which currently exist. Then the rest of the performance work:
-responsive image sizing, font loading, and trimming a 120 KB animation library
-that powers two animations.
+Six case studies, rewritten one at a time, starting with the design system
+that keeps a component library in sync across Figma, GitHub, and Claude.
 
 ## The part I keep thinking about
 
