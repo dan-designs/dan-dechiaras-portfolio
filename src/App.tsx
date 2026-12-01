@@ -1707,6 +1707,39 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
+// Sibling links for a multi-part story: every part of the arc, in order, with the current one marked
+function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }) {
+  if (!project.arc) return null;
+  const arc = project.arc;
+  const parts = PROJECTS.filter(p => p.arc?.name === arc.name).sort((a, b) => a.arc!.part - b.arc!.part);
+  return (
+    <nav aria-labelledby="arc-nav-heading" className="mt-16 border-t border-[#262626] pt-12">
+      <p className="label-base text-accent mb-2">Story arc · {arc.total} parts</p>
+      <h2 id="arc-nav-heading" className="heading-3 mb-6">{arc.name}</h2>
+      <ol className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-4`}>
+        {parts.map(p => (
+          <li key={p.id}>
+            {p.id === project.id ? (
+              <div aria-current="page" className="h-full bg-accent/10 border border-accent rounded-2xl p-6">
+                <p className="label-base text-accent mb-2">Part {p.arc!.part} of {p.arc!.total} · You are here</p>
+                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+              </div>
+            ) : (
+              <Link
+                href={caseStudyPath(p.slug)}
+                className="block h-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <p className="label-base text-[#a3a3a3] mb-2">Part {p.arc!.part} of {p.arc!.total}</p>
+                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+              </Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
 
@@ -1724,6 +1757,9 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
         </Link>
 
         <div className="mb-12">
+          {project.arc && (
+            <p className="label-base text-accent mb-4">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+          )}
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map(tag => (
               <span key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#0C0D00]">
@@ -1855,7 +1891,10 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           </div>
         </div>
 
+        <ArcNav project={project} showA11y={showA11y} />
+
         {/* FAB Button */}
+        {project.figmaLink && (
         <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
           <a 
             href={project.figmaLink}
@@ -1870,6 +1909,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             )}
           </a>
         </div>
+        )}
       </div>
     );
   }
@@ -2073,6 +2113,9 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
       </div>
       {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       <div className="p-6 flex flex-col flex-grow">
+        {project.arc && (
+          <p className="label-base text-accent mb-3">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+        )}
         <div className="text-accent font-mono text-xs mb-4 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
@@ -2152,6 +2195,9 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
       {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       
       <div className="p-8 flex flex-col flex-grow">
+        {project.arc && (
+          <p className="label-base text-accent mb-3">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+        )}
         <div className="text-accent font-mono text-xs mb-3 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>

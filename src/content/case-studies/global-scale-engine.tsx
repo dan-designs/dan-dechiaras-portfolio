@@ -3,6 +3,7 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 1, 
   slug: "global-scale-engine",
+  arc: { name: "Maturing the Campspot Ecosystem", part: 1, total: 3 },
   title: "The Global Scale Engine", 
   metric: "Systems Architecture • Product Strategy", 
   tags: ["Design Leadership", "Engineering Transformation", "International Expansion"],

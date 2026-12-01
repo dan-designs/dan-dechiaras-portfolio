@@ -1,6 +1,8 @@
 import type { CaseStudy } from '../types';
 import infolines from './infolines';
 import globalScaleEngine from './global-scale-engine';
+import expeditionGuideAi from './expedition-guide-ai';
+import designSystemAudit from './design-system-audit';
 import aiRevenueManagement from './ai-revenue-management';
 import integrationMarketplace from './integration-marketplace';
 import bulkUtilityMetering from './bulk-utility-metering';
@@ -18,6 +20,8 @@ export const MAX_CASE_STUDIES = 7;
 export const CASE_STUDIES: CaseStudy[] = [
   infolines,
   globalScaleEngine,
+  expeditionGuideAi,
+  designSystemAudit,
   aiRevenueManagement,
   integrationMarketplace,
   bulkUtilityMetering,
