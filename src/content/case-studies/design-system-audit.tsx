@@ -9,8 +9,8 @@ const caseStudy: CaseStudy = {
   problem: "An audit of the design system three years on, and a controlled 90-session benchmark of what stale AI guidance was costing.",
   arc: { name: "Maturing the Campspot Ecosystem", part: 3, total: 3 },
   metrics: [
-    { value: "54% → 95%", label: "First-pass design system adherence", description: "In a controlled 90-session benchmark, current guidance vs. corrected guidance." },
-    { value: "-59%", label: "Input token spend", description: "In a controlled 90-session benchmark, corrected guidance vs. current guidance." },
+    { value: "54% → 95%", label: "First-pass design system adherence", description: "In a controlled 90-session benchmark, MVP guidance vs. V2 guidance." },
+    { value: "-59%", label: "Input token spend", description: "In a controlled 90-session benchmark, V2 guidance vs. MVP guidance." },
     { value: "45% → 73%", label: "Color token adoption", description: "Measured in the component library over seven months." },
   ],
   content: [
@@ -57,46 +57,61 @@ const caseStudy: CaseStudy = {
             In the controlled 90-session benchmark, the current guidance was worse than no guidance at all.
           </p>
           <div className="overflow-x-auto border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Benchmark results table">
-            <table className="w-full min-w-[520px] border-collapse text-left">
-              <caption className="text-left text-sm text-[#a3a3a3] p-4 border-b border-white/10">Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats.</caption>
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <caption className="text-left text-sm text-[#a3a3a3] p-4 border-b border-white/10">Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.</caption>
               <thead>
                 <tr className="border-b border-white/10 bg-[#1e1e1e]">
                   <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Measure</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right">None</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right">Current</th>
-                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right">Corrected</th>
+                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">Pre-Intro</th>
+                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">MVP</th>
+                  <th scope="col" className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right whitespace-nowrap">V2</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left">First-pass adherence</th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">40.4%</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">53.9%</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right">94.8%</td>
+                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
+                      First-pass adherence
+                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.</span>
+                    </th>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">40.4%</td>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">53.9%</td>
+                  <td className="p-4 text-sm font-bold text-accent text-right align-top">94.8%</td>
                 </tr>
                 <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left">Accepted first turn</th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">0/30</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">6/30</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right">23/30</td>
+                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
+                      Accepted first turn
+                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Sessions, out of 30 per setup, accepted on the first turn. Higher is better.</span>
+                    </th>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">0/30</td>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">6/30</td>
+                  <td className="p-4 text-sm font-bold text-accent text-right align-top">23/30</td>
                 </tr>
                 <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left">Invented names</th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">16</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">131</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right">0</td>
+                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
+                      Invented names
+                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.</span>
+                    </th>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">16</td>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">131</td>
+                  <td className="p-4 text-sm font-bold text-accent text-right align-top">0</td>
                 </tr>
                 <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left">Input tokens</th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">13.8M</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">24.5M</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right">10.2M</td>
+                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
+                      Input tokens
+                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.</span>
+                    </th>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">13.8M</td>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">24.5M</td>
+                  <td className="p-4 text-sm font-bold text-accent text-right align-top">10.2M</td>
                 </tr>
                 <tr className="border-b border-white/10 last:border-0">
-                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left">Cost at list price</th>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">$29.25</td>
-                  <td className="p-4 text-sm text-[#d4d4d4] text-right">$29.76</td>
-                  <td className="p-4 text-sm font-bold text-accent text-right">$11.89</td>
+                  <th scope="row" className="p-4 text-sm font-medium text-[#f5f5f5] text-left min-w-[14rem] align-top">
+                      Cost at list price
+                      <span className="block mt-1 text-xs font-normal text-[#a3a3a3] leading-relaxed">Total cost of the 30 sessions at list price. Lower is better.</span>
+                    </th>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.25</td>
+                  <td className="p-4 text-sm text-[#d4d4d4] text-right align-top">$29.76</td>
+                  <td className="p-4 text-sm font-bold text-accent text-right align-top">$11.89</td>
                 </tr>
               </tbody>
             </table>
