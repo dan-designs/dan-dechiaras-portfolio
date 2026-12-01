@@ -9,6 +9,8 @@ const caseStudy: CaseStudy = {
   tags: ["AI Workflows", "Multi-Agent Systems", "MCP", "Design Systems", "Adoption"],
   problem: "A multi-agent pipeline of seven specialized Claude Code roles, connected through MCP to the tools the team already works in.",
   arc: { name: "Maturing the Campspot Ecosystem", part: 2, total: 3 },
+  imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png",
+  altText: "The Expedition Guide AI repository open in VS Code: seven agent files from 1.pm.md to 7.tech-writer.md, command files such as sync-design-system.md and review-pr.md, a DESIGN.md color token reference in the editor, and a Claude Code panel.",
   metrics: [
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
@@ -37,6 +39,9 @@ const caseStudy: CaseStudy = {
           </p>
           <p>
             The agents connect through MCP to the tools the team already works in: Figma for design, Atlassian for Jira and Confluence, Dovetail for research, Miro, and Pendo. That connection is what separates this from a prompt library. The agents read from where the work actually lives rather than from a description of where the work lives.
+          </p>
+          <p>
+            I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
           </p>
           <p>
             [PLACEHOLDER: a concrete example of one task moving through the pipeline, start to finish. I am supplying this.]
