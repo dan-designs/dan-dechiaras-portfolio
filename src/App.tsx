@@ -1707,12 +1707,131 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
-function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
-  const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
+// Hero media for a case study or phase: Cloudinary video with pause control, image, or a placeholder
+function CaseStudyMedia({ study, priority = false, idSuffix }: { study: CaseStudy, priority?: boolean, idSuffix: string }) {
+  const video = useProjectVideo(study.videoUrl);
+  const describedById = study.ariaDescribedBy ? `${study.ariaDescribedBy}-${idSuffix}` : undefined;
+  return (
+    <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative flex items-center justify-center overflow-hidden">
+      {study.videoUrl ? (
+        <>
+          <video 
+            ref={video.ref}
+            poster={video.poster}
+            preload="none"
+            className="w-full h-full object-cover" 
+            loop 
+            muted 
+            playsInline
+            aria-label={study.ariaLabel}
+            aria-describedby={describedById}
+            onPlay={video.onPlay}
+            onPause={video.onPause}
+          >
+            <source src={video.sourceUrl('webm')} type="video/webm" />
+            <source src={video.sourceUrl('mp4')} type="video/mp4" />
+          </video>
+          <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="bottom-3 right-3" />
+          {study.ariaDescription && (
+            <p id={describedById} className="sr-only">{study.ariaDescription}</p>
+          )}
+        </>
+      ) : study.imageUrl ? (
+        <>
+          <OptimizedImage 
+            src={study.imageUrl} 
+            alt={study.altText || `${study.title} hero`} 
+            className="w-full h-full object-cover" 
+            referrerPolicy="no-referrer" 
+            aria-label={study.ariaLabel}
+            aria-describedby={describedById}
+            priority={priority}
+            width={1200}
+            height={514}
+            sizes={FULL_WIDTH_IMAGE_SIZES}
+          />
+          {study.ariaDescription && (
+            <p id={describedById} className="sr-only">{study.ariaDescription}</p>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+          <div className="text-[#a3a3a3] font-mono text-sm z-10">[{study.title} Hero Image]</div>
+        </>
+      )}
+    </div>
+  );
+}
 
+// Numbered deep-dive sections; `Heading` is h2 on a case study page and h3 inside a program phase
+function CaseStudySections({ study, Heading }: { study: CaseStudy, Heading: 'h2' | 'h3' }) {
+  if (!study.content) {
+    return (
+      <>
+        {[['The Problem', study.problem], ['The Process', study.process], ['The Solution', study.solution]].map(([label, text], index) => (
+          <section key={label}>
+            <Heading className="heading-3 mb-4 flex items-center gap-2">
+              <span className="text-accent font-mono text-sm">0{index + 1}.</span> {label}
+            </Heading>
+            <p className="body-lg text-[#d4d4d4]">{text}</p>
+          </section>
+        ))}
+      </>
+    );
+  }
+  return (
+    <>
+      {study.content.map((section: CaseStudySection, index: number) => (
+        <section key={index}>
+          <Heading className="heading-3 mb-4 flex items-center gap-2">
+            {!section.unnumbered && <span className="text-accent font-mono text-sm">0{index + 1}.</span>} {section.title.replace(/^\d+\.\s*/, '')}
+          </Heading>
+          <div className="body-lg text-[#d4d4d4]">{section.body}</div>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function KeyMetrics({ study, showA11y, Heading }: { study: CaseStudy, showA11y: boolean, Heading: 'h3' | 'h4' }) {
+  return (
+    <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 sticky top-24">
+      <Heading className="heading-5 mb-4 border-b border-[#262626] pb-2">Key Metrics</Heading>
+      {study.metrics ? (
+        <div className="space-y-6">
+          {study.metrics.map((m: CaseStudyMetric, idx: number) => (
+            <div key={idx}>
+              <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>
+              <div className="text-[#f5f5f5] font-medium mb-1">{m.label}</div>
+              <p className="text-[#a3a3a3] text-sm">{m.description}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="text-3xl font-bold text-accent mb-2">{study.metric.split(' ')[0]}</div>
+          <p className="text-[#a3a3a3] text-sm">{study.metric.substring(study.metric.indexOf(' ') + 1)}</p>
+        </>
+      )}
+      
+      {showA11y && (
+        <div className="mt-8 pt-4 border-t border-accent/20 text-sm text-accent bg-accent/5 p-4 rounded-sm hidden lg:block">
+          <strong className="label-base block mb-1">A11y Note:</strong>
+          Data visualization and metrics are accompanied by clear text descriptions, ensuring screen reader users get the full context without relying on visual cues alone.
+        </div>
+      )}
+    </div>
+  );
+}
+
+function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   if (selectedProject !== null) {
     const project = PROJECTS.find(p => p.id === selectedProject);
     if (!project) return null;
+    const twoColumn = `grid ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-12`;
+    const mainColumn = `${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} space-y-12 min-w-0`;
+    const sideColumn = showA11y ? 'lg:col-span-1' : 'md:col-span-1';
 
     return (
       <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
@@ -1736,140 +1855,100 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             {project.metric}
           </div>
           
-          <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative flex items-center justify-center overflow-hidden">
-            {project.videoUrl ? (
-              <>
-                <video 
-                  ref={heroVideo.ref}
-                  poster={heroVideo.poster}
-                  preload="none"
-                  className="w-full h-full object-cover" 
-                  loop 
-                  muted 
-                  playsInline
-                  aria-label={project.ariaLabel}
-                  aria-describedby={project.ariaDescribedBy ? `${project.ariaDescribedBy}-hero` : undefined}
-                  onPlay={heroVideo.onPlay}
-                  onPause={heroVideo.onPause}
-                >
-                  <source src={heroVideo.sourceUrl('webm')} type="video/webm" />
-                  <source src={heroVideo.sourceUrl('mp4')} type="video/mp4" />
-                </video>
-                <VideoToggle isPlaying={heroVideo.isPlaying} onToggle={heroVideo.toggle} className="bottom-3 right-3" />
-                {project.ariaDescription && (
-                  <p id={`${project.ariaDescribedBy}-hero`} className="sr-only">{project.ariaDescription}</p>
-                )}
-              </>
-            ) : project.imageUrl ? (
-              <>
-                <OptimizedImage 
-                  src={project.imageUrl} 
-                  alt={project.altText || `${project.title} hero`} 
-                  className="w-full h-full object-cover" 
-                  referrerPolicy="no-referrer" 
-                  aria-label={project.ariaLabel}
-                  aria-describedby={project.ariaDescribedBy ? `${project.ariaDescribedBy}-hero` : undefined}
-                  priority={true}
-                  width={1200}
-                  height={514}
-                  sizes={FULL_WIDTH_IMAGE_SIZES}
-                />
-                {project.ariaDescription && (
-                  <p id={`${project.ariaDescribedBy}-hero`} className="sr-only">{project.ariaDescription}</p>
-                )}
-              </>
-            ) : (
-              <>
-                <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-                <div className="text-[#a3a3a3] font-mono text-sm z-10">[{project.title} Hero Image]</div>
-              </>
-            )}
-          </div>
+          <CaseStudyMedia study={project} priority idSuffix="hero" />
         </div>
 
-        {/* Deep Dive Content */}
-        <div className={`grid ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-12 border-t border-[#262626] pt-12`}>
-          <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} space-y-12 min-w-0`}>
-            {project.content ? (
-              project.content.map((section: CaseStudySection, index: number) => (
-                <section key={index}>
-                  <h2 className="heading-3 mb-4 flex items-center gap-2">
-                    <span className="text-accent font-mono text-sm">0{index + 1}.</span> {section.title.replace(/^\d+\.\s*/, '')}
-                  </h2>
-                  <div className="body-lg text-[#d4d4d4]">{section.body}</div>
-                </section>
-              ))
-            ) : (
-              <>
+        {project.phases ? (
+          <>
+            {/* Program overview */}
+            <div className={`${twoColumn} border-t border-[#262626] pt-12`}>
+              <div className={mainColumn}>
                 <section>
-                  <h2 className="heading-3 mb-4 flex items-center gap-2">
-                    <span className="text-accent font-mono text-sm">01.</span> The Problem
-                  </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.problem}</p>
+                  <h2 className="heading-3 mb-4">Overview</h2>
+                  <p className="body-lg text-[#d4d4d4]">{project.overview}</p>
                 </section>
-                
                 <section>
-                  <h2 className="heading-3 mb-4 flex items-center gap-2">
-                    <span className="text-accent font-mono text-sm">02.</span> The Process
-                  </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.process}</p>
+                  <h2 className="heading-3 mb-4">{project.phases.length} phases</h2>
+                  <ol className="space-y-3">
+                    {project.phases.map((phase, index) => (
+                      <li key={phase.slug}>
+                        <a
+                          href={`#${phase.slug}`}
+                          className="group flex items-start gap-3 text-[#d4d4d4] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                        >
+                          <span className="text-accent font-mono text-sm pt-1">0{index + 1}.</span>
+                          <span className="body-lg underline decoration-[#262626] underline-offset-4 group-hover:decoration-accent">{phase.title}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
                 </section>
+              </div>
+              <div className={sideColumn}>
+                <KeyMetrics study={project} showA11y={showA11y} Heading="h3" />
+              </div>
+            </div>
 
-                <section>
-                  <h2 className="heading-3 mb-4 flex items-center gap-2">
-                    <span className="text-accent font-mono text-sm">03.</span> The Solution
-                  </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.solution}</p>
-                </section>
-              </>
-            )}
-          </div>
-
-          <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'}`}>
-            <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 sticky top-24">
-              <h3 className="heading-5 mb-4 border-b border-[#262626] pb-2">Key Metrics</h3>
-              {project.metrics ? (
-                <div className="space-y-6">
-                  {project.metrics.map((m: CaseStudyMetric, idx: number) => (
-                    <div key={idx}>
-                      <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>
-                      <div className="text-[#f5f5f5] font-medium mb-1">{m.label}</div>
-                      <p className="text-[#a3a3a3] text-sm">{m.description}</p>
-                    </div>
-                  ))}
+            {/* Phase deep dives */}
+            {project.phases.map((phase, index) => (
+              <section key={phase.slug} id={phase.slug} aria-labelledby={`${phase.slug}-title`} className="scroll-mt-24 border-t border-[#262626] mt-16 pt-16">
+                <p className="label-base text-accent mb-4">Phase {index + 1} of {project.phases!.length}</p>
+                <h2 id={`${phase.slug}-title`} className="heading-2 mb-4 text-[#f5f5f5]">{phase.title}</h2>
+                <p className="body-lg text-[#a3a3a3] mb-8 max-w-3xl">{phase.connector}</p>
+                <div className="mb-12">
+                  <CaseStudyMedia study={phase.study} idSuffix={`phase-${phase.slug}`} />
                 </div>
-              ) : (
-                <>
-                  <div className="text-3xl font-bold text-accent mb-2">{project.metric.split(' ')[0]}</div>
-                  <p className="text-[#a3a3a3] text-sm">{project.metric.substring(project.metric.indexOf(' ') + 1)}</p>
-                </>
-              )}
-              
-              {showA11y && (
-                <div className="mt-8 pt-4 border-t border-accent/20 text-sm text-accent bg-accent/5 p-4 rounded-sm hidden lg:block">
-                  <strong className="label-base block mb-1">A11y Note:</strong>
-                  Data visualization and metrics are accompanied by clear text descriptions, ensuring screen reader users get the full context without relying on visual cues alone.
+                <div className={twoColumn}>
+                  <div className={mainColumn}>
+                    <CaseStudySections study={phase.study} Heading="h3" />
+                    {phase.study.figmaLink && (
+                      <a
+                        href={phase.study.figmaLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Request Case Study: ${phase.title}`}
+                        className="inline-flex items-center gap-2 border-2 border-accent bg-transparent px-6 py-3 font-semibold hover:bg-accent/10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
+                      >
+                        <FileText size={18} aria-hidden="true" /> Request Case Study
+                      </a>
+                    )}
+                  </div>
+                  <div className={sideColumn}>
+                    <KeyMetrics study={phase.study} showA11y={showA11y} Heading="h3" />
+                  </div>
                 </div>
-              )}
+              </section>
+            ))}
+          </>
+        ) : (
+          /* Deep Dive Content */
+          <div className={`${twoColumn} border-t border-[#262626] pt-12`}>
+            <div className={mainColumn}>
+              <CaseStudySections study={project} Heading="h2" />
+            </div>
+            <div className={sideColumn}>
+              <KeyMetrics study={project} showA11y={showA11y} Heading="h3" />
             </div>
           </div>
-        </div>
+        )}
 
         {/* FAB Button */}
-        <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
-          <a 
-            href={project.figmaLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-accent text-[#050505] px-6 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(242,125,38,0.3)] hover:shadow-[0_0_30px_rgba(242,125,38,0.5)] hover:scale-105 transition-all duration-300"
-          >
-            {project.id === 0 ? (
-              <><Globe size={18} />Visit Website</>
-            ) : (
-              <><FileText size={18} />Request Case Study</>
-            )}
-          </a>
-        </div>
+        {project.figmaLink && (
+          <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
+            <a 
+              href={project.figmaLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-accent text-[#050505] px-6 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(242,125,38,0.3)] hover:shadow-[0_0_30px_rgba(242,125,38,0.5)] hover:scale-105 transition-all duration-300"
+            >
+              {project.id === 0 ? (
+                <><Globe size={18} />Visit Website</>
+              ) : (
+                <><FileText size={18} />Request Case Study</>
+              )}
+            </a>
+          </div>
+        )}
       </div>
     );
   }
@@ -2010,20 +2089,6 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
   const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
     <article className="bg-[#0C0D00] border border-[#262626] rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
-      {showA11y && project.id === 1 && (
-        <A11yTooltip 
-          title="Focus Management" 
-          description="The entire card is clickable via a pseudo-element on the link, keeping the DOM clean and avoiding nested interactive elements."
-          position="top-right"
-        />
-      )}
-      {showA11y && project.id === 2 && (
-        <A11yTooltip 
-          title="Accessible Imagery" 
-          description="Abstract image placeholders use role='img' and descriptive aria-labels so assistive technologies don't skip them as empty divs."
-          position="top-right"
-        />
-      )}
       <div className="aspect-video bg-[#171717] border-b border-[#262626] relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
@@ -2087,10 +2152,38 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         <p className="body-sm text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.phases && (
+          <div className="mb-6">
+            <p className="label-base text-accent mb-3">Program · {project.phases.length} phases</p>
+            <ol className="space-y-2">
+              {project.phases.map((phase, index) => (
+                <li key={phase.slug} className="flex items-start gap-2 text-sm text-[#d4d4d4]">
+                  <span className="text-accent font-mono">0{index + 1}</span>
+                  <span>{phase.title}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         <div className="mt-auto flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
       </div>
+      {/* Tooltips come after the card content so their h4 follows the card's h3 (absolutely positioned, so placement is unchanged) */}
+      {showA11y && project.id === 1 && (
+        <A11yTooltip 
+          title="Focus Management" 
+          description="The entire card is clickable via a pseudo-element on the link, keeping the DOM clean and avoiding nested interactive elements."
+          position="top-right"
+        />
+      )}
+      {showA11y && project.id === 0 && (
+        <A11yTooltip 
+          title="Accessible Imagery" 
+          description="Abstract image placeholders use role='img' and descriptive aria-labels so assistive technologies don't skip them as empty divs."
+          position="top-right"
+        />
+      )}
     </article>
   );
 }
@@ -2166,6 +2259,19 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.phases && (
+          <div className="mb-6">
+            <p className="label-base text-accent mb-3">Program · {project.phases.length} phases</p>
+            <ol className="space-y-2">
+              {project.phases.map((phase, index) => (
+                <li key={phase.slug} className="flex items-start gap-2 text-sm text-[#d4d4d4]">
+                  <span className="text-accent font-mono">0{index + 1}</span>
+                  <span>{phase.title}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         <div className="mt-auto mb-6 flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>

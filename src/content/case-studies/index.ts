@@ -1,14 +1,12 @@
 import type { CaseStudy } from '../types';
 import infolines from './infolines';
-import globalScaleEngine from './global-scale-engine';
-import aiRevenueManagement from './ai-revenue-management';
-import integrationMarketplace from './integration-marketplace';
-import bulkUtilityMetering from './bulk-utility-metering';
+import campspotEcosystem from './campspot-ecosystem';
 
 /**
  * Case studies in display order. Every list on the site (home previews, Work
  * grid, nav dropdowns, footer site map) renders from this array, so adding a
- * case study means adding one file here and one entry below.
+ * case study means adding one file here and one entry below. A program (an
+ * entry with `phases`) counts as one entry; its phases render on its own page.
  *
  * The site is sized for up to MAX_CASE_STUDIES. Only published case studies
  * belong in this list; there are no placeholder entries.
@@ -16,11 +14,8 @@ import bulkUtilityMetering from './bulk-utility-metering';
 export const MAX_CASE_STUDIES = 7;
 
 export const CASE_STUDIES: CaseStudy[] = [
+  campspotEcosystem,
   infolines,
-  globalScaleEngine,
-  aiRevenueManagement,
-  integrationMarketplace,
-  bulkUtilityMetering,
 ];
 
 if (CASE_STUDIES.length > MAX_CASE_STUDIES) {

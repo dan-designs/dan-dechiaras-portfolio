@@ -35,7 +35,11 @@ export function renderLlmsTxt(): string {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.map(c => link(c.title, caseStudyPath(c.slug), c.problem)),
+    ...CASE_STUDIES.flatMap(c => [
+      link(c.title, caseStudyPath(c.slug), c.problem),
+      // A program's phases live on its page as anchored sections
+      ...(c.phases ?? []).map(phase => link(`${c.title}: ${phase.title}`, `${caseStudyPath(c.slug)}#${phase.slug}`, phase.connector)),
+    ]),
     '',
     '## Blog posts',
     '',

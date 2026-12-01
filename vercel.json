@@ -2,9 +2,63 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/robots.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/sitemap.xml", "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }] },
-    { "source": "/.well-known/ard.json", "headers": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }] }
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ard.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/work/global-scale-engine",
+      "destination": "/work/campspot-ecosystem#design-systems",
+      "permanent": true
+    },
+    {
+      "source": "/work/ai-revenue-management",
+      "destination": "/work/campspot-ecosystem#revenue-management",
+      "permanent": true
+    },
+    {
+      "source": "/work/integration-marketplace",
+      "destination": "/work/campspot-ecosystem#integrations",
+      "permanent": true
+    },
+    {
+      "source": "/work/bulk-utility-metering",
+      "destination": "/work/campspot-ecosystem#operations",
+      "permanent": true
+    }
   ]
 }
