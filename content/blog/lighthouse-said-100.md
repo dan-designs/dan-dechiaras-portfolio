@@ -87,12 +87,12 @@ report date of March 20, are generated from a real audit now. A typed-in score
 is a claim. A measured one is evidence.
 
 Then the structural work: case studies moved out of the 2,800-line component
-into one file each, real server-side rendering so every URL serves actual HTML
-instead of an empty shell, per-page metadata, Open Graph tags, a sitemap. On
-the performance side, responsive image sizing, fonts loaded properly instead
-of blocking the first render, and a 120 KB animation library that was powering
-exactly two animations, cut down. Mobile page weight went from 770 to 393 KiB
-and JavaScript from 259 to 131.
+into one file each, prerendering so every URL serves actual HTML instead of an
+empty shell, per-page metadata, Open Graph tags, a sitemap. On the performance
+side, responsive image sizing, fonts no longer chained behind the stylesheet,
+Google Translate loaded only when someone picks another language, and a 120 KB
+animation library that was powering exactly two animations, trimmed by 34 KB.
+Mobile page weight went from 770 to 393 KiB and JavaScript from 259 to 131.
 
 One thing I hadn't planned for. Lighthouse scores an Agentic Browsing
 category, and mine was 2/4, because llms.txt and the ARD manifest were both
