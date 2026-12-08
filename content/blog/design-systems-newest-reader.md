@@ -3,6 +3,10 @@ title: "My design system's newest reader is a model"
 date: "2026-10-14"
 description: "The Campspot front-end refactor cut over in September. The token system underneath it turned out to be the foundation for something I had not planned: a team of AI agents that design and build against it."
 author: "Dan Dechiara"
+image: "https://images.unsplash.com/photo-1566341013475-5a3244e59e1d"
+imageAlt: "A brass pocket compass resting open on a printed world map."
+imageCredit: "Denise Jans"
+imageCreditUrl: "https://unsplash.com/photos/round-brass-colored-compass-on-map-IJy2ZUex0-Y"
 tags: "AI Workflows, Design Systems, MCP"
 ---
 

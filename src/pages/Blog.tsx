@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { Link, useRouter, blogPostPath, pagePath } from '../router';
@@ -6,6 +6,10 @@ import { Link, useRouter, blogPostPath, pagePath } from '../router';
 /** Both pages share one centered reading column at every width */
 const COLUMN = 'max-w-3xl mx-auto w-full';
 const IMAGE_SIZES = '(min-width: 816px) 768px, calc(100vw - 48px)';
+/** Index cards sit two across from sm up */
+const CARD_IMAGE_SIZES = '(min-width: 816px) 372px, (min-width: 640px) calc(50vw - 36px), calc(100vw - 48px)';
+/** Cards render in blocks of this size; the next block loads as the reader nears the end of the list */
+const PAGE_SIZE = 16;
 
 /** Filter options, derived from the posts themselves so new tags appear without code changes */
 const ALL_TAGS = [...new Set(BLOG_POSTS.flatMap(post => post.tags))].sort();
@@ -20,6 +24,8 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
   const [tags, setTags] = useState<string[]>([]);
   const [years, setYears] = useState<string[]>([]);
   const drawer = useRef<HTMLDialogElement>(null);
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const loadMore = useRef<HTMLButtonElement>(null);
 
   // Search matches title, description, and topics; topics match any selected, years any selected
   const q = query.trim().toLowerCase();
@@ -34,6 +40,22 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
     set(list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
   const clearFilters = () => { setTags([]); setYears([]); };
   const closeDrawer = () => drawer.current?.close();
+  const shown = posts.slice(0, visible);
+  const hasMore = posts.length > visible;
+
+  // A new search or filter starts again from the first block
+  useEffect(() => { setVisible(PAGE_SIZE); }, [q, tags, years]);
+
+  // Load the next block shortly before the reader reaches the end; the button stays as the keyboard and no-observer path
+  useEffect(() => {
+    const el = loadMore.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) setVisible(v => v + PAGE_SIZE);
+    }, { rootMargin: '400px 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMore, visible]);
 
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
@@ -95,36 +117,36 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
           </div>
         )}
 
-        <ul className="mt-8 flex flex-col gap-8">
-          {posts.map(post => (
-            <li key={post.slug}>
+        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {shown.map(post => (
+            <li key={post.slug} className="flex">
               {/* The title link's ::before covers the card; the card click is a fallback for when its hover transform shrinks that overlay */}
               <article
-                className="group relative flex flex-col bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer"
+                className="group relative flex flex-col w-full bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer"
                 onClick={(e) => { if (!e.defaultPrevented) navigate(blogPostPath(post.slug)); }}
               >
                 {post.image && (
                   <div className="aspect-video bg-[#171717] border-b border-[#262626] overflow-hidden rounded-t-2xl">
                     <img
-                      src={postImageUrl(post.image.src, 1280, 720)}
+                      src={postImageUrl(post.image.src, 828, 466)}
                       srcSet={postImageSrcSet(post.image.src, 16 / 9)}
-                      sizes={IMAGE_SIZES}
+                      sizes={CARD_IMAGE_SIZES}
                       alt={post.image.alt}
-                      width={1280}
-                      height={720}
+                      width={828}
+                      height={466}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </div>
                 )}
-                <div className="p-8 flex flex-col">
-                  <p className="label-base text-accent mb-4">
+                <div className="p-6 flex flex-col flex-1">
+                  <p className="label-base text-accent mb-3">
                     <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                     <span aria-hidden="true"> · </span>
                     <span>{post.author}</span>
                   </p>
-                  <h2 className="heading-4 mb-4">
+                  <h2 className="heading-5 mb-3">
                     <Link
                       href={blogPostPath(post.slug)}
                       className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
@@ -132,9 +154,9 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="body-base text-[#a3a3a3] mb-6">{post.description}</p>
+                  <p className="body-sm text-[#a3a3a3] mb-4 line-clamp-3">{post.description}</p>
                   {post.tags.length > 0 && (
-                    <ul aria-label="Topics" className="flex flex-wrap gap-2 mb-8">
+                    <ul aria-label="Topics" className="flex flex-wrap gap-2 mb-6">
                       {post.tags.map(tag => (
                         <li key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#111202]">{tag}</li>
                       ))}
@@ -143,16 +165,24 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                   {/* Primary-button styling; the title link above is the accessible target, so this is visual only */}
                   <div
                     aria-hidden="true"
-                    className="self-start inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-6 py-3 font-semibold group-hover:bg-accent-dark transition-all duration-300 group-hover:scale-[1.02] rounded-sm"
+                    className="mt-auto self-start inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-5 py-2.5 text-sm font-semibold group-hover:bg-accent-dark transition-all duration-300 group-hover:scale-[1.02] rounded-sm"
                   >
                     Read Post
-                    <ArrowRight size={18} />
+                    <ArrowRight size={16} />
                   </div>
                 </div>
               </article>
             </li>
           ))}
         </ul>
+
+        {hasMore && (
+          <div className="mt-10 flex justify-center">
+            <button ref={loadMore} type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className={FILTER_CONTROL}>
+              Load more posts
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Filter drawer: a native modal dialog, so focus is contained, Escape closes it, and focus returns to the Filters button */}

@@ -1033,15 +1033,9 @@ export default function App() {
             </div>
           </div>
 
-          {/* Row 2: copyright, centered and stacked */}
-          <p className="flex flex-col items-center text-center pt-8 border-t border-[#262626] text-sm text-[#a3a3a3]">
-            <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
-            <span>Built with accessibility in mind.</span>
-          </p>
-
-          {/* Row 3: social links and micro CTA */}
-          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:flex-row lg:justify-between' : 'md:flex-row md:justify-between'} pt-8 border-t border-[#262626]`}>
-            <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-sm">
+          {/* Row 2: social links, copyright, and micro CTA on one line; stacked and centered on small screens */}
+          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : 'md:grid md:grid-cols-[1fr_auto_1fr]'} pt-8 border-t border-[#262626]`}>
+            <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm`}>
               <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
                 <Linkedin size={20} aria-hidden="true" />
               </a>
@@ -1064,9 +1058,13 @@ export default function App() {
                 <Instagram size={20} aria-hidden="true" />
               </a>
             </div>
+            <p className="flex flex-col items-center text-center text-sm text-[#a3a3a3]">
+              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+              <span>Built with accessibility in mind.</span>
+            </p>
             <Link
               href={pagePath('connect')}
-              className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+              className={`text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 ${showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'} transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1`}
             >
               Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
             </Link>
