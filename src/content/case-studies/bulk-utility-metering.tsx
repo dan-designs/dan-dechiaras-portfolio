@@ -1,9 +1,5 @@
 import type { CaseStudy } from '../types';
 import { Link } from '../../navigation';
-import DemoVideo from '../../components/DemoVideo';
-
-const DEMO_VIDEO = "https://res.cloudinary.com/datad8tms/video/upload";
-const DEMO_ASSET = "v1796757882/Screen_Recording_2026-12-08_at_2.19.52_PM_hniuhi";
 
 const caseStudy: CaseStudy = {
   id: 4, 
@@ -16,23 +12,16 @@ const caseStudy: CaseStudy = {
   solution: "A custom, high-density grid system that supported keyboard shortcuts, bulk-pasting, and real-time validation.",
   process: "Ran 'Speed Trials' against the old Wizard vs. the New Sheet UI. Added 'Bulk Error Highlighting' based on feedback.",
   impact: "65% reduction in time-on-task for monthly utility billing. 80% reduction in manual data entry errors.",
-  videoUrl: "https://res.cloudinary.com/datad8tms/video/upload/v1773080160/Screen_Recording_2026-03-09_at_2.15.01_PM_oqvyxp.mov",
-  altText: "A screen recording demonstrating the Utility Metering workflow within the Campspot platform. The video shows a user selecting a \"Reading Date\" (February 27, 2023) to load a list of campsites and their corresponding electric meter data. It highlights two methods of data entry: manual input, where a user types a new value directly into the \"New Reading\" column, and bulk import, where a CSV file titled \"2-27-23.csv\" is uploaded to automatically populate the entire grid with updated readings and calculated costs.",
-  ariaLabel: "Interactive demo of manual and bulk CSV utility metering workflows.",
+  videoUrl: "https://res.cloudinary.com/datad8tms/video/upload/v1796757882/Screen_Recording_2026-12-08_at_2.19.52_PM_hniuhi.mp4",
+  altText: "A screen recording of Bulk Utility Metering in the rebuilt Campspot interface. A user sets a reading date and time, and the park's metered sites appear in one grid with their utility, meter status, last reading, and rate. New readings are typed straight into the grid and saved together. On the Billing & Invoicing tab, each site's usage change and total are calculated, and the charges are assigned to guest invoices in bulk.",
+  ariaLabel: "Bulk utility metering: entering readings for multiple sites",
   ariaDescribedBy: "utility-desc",
-  ariaDescription: "A screen recording demonstrating how users select dates, enter meter readings manually, and perform bulk updates via CSV import.",
-  afterHero: (
-    <DemoVideo
-      label="Bulk utility metering: entering readings for multiple sites"
-      poster={`${DEMO_VIDEO}/so_0,f_auto,q_auto,w_1600/${DEMO_ASSET}.jpg`}
-      width={3452}
-      height={1708}
-      sources={[
-        { src: `${DEMO_VIDEO}/q_auto,vc_auto/${DEMO_ASSET}.webm`, type: "video/webm" },
-        { src: `${DEMO_VIDEO}/q_auto/${DEMO_ASSET}.mp4`, type: "video/mp4" },
-      ]}
-    />
-  ),
+  ariaDescription: "A screen recording showing a user set a reading date and time, enter new meter readings for several sites in one grid, save them together, then assign the calculated charges to guest invoices.",
+  secondaryVideo: {
+    url: "https://res.cloudinary.com/datad8tms/video/upload/v1773080160/Screen_Recording_2026-03-09_at_2.15.01_PM_oqvyxp.mov",
+    ariaLabel: "The earlier version of the utility metering workflow, with manual entry and a bulk CSV import.",
+    caption: "The earlier version of the workflow, recorded in March 2026, before the rebuild.",
+  },
   figmaLink: "https://www.figma.com/deck/uxi3oVr1gMolCYCF2bbJev",
   content: [
     {

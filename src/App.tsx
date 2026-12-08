@@ -448,6 +448,33 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   );
 }
 
+function SecondaryVideo({ url, ariaLabel, caption }: { url: string, ariaLabel: string, caption?: string }) {
+  const video = useProjectVideo(url);
+  return (
+    <figure className="mt-8">
+      <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative overflow-hidden">
+        <video
+          ref={video.ref}
+          poster={video.poster}
+          preload="none"
+          className="w-full h-full object-cover"
+          loop
+          muted
+          playsInline
+          aria-label={ariaLabel}
+          onPlay={video.onPlay}
+          onPause={video.onPause}
+        >
+          <source src={video.sourceUrl('webm')} type="video/webm" />
+          <source src={video.sourceUrl('mp4')} type="video/mp4" />
+        </video>
+        <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="bottom-3 right-3" />
+      </div>
+      {caption && <figcaption className="body-sm text-[#d4d4d4] mt-3">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 function OptimizedImage({
   src,
   alt,
@@ -1840,7 +1867,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             )}
           </div>
           )}
-          {project.afterHero && <div className="mt-8">{project.afterHero}</div>}
+          {project.secondaryVideo && <SecondaryVideo {...project.secondaryVideo} />}
         </div>
 
         {/* Deep Dive Content */}
