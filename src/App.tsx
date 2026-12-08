@@ -724,35 +724,35 @@ export default function App() {
             )}
           </div>
           
-          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none">
-            <ul className="flex space-x-6 xl:space-x-8 text-sm pointer-events-auto">
+          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none lg:pl-12 xl:pl-0">
+            <ul className="flex space-x-3 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`inline-flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
-                  <House size={16} aria-hidden="true" className="shrink-0 hidden xl:block" />
+                  <House size={14} aria-hidden="true" className="shrink-0" />
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`inline-flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
-                  <UserRound size={16} aria-hidden="true" className="shrink-0 hidden xl:block" />
+                  <UserRound size={14} aria-hidden="true" className="shrink-0" />
                   About
                 </Link>
               </li>
               <li className="relative group">
                 <Link
                   href={pagePath('work')}
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
-                  <BriefcaseBusiness size={16} aria-hidden="true" className="shrink-0 hidden xl:block" />
+                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0" />
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
@@ -779,20 +779,20 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`inline-flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
-                  <Newspaper size={16} aria-hidden="true" className="shrink-0 hidden xl:block" />
+                  <Newspaper size={14} aria-hidden="true" className="shrink-0" />
                   Blog
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`inline-flex items-center gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
-                  <MessageCircle size={16} aria-hidden="true" className="shrink-0 hidden xl:block" />
+                  <MessageCircle size={14} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
               </li>

@@ -60,38 +60,39 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <div className="mb-8">
-          <h1 className="heading-2 mb-1 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
-          <p role="status" className="font-mono text-sm text-[#d4d4d4]">
-            {filtered ? `Showing ${posts.length} of ${plural(BLOG_POSTS.length)}` : plural(BLOG_POSTS.length)}
-          </p>
-        </div>
-
-        {/* Search and the filter drawer trigger */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-4">
-          <div className="relative flex-1">
-            <label htmlFor="blog-search" className="sr-only">Search posts</label>
-            <Search size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-[#d4d4d4] pointer-events-none" />
-            <input
-              id="blog-search"
-              type="search"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search posts"
-              autoComplete="off"
-              className="w-full bg-[#0C0D00] border border-[#262626] focus:border-accent rounded-sm pl-11 pr-4 py-3 text-[#f5f5f5] placeholder:text-[#a3a3a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            />
+        {/* Heading, search, and filter trigger share one line from md up; the post count lives in the search placeholder */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+          <h1 className="heading-2 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
+          <div className="flex gap-3 w-full md:w-auto">
+            <div className="relative flex-1 md:flex-none md:w-[352px]">
+              <label htmlFor="blog-search" className="sr-only">Search posts</label>
+              <Search size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-accent pointer-events-none" />
+              <input
+                id="blog-search"
+                type="search"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                placeholder={activeCount > 0 ? `Search ${posts.length} of ${plural(BLOG_POSTS.length)}` : `Search ${plural(BLOG_POSTS.length)}`}
+                autoComplete="off"
+                className="w-full bg-[#0C0D00] border border-accent/40 hover:border-accent/70 focus:border-accent rounded-sm pl-11 pr-4 py-3 text-[#f5f5f5] placeholder:text-[#d4d4d4] placeholder:font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              />
+            </div>
+            <button type="button" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className={FILTER_CONTROL}>
+              <SlidersHorizontal size={18} aria-hidden="true" />
+              {/* Icon-only on phones so the search placeholder has room; the name stays "Filters" */}
+              <span className="sr-only sm:not-sr-only">Filters</span>
+              {activeCount > 0 && (
+                <span className="min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-bold leading-5">
+                  <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
+                </span>
+              )}
+            </button>
           </div>
-          <button type="button" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className={FILTER_CONTROL}>
-            <SlidersHorizontal size={18} aria-hidden="true" />
-            Filters
-            {activeCount > 0 && (
-              <span className="min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-bold leading-5">
-                <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
-              </span>
-            )}
-          </button>
         </div>
+        {/* The visible counter is gone, but screen readers still hear how many posts match after each search or filter change */}
+        <p role="status" className="sr-only">
+          {filtered ? `Showing ${posts.length} of ${plural(BLOG_POSTS.length)}` : plural(BLOG_POSTS.length)}
+        </p>
 
         {/* Active filters, each removable */}
         {activeCount > 0 && (
