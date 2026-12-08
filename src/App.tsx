@@ -1410,10 +1410,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 I'm a designer, big wall climber, techno DJ, and maker.
               </p>
               <p>
-                I make complicated systems legible enough to act on. Pricing engines operators actually turn on. AI output teams ship without rewriting.
+                I make complicated systems legible enough to act on.<br />
+                Automated decisions operators trust. Design systems agents can build from.
               </p>
               <p>
-                Sixteen years of it, starting with jailbroken iPhones.
+                16 years of it, starting with advanced networking and jailbroken iPhones.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
