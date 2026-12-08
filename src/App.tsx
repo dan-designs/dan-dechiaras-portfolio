@@ -721,7 +721,7 @@ export default function App() {
           <div className="relative flex items-center">
             <Link
               href={pagePath('welcome')}
-              aria-label="Dan Dechiara, Founding Designer, Design Leader, Product Strategist, Design Engineer - Home"
+              aria-label="Dan Dechiara, Design Engineer, Product Builder, Founding Designer - Home"
               className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
             >
               <span aria-hidden="true" className="flex items-center">
