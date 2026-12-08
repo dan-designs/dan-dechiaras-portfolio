@@ -1,6 +1,6 @@
 ---
 title: "My white whale was estimated at 12 to 18 months. It took two weeks."
-date: "2026-12-08"
+date: "2026-10-30"
 description: "Bulk utility metering was a feature I carried for years. When the chance came to build it, I bet on my agent pipeline and the design system underneath it. Here is how a 12 to 18 month estimate became two weeks of work."
 author: "Dan Dechiara"
 image: "https://images.unsplash.com/photo-1450045439515-ff27c2f2e6b1"
@@ -10,9 +10,9 @@ imageCreditUrl: "https://unsplash.com/photos/humpback-whale-tail-breaching-ocean
 tags: "AI Workflows, Design Systems, Product Delivery"
 ---
 
-A feature consistently estimated at 12 to 18 months of work reached shippable
-code in two weeks, built alongside everything else on my plate. It came with
-documentation ready for marketing, sales, support, and engineering.
+A feature estimated at 12 to 18 months of work went from revival through QA in
+12 days, built alongside everything else on my plate. It came with documentation
+ready for marketing, sales, support, and engineering.
 
 That feature was my white whale. This is the story of how it finally landed, and
 why I think the way it landed matters more than the speed.
@@ -26,9 +26,11 @@ through a wizard built for beginners. Many of them kept a spreadsheet open on th
 side because it was faster than our interface.
 
 The solution was obvious too, and I designed it: a sheet-first, keyboard-first
-grid with bulk paste and real-time validation. Every year the work came back for
-one to three months before something with greater business impact took its
-slot. That is the right call most of the time, and anyone who has worked in
+grid with bulk paste and real-time validation. Six months of research and design
+readied it for a development effort estimated at 12 months, because the data
+tables it depended on did not exist yet. Across three years the work was active
+for about 12 months in total, coming back in cycles before something with
+greater business impact took its slot. That is the right call most of the time, and anyone who has worked in
 product will recognize the pattern.
 
 What I did with each cycle was keep advancing it. Every time I picked it back
@@ -102,13 +104,17 @@ first prompt.
 iteratively until the UX, the UI, and the code were right. We stepped in by hand
 wherever that was faster or cheaper than another agent pass.
 
+**The clock.** Three days to revive the feature from years of scattered context.
+Two days to improve it. Five days of dev time to implement it while migrating the
+rest of utility metering from the old front end to the new one. Including QA, 12
+days.
+
 ## What it proved
 
-The bet paid off twice. Bulk utility metering finally reached shippable code,
-and Expedition Guide showed it can do the job it is being built for, on a
+The bet paid off twice. Bulk utility metering finally made it through QA, and Expedition Guide showed it can do the job it is being built for, on a
 complex, high-trust workflow, while other work kept moving.
 
-AI was part of every step, but it is not the whole explanation. The two weeks
+AI was part of every step, but it is not the whole explanation. The 12 days
 were possible because of years of groundwork: a design system with strong
 patterns, documentation written so a model can use it, and agent structures
 built with the right human checkpoints from end to end.

@@ -15,7 +15,7 @@ const caseStudy: CaseStudy = {
   metrics: [
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
-    { value: "2 weeks", label: "Bulk utility metering, start to shippable", description: "A feature consistently estimated at 12 to 18 months, built alongside other work." },
+    { value: "12 days", label: "Bulk utility metering, revival to shipped", description: "Including QA and 5 days of dev time, against a 12-month development estimate." },
     { value: "96%", label: "Product team adoption", description: "Share of the product team using Expedition Guide." },
     { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
   ],
@@ -47,7 +47,7 @@ const caseStudy: CaseStudy = {
             I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
           </p>
           <p>
-            The proof I trust most is a feature I had carried for years. Bulk utility metering, the sheet-first workflow from <Link href="/work/bulk-utility-metering" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Bulk Utility Metering &amp; Pro Workflows</Link>, was one of my first end-to-end 0-to-1 builds at Campspot. Every cycle I picked it back up, sharpened it with new patterns and components, and advanced the case for it. It was consistently estimated as a 12 to 18 month body of work.
+            The proof I trust most is a feature I had carried for years. Bulk utility metering, the sheet-first workflow from <Link href="/work/bulk-utility-metering" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Bulk Utility Metering &amp; Pro Workflows</Link>, was one of my first end-to-end 0-to-1 builds at Campspot. Every cycle I picked it back up, sharpened it with new patterns and components, and advanced the case for it. Six months of research and design had readied it for a development effort estimated at 12 months.
           </p>
           <p>
             When the front-end refactor reached the utility metering pages, I committed to building it alongside the migration in two weeks, and made it the test of whether Expedition Guide and the systems work underneath it would hold up on a complex workflow that operators depend on.
@@ -62,7 +62,7 @@ const caseStudy: CaseStudy = {
             The handoff that matters most runs from PM to research to design to frontend, because each step inherits every decision made before it. What keeps that chain on-system is plain markdown: a CLAUDE.md and a DESIGN.md that tell every agent which components, tokens, and patterns exist. That is the design system from <Link href="/work/global-scale-engine" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">The Global Scale Engine</Link>, made legible to a model. People reviewed before any code was written, then iteratively until the UX, UI, and code were right, stepping in by hand wherever that was faster or cheaper than another agent pass.
           </p>
           <p>
-            A feature consistently estimated at 12 to 18 months reached shippable code in two weeks, built alongside other work, with documentation ready for every team that needed it.
+            The feature was revived in 3 days, improved in 2, and implemented in 5 days of dev time while the rest of utility metering moved to the new front end. Including QA, it took 12 days, and it shipped to customers in a late November build, with documentation ready for every team that needed it. Development alone had been estimated at 12 months.
           </p>
         </div>
       )

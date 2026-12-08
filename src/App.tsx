@@ -1840,6 +1840,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             )}
           </div>
           )}
+          {project.afterHero && <div className="mt-8">{project.afterHero}</div>}
         </div>
 
         {/* Deep Dive Content */}

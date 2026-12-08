@@ -36,6 +36,8 @@ export interface CaseStudy {
   cardVisual?: ReactNode;
   /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
   cardMetric?: CaseStudyCardMetric;
+  /** Case study page only: rendered full width directly below the hero, e.g. a product demo video */
+  afterHero?: ReactNode;
   /** Hero and card media: a Cloudinary video takes precedence over the image */
   videoUrl?: string;
   imageUrl?: string;

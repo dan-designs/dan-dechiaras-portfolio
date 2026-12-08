@@ -8,7 +8,7 @@ const BENCHMARK_ROWS = [
   { measure: "First-pass adherence", description: "Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.", values: ["40.4%", "54.3%", "95.1%"] },
   { measure: "Accepted first turn", description: "Sessions, out of 30 per setup, accepted on the first turn. Higher is better.", values: ["0/30", "6/30", "23/30"] },
   { measure: "Invented names", description: "Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.", values: ["16", "131", "0"] },
-  { measure: "Input tokens", description: "Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.", values: ["13.8M", "24.5M", "10.2M"] },
+  { measure: "Input tokens", description: "Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.", values: ["13.8M", "24.5M", "9.9M"] },
   { measure: "Cost at list price", description: "Total cost of the 30 sessions at list price. Lower is better.", values: ["$29.25", "$29.76", "$11.89"] },
 ];
 
