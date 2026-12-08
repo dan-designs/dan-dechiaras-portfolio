@@ -25,10 +25,19 @@ export interface CaseStudy {
   metric: string;
   metrics?: CaseStudyMetric[];
   tags: string[];
+  /** One-line summary shown on cards and used as the meta description */
   problem: string;
-  solution: string;
-  process: string;
-  impact: string;
+  solution?: string;
+  process?: string;
+  impact?: string;
+  /** Case study hero only: shown in place of the video or image, e.g. a chart. Cards still use the media below */
+  heroVisual?: ReactNode;
+  /** Card media when there is no video or image, e.g. a compact chart */
+  cardVisual?: ReactNode;
+  /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
+  cardMetric?: CaseStudyCardMetric;
+  /** Case study page only: a second Cloudinary video below the hero, in the same player */
+  secondaryVideo?: { url: string; ariaLabel: string; caption?: string };
   /** Hero and card media: a Cloudinary video takes precedence over the image */
   videoUrl?: string;
   imageUrl?: string;
@@ -36,11 +45,32 @@ export interface CaseStudy {
   ariaLabel?: string;
   ariaDescribedBy?: string;
   ariaDescription?: string;
-  figmaLink: string;
+  /** Destination of the "Request Case Study" / "Visit Website" button; no button when absent */
+  figmaLink?: string;
   /** Long-form case study body, rendered section by section */
   content?: CaseStudySection[];
   /** Not rendered anywhere yet */
   images?: CaseStudyImage[];
+  /** Membership in a multi-part story; renders arc markers and sibling links */
+  arc?: CaseStudyArc;
+}
+
+export interface CaseStudyCardMetric {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  /** Must carry the metric's qualifier, e.g. "Upsell adoption, pre-launch" */
+  label: string;
+  /** Optional 0 to 100 fill for the magnitude bar */
+  bar?: number;
+}
+
+export interface CaseStudyArc {
+  /** Shared by every part of the arc, e.g. "Maturing the Campspot Ecosystem" */
+  name: string;
+  part: number;
+  total: number;
 }
 
 export interface ProcessTool {

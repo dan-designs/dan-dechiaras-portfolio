@@ -3,6 +3,7 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 0,
   slug: "infolines",
+  cardMetric: { value: 95, suffix: "%", label: "First-pass logic accuracy", bar: 95 },
   title: "INFOLINES",
   metric: "Design Architecture · AI Prototyping",
   metrics: [

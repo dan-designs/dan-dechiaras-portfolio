@@ -5,8 +5,10 @@ import {
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
-  Minus, Plus, RefreshCw, Pause, Play
+  Minus, Plus, RefreshCw, Pause, Play,
+  House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
 } from 'lucide-react';
+import { MetricCounter } from './components/charts';
 import lighthouse from './data/lighthouse.json';
 import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
@@ -446,6 +448,33 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   );
 }
 
+function SecondaryVideo({ url, ariaLabel, caption }: { url: string, ariaLabel: string, caption?: string }) {
+  const video = useProjectVideo(url);
+  return (
+    <figure className="mt-8">
+      <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative overflow-hidden">
+        <video
+          ref={video.ref}
+          poster={video.poster}
+          preload="none"
+          className="w-full h-full object-cover"
+          loop
+          muted
+          playsInline
+          aria-label={ariaLabel}
+          onPlay={video.onPlay}
+          onPause={video.onPause}
+        >
+          <source src={video.sourceUrl('webm')} type="video/webm" />
+          <source src={video.sourceUrl('mp4')} type="video/mp4" />
+        </video>
+        <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="bottom-3 right-3" />
+      </div>
+      {caption && <figcaption className="body-sm text-[#d4d4d4] mt-3">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 function OptimizedImage({
   src,
   alt,
@@ -723,32 +752,35 @@ export default function App() {
             )}
           </div>
           
-          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none">
-            <ul className="flex space-x-6 xl:space-x-8 text-sm pointer-events-auto">
+          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none lg:pl-12 xl:pl-0">
+            <ul className="flex space-x-3 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
+                  <House size={14} aria-hidden="true" className="shrink-0" />
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
+                  <UserRound size={14} aria-hidden="true" className="shrink-0" />
                   About
                 </Link>
               </li>
               <li className="relative group">
                 <Link
                   href={pagePath('work')}
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
+                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0" />
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
@@ -775,18 +807,20 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
+                  <Newspaper size={14} aria-hidden="true" className="shrink-0" />
                   Blog
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`inline-block transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
+                  <MessageCircle size={14} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
               </li>
@@ -874,18 +908,20 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
+                  <House size={22} aria-hidden="true" className="shrink-0" />
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
+                  <UserRound size={22} aria-hidden="true" className="shrink-0" />
                   About
                 </Link>
               </li>
@@ -894,9 +930,10 @@ export default function App() {
                   <div className="flex items-center justify-between">
                     <Link
                       href={pagePath('work')}
-                      className={`inline-block text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                      className={`flex items-center gap-3 text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                       aria-current={currentPage === 'work' ? 'page' : undefined}
                     >
+                      <BriefcaseBusiness size={22} aria-hidden="true" className="shrink-0" />
                       Work
                     </Link>
                     <button 
@@ -933,18 +970,20 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'blog' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'blog' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
+                  <Newspaper size={22} aria-hidden="true" className="shrink-0" />
                   Blog
                 </Link>
               </li>
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`inline-block w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
+                  <MessageCircle size={22} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
               </li>
@@ -1033,40 +1072,38 @@ export default function App() {
             </div>
           </div>
 
-          {/* Row 2: social links */}
-          <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm pt-8 border-t border-[#262626]`}>
-            <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
-              <Linkedin size={20} aria-hidden="true" />
-            </a>
-            <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
-              <Github size={20} aria-hidden="true" />
-            </a>
-            <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
-              <Download size={20} aria-hidden="true" />
-            </a>
-            <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
-              <Mail size={20} aria-hidden="true" />
-            </a>
-            <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
-              <Phone size={20} aria-hidden="true" />
-            </a>
-            <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
-              <Youtube size={20} aria-hidden="true" />
-            </a>
-            <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
-              <Instagram size={20} aria-hidden="true" />
-            </a>
-          </div>
-
-          {/* Row 3: copyright and micro CTA */}
-          <div className={`flex flex-col items-center text-center gap-4 ${showA11yFeatures ? 'lg:flex-row lg:justify-between lg:items-end lg:text-left' : 'md:flex-row md:justify-between md:items-end md:text-left'} pt-8 border-t border-[#262626] text-sm text-[#a3a3a3]`}>
-            <p className="flex flex-col">
+          {/* Row 2: social links, copyright, and micro CTA on one line; stacked and centered on small screens */}
+          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : 'md:grid md:grid-cols-[1fr_auto_1fr]'} pt-8 border-t border-[#262626]`}>
+            <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm`}>
+              <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
+                <Linkedin size={20} aria-hidden="true" />
+              </a>
+              <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
+                <Github size={20} aria-hidden="true" />
+              </a>
+              <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
+                <Download size={20} aria-hidden="true" />
+              </a>
+              <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
+                <Mail size={20} aria-hidden="true" />
+              </a>
+              <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
+                <Phone size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
+                <Youtube size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
+                <Instagram size={20} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="flex flex-col items-center text-center text-sm text-[#a3a3a3]">
               <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
               <span>Built with accessibility in mind.</span>
             </p>
             <Link
               href={pagePath('connect')}
-              className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+              className={`text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 ${showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'} transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1`}
             >
               Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
             </Link>
@@ -1401,10 +1438,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 I'm a designer, big wall climber, techno DJ, and maker.
               </p>
               <p>
-                I make complicated systems legible enough to act on. Pricing engines operators actually turn on. AI output teams ship without rewriting.
+                I make complicated systems legible enough to act on.<br />
+                Automated decisions operators trust. Design systems agents can build from.
               </p>
               <p>
-                Sixteen years of it, starting with jailbroken iPhones.
+                16 years of it, starting with advanced networking and jailbroken iPhones.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -1709,6 +1747,39 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
+// Sibling links for a multi-part story: every part of the arc, in order, with the current one marked
+function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }) {
+  if (!project.arc) return null;
+  const arc = project.arc;
+  const parts = PROJECTS.filter(p => p.arc?.name === arc.name).sort((a, b) => a.arc!.part - b.arc!.part);
+  return (
+    <nav aria-labelledby="arc-nav-heading" className="mt-16 border-t border-[#262626] pt-12">
+      <p className="label-base text-accent mb-2">Story arc · {arc.total} parts</p>
+      <h2 id="arc-nav-heading" className="heading-3 mb-6">{arc.name}</h2>
+      <ol className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-4`}>
+        {parts.map(p => (
+          <li key={p.id}>
+            {p.id === project.id ? (
+              <div aria-current="page" className="h-full bg-accent/10 border border-accent rounded-2xl p-6">
+                <p className="label-base text-accent mb-2">Part {p.arc!.part} of {p.arc!.total} · You are here</p>
+                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+              </div>
+            ) : (
+              <Link
+                href={caseStudyPath(p.slug)}
+                className="block h-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <p className="label-base text-[#a3a3a3] mb-2">Part {p.arc!.part} of {p.arc!.total}</p>
+                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+              </Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
 
@@ -1726,6 +1797,9 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
         </Link>
 
         <div className="mb-12">
+          {project.arc && (
+            <p className="label-base text-accent mb-4">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+          )}
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map(tag => (
               <span key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#0C0D00]">
@@ -1738,6 +1812,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             {project.metric}
           </div>
           
+          {project.heroVisual ? (
+            <div className="w-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 md:p-10">
+              <div className="max-w-3xl mx-auto">{project.heroVisual}</div>
+            </div>
+          ) : (
           <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative flex items-center justify-center overflow-hidden">
             {project.videoUrl ? (
               <>
@@ -1787,6 +1866,8 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
               </>
             )}
           </div>
+          )}
+          {project.secondaryVideo && <SecondaryVideo {...project.secondaryVideo} />}
         </div>
 
         {/* Deep Dive Content */}
@@ -1857,7 +1938,10 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           </div>
         </div>
 
+        <ArcNav project={project} showA11y={showA11y} />
+
         {/* FAB Button */}
+        {project.figmaLink && (
         <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
           <a 
             href={project.figmaLink}
@@ -1872,6 +1956,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             )}
           </a>
         </div>
+        )}
       </div>
     );
   }
@@ -2066,6 +2151,10 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
               <p id={`${project.ariaDescribedBy}-preview`} className="sr-only">{project.ariaDescription}</p>
             )}
           </>
+        ) : project.cardVisual ? (
+          <div className="absolute inset-0 px-8 py-4 flex items-center group-hover:scale-[1.03] transition-transform duration-500">
+            {project.cardVisual}
+          </div>
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
@@ -2075,6 +2164,9 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
       </div>
       {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       <div className="p-6 flex flex-col flex-grow">
+        {project.arc && (
+          <p className="label-base text-accent mb-3">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+        )}
         <div className="text-accent font-mono text-xs mb-4 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
@@ -2089,6 +2181,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         <p className="body-sm text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
@@ -2144,6 +2237,10 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
               <p id={`${project.ariaDescribedBy}-grid`} className="sr-only">{project.ariaDescription}</p>
             )}
           </>
+        ) : project.cardVisual ? (
+          <div className="absolute inset-0 px-8 py-4 flex items-center group-hover:scale-[1.03] transition-transform duration-500">
+            {project.cardVisual}
+          </div>
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
@@ -2154,6 +2251,9 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
       {project.videoUrl && <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="top-3 right-3" />}
       
       <div className="p-8 flex flex-col flex-grow">
+        {project.arc && (
+          <p className="label-base text-accent mb-3">{project.arc.name} · Part {project.arc.part} of {project.arc.total}</p>
+        )}
         <div className="text-accent font-mono text-xs mb-3 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
@@ -2168,6 +2268,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>

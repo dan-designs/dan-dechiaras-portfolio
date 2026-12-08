@@ -11,13 +11,15 @@ export interface BlogPost {
   html: string;
   /** Byline; defaults to the site owner */
   author: string;
+  /** Topics for the blog index filters; from a comma-separated `tags` frontmatter field */
+  tags: string[];
   /** Optional header photo, served from its host's image CDN */
   image?: { src: string; alt: string; credit?: string; creditUrl?: string };
 }
 
 interface MarkdownModule {
   frontmatter: {
-    title: string; date: string; description: string; author?: string;
+    title: string; date: string; description: string; author?: string; tags?: string;
     image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
   };
   html: string;
@@ -34,6 +36,7 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
     description: frontmatter.description,
     html,
     author: frontmatter.author || 'Dan Dechiara',
+    tags: (frontmatter.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),
     image: frontmatter.image
       ? { src: frontmatter.image, alt: frontmatter.imageAlt || '', credit: frontmatter.imageCredit, creditUrl: frontmatter.imageCreditUrl }
       : undefined,

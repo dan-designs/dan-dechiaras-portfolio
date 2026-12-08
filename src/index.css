@@ -119,3 +119,48 @@ body {
   border: none !important; 
   box-shadow: none !important;
 }
+
+/*
+ * Charts (src/components/charts). The final state is the default. The pending
+ * state applies only when index.html has set .js on <html> and the visitor has
+ * not asked for reduced motion, so without JavaScript, or with reduced motion,
+ * the chart renders complete. Transform and opacity only; no layout work.
+ * Keep --chart-duration in step with DURATION_MS in motion.ts.
+ */
+:root {
+  --chart-duration: 800ms;
+  --chart-fade-after: 300ms;
+}
+.chart [data-anim] {
+  transform-box: fill-box;
+}
+.chart [data-anim="grow-y"] {
+  transform-origin: 50% 100%;
+}
+.chart [data-anim="shrink-x"],
+.chart [data-anim="reveal-x"] {
+  transform-origin: 0% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .chart[data-motion="pending"] [data-anim="grow-y"] {
+    transform: scaleY(0);
+  }
+  .js .chart[data-motion="pending"] [data-anim="reveal-x"] {
+    transform: scaleX(0);
+  }
+  .js .chart[data-motion="pending"] [data-anim="shrink-x"] {
+    transform: scaleX(var(--chart-from, 1));
+  }
+  .js .chart[data-motion="pending"] [data-anim="fade"],
+  .js .chart[data-motion="pending"] [data-anim="fade-after"],
+  .js .chart[data-motion="pending"] [data-count-to] {
+    opacity: 0;
+  }
+  .js .chart[data-motion="played"] [data-anim] {
+    transition: transform var(--chart-duration) var(--ease-out), opacity var(--chart-duration) var(--ease-out);
+  }
+  /* The delta annotation fades in once the bars have landed: 800ms + 300ms, under 1.2s in all */
+  .js .chart[data-motion="played"] [data-anim="fade-after"] {
+    transition: opacity var(--chart-fade-after) var(--ease-out) var(--chart-duration);
+  }
+}
