@@ -1,5 +1,5 @@
 ---
-title: "Lighthouse gave my site 100 on accessibility. A real audit found eleven failures."
+title: "Lighthouse gave my site 100 on accessibility. A hands-on audit found eleven failures."
 date: "2026-11-30"
 description: "I audited my own portfolio, including the part of it that demonstrates accessibility practice. It did not go well, and that turned out to be the useful part."
 author: "Dan Dechiara"

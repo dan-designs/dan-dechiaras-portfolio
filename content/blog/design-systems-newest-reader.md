@@ -1,5 +1,5 @@
 ---
-title: "My design system's newest reader is a model"
+title: "My design system's newest reader is an AI model"
 date: "2026-10-14"
 description: "The Campspot front-end refactor cut over in September. The token system underneath it turned out to be the foundation for something I had not planned: a team of AI agents that design and build against it."
 author: "Dan Dechiara"

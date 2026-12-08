@@ -1,5 +1,5 @@
 ---
-title: "From 54.3% to 95.1%: what correcting our AI's design system context was worth"
+title: "From 54.3% to 95.1%: correcting our AI's design system context"
 date: "2026-12-08"
 description: "I audited the design system before automating it, caught the context feeding every Claude session drifting from the codebase, and fixed it. In a controlled 90-session benchmark, first-pass adherence went from 54.3% to 95.1% and input token spend fell 59.6%."
 author: "Dan Dechiara"

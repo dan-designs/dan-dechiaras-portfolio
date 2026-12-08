@@ -61,7 +61,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
         <div className="mb-8">
-          <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
+          <h1 className="heading-2 mb-1 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
           <p role="status" className="font-mono text-sm text-[#d4d4d4]">
             {filtered ? `Showing ${posts.length} of ${plural(BLOG_POSTS.length)}` : plural(BLOG_POSTS.length)}
           </p>
@@ -146,7 +146,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                     <span aria-hidden="true"> · </span>
                     <span>{post.author}</span>
                   </p>
-                  <h2 className="heading-5 mb-3">
+                  <h2 className="heading-5 mb-3 text-balance">
                     <Link
                       href={blogPostPath(post.slug)}
                       className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
@@ -259,7 +259,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
             <span aria-hidden="true"> · </span>
             <span>By {post.author}</span>
           </p>
-          <h1 className="heading-1 mb-6" tabIndex={-1}>{post.title}</h1>
+          <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>{post.title}</h1>
           <p className="body-lg text-[#a3a3a3]">{post.description}</p>
           {post.image && (
             <figure className="mt-10">
