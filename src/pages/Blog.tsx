@@ -16,6 +16,8 @@ const ALL_TAGS = [...new Set(BLOG_POSTS.flatMap(post => post.tags))].sort();
 const ALL_YEARS = [...new Set(BLOG_POSTS.map(post => post.date.slice(0, 4)))].sort().reverse();
 const postYear = (date: string) => date.slice(0, 4);
 const plural = (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`;
+/** The Filters trigger: same border, hover, and focus treatment as FILTER_CONTROL, as a square icon button matching the search height */
+const FILTER_ICON_BUTTON = 'relative inline-flex items-center justify-center shrink-0 size-[50px] border border-[#262626] hover:border-accent text-[#f5f5f5] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 const FILTER_CONTROL = 'inline-flex items-center justify-center gap-2 border border-[#262626] hover:border-accent px-5 py-3 font-mono text-sm text-[#f5f5f5] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
@@ -77,12 +79,12 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                 className="w-full bg-[#0C0D00] border border-accent/40 hover:border-accent/70 focus:border-accent rounded-sm pl-11 pr-4 py-3 text-[#f5f5f5] placeholder:text-[#d4d4d4] placeholder:font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
-            <button type="button" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className={FILTER_CONTROL}>
+            <button type="button" aria-haspopup="dialog" title="Filters" onClick={() => drawer.current?.showModal()} className={FILTER_ICON_BUTTON}>
               <SlidersHorizontal size={18} aria-hidden="true" />
-              {/* Icon-only on phones so the search placeholder has room; the name stays "Filters" */}
-              <span className="sr-only sm:not-sr-only">Filters</span>
+              {/* Icon-only; the accessible name stays "Filters" */}
+              <span className="sr-only">Filters</span>
               {activeCount > 0 && (
-                <span className="min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-bold leading-5">
+                <span className="absolute -top-2 -right-2 min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-mono font-bold leading-5 text-center">
                   <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
                 </span>
               )}
