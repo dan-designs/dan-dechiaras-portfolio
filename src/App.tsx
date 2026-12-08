@@ -2240,6 +2240,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
