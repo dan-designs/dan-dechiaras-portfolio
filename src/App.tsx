@@ -19,7 +19,7 @@ import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 // --- MAIN APP COMPONENT ---
-const TITLES = ['/ Founding Designer', '/ Design Leader', '/ Product Strategist', '/ Design Engineer'];
+const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
 
 const LANGUAGES = [
   { name: 'English', flag: '🇺🇸', code: 'en' },
@@ -721,7 +721,7 @@ export default function App() {
           <div className="relative flex items-center">
             <Link
               href={pagePath('welcome')}
-              aria-label="Dan Dechiara, Founding Designer, Design Leader, Product Strategist, Design Engineer - Home"
+              aria-label="Dan Dechiara, Design Engineer, Product Builder, Founding Designer - Home"
               className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
             >
               <span aria-hidden="true" className="flex items-center">
@@ -1435,13 +1435,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </h2>
             <div className="body-base text-[#f5f5f5] space-y-4 mb-8">
               <p>
-                I'm a designer, big wall climber, techno DJ, and maker.
+                I'm a designer/builder, big wall climber, and techno DJ.
               </p>
               <p>
-                I make complicated systems transparent for operators to trust automated decisions by curating systems agentic AI can reliably build from.
-              </p>
-              <p>
-                16 years of building products, starting with advanced networking &amp; jailbreaking iPhones in 2007.
+                16 years of building products. I make complicated systems legible enough to act on: automated decisions operators trust, and systems agentic AI can reliably build from.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
