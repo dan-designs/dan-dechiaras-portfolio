@@ -5,7 +5,7 @@ import { BeforeAfterBars, ReductionBar, TrendLine } from '../../components/chart
 const BENCHMARK_CAPTION = "Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.";
 const BENCHMARK_SETUPS = ["Pre-Intro", "MVP", "V2"];
 const BENCHMARK_ROWS = [
-  { measure: "First-pass adherence", description: "Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.", values: ["40.4%", "53.9%", "94.8%"] },
+  { measure: "First-pass adherence", description: "Share of generated UI that used the published component selectors and defined code tokens, scored by script. Higher is better.", values: ["40.4%", "54.3%", "95.1%"] },
   { measure: "Accepted first turn", description: "Sessions, out of 30 per setup, accepted on the first turn. Higher is better.", values: ["0/30", "6/30", "23/30"] },
   { measure: "Invented names", description: "Component and token names that do not exist in the codebase, counted across all 30 sessions. Lower is better.", values: ["16", "131", "0"] },
   { measure: "Input tokens", description: "Total input tokens across the 30 sessions, from CLI-reported usage. Lower is better.", values: ["13.8M", "24.5M", "10.2M"] },
@@ -59,7 +59,7 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
-            The audit found the drift I expected. 116 of 124 color tokens matched between Figma and code; five had diverged in value and three were misspelled. Color token adoption in the component library had climbed from 45.3% to 73.2% over seven months. Spacing, font size, and radius sat at 0%, because no code tokens existed for them at all; Figma had 17 spacing and 8 radius variables with nothing on the other side to match.
+            The audit found the drift I expected. 116 of 124 color tokens matched between Figma and code; five had diverged in value and three were misspelled. Color token adoption in the component library had climbed from 45.7% to 73.8% over seven months. Spacing, font size, and radius sat at 0%, because no code tokens existed for them at all; Figma had 17 spacing and 8 radius variables with nothing on the other side to match.
           </p>
           <div className="border border-white/10 rounded-lg p-4 md:p-6">
             <TrendLine
@@ -144,7 +144,7 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
-            In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 53.9% to 94.8% and cut input token spend 59.6%. Zero invented names across thirty sessions. Twenty-three of thirty accepted on the first turn, against six. Those corrected files are now shipped in the plugin.
+            In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%. Zero invented names across thirty sessions. Twenty-three of thirty accepted on the first turn, against six. Those corrected files are now shipped in the plugin.
           </p>
           <div className="border border-white/10 rounded-lg p-4 md:p-6">
             <ReductionBar
