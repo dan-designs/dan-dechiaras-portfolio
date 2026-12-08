@@ -1438,11 +1438,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 I'm a designer, big wall climber, techno DJ, and maker.
               </p>
               <p>
-                I make complicated systems legible enough to act on.<br />
-                Automated decisions operators trust. Design systems agents can build from.
+                I make complicated systems transparent for operators to trust automated decisions by curating systems agentic AI can reliably build from.
               </p>
               <p>
-                16 years of it, starting with advanced networking and jailbroken iPhones.
+                16 years of building products, starting with advanced networking &amp; jailbreaking iPhones in 2007.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">

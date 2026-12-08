@@ -14,7 +14,7 @@ const absolute = (path: string) => `${SITE_URL}${path}`;
 const link = (title: string, path: string, notes: string) => `- [${title}](${absolute(path)}): ${notes}`;
 
 /** The homepage hero's positioning line */
-const HERO_LINE = 'I make complicated systems legible enough to act on.';
+const HERO_LINE = 'I make complicated systems transparent for operators to trust automated decisions by curating systems agentic AI can reliably build from.';
 
 export function renderLlmsTxt(): string {
   const page = (path: string) => getPageMeta(path).description;
