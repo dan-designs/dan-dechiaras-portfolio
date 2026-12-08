@@ -1435,7 +1435,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </h2>
             <div className="body-base text-[#f5f5f5] space-y-4 mb-8">
               <p>
-                I'm a designer/builder, big wall climber, and techno DJ.
+                I'm a product designer, builder, big wall climber, and techno DJ.
               </p>
               <div>
                 <p className="mb-2">
