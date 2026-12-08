@@ -3,6 +3,7 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 4, 
   slug: "bulk-utility-metering",
+  cardMetric: { value: 65, suffix: "%", label: "Time-on-task cut", bar: 65 },
   title: "Bulk Utility Metering & Pro Workflows", 
   metric: "Core Product • Optimization", 
   tags: ["Utility Metering", "Pro Workflows", "Feature Improvement"],

@@ -3,6 +3,7 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 3, 
   slug: "integration-marketplace",
+  cardMetric: { value: 77, suffix: "%", label: "Churn reduced", bar: 77 },
   title: "The Integration Marketplace", 
   metric: "Growth Design • Platform Strategy", 
   tags: ["Marketplace", "Integrations", "Growth Strategy"],

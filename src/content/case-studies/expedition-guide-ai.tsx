@@ -4,6 +4,7 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 5,
   slug: "expedition-guide-ai",
+  cardMetric: { value: 7, label: "Specialized agents" },
   title: "Expedition Guide AI",
   metric: "Multi-Agent Systems · Design Engineering · AI Governance",
   tags: ["AI Workflows", "Multi-Agent Systems", "MCP", "Design Systems", "Adoption"],

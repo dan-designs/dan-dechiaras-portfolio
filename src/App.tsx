@@ -8,6 +8,7 @@ import {
   Minus, Plus, RefreshCw, Pause, Play,
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
 } from 'lucide-react';
+import { MetricCounter } from './components/charts';
 import lighthouse from './data/lighthouse.json';
 import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
@@ -2122,6 +2123,10 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
               <p id={`${project.ariaDescribedBy}-preview`} className="sr-only">{project.ariaDescription}</p>
             )}
           </>
+        ) : project.cardVisual ? (
+          <div className="absolute inset-0 px-8 py-4 flex items-center group-hover:scale-[1.03] transition-transform duration-500">
+            {project.cardVisual}
+          </div>
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
@@ -2148,6 +2153,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         <p className="body-sm text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
+        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
@@ -2203,6 +2209,10 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
               <p id={`${project.ariaDescribedBy}-grid`} className="sr-only">{project.ariaDescription}</p>
             )}
           </>
+        ) : project.cardVisual ? (
+          <div className="absolute inset-0 px-8 py-4 flex items-center group-hover:scale-[1.03] transition-transform duration-500">
+            {project.cardVisual}
+          </div>
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>

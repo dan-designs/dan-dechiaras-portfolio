@@ -63,7 +63,7 @@ export function useChartMotion<T extends Element>(trigger: ChartTrigger) {
         setMotion('played');
         return;
       }
-      const counters = Array.from(el.querySelectorAll<SVGTextElement>('[data-count-to]')).flatMap(node => {
+      const counters = Array.from(el.querySelectorAll<HTMLElement | SVGElement>('[data-count-to]')).flatMap(node => {
         // Update React's own text node in place so hydration and later renders still match
         const text = node.firstChild;
         if (!text || text.nodeType !== Node.TEXT_NODE) return [];

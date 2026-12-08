@@ -3,6 +3,7 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 2, 
   slug: "ai-revenue-management",
+  cardMetric: { value: 86, suffix: "%", label: "Upsell adoption, pre-launch", bar: 86 },
   title: "AI-Driven Revenue Management", 
   metric: "Core Product • AI/ML UX • Education", 
   tags: ["AI", "Revenue Management", "Growth Strategy"],

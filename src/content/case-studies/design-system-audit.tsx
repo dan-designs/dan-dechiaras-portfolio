@@ -20,6 +20,18 @@ const caseStudy: CaseStudy = {
   tags: ["Design Systems", "Design Tokens", "AI Context", "Benchmarking"],
   problem: "An audit of the design system three years on, and a controlled 90-session benchmark of what stale AI guidance was costing.",
   arc: { name: "Maturing the Campspot Ecosystem", part: 3, total: 3 },
+  ariaLabel: "Chart: in a controlled 90-session benchmark, first-pass design system adherence rose from 54.3% with the MVP guidance to 95.1% with the V2 guidance, up 40.8 points.",
+  cardVisual: (
+    <BeforeAfterBars
+      title="First-pass design system adherence rose from 54.3% to 95.1%, up 40.8 points"
+      desc="In a controlled 90-session benchmark, MVP guidance vs. V2 guidance."
+      before={{ label: "MVP guidance", value: 54.3 }}
+      after={{ label: "V2 guidance", value: 95.1 }}
+      delta={{ value: "+40.8", label: "points" }}
+      trigger="inview"
+      compact
+    />
+  ),
   heroVisual: (
     <BeforeAfterBars
       title="First-pass design system adherence rose from 54.3% to 95.1%, up 40.8 points, once the guidance was corrected"
