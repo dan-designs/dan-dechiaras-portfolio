@@ -15,6 +15,7 @@ const caseStudy: CaseStudy = {
   metrics: [
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
+    { value: "2 weeks", label: "Bulk utility metering, start to shippable", description: "A feature consistently estimated at 12 to 18 months, built alongside other work." },
     { value: "96%", label: "Product team adoption", description: "Share of the product team using Expedition Guide." },
     { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
   ],
@@ -46,7 +47,22 @@ const caseStudy: CaseStudy = {
             I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
           </p>
           <p>
-            [PLACEHOLDER: a concrete example of one task moving through the pipeline, start to finish. I am supplying this.]
+            The proof I trust most is a feature I had carried for years. Bulk utility metering, the sheet-first workflow from <Link href="/work/bulk-utility-metering" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Bulk Utility Metering &amp; Pro Workflows</Link>, was one of my first end-to-end 0-to-1 builds at Campspot. Every cycle I picked it back up, sharpened it with new patterns and components, and advanced the case for it. It was consistently estimated as a 12 to 18 month body of work.
+          </p>
+          <p>
+            When the front-end refactor reached the utility metering pages, I committed to building it alongside the migration in two weeks, and made it the test of whether Expedition Guide and the systems work underneath it would hold up on a complex workflow that operators depend on.
+          </p>
+          <p>
+            Every restart used to begin the same way: recover the research, redo the design against a year of product changes, re-run validation with internal and external users, then write the epics and tickets. Expedition Guide compressed that loop. Through MCP, it pulled every earlier research session from Dovetail and the usage signals from Pendo into one source of truth, so I started from full context instead of re-becoming the expert.
+          </p>
+          <p>
+            From there the work ran through all seven agents, looping back to review itself as it went. The PM, UX research, and design agents ran competitive analysis, rebuilt the requirements, wrote Jira tickets with acceptance criteria, and asked questions until the feature had no gaps; the revalidation even surfaced improvements that made the design stronger. The design agent built standalone prototypes for testing, then worked directly on my Figma canvases, where I refined the design before any code was written. The frontend agent built from those canvases, the code review and QA agents checked the result, and the technical writer packaged documentation for marketing, sales, support, and engineering.
+          </p>
+          <p>
+            The handoff that matters most runs from PM to research to design to frontend, because each step inherits every decision made before it. What keeps that chain on-system is plain markdown: a CLAUDE.md and a DESIGN.md that tell every agent which components, tokens, and patterns exist. That is the design system from <Link href="/work/global-scale-engine" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">The Global Scale Engine</Link>, made legible to a model. People reviewed before any code was written, then iteratively until the UX, UI, and code were right, stepping in by hand wherever that was faster or cheaper than another agent pass.
+          </p>
+          <p>
+            A feature consistently estimated at 12 to 18 months reached shippable code in two weeks, built alongside other work, with documentation ready for every team that needed it.
           </p>
         </div>
       )
