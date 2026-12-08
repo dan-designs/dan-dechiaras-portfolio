@@ -1594,7 +1594,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               Everything since has been a version of that question.
             </p>
             <p>
-              At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. 86% of enterprise clients were accepting its recommendations before launch. Analytics came next, then the design system that ties the platform together.
+              At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch. Analytics came next, then the design system that ties the platform together.
             </p>
             <p>
               The last stretch has been AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. I shipped it in two tiers, a full IDE version and a lighter skills version, because a tool only usable by people who could have built it themselves is not infrastructure. Designers and PMs run it now. Alongside it, a component library that stays in sync across Figma, GitHub, and Claude.
