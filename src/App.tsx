@@ -1435,11 +1435,18 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </h2>
             <div className="body-base text-[#f5f5f5] space-y-4 mb-8">
               <p>
-                I'm a designer/builder, big wall climber, and techno DJ.
+                I'm a product designer, builder, big wall climber, and techno DJ.
               </p>
-              <p>
-                16 years of building products. I make complicated systems legible enough to act on: automated decisions operators trust, and systems agentic AI can reliably build from.
-              </p>
+              <div>
+                <p className="mb-2">
+                  With 16 years of delivering and scaling products, I take complicated systems and make them legible enough to act on. Including...
+                </p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Automated decisions operators trust</li>
+                  <li>Systems agentic AI can reliably build from</li>
+                  <li>Scalable systems features to empower others</li>
+                </ul>
+              </div>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link
