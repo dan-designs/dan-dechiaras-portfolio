@@ -1444,7 +1444,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Automated decisions operators trust</li>
                   <li>Systems agentic AI can reliably build from</li>
-                  <li>Scalable systems features to empower others</li>
+                  <li>Scalable tools to empower internal users</li>
                 </ul>
               </div>
             </div>
