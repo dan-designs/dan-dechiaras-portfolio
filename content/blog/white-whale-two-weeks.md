@@ -10,6 +10,9 @@ imageCreditUrl: "https://unsplash.com/photos/humpback-whale-tail-breaching-ocean
 tags: "AI Workflows, Design Systems, Product Delivery"
 ---
 
+**Update, December 2026:** bulk utility metering shipped to customers in a late
+November build.
+
 A feature estimated at 12 to 18 months of work went from revival through QA in
 12 days, built alongside everything else on my plate. It came with documentation
 ready for marketing, sales, support, and engineering.
