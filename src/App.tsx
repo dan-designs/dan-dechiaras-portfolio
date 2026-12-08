@@ -1582,22 +1582,34 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               I started by taking things apart.
             </p>
             <p>
-              Before I had a design title, I was SSHing into iPod Touches and iPhones to load custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. That meant learning the system underneath well enough to change it, which turned out to be the only professional habit I've ever needed.
+              Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
             </p>
             <p>
-              By 2010, sophomore year, I was building websites for money. In 2013 I finished a degree in Industrial and Product Design at James Madison and took my first design job, at a company founded by Rosetta Stone's former CTO. Industrial design teaches you that how a thing is made and how it works are the same problem, which is a useful thing to believe when the industry spends the next decade insisting designers and engineers are different species.
+              By 2010, sophomore year, I was building websites for money. I ran the sites for James Madison's professional galleries and for ARTWORKS, the student gallery, while finishing a degree in Industrial and Product Design. Industrial design teaches you that how a thing is made and how it works are the same problem. That belief has been useful in an industry that spent the next decade insisting designers and engineers are different species.
             </p>
             <p>
-              At Perceptronics I spent three years designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for communicating how much an operator should trust an automated recommendation. In 2016 that was a research problem. It is now most of the industry.
+              In 2013 I took my first design job, at a company founded by Rosetta Stone's former CTO. Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
             </p>
             <p>
-              Everything since has been a version of it. Two founding-designer runs, a healthcare marketplace for Medavie Blue Cross, four years at Campspot building revenue management, analytics, and the design system that ties them together. Lately that means AI infrastructure: a component library that stays in sync across Figma, GitHub, and Claude, and a multi-agent pipeline my team adopted.
+              Everything since has been a version of that question.
             </p>
             <p>
-              In 2026 I started building my own things in earnest. Infolines went from blank Figma canvas to the App Store in four weeks, solo. Tight Knit, the Richmond electronic music brand my partners and I had been running informally since 2018, became an actual company. And Patch began, a platform for music agencies built on everything booking shows taught me about how broken that work is.
+              At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. 86% of enterprise clients were accepting its recommendations before launch. Analytics came next, then the design system that ties the platform together.
             </p>
             <p>
-              Outside of it I DJ and produce as Dan Knots, book talent at Pandora, climb big wall, and cook for people. My cats are named Mei and Puppet.
+              The last stretch has been AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. I shipped it in two tiers, a full IDE version and a lighter skills version, because a tool only usable by people who could have built it themselves is not infrastructure. Designers and PMs run it now. Alongside it, a component library that stays in sync across Figma, GitHub, and Claude.
+            </p>
+            <p>
+              Then I audited my own work. The design system guidance had been pointing at component names that left the codebase four months earlier. I ran a controlled 90-session benchmark and found the stale guidance performed worse than loading nothing at all: 131 invented names, 1.8x the input tokens of an empty context. I published that internally before I fixed it. The corrected version took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%.
+            </p>
+            <p>
+              That is the part I care about. Everyone is shipping AI features. Almost nobody is measuring whether their own AI tooling works, and the ones who are not measuring are usually paying for guidance that is actively hurting them.
+            </p>
+            <p>
+              My own projects are where I test this before it reaches a team. Infolines went from blank Figma canvas to the App Store in four weeks, solo, on an AI-orchestrated pipeline that held 95% first-pass logic accuracy. Patch, a platform for music agencies, is where I am working the same approach against a harder domain.
+            </p>
+            <p>
+              I DJ as Dan Knots, book talent at Pandora, and climb big wall. My cats are Mei and Puppet.
             </p>
             <p>
               Still taking things apart. The things are just bigger now.
