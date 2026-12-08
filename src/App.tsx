@@ -1439,7 +1439,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
               <div>
                 <p className="mb-2">
-                  With 16 years of delivering and scaling products, I take complicated systems and make them legible enough to act on. Including...
+                  With 13+ years of delivering and scaling products, I take complicated systems and make them legible enough to act on. Including...
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Automated decisions operators trust</li>
