@@ -30,6 +30,8 @@ export interface CaseStudy {
   solution?: string;
   process?: string;
   impact?: string;
+  /** Case study hero only: shown in place of the video or image, e.g. a chart. Cards still use the media below */
+  heroVisual?: ReactNode;
   /** Hero and card media: a Cloudinary video takes precedence over the image */
   videoUrl?: string;
   imageUrl?: string;

@@ -1033,37 +1033,37 @@ export default function App() {
             </div>
           </div>
 
-          {/* Row 2: social links */}
-          <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm pt-8 border-t border-[#262626]`}>
-            <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
-              <Linkedin size={20} aria-hidden="true" />
-            </a>
-            <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
-              <Github size={20} aria-hidden="true" />
-            </a>
-            <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
-              <Download size={20} aria-hidden="true" />
-            </a>
-            <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
-              <Mail size={20} aria-hidden="true" />
-            </a>
-            <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
-              <Phone size={20} aria-hidden="true" />
-            </a>
-            <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
-              <Youtube size={20} aria-hidden="true" />
-            </a>
-            <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
-              <Instagram size={20} aria-hidden="true" />
-            </a>
-          </div>
+          {/* Row 2: copyright, centered and stacked */}
+          <p className="flex flex-col items-center text-center pt-8 border-t border-[#262626] text-sm text-[#a3a3a3]">
+            <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+            <span>Built with accessibility in mind.</span>
+          </p>
 
-          {/* Row 3: copyright and micro CTA */}
-          <div className={`flex flex-col items-center text-center gap-4 ${showA11yFeatures ? 'lg:flex-row lg:justify-between lg:items-end lg:text-left' : 'md:flex-row md:justify-between md:items-end md:text-left'} pt-8 border-t border-[#262626] text-sm text-[#a3a3a3]`}>
-            <p className="flex flex-col">
-              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
-              <span>Built with accessibility in mind.</span>
-            </p>
+          {/* Row 3: social links and micro CTA */}
+          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:flex-row lg:justify-between' : 'md:flex-row md:justify-between'} pt-8 border-t border-[#262626]`}>
+            <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-sm">
+              <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
+                <Linkedin size={20} aria-hidden="true" />
+              </a>
+              <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
+                <Github size={20} aria-hidden="true" />
+              </a>
+              <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
+                <Download size={20} aria-hidden="true" />
+              </a>
+              <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
+                <Mail size={20} aria-hidden="true" />
+              </a>
+              <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
+                <Phone size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
+                <Youtube size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
+                <Instagram size={20} aria-hidden="true" />
+              </a>
+            </div>
             <Link
               href={pagePath('connect')}
               className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
@@ -1774,6 +1774,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             {project.metric}
           </div>
           
+          {project.heroVisual ? (
+            <div className="w-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 md:p-10">
+              <div className="max-w-3xl mx-auto">{project.heroVisual}</div>
+            </div>
+          ) : (
           <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative flex items-center justify-center overflow-hidden">
             {project.videoUrl ? (
               <>
@@ -1823,6 +1828,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
               </>
             )}
           </div>
+          )}
         </div>
 
         {/* Deep Dive Content */}

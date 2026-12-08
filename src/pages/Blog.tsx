@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { Link, useRouter, blogPostPath, pagePath } from '../router';
 
@@ -6,18 +7,96 @@ import { Link, useRouter, blogPostPath, pagePath } from '../router';
 const COLUMN = 'max-w-3xl mx-auto w-full';
 const IMAGE_SIZES = '(min-width: 816px) 768px, calc(100vw - 48px)';
 
+/** Filter options, derived from the posts themselves so new tags appear without code changes */
+const ALL_TAGS = [...new Set(BLOG_POSTS.flatMap(post => post.tags))].sort();
+const ALL_YEARS = [...new Set(BLOG_POSTS.map(post => post.date.slice(0, 4)))].sort().reverse();
+const postYear = (date: string) => date.slice(0, 4);
+const plural = (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`;
+const FILTER_CONTROL = 'inline-flex items-center justify-center gap-2 border border-[#262626] hover:border-accent px-5 py-3 font-mono text-sm text-[#f5f5f5] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
 export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
   const { navigate } = useRouter();
+  const [query, setQuery] = useState('');
+  const [tags, setTags] = useState<string[]>([]);
+  const [years, setYears] = useState<string[]>([]);
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  // Search matches title, description, and topics; topics match any selected, years any selected
+  const q = query.trim().toLowerCase();
+  const posts = BLOG_POSTS.filter(post =>
+    (!q || [post.title, post.description, ...post.tags].some(text => text.toLowerCase().includes(q))) &&
+    (!tags.length || post.tags.some(tag => tags.includes(tag))) &&
+    (!years.length || years.includes(postYear(post.date)))
+  );
+  const activeCount = tags.length + years.length;
+  const filtered = Boolean(q) || activeCount > 0;
+  const toggle = (list: string[], set: (next: string[]) => void, value: string) =>
+    set(list.includes(value) ? list.filter(v => v !== value) : [...list, value]);
+  const clearFilters = () => { setTags([]); setYears([]); };
+  const closeDrawer = () => drawer.current?.close();
 
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <div className="mb-12">
+        <div className="mb-8">
           <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
+          <p role="status" className="font-mono text-sm text-[#d4d4d4]">
+            {filtered ? `Showing ${posts.length} of ${plural(BLOG_POSTS.length)}` : plural(BLOG_POSTS.length)}
+          </p>
         </div>
 
-        <ul className="flex flex-col gap-8">
-          {BLOG_POSTS.map(post => (
+        {/* Search and the filter drawer trigger */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-4">
+          <div className="relative flex-1">
+            <label htmlFor="blog-search" className="sr-only">Search posts</label>
+            <Search size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-[#d4d4d4] pointer-events-none" />
+            <input
+              id="blog-search"
+              type="search"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="Search posts"
+              autoComplete="off"
+              className="w-full bg-[#0C0D00] border border-[#262626] focus:border-accent rounded-sm pl-11 pr-4 py-3 text-[#f5f5f5] placeholder:text-[#a3a3a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            />
+          </div>
+          <button type="button" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className={FILTER_CONTROL}>
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            Filters
+            {activeCount > 0 && (
+              <span className="min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-bold leading-5">
+                <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* Active filters, each removable */}
+        {activeCount > 0 && (
+          <ul aria-label="Active filters" className="flex flex-wrap items-center gap-2 mb-4">
+            {[...tags.map(value => ({ value, remove: () => toggle(tags, setTags, value) })), ...years.map(value => ({ value, remove: () => toggle(years, setYears, value) }))].map(filter => (
+              <li key={filter.value}>
+                <button type="button" onClick={filter.remove} aria-label={`Remove filter: ${filter.value}`} className="inline-flex items-center gap-1 bg-accent/10 border border-accent/30 text-accent font-mono text-xs px-2 py-1 rounded-sm hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  {filter.value}
+                  <X size={14} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+            <li>
+              <button type="button" onClick={clearFilters} className="font-mono text-xs text-[#d4d4d4] underline underline-offset-4 hover:text-accent px-1 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Clear all</button>
+            </li>
+          </ul>
+        )}
+
+        {posts.length === 0 && (
+          <div className="mt-8 border border-[#262626] rounded-2xl p-8 text-center">
+            <p className="body-base text-[#d4d4d4] mb-6">No posts match your search and filters.</p>
+            <button type="button" onClick={() => { setQuery(''); clearFilters(); }} className={FILTER_CONTROL}>Clear search and filters</button>
+          </div>
+        )}
+
+        <ul className="mt-8 flex flex-col gap-8">
+          {posts.map(post => (
             <li key={post.slug}>
               {/* The title link's ::before covers the card; the card click is a fallback for when its hover transform shrinks that overlay */}
               <article
@@ -53,7 +132,14 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="body-base text-[#a3a3a3] mb-8">{post.description}</p>
+                  <p className="body-base text-[#a3a3a3] mb-6">{post.description}</p>
+                  {post.tags.length > 0 && (
+                    <ul aria-label="Topics" className="flex flex-wrap gap-2 mb-8">
+                      {post.tags.map(tag => (
+                        <li key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#111202]">{tag}</li>
+                      ))}
+                    </ul>
+                  )}
                   {/* Primary-button styling; the title link above is the accessible target, so this is visual only */}
                   <div
                     aria-hidden="true"
@@ -68,6 +154,57 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
           ))}
         </ul>
       </div>
+
+      {/* Filter drawer: a native modal dialog, so focus is contained, Escape closes it, and focus returns to the Filters button */}
+      <dialog
+        ref={drawer}
+        aria-labelledby="blog-filters-title"
+        onClick={e => { if (e.target === e.currentTarget) closeDrawer(); }}
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm bg-[#111202] text-[#f5f5f5] border-l border-[#262626] p-0 backdrop:bg-black/70"
+      >
+        <div className="flex flex-col h-full">
+          <div className="flex items-center justify-between p-6 border-b border-[#262626]">
+            <h2 id="blog-filters-title" className="heading-5">Filter posts</h2>
+            <button type="button" onClick={closeDrawer} aria-label="Close filters" className="p-2 -m-2 text-[#d4d4d4] hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-6 space-y-8">
+            <fieldset>
+              <legend className="label-base text-[#d4d4d4] mb-4">Topic</legend>
+              <div className="space-y-3">
+                {ALL_TAGS.map(tag => (
+                  <label key={tag} className="flex items-center gap-3 text-sm text-[#d4d4d4] cursor-pointer">
+                    <input type="checkbox" checked={tags.includes(tag)} onChange={() => toggle(tags, setTags, tag)} className="size-4 accent-accent" />
+                    <span className="flex-1">{tag}</span>
+                    <span className="font-mono text-xs">{BLOG_POSTS.filter(post => post.tags.includes(tag)).length}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {ALL_YEARS.length > 1 && (
+              <fieldset>
+                <legend className="label-base text-[#d4d4d4] mb-4">Year</legend>
+                <div className="space-y-3">
+                  {ALL_YEARS.map(year => (
+                    <label key={year} className="flex items-center gap-3 text-sm text-[#d4d4d4] cursor-pointer">
+                      <input type="checkbox" checked={years.includes(year)} onChange={() => toggle(years, setYears, year)} className="size-4 accent-accent" />
+                      <span className="flex-1">{year}</span>
+                      <span className="font-mono text-xs">{BLOG_POSTS.filter(post => postYear(post.date) === year).length}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+          </div>
+          <div className="flex gap-3 p-6 border-t border-[#262626]">
+            <button type="button" onClick={clearFilters} disabled={activeCount === 0} className={`${FILTER_CONTROL} disabled:opacity-50 disabled:cursor-not-allowed`}>Clear all</button>
+            <button type="button" onClick={closeDrawer} className="flex-1 bg-accent text-[#111202] px-5 py-3 font-semibold rounded-sm hover:bg-accent-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#111202]">
+              Show {plural(posts.length)}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

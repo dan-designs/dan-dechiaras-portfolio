@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types';
+import { BeforeAfterBars, ReductionBar, TrendLine } from '../../components/charts';
 
 // Benchmark results: one source for both the stacked phone layout and the table
 const BENCHMARK_CAPTION = "Results from a controlled 90-session benchmark: ten UI tasks, three setups, three repeats. Pre-Intro uses no design system guidance, MVP the guidance file the plugin had been shipping, and V2 the corrected guidance.";
@@ -19,10 +20,22 @@ const caseStudy: CaseStudy = {
   tags: ["Design Systems", "Design Tokens", "AI Context", "Benchmarking"],
   problem: "An audit of the design system three years on, and a controlled 90-session benchmark of what stale AI guidance was costing.",
   arc: { name: "Maturing the Campspot Ecosystem", part: 3, total: 3 },
+  heroVisual: (
+    <BeforeAfterBars
+      title="First-pass design system adherence rose from 54.3% to 95.1%, up 40.8 points, once the guidance was corrected"
+      desc="In a controlled 90-session benchmark, first-pass adherence to the design system was 54.3% with the MVP guidance file and 95.1% with the corrected V2 guidance."
+      heading="First-pass design system adherence"
+      note="Controlled 90-session benchmark"
+      before={{ label: "MVP guidance", value: 54.3 }}
+      after={{ label: "V2 guidance", value: 95.1 }}
+      delta={{ value: "+40.8", label: "points" }}
+      trigger="mount"
+    />
+  ),
   metrics: [
-    { value: "54% → 95%", label: "First-pass design system adherence", description: "In a controlled 90-session benchmark, MVP guidance vs. V2 guidance." },
-    { value: "-59%", label: "Input token spend", description: "In a controlled 90-session benchmark, V2 guidance vs. MVP guidance." },
-    { value: "45% → 73%", label: "Color token adoption", description: "Measured in the component library over seven months." },
+    { value: "54.3% → 95.1%", label: "First-pass design system adherence", description: "In a controlled 90-session benchmark, MVP guidance vs. V2 guidance." },
+    { value: "-59.6%", label: "Input token spend", description: "In a controlled 90-session benchmark, V2 guidance vs. MVP guidance." },
+    { value: "45.7% → 73.8%", label: "Color token adoption", description: "Measured in the component library over seven months." },
   ],
   content: [
     {
@@ -48,6 +61,15 @@ const caseStudy: CaseStudy = {
           <p>
             The audit found the drift I expected. 116 of 124 color tokens matched between Figma and code; five had diverged in value and three were misspelled. Color token adoption in the component library had climbed from 45.3% to 73.2% over seven months. Spacing, font size, and radius sat at 0%, because no code tokens existed for them at all; Figma had 17 spacing and 8 radius variables with nothing on the other side to match.
           </p>
+          <div className="border border-white/10 rounded-lg p-4 md:p-6">
+            <TrendLine
+              title="Color token adoption in the component library rose from 45.7% to 73.8% over seven months"
+              desc="Color token adoption, measured in the component library at the start and end of a seven-month period: 45.7%, then 73.8%."
+              heading="Color token adoption"
+              note="Component library, seven months"
+              points={[{ label: "Start", value: 45.7 }, { label: "Month 7", value: 73.8 }]}
+            />
+          </div>
           <p>
             Then it found something I did not expect.
           </p>
@@ -122,8 +144,19 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
-            In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 53.9% to 94.8% and cut input token spend 59%. Zero invented names across thirty sessions. Twenty-three of thirty accepted on the first turn, against six. Those corrected files are now shipped in the plugin.
+            In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 53.9% to 94.8% and cut input token spend 59.6%. Zero invented names across thirty sessions. Twenty-three of thirty accepted on the first turn, against six. Those corrected files are now shipped in the plugin.
           </p>
+          <div className="border border-white/10 rounded-lg p-4 md:p-6">
+            <ReductionBar
+              title="The corrected V2 guidance cut input token spend 59.6% against the MVP guidance"
+              desc="In a controlled 90-session benchmark, sessions given the corrected V2 guidance used 59.6% fewer input tokens than sessions given the MVP guidance."
+              heading="Input token spend"
+              note="Controlled 90-session benchmark"
+              reduction={59.6}
+              baselineLabel="MVP guidance"
+              resultLabel="V2 guidance"
+            />
+          </div>
           <p>
             The lesson generalizes past this project. An AI system fed confident bad context does not fail quietly. It fails expensively, and it looks like it is working the whole time.
           </p>
