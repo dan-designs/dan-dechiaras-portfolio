@@ -4,7 +4,7 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 5,
   slug: "expedition-guide-ai",
-  cardMetric: { value: 7, label: "Specialized agents" },
+  cardMetric: { value: 96, suffix: "%", label: "Product team adoption", bar: 96 },
   title: "Expedition Guide AI",
   metric: "Multi-Agent Systems · Design Engineering · AI Governance",
   tags: ["AI Workflows", "Multi-Agent Systems", "MCP", "Design Systems", "Adoption"],
@@ -15,7 +15,8 @@ const caseStudy: CaseStudy = {
   metrics: [
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
-    { value: "TBD", label: "[PLACEHOLDER: adoption figure, I am supplying this]", description: "" },
+    { value: "96%", label: "Product team adoption", description: "Share of the product team using Expedition Guide." },
+    { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
   ],
   content: [
     {
@@ -64,6 +65,9 @@ const caseStudy: CaseStudy = {
             So I translated it into a set of skills. Same context, same guardrails, far lower bar to entry. A support team member gets the value without the setup.
           </p>
           <p>
+            Today 96% of the product team and 61% of the support team use it.
+          </p>
+          <p>
             Building both was the decision I would defend hardest. A tool only used by the people who could have built it themselves is not infrastructure. It is a personal workflow with extra steps.
           </p>
         </div>
@@ -78,6 +82,9 @@ const caseStudy: CaseStudy = {
           </p>
           <p>
             I built it template-first for the same reason. Any coworker can configure and spin up their own instance, which means the pattern spreads without me becoming a bottleneck or a single point of failure.
+          </p>
+          <p>
+            It is spreading. Expedition Guide is now being added into Bug Wrangler, a similar, developer-focused tool created by a coworker.
           </p>
         </div>
       )
