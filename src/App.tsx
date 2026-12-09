@@ -1682,6 +1682,11 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               company="Bizy" 
               period="Jul 2013 - Mar 2014" 
             />
+            <ResumeItem 
+              role="Web Designer/Developer" 
+              company="Sawhill & Artworks Gallery (JMU)" 
+              period="Aug 2010 - May 2013" 
+            />
           </div>
         </div>
 

@@ -41,6 +41,7 @@ stay identical everywhere.
 | Dan_Designs | Founder & Principal Designer | Apr 2017 – Jul 2019 |
 | Perceptronics Solutions | UX/UI Designer | Aug 2014 – Apr 2017 |
 | Bizy | UX/UI Designer | Jul 2013 – Mar 2014 |
+| Sawhill & Artworks Gallery (JMU) | Web Designer/Developer | Aug 2010 – May 2013 (site and LinkedIn only; left off the resume for space) |
 
 ## Metrics must keep their qualifiers
 

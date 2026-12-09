@@ -19,6 +19,7 @@ Dan has 13 years of professional design experience, starting with his first desi
 - Founder and Principal Designer, Dan_Designs (Apr 2017 to Jul 2019)
 - UX/UI Designer, Perceptronics Solutions (Aug 2014 to Apr 2017)
 - UX/UI Designer, Bizy (Jul 2013 to Mar 2014)
+- Web Designer/Developer, Sawhill & Artworks Gallery at James Madison University (Aug 2010 to May 2013), while a student
 
 ## Education
 
