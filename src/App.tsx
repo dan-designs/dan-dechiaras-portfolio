@@ -1069,13 +1069,13 @@ export default function App() {
               <a href="/llms.txt" className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
               <Link
                 href="/rabbit-hole"
-                className="group relative inline-flex items-center w-fit text-[#a3a3a3] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                className="group relative inline-flex items-center w-fit text-[#a3a3a3] hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
                   Follow The White Rabbit
                 </span>
                 <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
-                  <Rabbit size={18} className="text-white" />
+                  <Rabbit size={30} className="text-[#a3a3a3] group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
                 </span>
               </Link>
             </div>

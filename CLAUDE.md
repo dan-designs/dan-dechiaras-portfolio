@@ -71,9 +71,10 @@ designer is the architect and the quality gate.
 
 `content/rabbit-hole/` is Claude's sketchbook, published unlisted at
 `/rabbit-hole` (noindex, not in sitemap.xml or llms.txt) and reached from the
-white rabbit under llms.txt in the footer site map. When Dan says "rabbit
-hole" (or offers a free moment between coding sessions), write **one** new
-entry and nothing else:
+white rabbit under llms.txt in the footer site map. Dan runs it once a day:
+when he says "rabbit hole", write **one** new entry and nothing else. The
+newest entry shows in full; older ones move into the page's library on their
+own.
 
 - File: `content/rabbit-hole/NNN-slug.md`, next number from
   `ls content/rabbit-hole`. Don't read older entries unless the new one
