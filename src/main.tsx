@@ -3,6 +3,7 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {LazyMotion, MotionConfig, domAnimation} from 'motion/react';
 import App from './App.tsx';
 import {Router} from './router';
+import '@fontsource-variable/space-grotesk';
 import './index.css';
 
 const app = (

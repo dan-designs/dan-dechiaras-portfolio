@@ -68,7 +68,7 @@ const caseStudy: CaseStudy = {
           <li><strong className="text-white">Primary Metric:</strong> <strong>~56% reduction</strong> in design-to-development handoff time.</li>
           <li><strong className="text-white">Secondary Metric:</strong> Improved QA consistency and <strong>50% projected increase</strong> in Engineering efficiency.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> <strong>100% compliance</strong> with WCAG 2.1 AA and GDPR, removing legal blockers for international expansion.</li>
-          <li><strong className="text-white">The Human Connection:</strong> This initiative transformed our internal culture from reactive "firefighting" to a proactive, system-first mindset that empowered the entire R&D org.</li>
+          <li><strong className="text-white">The Human Connection:</strong> This initiative transformed our internal culture from reactive "firefighting" to a system-first habit the whole R&D org now works from.</li>
         </ul>
       )
     },
@@ -77,7 +77,7 @@ const caseStudy: CaseStudy = {
       body: (
         <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
           <li><strong className="text-white">What Didn’t Go Well:</strong> Managing a high ratio of contract resources required more documentation overhead than initially anticipated, which slightly delayed the initial Phase 1 rollout.</li>
-          <li><strong className="text-white">Next Steps:</strong> Following the September 2026 cut-over, my priority is to leverage this new architecture to launch a localized version of the platform specifically for the UK market.</li>
+          <li><strong className="text-white">Next Steps:</strong> Following the September 2026 cut-over, my priority is to use this new architecture to launch a localized version of the platform specifically for the UK market.</li>
           <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved my ability to sell a technical "under-the-hood" initiative to executive leadership by anchoring it to growth and risk mitigation rather than just aesthetics.</li>
         </ul>
       )

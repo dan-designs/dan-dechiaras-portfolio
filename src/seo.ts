@@ -66,7 +66,7 @@ const PAGES = {
     ogType: 'website',
   },
   ask: {
-    title: 'Ask about Dan | Dan Dechiara',
+    title: 'Ask AI about Dan | Dan Dechiara',
     description: "Ask questions about Dan Dechiara's work and experience. Answers are AI-generated from this site and cite their sources.",
     ogType: 'website',
   },

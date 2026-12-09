@@ -1076,13 +1076,13 @@ export default function App() {
               <a href="/llms.txt" className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
               <Link
                 href="/rabbit-hole"
-                className="group relative inline-flex items-center w-fit text-[#a3a3a3] hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                className="group relative inline-flex items-center w-fit mt-2 text-[#a3a3a3] hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
                   Follow The White Rabbit
                 </span>
                 <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
-                  <Rabbit size={30} className="text-[#a3a3a3] group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
+                  <Rabbit size={24} className="text-[#a3a3a3] group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
                 </span>
               </Link>
             </div>
@@ -1459,7 +1459,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
               <div>
                 <p className="mb-2">
-                  With 13+ years of delivering and scaling products, I take complicated systems and make them legible enough to act on. Including...
+                  With 13+ years of delivering and scaling products, I take complicated systems and make them legible enough to act on by delivering
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Automated decisions operators trust</li>
@@ -1629,7 +1629,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               My own projects are where I test this before it reaches a team. Infolines went from blank Figma canvas to the App Store in four weeks, solo, on an AI-orchestrated pipeline that held 95% first-pass logic accuracy. Patch, a platform for music agencies, is where I am working the same approach against a harder domain.
             </p>
             <p>
-              I DJ as Dan Knots, book talent at Pandora, and climb big wall. My cats are Mei and Puppet.
+              I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
             </p>
             <p>
               Still taking things apart. The things are just bigger now.
@@ -1769,7 +1769,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
           <div className="relative z-10">
             <p className="body-sm text-[#d4d4d4] mb-4">
-              Outside of design, I'm a DJ and Producer. My setup is heavily focused on DAWless hardware, analog synths, and drum machines.
+              Outside of design, I DJ and produce. My setup is mostly DAWless: hardware, analog synths, and drum machines.
             </p>
             <div className="bg-[#111202] border border-[#262626] p-4 rounded-2xl">
               <div className="label-base text-[#a3a3a3] mb-2">Current Rotation</div>

@@ -182,11 +182,9 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
       {/* Header */}
       <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-[#262626]">
         <div className="flex flex-col gap-1">
-          <h2 id="ask-heading" ref={headingRef} tabIndex={-1} className="heading-5 text-[#f5f5f5] focus:outline-none">{isOverlay ? 'Ask about Dan' : 'Start with a question'}</h2>
-          <p className="flex items-center gap-2">
-            <span className="label-sm text-[#111202] bg-accent rounded-full px-2 py-0.5">Beta</span>
-            <span className="body-sm text-[#a3a3a3]">I'm still learning!</span>
-          </p>
+          <h2 id="ask-heading" ref={headingRef} tabIndex={-1} className="heading-5 text-[#f5f5f5] focus:outline-none">{isOverlay ? 'Ask AI about Dan' : 'Start with a question'}</h2>
+          {isOverlay && <p className="text-xs text-[#a3a3a3]">Powered by Claude</p>}
+          <p className="body-sm text-[#a3a3a3]">I'm still learning!</p>
         </div>
         <div className="flex items-center gap-1">
           {messages.length > 0 && (
@@ -195,7 +193,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
             </button>
           )}
           {onClose && (
-            <button type="button" onClick={onClose} aria-label="Close Ask about Dan" className="p-2 text-[#a3a3a3] hover:text-[#f5f5f5] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <button type="button" onClick={onClose} aria-label="Close Ask AI about Dan" className="p-2 text-[#a3a3a3] hover:text-[#f5f5f5] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <X size={18} aria-hidden="true" />
             </button>
           )}

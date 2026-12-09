@@ -13,7 +13,7 @@ tags: "AI Workflows, Product Design, Trust"
 
 A portfolio is a document people skim. Recruiters scan for a title, hiring managers look for a decision, engineers look for whether I can build. Each of them has a question the page doesn't answer in the order they want.
 
-So I gave the site a way to answer back. Open **Ask about Dan** from any page, or go to [/ask](/ask), and pick a question or type your own.
+So I gave the site a way to answer back. Open **Ask AI about Dan** from any page, or go to [/ask](/ask), and pick a question or type your own.
 
 ## The decision: grounded, or nothing
 

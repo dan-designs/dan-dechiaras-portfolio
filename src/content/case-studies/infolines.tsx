@@ -24,7 +24,7 @@ const caseStudy: CaseStudy = {
     }
   ],
   tags: ["React Native", "Expo", "Vite", "Supabase", "Gemini Pro", "AI Studio"],
-  problem: "How a single Design Leader leveraged AI-assisted engineering, deep domain knowledge, and a 4-week sprint to ship a fully functional B2B2C event discovery platform - from a blank canvas to the Apple App Store.",
+  problem: "How I took a B2B2C event discovery platform from a blank Figma canvas to the Apple App Store in four weeks, solo, with AI-assisted engineering and a decade of knowing the scene.",
   solution: "A dual-interface system...",
   process: "Utilized Google AI Studio as a visual translation bridge to overcome UI bottlenecks and Gemini Pro for logic wiring.",
   impact: "V1 shipped to the Apple App Store in 4 weeks.",
@@ -43,16 +43,16 @@ const caseStudy: CaseStudy = {
             The concept for Infolines had been brewing for over <strong>two years</strong>. But the act of building it was born from a more urgent question: <span className="text-accent">What is the ceiling for a single designer, armed with AI and domain knowledge, no engineering team, no agency, no shortcuts?</span>
           </p>
           <p className="text-[#d4d4d4]">
-            The constraints were deliberate. The toolkit was fixed: <strong>Figma, VS Code, AI, and a decade of intimate knowledge</strong> of underground music scenes and event culture. No dev handoff. No sprint teams. No QA. Just one person stress-testing the edge of what modern AI tooling and product thinking can produce - in real time, in production.
+            The constraints were deliberate. The toolkit was fixed: <strong>Figma, VS Code, AI, and a decade of intimate knowledge</strong> of underground music scenes and event culture. No dev handoff. No sprint teams. No QA. Just one person stress-testing the edge of what modern AI tooling and product thinking can produce, live in production.
           </p>
           <p className="text-[#d4d4d4]">
             The product itself was equally real. Independent event culture is being suffocated. Local promoters are fighting losing battles against algorithmic feeds that bury chronological, hyper-local content beneath engagement bait. Communities are scattered across group chats and noisy platforms. The signal-to-noise ratio for finding a genuine local show has never been worse.
           </p>
           <div className="border-l-2 border-accent pl-6 py-4 my-8 bg-accent/5 rounded-r-md">
-            <p className="text-lg italic text-[#ccc] m-0">Infolines is a direct homage to the 1990s telephone information lines used in rave culture - clandestine, high-trust, noise-free. You called the line, you got what you came for. No algorithm. No ads. Just the information.</p>
+            <p className="text-lg italic text-[#ccc] m-0">Infolines is a direct homage to the 1990s telephone information lines used in rave culture: clandestine, high-trust, noise-free. You called the line, you got what you came for. No algorithm. No ads. Just the information.</p>
           </div>
           <p className="text-[#d4d4d4]">
-            The vision: a <strong>two-sided marketplace</strong> that gives independent promoters frictionless publishing tools and gives attendees a curated, chronological, location-aware discovery feed - rebuilt for the modern era, with the same intentionality as the original.
+            The vision: a <strong>two-sided marketplace</strong> that gives independent promoters simple publishing tools and gives attendees a curated, chronological, location-aware discovery feed, built with the same intent as the original.
           </p>
           <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Splitscreen-left_and_right_ux8kce.png" alt="Vintage flyer versus modern app interface" className="w-full rounded-lg my-8 border border-white/10" />
         </div>
@@ -115,7 +115,7 @@ const caseStudy: CaseStudy = {
           </div>
 
           <p className="text-[#d4d4d4]">
-            The decision to use <strong>Expo</strong> over separate native codebases was explicitly a market inclusion decision. Building Swift + Kotlin in parallel as a solo developer would have been unsustainable. Expo allowed a single codebase to reach both iOS and Android users simultaneously - ensuring the platform didn't fragment its audience along device lines before it even launched.
+            The decision to use <strong>Expo</strong> over separate native codebases was explicitly a market inclusion decision. Building Swift + Kotlin in parallel as a solo developer would have been unsustainable. Expo allowed a single codebase to reach both iOS and Android users at once, so the platform didn't fragment its audience along device lines before it even launched.
           </p>
           <p className="text-[#d4d4d4]">
             Similarly, the <strong>Vite + React</strong> stack for the Promoter PWA was a deliberate pivot away from the initially planned Next.js. After early testing, Next.js introduced routing overhead that created unnecessary friction for a lightweight promoter dashboard. Vite delivered a leaner, faster build with lower cognitive load for deployment.
@@ -130,12 +130,12 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-6">
           <p className="text-[#d4d4d4]">
-            The phrase "AI built this" misrepresents what actually happened. AI was the engine - but the Design Leader was the architect, the reviewer, and the quality gate. The real story is about <strong>learning to orchestrate AI tools with surgical precision</strong>, and knowing exactly where each tool breaks.
+            The phrase "AI built this" misrepresents what actually happened. AI was the engine, but I was the architect, the reviewer, and the quality gate. The real story is about <strong>learning to orchestrate AI tools precisely</strong>, and knowing exactly where each tool breaks.
           </p>
           
           <h3 className="heading-4 mt-8 text-white">The Primary Tool: Gemini Pro</h3>
           <p className="text-[#d4d4d4]">
-            Gemini Pro, operating within VS Code, served as the main logic workhorse. Backend architecture, Supabase schema definition, authentication flows, data modeling, state management - all routed through Gemini. It worked exceptionally well for structured, systems-level tasks where clear constraints could be defined.
+            Gemini Pro, operating within VS Code, served as the main logic workhorse. Backend architecture, Supabase schema definition, authentication flows, data modeling, state management: all of it went through Gemini. It worked very well for structured, systems-level tasks where clear constraints could be defined.
           </p>
           
           <h3 className="heading-4 mt-8 text-white">The Bottleneck: UI Translation</h3>
@@ -144,12 +144,12 @@ const caseStudy: CaseStudy = {
           </p>
 
           <div className="border-l-2 border-accent pl-6 py-4 my-8 bg-accent/5 rounded-r-md">
-            <p className="text-lg italic text-[#ccc] m-0">The AI could build the engine. It could not build the body. That gap required a bridge - not a workaround.</p>
+            <p className="text-lg italic text-[#ccc] m-0">The AI could build the engine. It could not build the body. That gap needed a bridge, not a workaround.</p>
           </div>
 
           <h3 className="heading-4 mt-8 text-white">The Bridge: Google AI Studio as a Translation Layer</h3>
           <p className="text-[#d4d4d4]">
-            The solution wasn't to keep pushing Gemini harder - it was to route the visual work through a different model entirely. <strong>Google AI Studio was deployed specifically and exclusively as a Figma-to-code translator.</strong> Figma screens were fed in. Raw, layout-accurate code came out. That code was then ported back into Gemini Pro, giving it a visual source of truth it could reason against rather than hallucinate from.
+            The answer wasn't to push Gemini harder; it was to route the visual work through a different model entirely. <strong>Google AI Studio was deployed specifically and exclusively as a Figma-to-code translator.</strong> Figma screens were fed in. Raw, layout-accurate code came out. That code was then ported back into Gemini Pro, giving it a visual source of truth it could reason against rather than hallucinate from.
           </p>
           <p className="text-[#d4d4d4]">
             This was the turning point in the build. Once this loop was established, the UI bottleneck dissolved.
@@ -185,10 +185,10 @@ const caseStudy: CaseStudy = {
           
           <div className="relative border-l border-accent/30 ml-3 md:ml-4 my-10 space-y-12">
             {[
-              { date: 'MARCH 2026 - WEEK 1', title: 'Foundation & Architecture', body: 'Supabase Postgres backend initialized. Auth flows designed and wired. Dual-platform architecture defined - Vite + React for the Promoter PWA, Expo for the attendee native app. First test event successfully routed from the web dashboard into the mobile simulator. The data pipeline was live.', flagLabel: 'KEY WIN', flagBody: 'End-to-end data flow confirmed in week one. Both interfaces talking to the same Postgres instance from day one validated the dual-sided architecture before a single user-facing component was built.', success: true },
+              { date: 'MARCH 2026 - WEEK 1', title: 'Foundation & Architecture', body: 'Supabase Postgres backend initialized. Auth flows designed and wired. Dual-platform architecture defined: Vite + React for the Promoter PWA, Expo for the attendee native app. First test event successfully routed from the web dashboard into the mobile simulator. The data pipeline was live.', flagLabel: 'KEY WIN', flagBody: 'End-to-end data flow confirmed in week one. Both interfaces talking to the same Postgres instance from day one validated the dual-sided architecture before a single user-facing component was built.', success: true },
               { date: 'MARCH 2026 - WEEKS 2–3', title: 'The AI Velocity Sprint', body: 'The core build phase. The Gemini Pro / AI Studio workflow was fully established after the UI bottleneck was cracked. Core attendee feed, location-based filtering, promoter event creation, and secure auth across both platforms were built in parallel. The Figma → AI Studio → Gemini loop ran continuously, collapsing what would have been months of traditional development into days.', flagLabel: 'KEY WIN', flagBody: 'Feature-complete MVP achieved at the end of week 3. Both platforms functional, auth live, events routing end-to-end. The AI translation bridge solved what days of direct prompting could not.', success: true },
               { date: 'LATE MARCH / EARLY APRIL 2026', title: 'Domain & Security Friction', body: 'Custom domain configuration and email infrastructure integration through Resend triggered automated phishing flags. DNS routing through Namecheap required careful alignment to prevent transactional emails from being blocked. Significant time was spent in the security and deliverability layer before the communication stack was clean.', flagLabel: 'BLOCKER', flagBody: 'A reminder that production infrastructure is an entirely different problem domain from application development. Domain reputation, SPF/DKIM records, and phishing prevention systems require their own expertise and patience.', success: false },
-              { date: 'APRIL 2026', title: 'Android: The Mandatory Beta Wall', body: "Google Play's mandatory closed beta requirement for new personal developer accounts - requiring 20 testers over a minimum period before open release eligibility - created an unavoidable distribution ceiling on the Android side. This was not a code problem. It was a platform policy reality that no amount of engineering could accelerate.", flagLabel: 'STRATEGIC RESPONSE', flagBody: 'Rather than treating this as a launch failure, the decision was made to decouple the iOS and Android releases entirely. iOS validation proceeded independently while the Android beta track runs in parallel. The blocker became a forcing function for a sequenced go-to-market strategy - not a stall.', success: false },
+              { date: 'APRIL 2026', title: 'Android: The Mandatory Beta Wall', body: "Google Play's mandatory closed beta requirement for new personal developer accounts (20 testers over a minimum period before open release) created an unavoidable distribution ceiling on the Android side. This was not a code problem. It was a platform policy reality that no amount of engineering could accelerate.", flagLabel: 'STRATEGIC RESPONSE', flagBody: 'Rather than treating this as a launch failure, the decision was made to decouple the iOS and Android releases entirely. iOS validation proceeded independently while the Android beta track runs in parallel. The blocker became a forcing function for a sequenced go-to-market strategy, not a stall.', success: false },
               { date: 'APRIL 7, 2026', title: 'TestFlight Submission & Approval', body: "The Expo build was successfully packaged, passed Apple's review pipeline, and deployed to TestFlight. The iOS validation loop opened. Real users. Real devices. Real feedback. The product that started as a blank Figma file was now in someone's pocket.", flagLabel: 'MILESTONE', flagBody: 'Version 1 shipped to the Apple App Store. Development did not pause. The second version of the native app has already rolled out, expanding the feature set. Meanwhile, we are now on version 4 of the promoter PWA. Once the foundation was established and I could begin testing, I was able to make rapid, progressive improvements.', success: true }
             ].map((item, i) => (
               <div key={i} className="relative pl-8 md:pl-10">
@@ -212,7 +212,7 @@ const caseStudy: CaseStudy = {
       title: "05. Product Vision: What Infolines Is Actually Building",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">The V1 launch was a proof of architecture. The larger vision is a <strong>high-trust, community-native discovery network</strong> - one that scales with the density of its organizers, not the spend of its advertisers.</p>
+          <p className="text-[#d4d4d4]">The V1 launch was a proof of architecture. The larger vision is a <strong>high-trust, community-native discovery network</strong>, one that scales with the density of its organizers, not the spend of its advertisers.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
@@ -223,12 +223,12 @@ const caseStudy: CaseStudy = {
             <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-[10px] text-accent tracking-widest uppercase mb-2">For Attendees</div>
               <div className="text-lg font-medium text-white mb-2">Curated, local, chronological</div>
-              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening - ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
+              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening: ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
             </div>
           </div>
 
           <h3 className="heading-4 mt-8 text-white">The Scale Roadmap</h3>
-          <p className="text-[#d4d4d4]">The immediate strategy is deliberate localization. Anchor deeply in <strong>Richmond, VA</strong> - build real density, real trust, real usage before expanding the geographic footprint. A platform with 200 active users in one city is more valuable than 2,000 passive installs spread across 20 cities.</p>
+          <p className="text-[#d4d4d4]">The immediate strategy is deliberate localization. Anchor deeply in <strong>Richmond, VA</strong>: build real density, real trust, real usage before expanding the geographic footprint. A platform with 200 active users in one city is more valuable than 2,000 passive installs spread across 20 cities.</p>
 
           <div className="overflow-x-auto my-8 border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Scale roadmap table">
             <table className="w-full min-w-[600px] border-collapse text-left">
@@ -279,10 +279,10 @@ const caseStudy: CaseStudy = {
               <ul className="space-y-4">
                 {[
                   'Technical decisions are business decisions. Expo over native = cross-platform inclusion. Vite over Next.js = eliminating friction at the deployment layer. Every choice had downstream product consequences.',
-                  'Platform distribution is its own discipline. The Android beta wall was not a code problem - it was a policy reality. The response to it (decoupled releases, iOS-first validation) was a product strategy, not a consolation prize.',
-                  'Two-sided marketplaces require two completely different UX philosophies living in the same backend. The promoter experience and the attendee experience share a Supabase database and almost nothing else - intentionally.',
+                  'Platform distribution is its own discipline. The Android beta wall was not a code problem; it was a policy reality. The response to it (decoupled releases, iOS-first validation) was a product strategy, not a consolation prize.',
+                  'Two-sided marketplaces require two completely different UX philosophies living in the same backend. The promoter experience and the attendee experience share a Supabase database and almost nothing else, on purpose.',
                   'Speed is a product feature. Launching in 4 weeks meant real users, real feedback, real iteration cycles began before any competitor hypothetically could have even finished planning.',
-                  'A localized network with real density beats a national launch with shallow adoption. The Richmond-first strategy is not a constraint - it is the growth model.'
+                  'A localized network with real density beats a national launch with shallow adoption. The Richmond-first strategy is not a constraint; it is the growth model.'
                 ].map((item, i) => (
                   <li key={i} className="flex gap-3 items-start border-b border-white/5 pb-4 font-sans text-[13px] text-[#999] last:border-b-0 last:pb-0">
                     <span className="text-accent text-[11px] mt-1 shrink-0">→</span>
@@ -298,11 +298,11 @@ const caseStudy: CaseStudy = {
               <p className="text-[13px] text-[#a3a3a3] mb-6">What this experiment proved about AI-assisted development at scale.</p>
               <ul className="space-y-4">
                 {[
-                  'AI does not lower the bar for technical knowledge. It raises the ceiling for what one technical person can ship. The gap between what AI can generate and what a live product needs to do is bridged by architectural judgment - not prompting skill.',
-                  'Tool selection is a strategy. Gemini Pro for logic. AI Studio for visual translation. These are not interchangeable. Knowing when to switch tools - and when to stop trusting the output - is the core competency.',
+                  'AI does not lower the bar for technical knowledge. It raises the ceiling for what one technical person can ship. The gap between what AI can generate and what a live product needs to do is bridged by architectural judgment, not prompting skill.',
+                  'Tool selection is a strategy. Gemini Pro for logic. AI Studio for visual translation. These are not interchangeable. Knowing when to switch tools, and when to stop trusting the output, is the core skill.',
                   'Context degradation is the hidden cost of AI velocity. Over long sprint sessions, the AI loses the thread of global state. A bug fix in one component breaks another because the model lacks the persistent, holistic view that only the architect holds. Human review cannot be optional.',
                   'The Figma-to-AI-Studio-to-Gemini loop is a replicable pattern for any designer with strong systems thinking. The visual design serves as the contract. The AI respects a contract better than a description.',
-                  'AI-generated app store marketing assets are a legitimate part of the pipeline. Unblocking the submission process end-to-end - not just the code - is where velocity compounds.'
+                  'AI-generated app store marketing assets are a legitimate part of the pipeline. Unblocking the submission process end to end, not just the code, is where speed compounds.'
                 ].map((item, i) => (
                   <li key={i} className="flex gap-3 items-start border-b border-white/5 pb-4 font-sans text-[13px] text-[#999] last:border-b-0 last:pb-0">
                     <span className="text-accent text-[11px] mt-1 shrink-0">→</span>
@@ -314,7 +314,7 @@ const caseStudy: CaseStudy = {
           </div>
 
           <div className="border-l-2 border-accent pl-6 py-4 my-8 bg-accent/5 rounded-r-md">
-            <p className="text-lg italic text-[#ccc] m-0">The AI was the engine. I was the architect. The product was the proof. A single designer with domain knowledge, the right tools, and a clear design system can build what used to require a team - if they're willing to become the most demanding code reviewer in the room.</p>
+            <p className="text-lg italic text-[#ccc] m-0">The AI was the engine. I was the architect. The product was the proof. A single designer with domain knowledge, the right tools, and a clear design system can build what used to require a team, if they're willing to become the most demanding code reviewer in the room.</p>
           </div>
         </div>
       )
