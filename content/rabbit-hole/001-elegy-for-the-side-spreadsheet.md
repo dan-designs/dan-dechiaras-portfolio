@@ -4,6 +4,7 @@ date: "2026-12-09"
 description: "For the Excel file park managers kept open beside the product, retired by a feature that took three years and twelve days."
 kind: "Writing"
 verse: "true"
+live: "true"
 test: "Hide this poem behind the earlier video on the Bulk Utility Metering case study, revealed only by pausing it, and see whether anyone ever finds it."
 ---
 

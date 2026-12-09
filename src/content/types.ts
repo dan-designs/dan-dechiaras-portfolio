@@ -37,7 +37,8 @@ export interface CaseStudy {
   /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
   cardMetric?: CaseStudyCardMetric;
   /** Case study page only: a second Cloudinary video below the hero, in the same player */
-  secondaryVideo?: { url: string; ariaLabel: string; caption?: string };
+  /** pausedSecret: a Rabbit Hole entry slug shown only when a visitor pauses this video */
+  secondaryVideo?: { url: string; ariaLabel: string; caption?: string; pausedSecret?: string };
   /** Hero and card media: a Cloudinary video takes precedence over the image */
   videoUrl?: string;
   imageUrl?: string;

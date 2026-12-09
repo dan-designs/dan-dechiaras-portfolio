@@ -49,7 +49,7 @@ export function AskPage() {
           There's no custom machine learning model behind this. Instead of training one, Dan wrote a set of instructions (answer only from the sources, cite them, keep a metric's qualifier with the number, talk about Dan rather than as him) and a list of curated questions grouped by who's asking. The model reads the instructions and sources fresh on every question.
         </p>
         <p>
-          The real work went into testing. A suite of 70 cases covers every curated question, plus questions built on false premises, off-limits topics, and attempts to talk it out of its rules. A second Claude model grades each answer against a written rubric. The first run passed 84%; tightening the length and citation rules brought it to the high 90s. The suite runs again whenever the assistant or the site's content changes.
+          The real work went into testing. A suite of 70 cases covers every curated question, plus questions built on false premises, off-limits topics, and attempts to talk it out of its rules. A second Claude model grades each answer against a written rubric. The first run passed 84%; tightening the length and citation rules brought it to the high 90s. The suite is run again before changes to the assistant ship.
         </p>
 
         <h3 className="heading-5 text-[#f5f5f5] mt-4">What it won't do</h3>

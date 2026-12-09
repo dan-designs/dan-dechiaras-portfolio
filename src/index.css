@@ -200,3 +200,6 @@ body {
   .ask-orb::after { animation: none; }
   .ask-orb::before { animation: none; background: color-mix(in srgb, var(--color-accent) 60%, transparent); }
 }
+
+/* The poem behind the earlier Bulk Utility Metering video fades in on pause */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

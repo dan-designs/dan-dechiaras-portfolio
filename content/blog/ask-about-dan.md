@@ -34,7 +34,7 @@ I didn't fine-tune anything. The assistant is a general model given a carefully 
 
 The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips got the latest run to 70 out of 70. Along the way, two failures turned out to be my tests being too strict, not the assistant being wrong, which is its own lesson: evals need evals.
 
-The suite runs on every pull request that touches the assistant or the site's content, and a change that drops the pass rate below the bar fails its check.
+I run the suite again before any change to the assistant ships, and a change that drops the pass rate below the bar doesn't go out.
 
 ## Built to be fast and light
 
