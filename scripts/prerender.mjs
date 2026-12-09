@@ -64,7 +64,7 @@ const sitemap = [
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
 // Same pass, same HTML: the assistant learns exactly what visitors read
-writeBotCorpus(rendered, root);
+await writeBotCorpus(rendered, root);
 console.log(`wrote dist/sitemap.xml (${PRERENDER_ROUTES.length} URLs)`);
 
 // Agent-facing guides (src/agentic.ts): real files, so nothing can answer these URLs with HTML

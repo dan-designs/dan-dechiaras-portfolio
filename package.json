@@ -9,9 +9,11 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "audit": "node scripts/lighthouse-audit.mjs"
+    "audit": "node scripts/lighthouse-audit.mjs",
+    "test": "node --test bot/tests/*.test.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "lucide-react": "^0.546.0",

@@ -138,7 +138,7 @@ function handAuthoredChunks(file, markdown) {
  * @param pages [{ route, html }] from the prerender pass
  * @param repoRoot absolute path of the repository
  */
-export function writeBotCorpus(pages, repoRoot) {
+export async function writeBotCorpus(pages, repoRoot) {
   const chunks = pages.filter(({ route }) => !EXCLUDED_ROUTES.has(route)).flatMap(({ route, html }) => pageChunks(route, html));
 
   const dir = join(repoRoot, 'bot', 'hand-authored');
@@ -158,6 +158,15 @@ export function writeBotCorpus(pages, repoRoot) {
   const out = join(repoRoot, 'bot', 'generated');
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'corpus.json'), JSON.stringify({ estimatedTokens: tokens, chunks, promptOnly }, null, 2));
+
+  // Everything the /api/chat function needs, in one file it reads at runtime,
+  // so the function imports nothing from the repo but this JSON.
+  const { QUESTIONS } = await import(join(repoRoot, 'bot', 'questions.ts'));
+  const { ASSISTANT_CONFIG } = await import(join(repoRoot, 'bot', 'config.ts'));
+  const prompt = readFileSync(join(repoRoot, 'bot', 'system-prompt.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
+  const systemPrompt = [prompt, ...Object.values(promptOnly)].join('\n\n');
+  const catalog = QUESTIONS.map(({ id, label, audience, contextRoutes }) => ({ id, label, audience, contextRoutes }));
+  writeFileSync(join(out, 'assistant.json'), JSON.stringify({ config: ASSISTANT_CONFIG, systemPrompt, catalog, chunks }));
   const pagesUsed = new Set(chunks.filter((c) => c.route).map((c) => c.route)).size;
   console.log(`wrote bot/generated/corpus.json (${chunks.length} chunks from ${pagesUsed} pages + hand-authored, ~${tokens} tokens, ${todos} TODO(Dan) lines left out)`);
   return { chunks, tokens, todos };
