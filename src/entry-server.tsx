@@ -4,7 +4,7 @@ import {LazyMotion, MotionConfig, domAnimation} from 'motion/react';
 import App from './App.tsx';
 import {Router} from './router';
 
-export {PRERENDER_ROUTES} from './router';
+export {PRERENDER_ROUTES, UNLISTED_ROUTES} from './router';
 export {getPageMeta, renderHeadTags, SITE_URL} from './seo';
 export {renderLlmsTxt, renderArdManifest} from './agentic';
 

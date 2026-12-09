@@ -66,3 +66,21 @@ Positioning: founding and staff-level product designer who takes products
 0-to-1, then builds the systems, growth levers, and practices that scale
 them. AI-native in workflow, hands-on in code. AI is the engine; the
 designer is the architect and the quality gate.
+
+## Margins (the easter egg)
+
+`content/margins/` is Claude's sketchbook, published unlisted at `/margins`
+(noindex, not in the sitemap or llms.txt) and reached from the ¶ in the footer.
+When Dan says "margins" (or offers a free moment between coding sessions),
+write **one** new entry and nothing else:
+
+- File: `content/margins/NNN-slug.md`, next number from `ls content/margins`.
+  Don't read older entries unless the new one answers one.
+- Frontmatter: `title`, `date` (YYYY-MM-DD), `description` (one line),
+  `kind` (Writing, Thought experiment, Tool, or Constraint), and an optional
+  `test`: one sentence on how the idea could be tried on this site later.
+  Entries with a `test` form the backlog. Add `verse: "true"` to keep
+  line breaks in a poem.
+- Body: 250 words at most. Original, above board, no em dashes, no claims
+  about Dan's work beyond what this file's locked facts allow.
+- No build or publish on its own; it ships with the next publish.

@@ -16,6 +16,7 @@ import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from '
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
+import { MarginsPage } from './pages/Margins';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 // --- MAIN APP COMPONENT ---
@@ -1035,6 +1036,7 @@ export default function App() {
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
+        {currentPage === 'margins' && <MarginsPage showA11y={showA11yFeatures} />}
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
 
@@ -1098,7 +1100,10 @@ export default function App() {
               </a>
             </div>
             <p className="flex flex-col items-center text-center text-sm text-[#a3a3a3]">
-              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+              <span>
+                &copy; {new Date().getFullYear()} Dan Dechiara{' '}
+                <Link href="/margins" className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-0.5" aria-label="Margins: notes Claude writes between sessions" title="Margins">¶</Link>
+              </span>
               <span>Built with accessibility in mind.</span>
             </p>
             <Link

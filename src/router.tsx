@@ -2,7 +2,7 @@ import { normalizePath } from './navigation';
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
 
-export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'not-found';
+export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'margins' | 'not-found';
 
 export interface Route {
   page: Page;
@@ -17,7 +17,7 @@ export function parseRoute(pathname: string): Route {
   const none = { projectId: null, postSlug: null };
   if (segments.length === 0) return { page: 'welcome', ...none };
   const [first, second, ...rest] = segments;
-  if (rest.length === 0 && second === undefined && (first === 'about' || first === 'work' || first === 'blog' || first === 'connect')) {
+  if (rest.length === 0 && second === undefined && (first === 'about' || first === 'work' || first === 'blog' || first === 'connect' || first === 'margins')) {
     return { page: first, ...none };
   }
   if (first === 'work' && second && rest.length === 0) {
@@ -45,5 +45,8 @@ export const PRERENDER_ROUTES: string[] = [
   '/blog',
   ...BLOG_POSTS.map(p => blogPostPath(p.slug)),
 ];
+
+/** Prerendered like any page, but kept out of the sitemap: the footer's easter egg */
+export const UNLISTED_ROUTES: string[] = ['/margins'];
 
 export { normalizePath, useRouter, Router, Link } from './navigation';

@@ -65,6 +65,12 @@ const PAGES = {
     description: 'Contact Dan Dechiara by email, phone, or LinkedIn, or download his resume.',
     ogType: 'website',
   },
+  margins: {
+    title: 'Margins | Dan Dechiara',
+    description: 'A sketchbook Claude keeps between coding sessions on this site: writing, thought experiments, and small tools.',
+    ogType: 'website',
+    noindex: true,
+  },
 } as const;
 
 /** Metadata for any path: used for prerendered <head> tags and for document.title after in-app navigation */

@@ -21,7 +21,7 @@ const template = readFileSync(join(dist, 'index.html'), 'utf-8');
 const ROOT_DIV = '<div id="root"></div>';
 if (!template.includes(ROOT_DIV)) throw new Error('dist/index.html has no empty #root to fill');
 
-const { render, PRERENDER_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, PRERENDER_ROUTES, UNLISTED_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 // index.html carries a default <title> and description for the dev server; each page gets its own here
 const TITLE_RE = /\s*<title>[\s\S]*?<\/title>/;
@@ -32,7 +32,7 @@ const headTemplate = template.replace(TITLE_RE, '').replace(DESCRIPTION_RE, '');
 const fileFor = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 
 const pages = [
-  ...PRERENDER_ROUTES.map((route) => ({ route, file: fileFor(route) })),
+  ...[...PRERENDER_ROUTES, ...UNLISTED_ROUTES].map((route) => ({ route, file: fileFor(route) })),
   // Any path no route matches renders the not-found page; Vercel serves this with a 404 status
   { route: '/404', file: '404.html' },
 ];
