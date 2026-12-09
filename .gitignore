@@ -6,3 +6,4 @@ dist
 # Ask about Dan: generated corpus and private source-sweep notes
 bot/generated/
 bot/sources/
+bot/evals/results/

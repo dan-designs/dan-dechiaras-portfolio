@@ -24,6 +24,17 @@ test('swallows the followups block, even when the tag is split', () => {
   assert.deepEqual(r.followups, ['tools', 'new:What is X?']);
 });
 
+test('a bare page path maps to that page; repeats stay inline but are listed once', () => {
+  const f = new AnswerFilter(ids, new Map([['/about', '/about#dan-dechiara']]));
+  const text = f.push('A [[/about]] B [[/about#dan-dechiara]] C') + f.end().text;
+  assert.equal(text, 'A [[/about#dan-dechiara]] B [[/about#dan-dechiara]] C');
+  assert.deepEqual(f.cited, ['/about#dan-dechiara']);
+});
+
+test('a missing leading slash is forgiven', () => {
+  assert.equal(run(['See [[about#dan-dechiara]].']).text, 'See [[/about#dan-dechiara]].');
+});
+
 test('comma-separated ids in one marker', () => {
   assert.equal(run(['See [[/about#dan-dechiara, nope, dan/faq#how-is-his-name-spelled]].']).text,
     'See [[/about#dan-dechiara]][[dan/faq#how-is-his-name-spelled]].');

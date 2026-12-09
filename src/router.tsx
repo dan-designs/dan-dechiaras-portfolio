@@ -2,7 +2,7 @@ import { normalizePath } from './navigation';
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
 
-export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'rabbit-hole' | 'not-found';
+export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'ask' | 'rabbit-hole' | 'not-found';
 
 export interface Route {
   page: Page;
@@ -17,7 +17,7 @@ export function parseRoute(pathname: string): Route {
   const none = { projectId: null, postSlug: null };
   if (segments.length === 0) return { page: 'welcome', ...none };
   const [first, second, ...rest] = segments;
-  if (rest.length === 0 && second === undefined && (first === 'about' || first === 'work' || first === 'blog' || first === 'connect' || first === 'rabbit-hole')) {
+  if (rest.length === 0 && second === undefined && (first === 'about' || first === 'work' || first === 'blog' || first === 'connect' || first === 'ask' || first === 'rabbit-hole')) {
     return { page: first, ...none };
   }
   if (first === 'work' && second && rest.length === 0) {
@@ -41,6 +41,7 @@ export const PRERENDER_ROUTES: string[] = [
   '/about',
   '/work',
   '/connect',
+  '/ask',
   ...CASE_STUDIES.map(c => caseStudyPath(c.slug)),
   '/blog',
   ...BLOG_POSTS.map(p => blogPostPath(p.slug)),

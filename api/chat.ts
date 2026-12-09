@@ -19,6 +19,10 @@
  * unknown id and no raw <followups> text ever reaches the browser.
  */
 import Anthropic from '@anthropic-ai/sdk';
+import { neon } from '@neondatabase/serverless';
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -28,6 +32,7 @@ interface Assistant {
   config: {
     model: string; effort: 'low' | 'medium' | 'high'; maxOutputTokens: number; maxQuestionChars: number;
     maxTurns: number; maxHistoryChars: number; maxFollowups: number;
+    rateLimit: { requests: number; window: `${number} ${'s' | 'm' | 'h'}` };
   };
   systemPrompt: string;
   catalog: CatalogEntry[];
@@ -80,9 +85,13 @@ export class AnswerFilter {
   private pending = '';
   private tail: string | null = null;
   readonly cited: string[] = [];
+  /** Ids the model wrote that are not in the corpus (logged, never sent) */
+  readonly dropped: string[] = [];
   private readonly validIds: Set<string>;
+  private readonly aliases: Map<string, string>;
 
-  constructor(validIds: Set<string>) { this.validIds = validIds; }
+  /** aliases: ids the model sometimes writes (a bare page path) mapped to a real chunk id */
+  constructor(validIds: Set<string>, aliases = new Map<string, string>()) { this.validIds = validIds; this.aliases = aliases; }
 
   push(delta: string): string {
     if (this.tail !== null) { this.tail += delta; return ''; }
@@ -108,11 +117,14 @@ export class AnswerFilter {
       }
       out += this.pending.slice(0, open);
       for (const raw of this.pending.slice(open + 2, close).split(',')) {
-        const id = raw.trim();
+        const written = raw.trim();
+        // Forgive a missing leading slash or a bare page path; anything else is dropped
+        const slashed = written.startsWith('/') || written.startsWith('dan/') ? written : `/${written}`;
+        const id = [written, slashed].find((x) => this.validIds.has(x)) ?? this.aliases.get(written) ?? this.aliases.get(slashed) ?? written;
         if (this.validIds.has(id)) {
           out += `[[${id}]]`;
           if (!this.cited.includes(id)) this.cited.push(id);
-        }
+        } else if (id) this.dropped.push(id);
       }
       this.pending = this.pending.slice(close + 2);
     }
@@ -187,7 +199,10 @@ function followupsFrom(raw: string[], asked: Set<string>, max: number): Followup
 }
 
 /** Streams the answer as events. Used by the HTTP handler and by the evals. */
-export async function* answer(req: Extract<Validated, { ok: true }>, client = new Anthropic()): AsyncGenerator<ChatEvent> {
+/** Filled in by answer() for logging; never sent to the browser */
+export interface Trace { inputTokens?: number; outputTokens?: number; cacheReadTokens?: number; cacheWriteTokens?: number; droppedCitations?: string[]; error?: string }
+
+export async function* answer(req: Extract<Validated, { ok: true }>, client = new Anthropic(), trace: Trace = {}): AsyncGenerator<ChatEvent> {
   const a = assistant();
   const messages: Anthropic.MessageParam[] = [];
   for (const t of req.history) {
@@ -202,7 +217,9 @@ export async function* answer(req: Extract<Validated, { ok: true }>, client = ne
   if (messages[messages.length - 1]?.role === 'user') messages.pop();
   messages.push({ role: 'user', content: turn });
 
-  const filter = new AnswerFilter(new Set(a.byId.keys()));
+  const firstChunkOfPage = new Map<string, string>();
+  for (const c of a.chunks) if (c.route && !firstChunkOfPage.has(c.route)) firstChunkOfPage.set(c.route, c.id);
+  const filter = new AnswerFilter(new Set(a.byId.keys()), firstChunkOfPage);
   try {
     const stream = client.messages.stream({
       model: a.config.model,
@@ -219,13 +236,19 @@ export async function* answer(req: Extract<Validated, { ok: true }>, client = ne
       }
     }
     const final = await stream.finalMessage();
-    if (final.stop_reason === 'refusal') { yield { type: 'error', code: 'declined' }; return; }
+    trace.inputTokens = final.usage?.input_tokens;
+    trace.outputTokens = final.usage?.output_tokens;
+    trace.cacheReadTokens = final.usage?.cache_read_input_tokens ?? 0;
+    trace.cacheWriteTokens = final.usage?.cache_creation_input_tokens ?? 0;
+    if (final.stop_reason === 'refusal') { trace.error = 'declined'; yield { type: 'error', code: 'declined' }; return; }
   } catch (error) {
+    trace.error = error instanceof Anthropic.APIError ? `api_${error.status}` : 'model_call_failed';
     console.error('[ask] model call failed', error instanceof Anthropic.APIError ? `${error.status} ${error.name}` : error);
     yield { type: 'error', code: 'unavailable' };
     return;
   }
   const rest = filter.end();
+  if (filter.dropped.length) { trace.droppedCitations = filter.dropped; console.warn('[ask] dropped unknown citation ids', filter.dropped); }
   if (rest.text) yield { type: 'text', text: rest.text };
   const asked = new Set(req.questionId ? [req.questionId] : []);
   const citations = filter.cited.map((id) => {
@@ -233,6 +256,57 @@ export async function* answer(req: Extract<Validated, { ok: true }>, client = ne
     return { id, href: c.route, title: c.title, section: c.section };
   });
   yield { type: 'done', citations, followups: followupsFrom(rest.followups, asked, a.config.maxFollowups) };
+}
+
+// Rate limiting: Upstash Redis via the Vercel Marketplace (KV_REST_API_* or UPSTASH_REDIS_REST_*).
+// Without those variables, requests are not limited (local dev, previews before setup).
+let limiter: Ratelimit | null | undefined;
+function rateLimiter(): Ratelimit | null {
+  if (limiter !== undefined) return limiter;
+  const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  const { requests, window } = assistant().config.rateLimit;
+  limiter = url && token
+    ? new Ratelimit({ redis: new Redis({ url, token }), limiter: Ratelimit.slidingWindow(requests, window), prefix: 'ask-dan' })
+    : null;
+  return limiter;
+}
+
+/** The IP never leaves this function: Redis only sees a salted hash, which its window expires */
+function visitorKey(request: Request): string {
+  const ip = request.headers.get('x-vercel-forwarded-for') ?? request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown';
+  return createHash('sha256').update(`${process.env.ASK_HASH_SALT ?? 'ask-dan'}:${ip.trim()}`).digest('hex').slice(0, 32);
+}
+
+// Logging: one row per turn in Postgres (Neon via the Vercel Marketplace, DATABASE_URL), and a
+// JSON line in the function logs either way. No IP addresses, hashed or otherwise.
+interface TurnLog {
+  event: 'answer' | 'limit' | 'error';
+  questionId?: string; question?: string; pageContext?: string; turn?: number;
+  citations?: string[]; latencyMs?: number; code?: string; trace?: Trace;
+}
+let tableReady: Promise<unknown> | null = null;
+async function logTurn(entry: TurnLog) {
+  console.log(JSON.stringify({ ask: entry }));
+  const url = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
+  if (!url) return;
+  try {
+    const sql = neon(url);
+    tableReady ??= sql`CREATE TABLE IF NOT EXISTS ask_turns (
+      id bigserial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), event text NOT NULL,
+      question_id text, question text, page_context text, turn int, citations text[], latency_ms int,
+      code text, input_tokens int, output_tokens int, cache_read_tokens int, dropped_citations text[])`;
+    await tableReady;
+    const t = entry.trace ?? {};
+    await sql`INSERT INTO ask_turns (event, question_id, question, page_context, turn, citations, latency_ms, code,
+      input_tokens, output_tokens, cache_read_tokens, dropped_citations)
+      VALUES (${entry.event}, ${entry.questionId ?? null}, ${entry.question ?? null}, ${entry.pageContext ?? null},
+      ${entry.turn ?? null}, ${entry.citations ?? null}, ${entry.latencyMs ?? null}, ${entry.code ?? t.error ?? null},
+      ${t.inputTokens ?? null}, ${t.outputTokens ?? null}, ${t.cacheReadTokens ?? null}, ${t.droppedCitations ?? null})`;
+  } catch (error) {
+    tableReady = null;
+    console.error('[ask] logging failed', (error as Error).message);
+  }
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -243,15 +317,56 @@ export async function POST(request: Request): Promise<Response> {
     console.error('[ask] assistant data missing', error);
     return json(503, { error: 'unavailable' });
   }
-  if ('error' in checked) return json(checked.status, { error: checked.error });
+  if ('error' in checked) {
+    if (checked.error === 'turn_limit' || checked.error === 'question_too_long') await logTurn({ event: 'limit', code: checked.error });
+    return json(checked.status, { error: checked.error });
+  }
   if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'unavailable' });
 
+  const limit = rateLimiter();
+  if (limit) {
+    try {
+      const { success, reset } = await limit.limit(visitorKey(request));
+      if (!success) {
+        await logTurn({ event: 'limit', code: 'rate_limited', pageContext: checked.pageContext });
+        const retryAfter = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
+        return new Response(JSON.stringify({ error: 'rate_limited' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': String(retryAfter) },
+        });
+      }
+    } catch (error) {
+      // A Redis outage should not take the assistant down with it
+      console.error('[ask] rate limit check failed', (error as Error).message);
+    }
+  }
+
+  const started = Date.now();
+  const trace: Trace = {};
+  const citations: string[] = [];
+  let failed: string | undefined;
   const encoder = new TextEncoder();
-  const events = answer(checked);
+  const events = answer(checked, undefined, trace);
   const stream = new ReadableStream<Uint8Array>({
     async pull(controller) {
       const { value, done } = await events.next();
-      if (done) { controller.close(); return; }
+      if (done) {
+        await logTurn({
+          event: failed ? 'error' : 'answer',
+          code: failed,
+          questionId: checked.questionId,
+          question: checked.questionId ? undefined : checked.question,
+          pageContext: checked.pageContext,
+          turn: checked.history.filter((t) => t.role === 'user').length + 1,
+          citations,
+          latencyMs: Date.now() - started,
+          trace,
+        });
+        controller.close();
+        return;
+      }
+      if (value.type === 'done') citations.push(...value.citations.map((c) => c.id));
+      if (value.type === 'error') failed = value.code;
       controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
     },
     async cancel() { await events.return(undefined); },

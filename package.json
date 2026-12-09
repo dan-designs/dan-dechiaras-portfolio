@@ -10,11 +10,16 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "audit": "node scripts/lighthouse-audit.mjs",
-    "test": "node --test bot/tests/*.test.ts"
+    "test": "node --test bot/tests/*.test.ts",
+    "eval": "node bot/evals/run.ts",
+    "ask:export": "node scripts/ask-export.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.1.14",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "@vitejs/plugin-react": "^5.0.4",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
@@ -34,5 +39,8 @@
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

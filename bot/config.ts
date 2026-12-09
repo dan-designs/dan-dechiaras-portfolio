@@ -12,4 +12,6 @@ export const ASSISTANT_CONFIG = {
   /** Each earlier turn sent back as history is capped at this many characters */
   maxHistoryChars: 4000,
   maxFollowups: 3,
+  /** Per visitor (hashed IP), sliding window. Only enforced when Upstash Redis is configured. */
+  rateLimit: { requests: 20, window: '10 m' },
 } as const;

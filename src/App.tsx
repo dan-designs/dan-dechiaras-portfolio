@@ -17,6 +17,8 @@ import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { RabbitHolePage } from './pages/RabbitHole';
+import { AskPage } from './pages/Ask';
+import { AskLauncher } from './ask/AskLauncher';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 // --- MAIN APP COMPONENT ---
@@ -1036,9 +1038,14 @@ export default function App() {
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
+        {currentPage === 'ask' && <AskPage />}
         {currentPage === 'rabbit-hole' && <RabbitHolePage showA11y={showA11yFeatures} />}
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
+
+      {currentPage !== 'ask' && currentPage !== 'rabbit-hole' && (
+        <AskLauncher pageContext={path} raised={selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink} />
+      )}
 
       {/* Footer */}
       <footer className={`border-t border-[#262626] bg-[#111202] pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>

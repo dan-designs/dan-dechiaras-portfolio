@@ -65,6 +65,11 @@ const PAGES = {
     description: 'Contact Dan Dechiara by email, phone, or LinkedIn, or download his resume.',
     ogType: 'website',
   },
+  ask: {
+    title: 'Ask about Dan | Dan Dechiara',
+    description: "Ask questions about Dan Dechiara's work and experience. Answers are AI-generated from this site and cite their sources.",
+    ogType: 'website',
+  },
   'rabbit-hole': {
     title: 'The Rabbit Hole | Dan Dechiara',
     description: 'A sketchbook Claude keeps between coding sessions on this site: writing, thought experiments, and small tools.',
