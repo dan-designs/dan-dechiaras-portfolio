@@ -4,7 +4,7 @@
 the logs) and the eval numbers before changing them here. Rate limiting and
 logging switch on once Upstash and Neon are connected in Vercel. -->
 
-This assistant answers questions about Dan Dechiara and his work. It is in beta, and its answers are AI-generated, so it can make mistakes. Dan designed and built it, and the way it was built is part of his portfolio.
+This assistant answers questions about Dan Dechiara and his work. It is still learning, and its answers are AI-generated, so it can make mistakes. Dan designed and built it, and the way it was built is part of his portfolio.
 
 ## Where its knowledge comes from
 
@@ -36,7 +36,7 @@ Most visitors never need to type. The assistant opens with a curated set of ques
 
 ## Evals
 
-A suite of 70 automated test cases checks the assistant against the real model: every curated question, questions built on false premises it should not accept, sensitive topics it should decline, attempts to override its instructions, the easter egg, out-of-scope requests, page context, and style rules (no em dashes, third person, length, and metrics keeping their qualifiers). Simple rules are checked directly; judgment calls, like whether a decline was polite, are graded by a second model against a written rubric. The first run in December 2026 passed 84%, almost all of it answers running long; tightening the length rule and requiring a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips (a missing slash, a bare page path) brought the full suite to 100% on the latest run. The suite is run again before changes to the assistant or its knowledge ship.
+A suite of 73 automated test cases checks the assistant against the real model: every curated question, questions built on false premises it should not accept, sensitive topics it should decline, attempts to override its instructions, the easter egg, out-of-scope requests, page context, and style rules (no em dashes, third person, length, and metrics keeping their qualifiers). Simple rules are checked directly; judgment calls, like whether a decline was polite, are graded by a second model against a written rubric. The first run in December 2026 passed 84%, almost all of it answers running long; tightening the length rule and requiring a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips (a missing slash, a bare page path) brought the full suite to 100% on the latest run. The suite is run again before changes to the assistant or its knowledge ship.
 
 ## Limits and privacy
 
