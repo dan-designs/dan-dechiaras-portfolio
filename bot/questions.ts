@@ -65,6 +65,10 @@ export const QUESTIONS: CatalogQuestion[] = [
   { id: 'how-this-was-built', label: 'How was this assistant built?', audience: 'builder', topic: 'meta', priority: 3 },
 
   // In context on each case study (drafted from the page; Dan reviews)
+  project('ask-ai', 1, 'specialists', "How does it know which page I'm on?", 'process'),
+  project('ask-ai', 2, 'why-one-agent', 'Why one agent instead of several?', 'decision'),
+  project('ask-ai', 3, 'tested', 'How was it tested?', 'outcome'),
+
   project('infolines', 1, 'the-experiment', 'What was Dan testing by building Infolines on his own?', 'problem'),
   project('infolines', 2, 'workflow', 'How did the Figma to AI Studio to Gemini workflow work?', 'process'),
   project('infolines', 3, 'blockers', 'What slowed the launch, and how did he respond?', 'retrospective'),

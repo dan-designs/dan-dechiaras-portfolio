@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types';
+import askAi from './ask-ai';
 import infolines from './infolines';
 import globalScaleEngine from './global-scale-engine';
 import expeditionGuideAi from './expedition-guide-ai';
@@ -15,9 +16,10 @@ import bulkUtilityMetering from './bulk-utility-metering';
  * The site is sized for up to MAX_CASE_STUDIES. Only published case studies
  * belong in this list; there are no placeholder entries.
  */
-export const MAX_CASE_STUDIES = 7;
+export const MAX_CASE_STUDIES = 8;
 
 export const CASE_STUDIES: CaseStudy[] = [
+  askAi,
   infolines,
   globalScaleEngine,
   expeditionGuideAi,

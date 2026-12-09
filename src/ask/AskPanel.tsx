@@ -3,6 +3,7 @@ import { ArrowUp, RotateCcw, X } from 'lucide-react';
 import { Link } from '../navigation';
 import { AUDIENCE_LABELS, questionsFor, type Audience } from '../../bot/questions';
 import { MAX_QUESTION_CHARS, useAskChat, type Citation, type ErrorCode, type Message } from './useAskChat';
+import type { AskRequest } from './askEvents';
 
 const EMAIL = 'danpdech@gmail.com';
 
@@ -122,7 +123,7 @@ function Thinking() {
 
 const plainText = (text: string) => text.replace(/\[\[[^\]]+\]\]/g, '').replace(/\*\*/g, '');
 
-export default function AskPanel({ mode, active = true, pageContext, onClose, onSourceClick }: {
+export default function AskPanel({ mode, active = true, pageContext, onClose, onSourceClick, request }: {
   mode: 'overlay' | 'page';
   /** Overlay only: whether the panel is showing (focus moves in each time it opens) */
   active?: boolean;
@@ -130,6 +131,8 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
   onClose?: () => void;
   /** Overlay on a small screen: collapse so the visitor can see the page */
   onSourceClick?: () => void;
+  /** A question sent from elsewhere on the page (askAI); a new nonce asks it */
+  request?: AskRequest & { nonce: number };
 }) {
   const { messages, ask, retry, reset, turns, busy, atLimit } = useAskChat(pageContext);
   const [draft, setDraft] = useState('');
@@ -154,6 +157,12 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
     if (last.status === 'done') setAnnouncement(`Answer: ${plainText(last.text)}`);
     else if (last.status === 'error' && last.error) setAnnouncement(ERROR_COPY[last.error]);
   }, [last?.role === 'assistant' ? last.status : null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A "Try it" button elsewhere on the page asked something: send it as if tapped here
+  useEffect(() => {
+    if (!request || busy || atLimit) return;
+    ask({ questionId: request.questionId, question: request.questionId ? undefined : request.question, label: request.label });
+  }, [request?.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const choose = (q: { id: string | null; label: string }) => {
     if (busy || atLimit) return;

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { ASK_EVENT, type AskRequest } from './askEvents';
 
 // The panel, its question catalog, and the chat client load on first use, so
 // they add nothing to the first-load bundle
@@ -17,6 +18,7 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
   const [loaded, setLoaded] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
+  const [request, setRequest] = useState<(AskRequest & { nonce: number }) | undefined>();
 
   // Reopen after a reload if the visitor left it open
   useEffect(() => {
@@ -42,6 +44,18 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
   useEffect(() => {
     if (!open && returnFocus.current) { returnFocus.current = false; buttonRef.current?.focus(); }
   }, [open]);
+
+  // "Try it" buttons anywhere on the page open the panel with their question asked
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const detail = (e as CustomEvent<AskRequest>).detail;
+      if (!detail) return;
+      setRequest({ ...detail, nonce: Date.now() });
+      show(true);
+    };
+    window.addEventListener(ASK_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_EVENT, onAsk);
+  }, [show]);
 
   // On a phone the panel covers the page, so following a source collapses it
   const collapseOnSmallScreens = useCallback(() => {
@@ -79,7 +93,7 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
         >
           <Suspense fallback={<div className="h-full bg-[#0C0D00] md:rounded-2xl md:border md:border-[#262626]" />}>
             {/* Stays mounted while closed, so an answer keeps streaming */}
-            <AskPanel mode="overlay" active={open} pageContext={pageContext} onClose={() => show(false)} onSourceClick={collapseOnSmallScreens} />
+            <AskPanel mode="overlay" active={open} pageContext={pageContext} onClose={() => show(false)} onSourceClick={collapseOnSmallScreens} request={request} />
           </Suspense>
         </div>
       )}
