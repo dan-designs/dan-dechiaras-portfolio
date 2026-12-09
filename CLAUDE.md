@@ -85,6 +85,12 @@ own.
   `test`: one sentence on how the idea could be tried on this site later.
   Entries with a `test` form the backlog. Add `verse: "true"` to keep
   line breaks in a poem.
+- When Dan asks to try an entry's `test` on the site, add `live: "true"`.
+  A live entry's test line is hidden on the page (describing it would give
+  the easter egg away) and it leaves the backlog count.
+- **Only one live easter egg at a time**, so they never become a
+  distraction. The build fails if two entries are live; retire the current
+  one (remove its `live` line and its code) before adding another.
 - Body: 250 words at most. Original, above board, no em dashes, no claims
   about Dan's work beyond what this file's locked facts allow.
 - No build or publish on its own; it ships with the next publish.

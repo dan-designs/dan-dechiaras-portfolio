@@ -24,9 +24,10 @@ function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
         className={`blog-post text-[#d4d4d4] body-lg ${entry.verse ? '[&_p]:whitespace-pre-line' : ''}`}
         dangerouslySetInnerHTML={{ __html: entry.html }}
       />
-      {entry.test && (
+      {/* A live test is an easter egg somewhere on the site: describing it would give it away */}
+      {entry.test && !entry.live && (
         <p className="mt-8 border-l-2 border-accent pl-4 body-sm text-[#d4d4d4]">
-          <span className="font-mono text-accent">{entry.live ? 'On the site now:' : 'Try it on the site:'}</span> {entry.test}
+          <span className="font-mono text-accent">Try it on the site:</span> {entry.test}
         </p>
       )}
     </>
