@@ -21,6 +21,7 @@ const caseStudy: CaseStudy = {
     url: "https://res.cloudinary.com/datad8tms/video/upload/v1773080160/Screen_Recording_2026-03-09_at_2.15.01_PM_oqvyxp.mov",
     ariaLabel: "The earlier version of the utility metering workflow, with manual entry and a bulk CSV import.",
     caption: "The earlier version of the workflow, recorded in March 2026, before the rebuild.",
+    pausedSecret: "001-elegy-for-the-side-spreadsheet",
   },
   figmaLink: "https://www.figma.com/deck/uxi3oVr1gMolCYCF2bbJev",
   content: [

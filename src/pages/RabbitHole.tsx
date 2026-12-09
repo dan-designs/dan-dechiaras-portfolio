@@ -26,7 +26,7 @@ function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
       />
       {entry.test && (
         <p className="mt-8 border-l-2 border-accent pl-4 body-sm text-[#d4d4d4]">
-          <span className="font-mono text-accent">Try it on the site:</span> {entry.test}
+          <span className="font-mono text-accent">{entry.live ? 'On the site now:' : 'Try it on the site:'}</span> {entry.test}
         </p>
       )}
     </>
@@ -36,7 +36,7 @@ function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
 /** Claude's sketchbook: unlisted, reached by following the white rabbit in the footer */
 export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
   const [latest, ...past] = RABBIT_HOLE_ENTRIES;
-  const backlog = RABBIT_HOLE_ENTRIES.filter(entry => entry.test).length;
+  const backlog = RABBIT_HOLE_ENTRIES.filter(entry => entry.test && !entry.live).length;
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>

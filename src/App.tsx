@@ -17,6 +17,7 @@ import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { RabbitHolePage } from './pages/RabbitHole';
+import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
@@ -431,6 +432,7 @@ function useProjectVideo(src?: string) {
   return {
     ref,
     isPlaying,
+    isPausedByUser,
     toggle,
     poster: `${baseUrl}/upload/so_0,f_auto,q_auto,w_800/${assetId}.jpg`,
     sourceUrl: (format: 'webm' | 'mp4') => `${baseUrl}/upload/q_auto,w_800/${assetId}.${format}`,
@@ -451,16 +453,19 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   );
 }
 
-function SecondaryVideo({ url, ariaLabel, caption }: { url: string, ariaLabel: string, caption?: string }) {
+function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string, ariaLabel: string, caption?: string, pausedSecret?: string }) {
   const video = useProjectVideo(url);
+  // A Rabbit Hole entry that only appears when a visitor pauses the video themselves
+  const secret = pausedSecret ? RABBIT_HOLE_ENTRIES.find(entry => entry.slug === pausedSecret) : undefined;
+  const showSecret = !!secret && video.isPausedByUser && !video.isPlaying;
   return (
     <figure className="mt-8">
-      <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative overflow-hidden">
+      <div className={`w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative overflow-hidden ${showSecret ? 'max-md:aspect-auto' : ''}`}>
         <video
           ref={video.ref}
           poster={video.poster}
           preload="none"
-          className="w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover"
           loop
           muted
           playsInline
@@ -471,6 +476,20 @@ function SecondaryVideo({ url, ariaLabel, caption }: { url: string, ariaLabel: s
           <source src={video.sourceUrl('webm')} type="video/webm" />
           <source src={video.sourceUrl('mp4')} type="video/mp4" />
         </video>
+        {showSecret && (
+          <section
+            aria-label={`A poem found by pausing: ${secret.title}`}
+            tabIndex={0}
+            className="relative md:absolute md:inset-0 md:overflow-y-auto bg-[#0C0D00]/90 backdrop-blur-sm px-6 py-5 md:px-10 md:py-8 animate-[fade-in_600ms_ease-out] motion-reduce:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+          >
+            <p className="label-sm font-mono text-accent mb-3">{secret.title}</p>
+            <div
+              className="body-sm md:body-base text-[#d4d4d4] [&_p]:whitespace-pre-line [&_p]:mb-4 max-w-xl"
+              dangerouslySetInnerHTML={{ __html: secret.html }}
+            />
+            <p className="body-sm text-[#a3a3a3] mt-2 mb-10">Press play to put it back.</p>
+          </section>
+        )}
         <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="bottom-3 right-3" />
       </div>
       {caption && <figcaption className="body-sm text-[#d4d4d4] mt-3">{caption}</figcaption>}

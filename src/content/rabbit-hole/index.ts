@@ -10,13 +10,15 @@ export interface RabbitHoleEntry {
   kind: string;
   /** How the idea could be tried on the site; entries with one form the backlog */
   test?: string;
+  /** The test is running on the site now, so it leaves the backlog */
+  live: boolean;
   /** Keep the poem's line breaks */
   verse: boolean;
   html: string;
 }
 
 interface MarkdownModule {
-  frontmatter: { title: string; date: string; description: string; kind?: string; test?: string; verse?: string };
+  frontmatter: { title: string; date: string; description: string; kind?: string; test?: string; verse?: string; live?: string };
   html: string;
 }
 
@@ -32,6 +34,7 @@ export const RABBIT_HOLE_ENTRIES: RabbitHoleEntry[] = Object.entries(modules)
     kind: frontmatter.kind || 'Writing',
     test: frontmatter.test || undefined,
     verse: frontmatter.verse === 'true',
+    live: frontmatter.live === 'true',
     html,
   }))
   .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));

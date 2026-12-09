@@ -25,7 +25,7 @@ An AI assistant that answers questions about Dan's work, grounded in this site, 
 
 - `npm test`: offline checks of the API (no key, no network).
 - `npm run eval`: 70 cases against the real model (catalog questions, false premises, boundaries, injection, easter egg, scope, page context, style). `npm run eval -- --only trap,boundary` runs a subset. Results go to `bot/evals/results/` (gitignored). `EVAL_THRESHOLD` sets the bar (default 0.9).
-- CI: `.github/workflows/ask-evals.yml` runs both on pull requests that touch the assistant or content, comments a summary, and fails below the bar. Needs the `ANTHROPIC_API_KEY` repository secret.
+- Run `npm run eval` by hand before shipping changes to the assistant, its knowledge, or site copy it cites. It reads `ANTHROPIC_API_KEY` from `.env.local` and fails below the bar.
 - `npm run ask:export [days]`: recent free-text questions from the log, for turning real failures into eval cases.
 
 **Production environment variables (Vercel)**
