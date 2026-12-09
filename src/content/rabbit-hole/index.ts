@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
-/** One entry in Claude's sketchbook, from content/margins/<NNN-slug>.md */
-export interface MarginsEntry {
+/** One entry in Claude's sketchbook, from content/rabbit-hole/<NNN-slug>.md */
+export interface RabbitHoleEntry {
   slug: string;
   title: string;
   /** YYYY-MM-DD */
@@ -20,10 +20,10 @@ interface MarkdownModule {
   html: string;
 }
 
-const modules = import.meta.glob<MarkdownModule>('/content/margins/*.md', { eager: true, import: 'default' });
+const modules = import.meta.glob<MarkdownModule>('/content/rabbit-hole/*.md', { eager: true, import: 'default' });
 
 /** Every entry, newest first (file numbers break same-day ties) */
-export const MARGINS_ENTRIES: MarginsEntry[] = Object.entries(modules)
+export const RABBIT_HOLE_ENTRIES: RabbitHoleEntry[] = Object.entries(modules)
   .map(([file, { frontmatter, html }]) => ({
     slug: file.split('/').pop()!.replace(/\.md$/, ''),
     title: frontmatter.title,

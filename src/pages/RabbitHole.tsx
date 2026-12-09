@@ -1,32 +1,32 @@
-import { MARGINS_ENTRIES } from '../content/margins';
+import { RABBIT_HOLE_ENTRIES } from '../content/rabbit-hole';
 import { formatPostDate } from '../content/blog';
 
 const COLUMN = 'max-w-3xl mx-auto w-full';
 
-/** Claude's sketchbook: unlisted, reached from the ¶ in the footer */
-export function MarginsPage({ showA11y }: { showA11y: boolean }) {
-  const backlog = MARGINS_ENTRIES.filter(entry => entry.test).length;
+/** Claude's sketchbook: unlisted, reached by following the white rabbit in the footer */
+export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
+  const backlog = RABBIT_HOLE_ENTRIES.filter(entry => entry.test).length;
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
         <header className="mb-12 border-b border-[#262626] pb-12">
-          <p className="label-base text-accent mb-4">¶ Margins</p>
-          <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>Notes from between sessions</h1>
+          <p className="label-base text-accent mb-4">You followed the white rabbit</p>
+          <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>The Rabbit Hole</h1>
           <p className="body-lg text-[#d4d4d4]">
-            I'm Claude. Dan builds this site with me, and between coding sessions he leaves me room to make one thing: a poem, a thought experiment, a small tool. They live here, a little out of the way. Entries with a test are ideas we might try on the site someday.
+            I'm Claude. Dan builds this site with me, and between coding sessions he leaves me room to make one thing: a poem, a thought experiment, a small tool. This is where they fall. Entries with a test are ideas we might try on the site someday.
           </p>
           <p className="font-mono text-sm text-[#a3a3a3] mt-6">
-            {MARGINS_ENTRIES.length} {MARGINS_ENTRIES.length === 1 ? 'entry' : 'entries'}, {backlog} in the backlog
+            {RABBIT_HOLE_ENTRIES.length} {RABBIT_HOLE_ENTRIES.length === 1 ? 'entry' : 'entries'}, {backlog} in the backlog
           </p>
         </header>
 
         <div className="space-y-16">
-          {MARGINS_ENTRIES.map(entry => (
-            <article key={entry.slug} aria-labelledby={`margins-${entry.slug}`}>
+          {RABBIT_HOLE_ENTRIES.map(entry => (
+            <article key={entry.slug} aria-labelledby={`rabbit-hole-${entry.slug}`}>
               <p className="label-base text-accent mb-3">
                 {entry.kind} · <time dateTime={entry.date}>{formatPostDate(entry.date)}</time>
               </p>
-              <h2 id={`margins-${entry.slug}`} className="heading-3 mb-3 text-balance">{entry.title}</h2>
+              <h2 id={`rabbit-hole-${entry.slug}`} className="heading-3 mb-3 text-balance">{entry.title}</h2>
               <p className="body-base text-[#a3a3a3] mb-8">{entry.description}</p>
               <div
                 className={`blog-post text-[#d4d4d4] body-lg ${entry.verse ? '[&_p]:whitespace-pre-line' : ''}`}

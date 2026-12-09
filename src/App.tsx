@@ -3,7 +3,7 @@ import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
   Eye, Keyboard, Zap, ArrowRight, CheckCircle2, Code2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
-  ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility,
+  ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
   Minus, Plus, RefreshCw, Pause, Play,
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
@@ -16,7 +16,7 @@ import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from '
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
-import { MarginsPage } from './pages/Margins';
+import { RabbitHolePage } from './pages/RabbitHole';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 // --- MAIN APP COMPONENT ---
@@ -1036,7 +1036,7 @@ export default function App() {
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
-        {currentPage === 'margins' && <MarginsPage showA11y={showA11yFeatures} />}
+        {currentPage === 'rabbit-hole' && <RabbitHolePage showA11y={showA11yFeatures} />}
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
 
@@ -1067,6 +1067,17 @@ export default function App() {
               <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
               {/* Static file, not a route, so a plain anchor rather than Link */}
               <a href="/llms.txt" className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
+              <Link
+                href="/rabbit-hole"
+                className="group relative inline-flex items-center w-fit text-[#a3a3a3] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+              >
+                <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
+                  Follow The White Rabbit
+                </span>
+                <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
+                  <Rabbit size={18} className="text-white" />
+                </span>
+              </Link>
             </div>
 
             <div className={`${showA11yFeatures ? 'lg:w-2/3' : 'md:w-2/3'} w-full`}>
@@ -1100,10 +1111,7 @@ export default function App() {
               </a>
             </div>
             <p className="flex flex-col items-center text-center text-sm text-[#a3a3a3]">
-              <span>
-                &copy; {new Date().getFullYear()} Dan Dechiara{' '}
-                <Link href="/margins" className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-0.5" aria-label="Margins: notes Claude writes between sessions" title="Margins">¶</Link>
-              </span>
+              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
               <span>Built with accessibility in mind.</span>
             </p>
             <Link

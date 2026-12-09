@@ -67,15 +67,17 @@ Positioning: founding and staff-level product designer who takes products
 them. AI-native in workflow, hands-on in code. AI is the engine; the
 designer is the architect and the quality gate.
 
-## Margins (the easter egg)
+## The Rabbit Hole (the easter egg)
 
-`content/margins/` is Claude's sketchbook, published unlisted at `/margins`
-(noindex, not in the sitemap or llms.txt) and reached from the ¶ in the footer.
-When Dan says "margins" (or offers a free moment between coding sessions),
-write **one** new entry and nothing else:
+`content/rabbit-hole/` is Claude's sketchbook, published unlisted at
+`/rabbit-hole` (noindex, not in sitemap.xml or llms.txt) and reached from the
+white rabbit under llms.txt in the footer site map. When Dan says "rabbit
+hole" (or offers a free moment between coding sessions), write **one** new
+entry and nothing else:
 
-- File: `content/margins/NNN-slug.md`, next number from `ls content/margins`.
-  Don't read older entries unless the new one answers one.
+- File: `content/rabbit-hole/NNN-slug.md`, next number from
+  `ls content/rabbit-hole`. Don't read older entries unless the new one
+  answers one.
 - Frontmatter: `title`, `date` (YYYY-MM-DD), `description` (one line),
   `kind` (Writing, Thought experiment, Tool, or Constraint), and an optional
   `test`: one sentence on how the idea could be tried on this site later.

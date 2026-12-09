@@ -65,8 +65,8 @@ const PAGES = {
     description: 'Contact Dan Dechiara by email, phone, or LinkedIn, or download his resume.',
     ogType: 'website',
   },
-  margins: {
-    title: 'Margins | Dan Dechiara',
+  'rabbit-hole': {
+    title: 'The Rabbit Hole | Dan Dechiara',
     description: 'A sketchbook Claude keeps between coding sessions on this site: writing, thought experiments, and small tools.',
     ogType: 'website',
     noindex: true,
