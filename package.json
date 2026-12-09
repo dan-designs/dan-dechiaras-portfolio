@@ -27,6 +27,7 @@
     "autoprefixer": "^10.4.21",
     "lighthouse": "^13.6.0",
     "marked": "^18.4.0",
+    "node-html-parser": "^9.0.17",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",

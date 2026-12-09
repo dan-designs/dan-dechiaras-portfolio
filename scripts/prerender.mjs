@@ -4,7 +4,8 @@
 // Runs as part of `npm run build`:
 //   1. vite build                       -> dist/ (client bundle + index.html template)
 //   2. vite build --ssr ...             -> dist/server/entry-server.js
-//   3. node scripts/prerender.mjs       -> dist/<route>.html, dist/404.html
+//   3. node scripts/prerender.mjs       -> dist/<route>.html, dist/404.html,
+//                                          bot/generated/corpus.json (the assistant's knowledge)
 //
 // Output uses Vercel's cleanUrls convention: /about is served from about.html,
 // /work/infolines from work/infolines.html.
@@ -12,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeBotCorpus } from './bot-corpus.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -37,6 +39,7 @@ const pages = [
   { route: '/404', file: '404.html' },
 ];
 
+const rendered = [];
 for (const { route, file } of pages) {
   const html = headTemplate
     .replace(/\n\s*<\/head>/, `\n${renderHeadTags(getPageMeta(route))}\n  </head>`)
@@ -44,6 +47,7 @@ for (const { route, file } of pages) {
   const out = join(dist, file);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
+  rendered.push({ route, html });
   console.log(`prerendered ${route.padEnd(36)} -> dist/${file}`);
 }
 
@@ -58,6 +62,9 @@ const sitemap = [
   '',
 ].join('\n');
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+
+// Same pass, same HTML: the assistant learns exactly what visitors read
+writeBotCorpus(rendered, root);
 console.log(`wrote dist/sitemap.xml (${PRERENDER_ROUTES.length} URLs)`);
 
 // Agent-facing guides (src/agentic.ts): real files, so nothing can answer these URLs with HTML
