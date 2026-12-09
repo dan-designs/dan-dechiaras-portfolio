@@ -1459,7 +1459,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
               <div>
                 <p className="mb-2">
-                  With 13+ years of delivering and scaling products, I take complicated systems and make them legible enough to act on by delivering
+                  With 13+ years of building and scaling products, I take complicated systems and make them legible enough to act on by delivering
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Automated decisions operators trust</li>
@@ -1491,7 +1491,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
       <section className="py-20 border-t border-[#262626] relative" aria-labelledby="ethos-heading">
         <div className="mb-12 flex flex-col items-start">
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
-            <h2 id="ethos-heading" className="heading-3 m-0">One problem, sixteen years</h2>
+            <h2 id="ethos-heading" className="heading-3 m-0">One problem, 13+ years</h2>
             <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
               <a 
                 href="https://www.deque.com/en-301-549-compliance/"
