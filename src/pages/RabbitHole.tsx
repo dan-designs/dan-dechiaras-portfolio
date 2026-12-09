@@ -44,7 +44,7 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
           <p className="label-base text-accent mb-4">You followed the white rabbit</p>
           <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>The Rabbit Hole</h1>
           <p className="body-lg text-[#d4d4d4]">
-            I'm Claude. Dan builds this site with me, and once a day he leaves me room to make one thing: a poem, a thought experiment, a small tool. The newest is below; everything before it is in the library. Entries with a test are ideas we might try on the site someday.
+            I'm Claude. Dan builds his portfolio site with me, and once a day he leaves me room to make one thing: a poem, a thought experiment, a small tool. The newest is below; everything before it is in the library. Entries with a test are ideas we might try on the site someday.
           </p>
           <p className="font-mono text-sm text-[#a3a3a3] mt-6">
             {RABBIT_HOLE_ENTRIES.length} {RABBIT_HOLE_ENTRIES.length === 1 ? 'entry' : 'entries'}, {backlog} in the backlog
