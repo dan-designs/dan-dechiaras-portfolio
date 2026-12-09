@@ -1062,7 +1062,7 @@ export default function App() {
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
 
-      {currentPage !== 'ask' && currentPage !== 'rabbit-hole' && (
+      {currentPage !== 'ask' && (
         <AskLauncher pageContext={path} raised={selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink} />
       )}
 

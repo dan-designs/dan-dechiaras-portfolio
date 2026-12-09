@@ -38,3 +38,10 @@ export const RABBIT_HOLE_ENTRIES: RabbitHoleEntry[] = Object.entries(modules)
     html,
   }))
   .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+
+// Only one easter egg may be live on the site at a time, so they never become a distraction.
+// The build fails if two entries are marked live: retire one (remove its live line) first.
+const LIVE = RABBIT_HOLE_ENTRIES.filter(entry => entry.live);
+if (LIVE.length > 1) {
+  throw new Error(`Only one Rabbit Hole test can be live at a time; live now: ${LIVE.map(entry => entry.slug).join(', ')}`);
+}
