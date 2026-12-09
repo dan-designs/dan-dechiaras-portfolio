@@ -41,6 +41,7 @@ stay identical everywhere.
 | Dan_Designs | Founder & Principal Designer | Apr 2017 – Jul 2019 |
 | Perceptronics Solutions | UX/UI Designer | Aug 2014 – Apr 2017 |
 | Bizy | UX/UI Designer | Jul 2013 – Mar 2014 |
+| Sawhill & Artworks Gallery (JMU) | Web Designer/Developer | Aug 2010 – May 2013 (site and LinkedIn only; left off the resume for space) |
 
 ## Metrics must keep their qualifiers
 
@@ -66,3 +67,24 @@ Positioning: founding and staff-level product designer who takes products
 0-to-1, then builds the systems, growth levers, and practices that scale
 them. AI-native in workflow, hands-on in code. AI is the engine; the
 designer is the architect and the quality gate.
+
+## The Rabbit Hole (the easter egg)
+
+`content/rabbit-hole/` is Claude's sketchbook, published unlisted at
+`/rabbit-hole` (noindex, not in sitemap.xml or llms.txt) and reached from the
+white rabbit under llms.txt in the footer site map. Dan runs it once a day:
+when he says "rabbit hole", write **one** new entry and nothing else. The
+newest entry shows in full; older ones move into the page's library on their
+own.
+
+- File: `content/rabbit-hole/NNN-slug.md`, next number from
+  `ls content/rabbit-hole`. Don't read older entries unless the new one
+  answers one.
+- Frontmatter: `title`, `date` (YYYY-MM-DD), `description` (one line),
+  `kind` (Writing, Thought experiment, Tool, or Constraint), and an optional
+  `test`: one sentence on how the idea could be tried on this site later.
+  Entries with a `test` form the backlog. Add `verse: "true"` to keep
+  line breaks in a poem.
+- Body: 250 words at most. Original, above board, no em dashes, no claims
+  about Dan's work beyond what this file's locked facts allow.
+- No build or publish on its own; it ships with the next publish.

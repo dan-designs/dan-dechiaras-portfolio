@@ -3,7 +3,7 @@ import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
   Eye, Keyboard, Zap, ArrowRight, CheckCircle2, Code2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
-  ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility,
+  ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
   Minus, Plus, RefreshCw, Pause, Play,
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
@@ -16,6 +16,9 @@ import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from '
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
+import { RabbitHolePage } from './pages/RabbitHole';
+import { AskPage } from './pages/Ask';
+import { AskLauncher } from './ask/AskLauncher';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 // --- MAIN APP COMPONENT ---
@@ -1035,8 +1038,14 @@ export default function App() {
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
         {currentPage === 'connect' && <ConnectPage showA11y={showA11yFeatures} />}
+        {currentPage === 'ask' && <AskPage />}
+        {currentPage === 'rabbit-hole' && <RabbitHolePage showA11y={showA11yFeatures} />}
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
+
+      {currentPage !== 'ask' && currentPage !== 'rabbit-hole' && (
+        <AskLauncher pageContext={path} raised={selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink} />
+      )}
 
       {/* Footer */}
       <footer className={`border-t border-[#262626] bg-[#111202] pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
@@ -1065,6 +1074,17 @@ export default function App() {
               <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
               {/* Static file, not a route, so a plain anchor rather than Link */}
               <a href="/llms.txt" className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
+              <Link
+                href="/rabbit-hole"
+                className="group relative inline-flex items-center w-fit text-[#a3a3a3] hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+              >
+                <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
+                  Follow The White Rabbit
+                </span>
+                <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
+                  <Rabbit size={30} className="text-[#a3a3a3] group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
+                </span>
+              </Link>
             </div>
 
             <div className={`${showA11yFeatures ? 'lg:w-2/3' : 'md:w-2/3'} w-full`}>
@@ -1668,6 +1688,11 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               role="UX/UI Designer" 
               company="Bizy" 
               period="Jul 2013 - Mar 2014" 
+            />
+            <ResumeItem 
+              role="Web Designer/Developer" 
+              company="Sawhill & Artworks Gallery (JMU)" 
+              period="Aug 2010 - May 2013" 
             />
           </div>
         </div>

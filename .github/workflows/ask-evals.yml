@@ -1,0 +1,55 @@
+name: Ask about Dan evals
+
+on:
+  pull_request:
+    paths:
+      - 'bot/**'
+      - 'api/**'
+      - 'content/**'
+      - 'src/content/**'
+      - 'src/App.tsx'
+      - 'scripts/prerender.mjs'
+      - 'scripts/bot-corpus.mjs'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ask-evals-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Run evals
+        id: evals
+        run: npm run eval
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Raise or lower the bar here
+          EVAL_THRESHOLD: '0.9'
+      - name: Post summary to the pull request
+        if: always() && hashFiles('bot/evals/results/summary.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file bot/evals/results/summary.md --edit-last --create-if-none
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: bot/evals/results/
+      - name: Fail below the threshold
+        if: steps.evals.outcome == 'failure'
+        run: exit 1
