@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --color-accent: #D5DB56;
   --color-accent-dark: #B5BB46;
 }
@@ -163,4 +163,40 @@ body {
   .js .chart[data-motion="played"] [data-anim="fade-after"] {
     transition: opacity var(--chart-fade-after) var(--ease-out) var(--chart-duration);
   }
+}
+
+/* Ask AI launcher: a slow chasing ring and a soft glow around the sparkle.
+   Still for anyone who prefers reduced motion. */
+.ask-orb {
+  position: relative;
+  isolation: isolate;
+}
+.ask-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 9999px;
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  opacity: 0;
+  animation: ask-glow 3.6s ease-in-out infinite;
+}
+.ask-orb::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, transparent 0deg 200deg, color-mix(in srgb, var(--color-accent) 35%, transparent) 280deg, var(--color-accent) 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ask-chase 3.2s linear infinite;
+}
+@keyframes ask-chase { to { transform: rotate(1turn); } }
+@keyframes ask-glow { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ask-orb::after { animation: none; }
+  .ask-orb::before { animation: none; background: color-mix(in srgb, var(--color-accent) 60%, transparent); }
 }

@@ -7,7 +7,7 @@ const caseStudy: CaseStudy = {
   title: "The Integration Marketplace", 
   metric: "Growth Design • Platform Strategy", 
   tags: ["Marketplace", "Integrations", "Growth Strategy"],
-  problem: "We were losing market share to competitors because they had more integration offerings. 97% of exiting parks cited a specific missing integration as the main cause for finding a new tool.",
+  problem: "Competitors offered more integrations, and parks were leaving for them: 97% of parks that left named a specific missing integration as the main reason.",
   solution: "A 'Marketplace & Middleware' strategy, focusing on high-volume connectors to double offerings in half the time.",
   process: "Created a 'Tiered Integration Framework'. Moved from a purely 'Internal Setup' to a 'Self-Service Install'.",
   impact: "97% 'Boomerang' rate-nearly all lost customers returned. 2x increase in total integration offerings compared to lead competitor.",
@@ -64,7 +64,7 @@ const caseStudy: CaseStudy = {
       title: "5. Business Impact & Results",
       body: (
         <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
-          <li><strong className="text-white">Primary Metric:</strong> Reduced churn by 77% by allowing seamless third-party connections.</li>
+          <li><strong className="text-white">Primary Metric:</strong> Reduced churn by 77% by letting parks connect the third-party tools they already use.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> Unlocked 15+ new integrations, filling critical functional gaps.</li>
           <li><strong className="text-white">Secondary Metric:</strong> 60% reduction in manual engineering hours per integration by utilizing the middleware strategy.</li>
           <li><strong className="text-white">The Human Connection:</strong> We restored customer loyalty by listening to their operational needs and closing the "Utility Gap."</li>
@@ -83,7 +83,7 @@ const caseStudy: CaseStudy = {
     }
   ],
   metrics: [
-    { label: "Reduced Churn", value: "77%", description: "Reduction in churn by allowing seamless third-party connections." },
+    { label: "Reduced Churn", value: "77%", description: "Churn reduction from letting parks connect the tools they already use." },
     { label: "Integration Offerings", value: "15+", description: "New integrations unlocked, filling functional gaps." },
     { label: "Engineering Hours", value: "-60%", description: "Reduction in manual engineering hours per integration." }
   ]

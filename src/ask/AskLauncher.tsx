@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 // The panel, its question catalog, and the chat client load on first use, so
 // they add nothing to the first-load bundle
@@ -9,13 +9,14 @@ const AskPanel = lazy(loadPanel);
 const OPEN_KEY = 'ask-dan:open';
 
 /**
- * The tiny floating button that opens "Ask about Dan". Prerendered as a plain
+ * The tiny floating button that opens "Ask AI about Dan". Prerendered as a plain
  * button; the panel itself only exists after the first click.
  */
 export function AskLauncher({ pageContext, raised }: { pageContext?: string; raised?: boolean }) {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
 
   // Reopen after a reload if the visitor left it open
   useEffect(() => {
@@ -34,8 +35,13 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
     setOpen(next);
     if (next) setLoaded(true);
     try { sessionStorage.setItem(OPEN_KEY, next ? '1' : '0'); } catch { /* private mode */ }
-    if (!next) buttonRef.current?.focus();
+    // Focus moves back after the re-render: on a phone the button is hidden until then
+    returnFocus.current = !next;
   }, []);
+
+  useEffect(() => {
+    if (!open && returnFocus.current) { returnFocus.current = false; buttonRef.current?.focus(); }
+  }, [open]);
 
   // On a phone the panel covers the page, so following a source collapses it
   const collapseOnSmallScreens = useCallback(() => {
@@ -50,21 +56,24 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
         onClick={() => show(!open)}
         onPointerEnter={() => { loadPanel(); }}
         onFocus={() => { loadPanel(); }}
-        aria-label="Ask about Dan, beta"
         aria-expanded={open}
         aria-controls="ask-panel"
-        className={`fixed right-6 md:right-8 z-50 flex items-center gap-2 rounded-full border border-[#262626] bg-[#0C0D00] text-[#f5f5f5] pl-3.5 pr-4 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${raised ? 'bottom-[148px] md:bottom-24' : 'bottom-[84px] md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
+        className={`fixed right-6 md:right-8 z-50 group flex items-center gap-2.5 rounded-full border border-[#262626] bg-[#0C0D00] text-[#f5f5f5] pl-1.5 pr-4 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${raised ? 'bottom-[156px] md:bottom-24' : 'bottom-[84px] md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
       >
-        <MessageCircle size={18} className="text-accent" aria-hidden="true" />
-        <span className="body-sm font-bold"><span className="max-md:hidden">Ask about Dan</span><span className="md:hidden">Ask</span></span>
-        <span className="label-sm text-[#111202] bg-accent rounded-full px-1.5 py-px">Beta</span>
+        <span className="ask-orb flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-[#0C0D00] text-accent" aria-hidden="true">
+          <Sparkles size={18} fill="currentColor" strokeWidth={1.5} />
+        </span>
+        <span className="flex flex-col items-start leading-tight">
+          <span className="body-sm font-bold">Ask AI<span className="max-md:sr-only"> about Dan</span></span>
+          <span className="text-[11px] text-[#a3a3a3]">Powered by Claude</span>
+        </span>
       </button>
 
       {loaded && (
         <div
           id="ask-panel"
           role="dialog"
-          aria-label="Ask about Dan"
+          aria-label="Ask AI about Dan"
           hidden={!open}
           className="fixed z-[70] inset-0 md:inset-auto md:right-8 md:bottom-8 md:w-[420px] md:h-[min(680px,calc(100vh-96px))]"
         >

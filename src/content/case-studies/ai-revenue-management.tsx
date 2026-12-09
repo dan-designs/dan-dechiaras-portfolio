@@ -7,7 +7,7 @@ const caseStudy: CaseStudy = {
   title: "AI-Driven Revenue Management", 
   metric: "Core Product • AI/ML UX • Education", 
   tags: ["AI", "Revenue Management", "Growth Strategy"],
-  problem: "Users were leaving significant revenue on the table due to unintelligence dynamic pricing, while existing tools were not built for campgrounds.",
+  problem: "Owners were leaving real revenue on the table because their pricing wasn't smart enough, and the existing tools weren't built for campgrounds.",
   solution: "A dual-interface system with a 'Strategic Dashboard' for high-literacy managers and a 'Guided Action' flow for novice owners, focusing on Explainable AI.",
   process: "Conducted intensive usability sessions focused on 'Trust Benchmarks'. Pivoted from a purely automated system to a 'Human-in-the-Loop' model based on feedback.",
   impact: "70% projected adoption rate within the first 6 months of the beta. $0 external API costs by utilizing our proprietary ML model.",
@@ -68,7 +68,7 @@ const caseStudy: CaseStudy = {
           <li><strong className="text-white">Revenue Metric:</strong> Projected 3% booking fee revenue lift per reservation booked.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> $0 external API costs by utilizing our proprietary ML model instead of 3rd party services.</li>
           <li><strong className="text-white">Secondary Metric:</strong> A significant increase in user confidence scores, with 85% of testers stating they felt "more in control" of their business.</li>
-          <li><strong className="text-white">The Human Connection:</strong> We moved the needle from user anxiety to user empowerment, turning a complex financial task into a competitive advantage.</li>
+          <li><strong className="text-white">The Human Connection:</strong> Owners went from dreading pricing to feeling in control of it, and a complex financial task became a competitive advantage.</li>
         </ul>
       )
     },
