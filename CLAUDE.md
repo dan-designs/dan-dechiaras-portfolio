@@ -73,6 +73,9 @@ Precision is the credibility. Never state these bare.
 - That the stale design system guidance performed worse than no guidance, or
   any comparison to an empty context (no control condition was run)
 - Any count of invented component names (not reproducible)
+- That the guidance pointed at names that had left the codebase, or had gone
+  "four months" without an update (unverified)
+- Any reference to UC Irvine (not supported by the public record)
 
 Withdrawn claims may only appear in "Auditing my own numbers" and the update
 note on the original post, as examples of what was withdrawn.

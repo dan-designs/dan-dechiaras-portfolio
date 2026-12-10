@@ -124,7 +124,7 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
-            A pipeline is only as good as the context it carries, and context goes stale silently. I found that out the hard way when I audited this system a few months later and discovered the guidance file it was feeding every session had been pointing at token names that did not exist in our codebase for four months.
+            A pipeline is only as good as the context it carries, and context goes stale silently. I found that out the hard way when I audited this system later and found the guidance file it was feeding every session had drifted from the codebase.
           </p>
           <p>
             That story is The Design System Audit.

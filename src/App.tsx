@@ -1595,6 +1595,8 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
 }
 
 // Outside of Work links. TODO(Dan): set DAN_KNOTS_URL; that link stays hidden until it's filled in
+// Tools the Expedition Guide agents reach through MCP (About page, AI Workflow)
+const MCP_CONNECTIONS = ['Figma', 'GitHub', 'Jira', 'Confluence', 'Dovetail', 'Pendo', 'Miro', 'Slack', 'Google Workspace', 'HubSpot'];
 const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
 const DAN_KNOTS_URL = 'TODO_DAN_KNOTS_URL';
 
@@ -1737,10 +1739,10 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                   </li>
                 ))}
               </ol>
-              <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-line">
-                <span id="ai-workflow-mcp" className="label-base text-muted mr-1">Connected through MCP</span>
+              <div className="pt-4 border-t border-line">
+                <p id="ai-workflow-mcp" className="label-base text-muted mb-3">Connected through MCP</p>
                 <ul aria-labelledby="ai-workflow-mcp" className="flex flex-wrap gap-2">
-                  {['Figma', 'Jira', 'Confluence', 'Dovetail'].map(tool => (
+                  {MCP_CONNECTIONS.map(tool => (
                     <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">{tool}</li>
                   ))}
                 </ul>
@@ -1841,34 +1843,49 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
         </div>
 
         {/* Personal Interests */}
-        <div className={`${showA11y ? 'lg:col-start-3 lg:row-start-2' : 'md:col-start-3 md:row-start-2'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 self-start`}>
-          <div className="flex items-center gap-2 mb-3 text-accent">
+        <section aria-labelledby="outside-heading" className={`${showA11y ? 'lg:col-start-3 lg:row-start-2' : 'md:col-start-3 md:row-start-2'} bg-surface border border-line rounded-2xl p-8 self-start`}>
+          <div className="flex items-center gap-2 mb-4 text-accent">
             <Disc size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Outside of Work</h2>
+            <h2 id="outside-heading" className="heading-5 text-ink">Outside of Work</h2>
           </div>
-          <p className="body-sm text-[#d4d4d4] mb-3">
+          <p className="body-sm text-body">
             I perform as Dan Knots, a DJ and live act built on hardware synths and drum machines. I also co-founded Tight Knit, a Richmond electronic music collective. It's where I practice owning something end to end: the brand, the build, and the night itself.
           </p>
-          <div className="bg-[#111202] border border-[#262626] px-4 py-3 rounded-2xl">
-            <div className="label-base text-[#a3a3a3] mb-1.5">What I've built there</div>
-            <ul className="space-y-0.5 text-sm font-medium text-accent">
-              <li>&gt; A brand system across our event series</li>
-              <li>&gt; <a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent-dark rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</li>
-              <li>&gt; DMX stage lighting, run from a laptop</li>
-            </ul>
-            <p className="label-base text-[#a3a3a3] mt-2">Rig: Syntakt, Digitakt II, MicroFreak, TB-03</p>
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm">
+
+          <h3 className="label-base text-muted mt-6 mb-3">What I've built there</h3>
+          <ul className="space-y-2.5 text-sm text-body">
+            <li className="flex gap-3">
+              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>A brand system across our event series</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span><a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent underline-offset-2 hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>DMX stage lighting, run from a laptop</span>
+            </li>
+          </ul>
+
+          <h3 id="outside-rig" className="label-base text-muted mt-6 mb-3">Rig</h3>
+          <ul aria-labelledby="outside-rig" className="flex flex-wrap gap-2">
+            {['Syntakt', 'Digitakt II', 'MicroFreak', 'TB-03'].map(gear => (
+              <li key={gear} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{gear}</li>
+            ))}
+          </ul>
+
+          <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-line">
             {[
               { label: 'Tight Knit', href: TIGHT_KNIT_URL },
               { label: 'Dan Knots', href: DAN_KNOTS_URL },
             ].filter(link => !link.href.startsWith('TODO')).map(link => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-[#a3a3a3] hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-line rounded-full px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {link.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
-        </div>
+        </section>
 
       </div>
     </div>

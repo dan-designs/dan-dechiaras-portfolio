@@ -30,9 +30,9 @@ font size, and radius had no code tokens yet.
 ## The finding that mattered
 
 The guidance file my Claude plugin feeds every session had drifted. It was
-written for the first version of the plugin, and in the four months since, the
-token names it pointed at had stopped matching the codebase. Every session was
-being handed a confident reference that no longer described the system.
+written for the first version of the plugin, and nobody had re-tested it against
+the codebase since. Every session was being handed a confident reference that no
+longer described the system.
 
 Drift like that is invisible from the inside. The output still looks like it is
 working. So rather than patch the file and move on, I sized the problem.

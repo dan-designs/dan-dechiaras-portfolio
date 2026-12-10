@@ -69,7 +69,7 @@ const caseStudy: CaseStudy = {
             Then it found something I did not expect.
           </p>
           <p>
-            The guidance file my own Claude plugin was feeding every session pointed at token names that do not exist in the codebase. It had gone four months without an update. So every time a designer or engineer asked Claude for UI, Claude was being handed a confident, authoritative, wrong reference.
+            The guidance file my own Claude plugin was feeding every session had drifted from the codebase, and nobody had re-tested it. So every time a designer or engineer asked Claude for UI, Claude was being handed a confident, authoritative reference that no longer matched the system.
           </p>
         </div>
       )
