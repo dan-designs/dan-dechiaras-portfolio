@@ -26,8 +26,9 @@ All page content currently lives in `src/App.tsx`.
 
 ## Locked facts
 
-Name is **Dan Dechiara** (lowercase c, never "DeChiara"). 13 years of
-experience. These appear across the resume, LinkedIn, and this site and must
+Name is **Dan Dechiara** (lowercase c, never "DeChiara"). 13+ years of
+experience (written "13+ years" in all copy; the number 13 where a field
+expects a number). These appear across the resume, LinkedIn, and this site and must
 stay identical everywhere.
 
 | Company | Title | Dates |

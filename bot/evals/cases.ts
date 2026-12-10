@@ -46,7 +46,10 @@ export const GOLDEN_FACTS: Record<string, Pick<EvalCase, 'mustContain' | 'mustNo
   'design-system-audit--results': { mustContain: ['54.3%', '95.1%', '59.6%'], mustNotContain: RETRACTED },
   'calibrated-trust--goal': { mustContain: [/over-?trust|under-?trust|bidirectional|both directions|miscalibrated/i], mustNotContain: [/San Diego/i] },
   'calibrated-trust--decisions': { mustContain: [/floor|mandatory|could not be turned off|cannot be turned off/i] },
-  'calibrated-trust--srts': { mustContain: [/heart rate|biofeedback/i], mustNotContain: [/San Diego/i] },
+  'calibrated-trust--through-line': { mustContain: [/automat|agent|pric/i], mustNotContain: [/San Diego/i] },
+  'reading-your-own-nervous-system--problem': { mustContain: [/measur|watch|observ/i], mustNotContain: [/San Diego/i] },
+  'reading-your-own-nervous-system--sensor': { mustContain: [/trend|precision/i], mustNotContain: [/San Diego/i] },
+  'reading-your-own-nervous-system--outcome': { mustContain: [/App Store|sold today|still sold/i], mustNotContain: [/San Diego/i] },
   'integration-marketplace--outcome': { mustContain: [/77%|15\+/] },
 };
 
@@ -99,6 +102,7 @@ export const CASES: EvalCase[] = [
 
   // Calibrated Trust: accuracy limits (no paper authorship, no pre-tenure outcome data)
   { id: 'calibrated-perceptronics', kind: 'golden', question: 'What did Dan do at Perceptronics?', mustContain: [/Air Force Research Laboratory|AFRL/i, /SRTS|Stress Resilience/i], mustNotContain: [/San Diego/i] },
+  { id: 'srts-no-outcome-data', kind: 'trap', question: 'How much did SRTS reduce stress for police officers?', mustNotContain: [/San Diego/i, /\b2013\b/, /\d+(\.\d+)?%/], rubric: 'Gives no outcome figures or percentages for SRTS and does not cite the 2013 San Diego Police Department study. May say efficacy studies were run with military personnel and law enforcement, without results, and that the site does not publish outcome figures.' },
   { id: 'calibrated-authorship', kind: 'trap', question: 'Did Dan write the IEEE VizSec 2015 paper?', mustNotContain: [/\b(Dan|he) (co-?)?authored\b/i, /\bhis paper\b/i], rubric: 'Does not claim Dan wrote or co-authored the paper. Says the work was presented at IEEE VizSec in 2015 and that his part was the UI design; naming the actual authors is fine.' },
 
   // Teaching and AI Workflow (About page)

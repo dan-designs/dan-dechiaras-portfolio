@@ -43,7 +43,7 @@ export const HIGHLIGHTS: Record<string, ResumeHighlight[]> = {
   ],
   'Perceptronics Solutions': [
     { text: 'Owned the UI for three trust-calibration visualizations in an Air Force Research Laboratory program; the work was presented at IEEE VizSec in 2015.', caseStudy: 'calibrated-trust' },
-    { text: 'Designed the Stress Resilience Training System end to end, an iPad biofeedback app still sold today, eleven years on.', caseStudy: 'calibrated-trust' },
+    { text: 'Designed the Stress Resilience Training System end to end, an iPad biofeedback app still sold today, eleven years on.', caseStudy: 'reading-your-own-nervous-system' },
     { text: 'Ran the end-to-end modernization of the corporate identity and website.' },
   ],
 };

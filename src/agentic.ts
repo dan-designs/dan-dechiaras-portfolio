@@ -16,11 +16,17 @@ const link = (title: string, path: string, notes: string) => `- [${title}](${abs
 /** For the ARD description: what is still running and maintained, not delivered once */
 const LIVE_SYSTEMS = 'Several of these systems are live and continuously maintained rather than one-off deliveries: Expedition Guide AI, the Campspot design system, and AI-Driven Revenue Management, with V4 in development.';
 
+/** Shipped hardware and software work, with its date and status read from the case study */
+const SRTS = CASE_STUDIES.find(c => c.slug === 'reading-your-own-nervous-system');
+const SRTS_SUMMARY = SRTS
+  ? `Shipped work includes ${SRTS.title} (${SRTS.timeframe}, ${SRTS.status.toLowerCase()}): the Stress Resilience Training System, an iPad biofeedback trainer with an ear sensor, built for the US Army, Navy, and Air Force.`
+  : '';
+
 /** The homepage hero's positioning line */
 const HERO_LINE = 'I make complicated systems legible enough to act on.';
 
 /** Who Dan is, for agents: the ARD description, mirrored at the top of llms.txt */
-const AGENT_SUMMARY = 'Dan Dechiara is a Staff Product Designer who builds. 13 years across B2B SaaS platforms, consumer marketplaces, and defense research. He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
+const AGENT_SUMMARY = 'Dan Dechiara is a Staff Product Designer who builds. 13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
 
 export function renderLlmsTxt(): string {
   const page = (path: string) => getPageMeta(path).description;
@@ -88,7 +94,7 @@ export function renderArdManifest(): string {
         displayName: 'Dan Dechiara portfolio guide (llms.txt)',
         type: 'text/plain',
         url: absolute('/llms.txt'),
-        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS}`,
+        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS} ${SRTS_SUMMARY}`,
         representativeQueries: [
           'Staff product designer who writes production code',
           'Designers building multi-agent AI workflows',

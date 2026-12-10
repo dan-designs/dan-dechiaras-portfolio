@@ -73,12 +73,12 @@ const DEFAULT_IMAGE_ALT = 'Dan Dechiara outdoors among large grey boulders, wear
 const PAGES = {
   welcome: {
     title: 'Dan Dechiara | Product Designer',
-    description: 'Dan Dechiara is a Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure, currently at Campspot. 13 years across SaaS platforms, consumer marketplaces, and defense research. Explore case studies in design systems, AI tooling, and accessibility.',
+    description: 'Dan Dechiara is a Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure, currently at Campspot. 13+ years across SaaS platforms, consumer marketplaces, and defense research. Explore case studies in design systems, AI tooling, and accessibility.',
     ogType: 'website',
   },
   about: {
     title: 'About | Dan Dechiara',
-    description: 'Dan Dechiara is a founding and staff-level product designer with 13 years of experience taking products 0-to-1, then building the systems, growth levers, and practices that scale them.',
+    description: 'Dan Dechiara is a founding and staff-level product designer with 13+ years of experience taking products 0-to-1, then building the systems, growth levers, and practices that scale them.',
     ogType: 'profile',
   },
   work: {
@@ -103,7 +103,7 @@ const PAGES = {
   },
   resume: {
     title: 'Resume | Dan Dechiara',
-    description: 'Resume of Dan Dechiara, Staff Product Designer at Campspot: 13 years across B2B SaaS, consumer marketplaces, and defense research, with design systems and agentic AI infrastructure.',
+    description: 'Resume of Dan Dechiara, Staff Product Designer at Campspot: 13+ years across B2B SaaS, consumer marketplaces, and defense research, with design systems and agentic AI infrastructure.',
     ogType: 'profile',
   },
   'rabbit-hole': {
