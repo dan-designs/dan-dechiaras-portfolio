@@ -1628,31 +1628,22 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               I started by taking things apart.
             </p>
             <p>
-              Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
+              Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
             </p>
             <p>
-              By 2010, sophomore year, I was building websites for money. I ran the sites for James Madison's professional galleries and for ARTWORKS, the student gallery, while finishing a degree in Industrial and Product Design. Industrial design teaches you that how a thing is made and how it works are the same problem. That belief has been useful in an industry that spent the next decade insisting designers and engineers are different species.
+              I studied Industrial and Product Design, which teaches you that how a thing is made and how it works are the same problem. By 2010 I was building websites for money.
             </p>
             <p>
-              In 2013 I took my first design job, at a company founded by Rosetta Stone's former CTO. Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
+              Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
             </p>
             <p>
               Everything since has been a version of that question.
             </p>
             <p>
-              At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch. Analytics came next, then the design system that ties the platform together.
+              At Campspot, revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch.
             </p>
             <p>
-              The last stretch has been AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. I shipped it in two tiers, a full IDE version and a lighter skills version, because a tool only usable by people who could have built it themselves is not infrastructure. Designers and PMs run it now. Alongside it, a component library that stays in sync across Figma, GitHub, and Claude.
-            </p>
-            <p>
-              Then I audited my own work. The design system guidance had been pointing at component names that left the codebase four months earlier. I ran a controlled 90-session benchmark of the MVP guidance against a corrected version and published the result internally. The corrected version took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%.
-            </p>
-            <p>
-              That is the part I care about. Everyone is shipping AI features. Almost nobody is measuring whether their own AI tooling works, and the ones who are not measuring are usually paying for guidance that has drifted without anyone noticing.
-            </p>
-            <p>
-              My own projects are where I test this before it reaches a team. Infolines went from blank Figma canvas to the App Store in four weeks, solo, on an AI-orchestrated pipeline that held 95% first-pass logic accuracy. Patch, a platform for music agencies, is where I am working the same approach against a harder domain.
+              Lately it has meant AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven Claude Code roles connected through MCP to the tools the team already uses, and shipped it in two tiers so using it did not require being able to have built it. Then I benchmarked it across 90 controlled sessions, because everyone is shipping AI features and almost nobody is measuring whether their own tooling works.
             </p>
             <p>
               I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.

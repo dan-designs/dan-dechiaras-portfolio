@@ -96,6 +96,10 @@ export const QUESTIONS: CatalogQuestion[] = [
   project('bulk-utility-metering', 1, 'problem', 'Why were park managers keeping a spreadsheet open?', 'problem'),
   project('bulk-utility-metering', 2, 'twelve-days', 'How was it finally built in 12 days?', 'outcome'),
   project('bulk-utility-metering', 3, 'results', 'What did the new workflow improve?', 'outcome'),
+
+  project('calibrated-trust', 1, 'goal', 'What was the trust calibration program trying to do?', 'problem'),
+  project('calibrated-trust', 2, 'decisions', 'Which design decisions mattered most?', 'decision'),
+  project('calibrated-trust', 3, 'srts', 'What was SRTS, and why is it still in service?', 'outcome'),
 ];
 
 export const questionById = (id: string) => QUESTIONS.find((q) => q.id === id);
