@@ -6,7 +6,7 @@ import {Router} from './router';
 
 export {PRERENDER_ROUTES, UNLISTED_ROUTES} from './router';
 export {getPageMeta, renderHeadTags, SITE_URL} from './seo';
-export {renderLlmsTxt, renderArdManifest} from './agentic';
+export {renderLlmsTxt, renderArdManifest, renderWorkStatus} from './agentic';
 
 /** Renders one route to HTML for scripts/prerender.mjs */
 export function render(url: string): string {

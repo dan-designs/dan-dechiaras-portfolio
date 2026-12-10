@@ -23,7 +23,7 @@ const template = readFileSync(join(dist, 'index.html'), 'utf-8');
 const ROOT_DIV = '<div id="root"></div>';
 if (!template.includes(ROOT_DIV)) throw new Error('dist/index.html has no empty #root to fill');
 
-const { render, PRERENDER_ROUTES, UNLISTED_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, PRERENDER_ROUTES, UNLISTED_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest, renderWorkStatus } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 // index.html carries a default <title> and description for the dev server; each page gets its own here
 const TITLE_RE = /\s*<title>[\s\S]*?<\/title>/;
@@ -64,7 +64,7 @@ const sitemap = [
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
 // Same pass, same HTML: the assistant learns exactly what visitors read
-await writeBotCorpus(rendered, root);
+await writeBotCorpus(rendered, root, { 'work-status': renderWorkStatus() });
 console.log(`wrote dist/sitemap.xml (${PRERENDER_ROUTES.length} URLs)`);
 
 // Agent-facing guides (src/agentic.ts): real files, so nothing can answer these URLs with HTML

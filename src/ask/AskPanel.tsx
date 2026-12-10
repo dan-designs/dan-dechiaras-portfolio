@@ -8,7 +8,7 @@ import type { AskRequest } from './askEvents';
 const EMAIL = 'danpdech@gmail.com';
 
 /** Size of the eval suite (npm run eval); keep in step with the Ask AI case study */
-const EVAL_CASE_COUNT = 86;
+const EVAL_CASE_COUNT = 87;
 
 const ERROR_COPY: Record<ErrorCode, string> = {
   unavailable: "I couldn't answer that just now. Try again in a moment.",

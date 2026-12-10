@@ -137,8 +137,9 @@ function handAuthoredChunks(file, markdown) {
 /**
  * @param pages [{ route, html }] from the prerender pass
  * @param repoRoot absolute path of the repository
+ * @param generated { name: markdown } built from site data at prerender time, chunked like hand-authored files
  */
-export async function writeBotCorpus(pages, repoRoot) {
+export async function writeBotCorpus(pages, repoRoot, generated = {}) {
   const chunks = pages.filter(({ route }) => !EXCLUDED_ROUTES.has(route)).flatMap(({ route, html }) => pageChunks(route, html));
 
   const dir = join(repoRoot, 'bot', 'hand-authored');
@@ -153,6 +154,8 @@ export async function writeBotCorpus(pages, repoRoot) {
       todos += result.todos;
     }
   }
+
+  for (const [name, markdown] of Object.entries(generated)) chunks.push(...handAuthoredChunks(`${name}.md`, markdown).chunks);
 
   const tokens = chunks.reduce((n, c) => n + estimateTokens(c.text), 0);
   const out = join(repoRoot, 'bot', 'generated');

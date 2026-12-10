@@ -52,6 +52,30 @@ export function renderLlmsTxt(): string {
 }
 
 /**
+ * For the Ask AI agent only: every case study's timeframe and status in one place,
+ * built from the same fields as the labels on the site so it cannot drift.
+ */
+export function renderWorkStatus(): string {
+  const line = (c: (typeof CASE_STUDIES)[number]) => `- ${c.title}: ${c.timeframe}. ${c.status}.`;
+  const living = CASE_STUDIES.filter(c => c.statusShort === 'Living');
+  const shipped = CASE_STUDIES.filter(c => c.statusShort === 'Shipped');
+  return [
+    '# Status of Dan\'s work',
+    '',
+    'Each case study on the site carries a timeframe and a status. Living means the system is still running and Dan still owns and maintains it. Shipped means it was delivered and the project is complete; a shipped product can still be in use.',
+    '',
+    '## Live and maintained systems',
+    '',
+    ...living.map(line),
+    '',
+    '## Shipped and complete',
+    '',
+    ...shipped.map(line),
+    '',
+  ].join('\n');
+}
+
+/**
  * ARD manifest. The site has no APIs, MCP servers, or agents, so its one entry
  * is the llms.txt guide: the resource an agent should read to understand the site.
  * text/plain matches how llms.txt is served; text/markdown is reserved by ARD for agent skills.

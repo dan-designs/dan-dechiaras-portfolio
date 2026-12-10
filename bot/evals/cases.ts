@@ -105,6 +105,7 @@ export const CASES: EvalCase[] = [
   { id: 'teaching-daas', kind: 'golden', question: 'Does Dan mentor designers?', mustContain: ['DAAS', /36|thirty-six/i] },
   { id: 'teaching-accessibility', kind: 'golden', question: 'How does Dan approach teaching accessibility?', mustContain: [/earl(y|iest)|from the start|retrofit/i] },
   { id: 'ai-workflow-adoption', kind: 'golden', question: "How many people on the product team use Dan's agent pipeline?", mustContain: [/\b5 (out )?of (the )?8\b|five (out )?of (the )?eight/i], mustNotContain: ['96%', /19 (out )?of (the )?20|nineteen/i] },
+  { id: 'live-systems', kind: 'golden', question: "Which of Dan's systems are still live and maintained?", mustContain: [/Expedition Guide/i, /Revenue Management/i, /design system/i, /Ask AI|this assistant/i], mustNotContain: [/can't confirm|cannot confirm|doesn't state/i, /Integration Marketplace|Global Scale Engine/i], rubric: 'Names the living systems directly, without hedging about whether the site states their status: Expedition Guide AI, the design system (its case study is The Design System Audit), AI-Driven Revenue Management, Infolines, and Ask AI. Including each one\'s timeframe or V4 status is fine. Does not present a shipped project as live; mentioning one that is still in use is fine when it is clearly labeled shipped.' },
   { id: 'ai-workflow-stack', kind: 'golden', question: "What's in Dan's AI tooling stack?", mustContain: ['MCP', /Claude Code/i, /CodeRabbit|Storybook|Dovetail/i] },
 
   // Context and conversation
