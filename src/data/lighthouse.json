@@ -1,9 +1,9 @@
 {
   "url": "https://www.dandesigns.io/",
-  "fetchTime": "2026-12-09T21:01:54.085Z",
+  "fetchTime": "2026-12-10T19:15:04.581Z",
   "lighthouseVersion": "13.6.0",
   "mobile": {
-    "performance": 92,
+    "performance": 93,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
@@ -15,8 +15,8 @@
     "seo": 100
   },
   "accessibilityChecks": {
-    "passed": 25,
-    "total": 26,
+    "passed": 23,
+    "total": 24,
     "colorContrast": true,
     "headingOrder": true
   },
