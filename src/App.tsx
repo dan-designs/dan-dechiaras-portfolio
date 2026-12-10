@@ -499,6 +499,15 @@ function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string
   );
 }
 
+/** When the work happened and where it stands now, one quiet line under the category label */
+function CaseStudyTimeline({ project, className = '' }: { project: CaseStudy; className?: string }) {
+  return (
+    <p className={`label-sm text-muted ${className}`}>
+      {project.timeframe} · <span className="sm:hidden" aria-hidden="true">{project.statusShort}</span><span className="sr-only sm:not-sr-only">{project.status}</span>
+    </p>
+  );
+}
+
 function OptimizedImage({
   src,
   alt,
@@ -1742,7 +1751,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                   </li>
                 </ul>
                 <p className="mt-3">
-                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 19 of 20 people on the product team run it.
+                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 5 of 8 people on the product team run it.
                 </p>
               </div>
 
@@ -1957,9 +1966,10 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             ))}
           </div>
           <h1 className="heading-1 mb-6" tabIndex={-1}>{project.title}</h1>
-          <div className="inline-block bg-accent/10 border border-accent/30 text-accent px-4 py-2 font-mono text-sm mb-8">
+          <div className="inline-block bg-accent/10 border border-accent/30 text-accent px-4 py-2 font-mono text-sm mb-3">
             {project.metric}
           </div>
+          <CaseStudyTimeline project={project} className="mb-8" />
           
           {project.heroVisual ? (
             <div className="w-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 md:p-10">
@@ -2316,9 +2326,10 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         {project.arc && (
           <p className="label-base text-accent mb-3">{project.arc.name}</p>
         )}
-        <div className="text-accent font-mono text-xs mb-4 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
+        <div className="text-accent font-mono text-xs mb-2 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
+        <CaseStudyTimeline project={project} className="mb-4" />
         <h3 className="heading-5 mb-4">
           <Link
             href={caseStudyPath(project.slug)}
@@ -2403,9 +2414,10 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         {project.arc && (
           <p className="label-base text-accent mb-3">{project.arc.name}</p>
         )}
-        <div className="text-accent font-mono text-xs mb-3 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
+        <div className="text-accent font-mono text-xs mb-2 border border-accent/20 bg-accent/5 inline-block px-2 py-1 self-start">
           {project.metric}
         </div>
+        <CaseStudyTimeline project={project} className="mb-3" />
         <h2 className="heading-4 mb-4">
           <Link
             href={caseStudyPath(project.slug)}

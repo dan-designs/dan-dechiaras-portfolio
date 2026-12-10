@@ -31,7 +31,7 @@ export interface ResumeHighlight {
 export const HIGHLIGHTS: Record<string, ResumeHighlight[]> = {
   Campspot: [
     { text: 'One of two staff product designers covering 6+ product surfaces alongside roughly 60 engineers, at a 117-person company with 3,500+ operator customers.' },
-    { text: 'Built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. 19 of 20 product team members use it, and it has run in production for 12 months.', caseStudy: 'expedition-guide-ai' },
+    { text: 'Built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. 5 of 8 product team members use it, and it has run in production for 12 months.', caseStudy: 'expedition-guide-ai' },
     { text: 'Ran a controlled 90-session benchmark of the design system guidance: first-pass adherence went from 54.3% to 95.1% and input token spend fell 59.6%. Color token adoption in the component library went from 45.7% to 73.8% over the following seven months.', caseStudy: 'design-system-audit' },
     { text: 'Designed AI-driven revenue management: 86% upsell adoption pre-launch; roughly 700 properties opened it in the last 90 days, 981 over the last 12 months.', caseStudy: 'ai-revenue-management' },
     { text: 'Led the design system and front-end refactor behind international expansion, cutting design-to-development handoff time by roughly 56%.', caseStudy: 'global-scale-engine' },

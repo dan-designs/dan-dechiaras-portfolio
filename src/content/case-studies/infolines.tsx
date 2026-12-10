@@ -6,6 +6,9 @@ const caseStudy: CaseStudy = {
   cardMetric: { value: 95, suffix: "%", label: "First-pass logic accuracy", bar: 95 },
   title: "INFOLINES",
   metric: "Design Architecture · AI Prototyping",
+  timeframe: "Since Mar 2026",
+  status: "Living product",
+  statusShort: "Living",
   metrics: [
     {
       value: "95%",

@@ -14,9 +14,12 @@ const caseStudy: CaseStudy = {
   slug: "calibrated-trust",
   title: "Calibrated Trust",
   metric: "Decision Support · Trust in Automation · Defense Research",
+  timeframe: "2014 – 2017",
+  status: "Still in service",
+  statusShort: "Shipped",
   tags: ["Data Visualization", "Human Factors", "Section 508", "AFRL", "Trust Calibration"],
   problem: "Interfaces that move an operator's trust in automated cyber-defense recommendations toward what the system deserves, for the Air Force Research Laboratory, plus a stress resilience product still in service 11 years on.",
-  cardMetric: { value: 11, suffix: " years", label: "Still in service, 11 years on" },
+  cardMetric: { value: 3, label: "Trust-calibration visualizations, presented at IEEE VizSec 2015" },
   imageUrl: "/images/work/calibrated-trust.webp",
   altText: "The CyberViz experiment workstation. On the left, a defensive strategy panel lists Cleansing, Network Maneuver, Remediation, and Firewall, each with duration and interval settings, above simulation settings and a Run Simulation button. On the right, a 3D network view shows routers as blue cubes linked to pink cylinders representing IP addresses, each labeled with its address.",
   metrics: [

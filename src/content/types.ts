@@ -24,6 +24,12 @@ export interface CaseStudy {
   /** Short label shown on cards, e.g. "Design Architecture · AI Prototyping" */
   metric: string;
   metrics?: CaseStudyMetric[];
+  /** When the work happened, e.g. "Aug 2023 – Jan 2025" or "Since Dec 2025" */
+  timeframe: string;
+  /** Where it stands now, e.g. "Living system" or "Shipped in 4 phases" */
+  status: string;
+  /** One word for narrow screens, where the full status would wrap */
+  statusShort: 'Living' | 'Shipped';
   tags: string[];
   /** One-line summary shown on cards and used as the meta description */
   problem: string;

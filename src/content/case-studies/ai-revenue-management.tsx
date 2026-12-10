@@ -6,6 +6,9 @@ const caseStudy: CaseStudy = {
   cardMetric: { value: 86, suffix: "%", label: "Upsell adoption, pre-launch", bar: 86 },
   title: "AI-Driven Revenue Management", 
   metric: "Core Product • AI/ML UX • Education", 
+  timeframe: "Since Apr 2024",
+  status: "Living product, V4 in build",
+  statusShort: "Living",
   tags: ["AI", "Revenue Management", "Growth Strategy"],
   problem: "Owners were leaving real revenue on the table because their pricing wasn't smart enough, and the existing tools weren't built for campgrounds.",
   solution: "A dual-interface system with a 'Strategic Dashboard' for high-literacy managers and a 'Guided Action' flow for novice owners, focusing on Explainable AI.",
@@ -76,11 +79,14 @@ const caseStudy: CaseStudy = {
     {
       title: "6. Retrospective & Leadership Growth",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
-          <li><strong className="text-white">What Didn’t Go Well:</strong> The initial data visualizations were too academic. I had to learn to "speak hospitality" rather than "speak data science" to make the tool resonate.</li>
-          <li><strong className="text-white">Next Steps:</strong> Enhancing the ML model to include hyper-local event data (festivals, weather) to further refine predictive accuracy.</li>
-          <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved I can lead in the "AI/ML" space by focusing on Human-Centric Trust rather than just technical capability.</li>
-        </ul>
+        <div className="space-y-4 text-body">
+          <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+            <li><strong className="text-white">What Didn’t Go Well:</strong> The initial data visualizations were too academic. I had to learn to "speak hospitality" rather than "speak data science" to make the tool resonate.</li>
+            <li><strong className="text-white">Next Steps:</strong> Enhancing the ML model to include hyper-local event data (festivals, weather) to further refine predictive accuracy.</li>
+            <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved I can lead in the "AI/ML" space by focusing on Human-Centric Trust rather than just technical capability.</li>
+          </ul>
+          <p>Two and a half years of continuous ownership. V4 is in development.</p>
+        </div>
       )
     }
   ],

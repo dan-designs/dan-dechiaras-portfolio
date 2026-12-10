@@ -50,7 +50,7 @@ That is what made Expedition Guide possible: a pipeline of seven specialized
 Claude Code roles, from product through QA and technical writing, connected
 through MCP to Figma, Jira, Confluence, and Dovetail. It extends the reach of two
 designers across sixty engineers' worth of output. It has been running in
-production for 12 months, and 19 of 20 people on the product team use it.
+production for 12 months, and 5 of 8 people on the product team use it.
 
 ## Two tiers, on purpose
 
