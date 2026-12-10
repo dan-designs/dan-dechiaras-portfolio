@@ -11,6 +11,8 @@ imageCredit: "Ricardo Gomez Angel"
 imageCreditUrl: "https://unsplash.com/@rgaleriacom"
 imageSource: "Unsplash"
 imageSourceUrl: "https://unsplash.com/photos/grayscale-photo-of-frame-16wDDe4nSM0"
+imageLicense: "Unsplash License"
+imageLicenseUrl: "https://unsplash.com/license"
 tags: "Design Systems, AI Workflows, Design Leadership"
 ---
 

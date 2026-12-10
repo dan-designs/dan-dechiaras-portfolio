@@ -11,6 +11,8 @@ imageCredit: "Bernd Dittrich"
 imageCreditUrl: "https://unsplash.com/@hdbernd"
 imageSource: "Unsplash"
 imageSourceUrl: "https://unsplash.com/photos/vintage-mechanical-measurement-device-with-analog-dial-w-uDTP5ACc0"
+imageLicense: "Unsplash License"
+imageLicenseUrl: "https://unsplash.com/license"
 tags: "Design Systems, Benchmarking, Measurement"
 ---
 
