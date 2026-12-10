@@ -59,6 +59,7 @@ const OG_TRANSFORM = 'c_fill,g_auto,w_1200,h_630,f_jpg,q_auto';
 
 /** Crops any Cloudinary image or video (first frame) to a 1200x630 JPEG for link previews */
 export function ogImageFrom(url: string): string {
+  if (url.startsWith('/')) return `${SITE_URL}${url}`;
   const [base, asset] = url.split('/upload/');
   if (url.includes('/video/upload/')) {
     return `${base}/upload/so_0,${OG_TRANSFORM}/${asset.replace(/\.[a-z0-9]+$/i, '')}.jpg`;
