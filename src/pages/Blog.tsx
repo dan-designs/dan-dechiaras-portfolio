@@ -287,6 +287,16 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
                     </a>
                   ) : post.image.credit}{' '}
                   on {post.image.source || 'Unsplash'}
+                  {post.image.license && (
+                    <>
+                      ,{' '}
+                      {post.image.licenseUrl ? (
+                        <a href={post.image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                          {post.image.license}
+                        </a>
+                      ) : post.image.license}
+                    </>
+                  )}
                 </figcaption>
               )}
             </figure>

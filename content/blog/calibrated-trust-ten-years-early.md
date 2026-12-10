@@ -11,6 +11,8 @@ imageCredit: "Julio Gutierrez"
 imageCreditUrl: "https://unsplash.com/@jlgutgo"
 imageSource: "Unsplash"
 imageSourceUrl: "https://unsplash.com/photos/a-close-up-of-a-blue-screen-on-a-machine-r427ZzVVbwU"
+imageLicense: "Unsplash License"
+imageLicenseUrl: "https://unsplash.com/license"
 tags: "Trust in Automation, Decision Support, AI Workflows"
 ---
 

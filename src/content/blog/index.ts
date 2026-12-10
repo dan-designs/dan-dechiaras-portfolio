@@ -14,7 +14,7 @@ export interface BlogPost {
   /** Topics for the blog index filters; from a comma-separated `tags` frontmatter field */
   tags: string[];
   /** Optional header photo: an Unsplash CDN URL, or a self-hosted file under /public (path starting with /) */
-  image?: { src: string; alt: string; credit?: string; creditUrl?: string; source?: string; sourceUrl?: string; width?: number; height?: number };
+  image?: { src: string; alt: string; credit?: string; creditUrl?: string; source?: string; sourceUrl?: string; license?: string; licenseUrl?: string; width?: number; height?: number };
 }
 
 interface MarkdownModule {
@@ -23,6 +23,8 @@ interface MarkdownModule {
     image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
     /** Where the photo came from (Unsplash, Pexels) and its page there; plus the self-hosted file's pixel size */
     imageSource?: string; imageSourceUrl?: string; imageWidth?: string; imageHeight?: string;
+    /** The license the photo is used under, and the page that states it */
+    imageLicense?: string; imageLicenseUrl?: string;
   };
   html: string;
 }
@@ -43,6 +45,7 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
       ? {
           src: frontmatter.image, alt: frontmatter.imageAlt || '', credit: frontmatter.imageCredit, creditUrl: frontmatter.imageCreditUrl,
           source: frontmatter.imageSource, sourceUrl: frontmatter.imageSourceUrl,
+          license: frontmatter.imageLicense, licenseUrl: frontmatter.imageLicenseUrl,
           width: frontmatter.imageWidth ? Number(frontmatter.imageWidth) : undefined,
           height: frontmatter.imageHeight ? Number(frontmatter.imageHeight) : undefined,
         }
