@@ -5,7 +5,7 @@ import {
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
-  Minus, Plus, RefreshCw, Pause, Play,
+  Minus, Plus, RefreshCw, Pause, Play, Sparkles,
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
 } from 'lucide-react';
 import { MetricCounter } from './components/charts';
@@ -1596,10 +1596,10 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-8 ${showA11y ? 'lg:py-12' : 'md:py-12'}`}>
       {/* Bento Grid Layout */}
-      <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 auto-rows-min`}>
+      <div className="grid grid-cols-1 gap-6 auto-rows-min">
         
-        {/* The Story - Spans 2 columns */}
-        <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
+        {/* The Story */}
+        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
           {showA11y && (
             <A11yTooltip 
               title="Reading Order" 
@@ -1656,8 +1656,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
         </div>
 
-        {/* The Resume - Spans 1 column */}
-        <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit`}>
+        {/* The Resume */}
+        <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit">
           <div className="flex items-center gap-2 mb-6 text-accent">
             <Briefcase size={20} aria-hidden="true" />
             <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
@@ -1695,7 +1695,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             />
             <ResumeItem 
               role="Founder & Principal Designer" 
-              company="Dan_Designs" 
+              company="Dan_Designs [Design Consultant]" 
               period="Apr 2017 - Jul 2019" 
             />
             <ResumeItem 
@@ -1716,8 +1716,35 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
         </div>
 
-        {/* Skills Grid - Spans 2 columns */}
-        <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative`}>
+        {/* AI Tooling */}
+        <section aria-labelledby="ai-tooling-heading" className="bg-surface border border-line rounded-2xl p-8">
+          <div className="flex items-center gap-2 mb-6 text-accent">
+            <Sparkles size={20} aria-hidden="true" />
+            <h2 id="ai-tooling-heading" className="heading-5 text-ink">AI Tooling</h2>
+          </div>
+          <div className="space-y-4 text-body">
+            <p>
+              I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
+            </p>
+            <p>
+              I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 96% of the product team runs it.
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <span id="ai-tooling-stack" className="text-xs font-mono text-muted">Stack:</span>
+              <ul className="flex flex-wrap gap-2" aria-labelledby="ai-tooling-stack">
+                {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
+                  <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
+                ))}
+              </ul>
+            </div>
+            <p>
+              Guidance drifts from the codebase, and drifted guidance is worse than no guidance. I benchmark mine rather than assuming it works.
+            </p>
+          </div>
+        </section>
+
+        {/* Skills Grid */}
+        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative`}>
           {showA11y && (
             <A11yTooltip 
               title="Reducing Audio Clutter" 
@@ -1775,8 +1802,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
         </div>
 
-        {/* Personal Interests - Spans 1 column */}
-        <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative overflow-hidden group`}>
+        {/* Personal Interests */}
+        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative overflow-hidden group`}>
           {/* Decorative background element */}
           <div className="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
             <Disc size={160} aria-hidden="true" />
