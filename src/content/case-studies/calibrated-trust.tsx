@@ -17,6 +17,8 @@ const caseStudy: CaseStudy = {
   tags: ["Data Visualization", "Human Factors", "Section 508", "AFRL", "Trust Calibration"],
   problem: "Interfaces that move an operator's trust in automated cyber-defense recommendations toward what the system deserves, for the Air Force Research Laboratory, plus a stress resilience product still in service 11 years on.",
   cardMetric: { value: 11, suffix: " years", label: "Still in service, 11 years on" },
+  imageUrl: "/images/work/calibrated-trust.webp",
+  altText: "The CyberViz experiment workstation. On the left, a defensive strategy panel lists Cleansing, Network Maneuver, Remediation, and Firewall, each with duration and interval settings, above simulation settings and a Run Simulation button. On the right, a 3D network view shows routers as blue cubes linked to pink cylinders representing IP addresses, each labeled with its address.",
   metrics: [
     { value: "3", label: "Visualizations designed", description: "The DICON, Vulnerability Rings, and Flexible 3D Network Displays." },
     { value: "2015", label: "IEEE VizSec", description: "The work was presented at the IEEE Symposium on Visualization for Cyber Security." },
