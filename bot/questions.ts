@@ -82,7 +82,7 @@ export const QUESTIONS: CatalogQuestion[] = [
   project('expedition-guide-ai', 3, 'twelve-days', 'How did it help build bulk utility metering in 12 days?', 'outcome'),
 
   project('design-system-audit', 1, 'findings', 'What did the design system audit find?', 'problem'),
-  project('design-system-audit', 2, 'benchmark', 'How was the 90-session benchmark set up?', 'process'),
+  project('design-system-audit', 2, 'benchmark', 'How did Dan set up the 90-session benchmark?', 'process'),
   project('design-system-audit', 3, 'results', 'What did correcting the guidance change?', 'outcome'),
 
   project('ai-revenue-management', 1, 'trust', 'How did Dan design pricing that operators would trust?', 'trust'),
@@ -99,7 +99,11 @@ export const QUESTIONS: CatalogQuestion[] = [
 
   project('calibrated-trust', 1, 'goal', 'What was the trust calibration program trying to do?', 'problem'),
   project('calibrated-trust', 2, 'decisions', 'Which design decisions mattered most?', 'decision'),
-  project('calibrated-trust', 3, 'srts', 'What was SRTS, and why is it still in service?', 'outcome'),
+  project('calibrated-trust', 3, 'through-line', 'How does this work connect to what he does now?', 'retrospective'),
+
+  project('reading-your-own-nervous-system', 1, 'problem', 'What made SRTS hard to design?', 'problem'),
+  project('reading-your-own-nervous-system', 2, 'sensor', 'How did the ear sensor shape the interface?', 'decision'),
+  project('reading-your-own-nervous-system', 3, 'outcome', 'Is SRTS still in use?', 'outcome'),
 ];
 
 export const questionById = (id: string) => QUESTIONS.find((q) => q.id === id);

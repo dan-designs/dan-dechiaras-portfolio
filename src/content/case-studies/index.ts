@@ -8,6 +8,7 @@ import aiRevenueManagement from './ai-revenue-management';
 import integrationMarketplace from './integration-marketplace';
 import bulkUtilityMetering from './bulk-utility-metering';
 import calibratedTrust from './calibrated-trust';
+import readingYourOwnNervousSystem from './reading-your-own-nervous-system';
 
 /**
  * Case studies in display order. Every list on the site (home previews, Work
@@ -17,7 +18,7 @@ import calibratedTrust from './calibrated-trust';
  * The site is sized for up to MAX_CASE_STUDIES. Only published case studies
  * belong in this list; there are no placeholder entries.
  */
-export const MAX_CASE_STUDIES = 9;
+export const MAX_CASE_STUDIES = 10;
 
 export const CASE_STUDIES: CaseStudy[] = [
   globalScaleEngine,
@@ -25,6 +26,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   designSystemAudit,
   aiRevenueManagement,
   calibratedTrust,
+  readingYourOwnNervousSystem,
   infolines,
   askAi,
   bulkUtilityMetering,

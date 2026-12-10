@@ -16,6 +16,12 @@ const link = (title: string, path: string, notes: string) => `- [${title}](${abs
 /** For the ARD description: what is still running and maintained, not delivered once */
 const LIVE_SYSTEMS = 'Several of these systems are live and continuously maintained rather than one-off deliveries: Expedition Guide AI, the Campspot design system, and AI-Driven Revenue Management, with V4 in development.';
 
+/** Shipped hardware and software work, with its date and status read from the case study */
+const SRTS = CASE_STUDIES.find(c => c.slug === 'reading-your-own-nervous-system');
+const SRTS_SUMMARY = SRTS
+  ? `Shipped work includes ${SRTS.title} (${SRTS.timeframe}, ${SRTS.status.toLowerCase()}): the Stress Resilience Training System, an iPad biofeedback trainer with an ear sensor, built for the US Army, Navy, and Air Force.`
+  : '';
+
 /** The homepage hero's positioning line */
 const HERO_LINE = 'I make complicated systems legible enough to act on.';
 
@@ -88,7 +94,7 @@ export function renderArdManifest(): string {
         displayName: 'Dan Dechiara portfolio guide (llms.txt)',
         type: 'text/plain',
         url: absolute('/llms.txt'),
-        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS}`,
+        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS} ${SRTS_SUMMARY}`,
         representativeQueries: [
           'Staff product designer who writes production code',
           'Designers building multi-agent AI workflows',
