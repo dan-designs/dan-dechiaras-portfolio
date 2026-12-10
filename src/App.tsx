@@ -1129,7 +1129,7 @@ export default function App() {
               <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
                 <Phone size={20} aria-hidden="true" />
               </a>
-              <a href="https://www.youtube.com/@the_tangle_knots" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
+              <a href="https://www.youtube.com/@tightknit_rva" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
                 <Youtube size={20} aria-hidden="true" />
               </a>
               <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
@@ -1478,7 +1478,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
               <div>
                 <p className="mb-2">
-                  With 13+ years of building and scaling products, I take complicated systems and make them legible enough to act on by delivering
+                  With 13+ years of building and scaling products, I take complicated systems and make them legible enough to act on by delivering...
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Automated decisions operators trust</li>
