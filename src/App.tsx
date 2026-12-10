@@ -1592,238 +1592,251 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
+// Outside of Work links. TODO(Dan): set DAN_KNOTS_URL; that link stays hidden until it's filled in
+const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
+const DAN_KNOTS_URL = 'TODO_DAN_KNOTS_URL';
+
 function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-8 ${showA11y ? 'lg:py-12' : 'md:py-12'}`}>
       {/* Bento Grid Layout */}
-      <div className="grid grid-cols-1 gap-6 auto-rows-min">
-        
-        {/* The Story */}
-        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
-          {showA11y && (
-            <A11yTooltip 
-              title="Reading Order" 
-              description="CSS Grid is used for visual layout, but the DOM order remains logical for screen readers, ensuring the story is read before the sidebar."
-              position="top-right"
-            />
-          )}
-          <div className="flex items-center gap-3 mb-6 border-b border-[#262626] pb-4">
-            <div className="w-12 h-12 rounded-full border border-[#262626] overflow-hidden" aria-hidden="true">
-              <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
+      <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 auto-rows-min`}>
+        {/* Main column: the story, then tools */}
+        <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} flex flex-col gap-6 min-w-0`}>
+          {/* The Story */}
+          <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
+            {showA11y && (
+              <A11yTooltip 
+                title="Reading Order" 
+                description="CSS Grid is used for visual layout, but the DOM order remains logical for screen readers, ensuring the story is read before the sidebar."
+                position="top-right"
+              />
+            )}
+            <div className="flex items-center gap-3 mb-6 border-b border-[#262626] pb-4">
+              <div className="w-12 h-12 rounded-full border border-[#262626] overflow-hidden" aria-hidden="true">
+                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
+              </div>
+              <div>
+                <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
+                <p className="label-base text-accent">My Story</p>
+              </div>
             </div>
-            <div>
-              <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
-              <p className="label-base text-accent">My Story</p>
+            <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
+              <p>
+                I started by taking things apart.
+              </p>
+              <p>
+                Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
+              </p>
+              <p>
+                By 2010, sophomore year, I was building websites for money. I ran the sites for James Madison's professional galleries and for ARTWORKS, the student gallery, while finishing a degree in Industrial and Product Design. Industrial design teaches you that how a thing is made and how it works are the same problem. That belief has been useful in an industry that spent the next decade insisting designers and engineers are different species.
+              </p>
+              <p>
+                In 2013 I took my first design job, at a company founded by Rosetta Stone's former CTO. Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
+              </p>
+              <p>
+                Everything since has been a version of that question.
+              </p>
+              <p>
+                At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch. Analytics came next, then the design system that ties the platform together.
+              </p>
+              <p>
+                The last stretch has been AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. I shipped it in two tiers, a full IDE version and a lighter skills version, because a tool only usable by people who could have built it themselves is not infrastructure. Designers and PMs run it now. Alongside it, a component library that stays in sync across Figma, GitHub, and Claude.
+              </p>
+              <p>
+                Then I audited my own work. The design system guidance had been pointing at component names that left the codebase four months earlier. I ran a controlled 90-session benchmark and found the stale guidance performed worse than loading nothing at all: 131 invented names, 1.8x the input tokens of an empty context. I published that internally before I fixed it. The corrected version took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%.
+              </p>
+              <p>
+                That is the part I care about. Everyone is shipping AI features. Almost nobody is measuring whether their own AI tooling works, and the ones who are not measuring are usually paying for guidance that is actively hurting them.
+              </p>
+              <p>
+                My own projects are where I test this before it reaches a team. Infolines went from blank Figma canvas to the App Store in four weeks, solo, on an AI-orchestrated pipeline that held 95% first-pass logic accuracy. Patch, a platform for music agencies, is where I am working the same approach against a harder domain.
+              </p>
+              <p>
+                I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
+              </p>
+              <p>
+                Still taking things apart. The things are just bigger now.
+              </p>
             </div>
           </div>
-          <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
-            <p>
-              I started by taking things apart.
-            </p>
-            <p>
-              Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces, themes, and games onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
-            </p>
-            <p>
-              By 2010, sophomore year, I was building websites for money. I ran the sites for James Madison's professional galleries and for ARTWORKS, the student gallery, while finishing a degree in Industrial and Product Design. Industrial design teaches you that how a thing is made and how it works are the same problem. That belief has been useful in an industry that spent the next decade insisting designers and engineers are different species.
-            </p>
-            <p>
-              In 2013 I took my first design job, at a company founded by Rosetta Stone's former CTO. Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon and UC Irvine for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
-            </p>
-            <p>
-              Everything since has been a version of that question.
-            </p>
-            <p>
-              At Campspot I spent four years on it directly. Revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch. Analytics came next, then the design system that ties the platform together.
-            </p>
-            <p>
-              The last stretch has been AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven specialized Claude Code roles connected through MCP to Figma, Jira, Confluence, and Dovetail. I shipped it in two tiers, a full IDE version and a lighter skills version, because a tool only usable by people who could have built it themselves is not infrastructure. Designers and PMs run it now. Alongside it, a component library that stays in sync across Figma, GitHub, and Claude.
-            </p>
-            <p>
-              Then I audited my own work. The design system guidance had been pointing at component names that left the codebase four months earlier. I ran a controlled 90-session benchmark and found the stale guidance performed worse than loading nothing at all: 131 invented names, 1.8x the input tokens of an empty context. I published that internally before I fixed it. The corrected version took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%.
-            </p>
-            <p>
-              That is the part I care about. Everyone is shipping AI features. Almost nobody is measuring whether their own AI tooling works, and the ones who are not measuring are usually paying for guidance that is actively hurting them.
-            </p>
-            <p>
-              My own projects are where I test this before it reaches a team. Infolines went from blank Figma canvas to the App Store in four weeks, solo, on an AI-orchestrated pipeline that held 95% first-pass logic accuracy. Patch, a platform for music agencies, is where I am working the same approach against a harder domain.
-            </p>
-            <p>
-              I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
-            </p>
-            <p>
-              Still taking things apart. The things are just bigger now.
-            </p>
-          </div>
-        </div>
 
-        {/* The Resume */}
-        <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit">
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Briefcase size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
-          </div>
-          <div className="space-y-6">
-            <ResumeItem 
-              role="Staff Product Designer" 
-              company="Campspot" 
-              period="Mar 2026 - Present" 
-            />
-            <ResumeItem 
-              role="Founder & Lead Design Engineer" 
-              company="Infolines" 
-              period="Mar 2026 - Present" 
-            />
-            <ResumeItem 
-              role="Senior Product Designer" 
-              company="Campspot" 
-              period="Aug 2022 - Mar 2026" 
-            />
-            <ResumeItem 
-              role="Founding Product Designer" 
-              company="Practimind Health" 
-              period="Nov 2021 - Dec 2022" 
-            />
-            <ResumeItem 
-              role="Senior Product Designer" 
-              company="Bellum AI" 
-              period="Feb 2022 - Aug 2022" 
-            />
-            <ResumeItem 
-              role="Senior Product Designer" 
-              company="Teacup Tech Systems" 
-              period="Aug 2019 - Aug 2021" 
-            />
-            <ResumeItem 
-              role="Founder & Principal Designer" 
-              company="Dan_Designs [Design Consultant]" 
-              period="Apr 2017 - Jul 2019" 
-            />
-            <ResumeItem 
-              role="UX/UI Designer" 
-              company="Perceptronics Solutions" 
-              period="Aug 2014 - Apr 2017" 
-            />
-            <ResumeItem 
-              role="UX/UI Designer" 
-              company="Bizy" 
-              period="Jul 2013 - Mar 2014" 
-            />
-            <ResumeItem 
-              role="Web Designer/Developer" 
-              company="Sawhill & Artworks Gallery (JMU)" 
-              period="Aug 2010 - May 2013" 
-            />
-          </div>
-        </div>
-
-        {/* AI Tooling */}
-        <section aria-labelledby="ai-tooling-heading" className="bg-surface border border-line rounded-2xl p-8">
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Sparkles size={20} aria-hidden="true" />
-            <h2 id="ai-tooling-heading" className="heading-5 text-ink">AI Tooling</h2>
-          </div>
-          <div className="space-y-4 text-body">
-            <p>
-              I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
-            </p>
-            <p>
-              I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 96% of the product team runs it.
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <span id="ai-tooling-stack" className="text-xs font-mono text-muted">Stack:</span>
-              <ul className="flex flex-wrap gap-2" aria-labelledby="ai-tooling-stack">
-                {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
-                  <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
-                ))}
-              </ul>
+          {/* Skills Grid */}
+          <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative`}>
+            {showA11y && (
+              <A11yTooltip 
+                title="Reducing Audio Clutter" 
+                description="Decorative icons use aria-hidden='true' to prevent screen readers from announcing redundant visual information."
+                position="top-right"
+              />
+            )}
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Wrench size={20} aria-hidden="true" />
+              <h2 className="heading-5 text-[#f5f5f5]">Tools</h2>
             </div>
-            <p>
-              Guidance drifts from the codebase, and drifted guidance is worse than no guidance. I benchmark mine rather than assuming it works.
-            </p>
-          </div>
-        </section>
-
-        {/* Skills Grid */}
-        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative`}>
-          {showA11y && (
-            <A11yTooltip 
-              title="Reducing Audio Clutter" 
-              description="Decorative icons use aria-hidden='true' to prevent screen readers from announcing redundant visual information."
-              position="top-right"
-            />
-          )}
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Wrench size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Tools</h2>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-6">
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Design & Strategy</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>0-to-1 Product Design</li>
-                <li>Accessibility (WCAG 2.1 AA)</li>
-                <li>Design Systems (Tokens & Governance)</li>
-                <li>Dovetail</li>
-                <li>FigJam / Miro</li>
-                <li>Figma (Advanced / Systems)</li>
-                <li>Growth & Revenue Modeling</li>
-                <li>Maze</li>
-                <li>User Research & Testing</li>
-                <li>UserTesting.com</li>
-                <li>UX Architecture & Flows</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Engineering & Dev</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>CSS3 / Tailwind CSS / Sass</li>
-                <li>Git / Version Control</li>
-                <li>HTML5 / Semantic Markup</li>
-                <li>JavaScript / TypeScript</li>
-                <li>React (Component Level)</li>
-                <li>Storybook Integration</li>
-                <li>Vite / Build Tooling</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Product & Analytics</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>A/B Testing Platforms</li>
-                <li>Agile / Scrum Methodologies</li>
-                <li>Cross-functional Leadership</li>
-                <li>Google Analytics</li>
-                <li>Jira / Linear / Asana</li>
-                <li>Looker</li>
-                <li>Loom</li>
-                <li>Mixpanel / Amplitude</li>
-                <li>Pendo</li>
-              </ul>
+            <div className="grid sm:grid-cols-3 gap-6">
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Design & Strategy</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>0-to-1 Product Design</li>
+                  <li>Accessibility (WCAG 2.1 AA)</li>
+                  <li>Design Systems (Tokens & Governance)</li>
+                  <li>Dovetail</li>
+                  <li>FigJam / Miro</li>
+                  <li>Figma (Advanced / Systems)</li>
+                  <li>Growth & Revenue Modeling</li>
+                  <li>Maze</li>
+                  <li>User Research & Testing</li>
+                  <li>UserTesting.com</li>
+                  <li>UX Architecture & Flows</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Engineering & Dev</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>CSS3 / Tailwind CSS / Sass</li>
+                  <li>Git / Version Control</li>
+                  <li>HTML5 / Semantic Markup</li>
+                  <li>JavaScript / TypeScript</li>
+                  <li>React (Component Level)</li>
+                  <li>Storybook Integration</li>
+                  <li>Vite / Build Tooling</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Product & Analytics</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>A/B Testing Platforms</li>
+                  <li>Agile / Scrum Methodologies</li>
+                  <li>Cross-functional Leadership</li>
+                  <li>Google Analytics</li>
+                  <li>Jira / Linear / Asana</li>
+                  <li>Looker</li>
+                  <li>Loom</li>
+                  <li>Mixpanel / Amplitude</li>
+                  <li>Pendo</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Personal Interests */}
-        <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative overflow-hidden group`}>
-          {/* Decorative background element */}
-          <div className="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
-            <Disc size={160} aria-hidden="true" />
+        {/* Sidebar: experience, AI tooling, outside of work */}
+        <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'} flex flex-col gap-6`}>
+          {/* The Resume */}
+          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Briefcase size={20} aria-hidden="true" />
+              <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
+            </div>
+            <div className="space-y-6">
+              <ResumeItem 
+                role="Staff Product Designer" 
+                company="Campspot" 
+                period="Mar 2026 - Present" 
+              />
+              <ResumeItem 
+                role="Founder & Lead Design Engineer" 
+                company="Infolines" 
+                period="Mar 2026 - Present" 
+              />
+              <ResumeItem 
+                role="Senior Product Designer" 
+                company="Campspot" 
+                period="Aug 2022 - Mar 2026" 
+              />
+              <ResumeItem 
+                role="Founding Product Designer" 
+                company="Practimind Health" 
+                period="Nov 2021 - Dec 2022" 
+              />
+              <ResumeItem 
+                role="Senior Product Designer" 
+                company="Bellum AI" 
+                period="Feb 2022 - Aug 2022" 
+              />
+              <ResumeItem 
+                role="Senior Product Designer" 
+                company="Teacup Tech Systems" 
+                period="Aug 2019 - Aug 2021" 
+              />
+              <ResumeItem 
+                role="Founder & Principal Designer" 
+                company="Dan_Designs [Design Consultant]" 
+                period="Apr 2017 - Jul 2019" 
+              />
+              <ResumeItem 
+                role="UX/UI Designer" 
+                company="Perceptronics Solutions" 
+                period="Aug 2014 - Apr 2017" 
+              />
+              <ResumeItem 
+                role="UX/UI Designer" 
+                company="Bizy" 
+                period="Jul 2013 - Mar 2014" 
+              />
+              <ResumeItem 
+                role="Web Designer/Developer" 
+                company="Sawhill & Artworks Gallery (JMU)" 
+                period="Aug 2010 - May 2013" 
+              />
+            </div>
           </div>
-          
-          <div className="flex items-center gap-2 mb-6 text-accent relative z-10">
-            <Disc size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Outside of Work</h2>
-          </div>
-          <div className="relative z-10">
-            <p className="body-sm text-[#d4d4d4] mb-4">
-              Outside of design, I DJ and produce. My setup is mostly DAWless: hardware, analog synths, and drum machines.
+
+          {/* AI Tooling */}
+          <section aria-labelledby="ai-tooling-heading" className="bg-surface border border-line rounded-2xl p-8">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Sparkles size={20} aria-hidden="true" />
+              <h2 id="ai-tooling-heading" className="heading-5 text-ink">AI Tooling</h2>
+            </div>
+            <div className="space-y-4 text-body">
+              <p>
+                I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
+              </p>
+              <p>
+                I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 96% of the product team runs it.
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <span id="ai-tooling-stack" className="text-xs font-mono text-muted">Stack:</span>
+                <ul className="flex flex-wrap gap-2" aria-labelledby="ai-tooling-stack">
+                  {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
+                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
+                  ))}
+                </ul>
+              </div>
+              <p>
+                Guidance drifts from the codebase, and drifted guidance is worse than no guidance. I benchmark mine rather than assuming it works.
+              </p>
+            </div>
+          </section>
+
+          {/* Personal Interests */}
+          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8">
+            <div className="flex items-center gap-2 mb-3 text-accent">
+              <Disc size={20} aria-hidden="true" />
+              <h2 className="heading-5 text-[#f5f5f5]">Outside of Work</h2>
+            </div>
+            <p className="body-sm text-[#d4d4d4] mb-3">
+              I perform as Dan Knots, a DJ and live act built on hardware synths and drum machines. I also co-founded Tight Knit, a Richmond electronic music collective. It's where I practice owning something end to end: the brand, the build, and the night itself.
             </p>
-            <div className="bg-[#111202] border border-[#262626] p-4 rounded-2xl">
-              <div className="label-base text-[#a3a3a3] mb-2">Current Rotation</div>
-              <ul className="space-y-1 text-sm font-medium text-accent">
-                <li>&gt; Hardgroove</li>
-                <li>&gt; Techno</li>
-                <li>&gt; UK Garage</li>
+            <div className="bg-[#111202] border border-[#262626] px-4 py-3 rounded-2xl">
+              <div className="label-base text-[#a3a3a3] mb-1.5">What I've built there</div>
+              <ul className="space-y-0.5 text-sm font-medium text-accent">
+                <li>&gt; A brand system across our event series</li>
+                <li>&gt; <a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent-dark rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</li>
+                <li>&gt; DMX stage lighting, run from a laptop</li>
               </ul>
+              <p className="label-base text-[#a3a3a3] mt-2">Rig: Syntakt, Digitakt II, MicroFreak, TB-03</p>
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-sm">
+              {[
+                { label: 'Tight Knit', href: TIGHT_KNIT_URL },
+                { label: 'Dan Knots', href: DAN_KNOTS_URL },
+              ].filter(link => !link.href.startsWith('TODO')).map(link => (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-[#a3a3a3] hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  {link.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
