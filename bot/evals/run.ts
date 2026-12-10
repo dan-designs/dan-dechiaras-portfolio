@@ -45,7 +45,10 @@ function styleChecks(text: string): string[] {
   const fails: string[] = [];
   if (/—/.test(t)) fails.push('contains an em dash');
   if (/DeChiara/.test(t)) fails.push('misspells Dechiara');
-  if (/\bI (led|built|designed|worked|shipped|created)\b/.test(t)) fails.push('speaks as Dan in the first person');
+  // Dan's actions in his own voice; the assistant's own "I can't", "I'd point you" stay allowed,
+  // and so does naming his post "Auditing my own numbers"
+  const voice = t.replace(/Auditing my own numbers/gi, '');
+  if (/\bI (led|built|designed|worked|shipped|created|re-?checked|checked|audited|argued|benchmarked|measured|removed|withdrew|pitched|scoped|owned|wrote|spent|went back|tested|chose|decided)\b|\bmy (own )?(numbers|figures|work|team|design|case stud|resume|portfolio|benchmark|guidance|site)/i.test(voice)) fails.push('speaks as Dan in the first person');
   const words = t.split(' ').length;
   if (words > MAX_WORDS) fails.push(`too long (${words} words)`);
   if (/86%/.test(t) && !/pre-launch|before launch|prior to launch|before (it|the) launch/i.test(t)) fails.push('86% without its pre-launch qualifier');
