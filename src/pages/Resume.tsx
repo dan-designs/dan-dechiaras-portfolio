@@ -33,7 +33,7 @@ export function ResumePage() {
           Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
         </p>
         <p className="text-body">
-          13 years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.
+          13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-muted">
           <li><a href="mailto:danpdech@gmail.com" className={LINK}>danpdech@gmail.com</a></li>

@@ -11,17 +11,17 @@ const caseStudy: CaseStudy = {
   status: "Living system",
   statusShort: "Living",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
-  problem: "An AI assistant held to a test suite: 87 eval cases graded against written rubrics, 98.9% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
+  problem: "An AI assistant held to a test suite: 87 eval cases graded against written rubrics, 100% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
   llmsDetail: [
     "Eval suite: 87 cases run against the real model (every curated question, false premises, off-limits topics, prompt injection, page context, retracted-claim guards, and style rules), scripted checks plus a second Claude model grading against written rubrics.",
-    "Pass rate: 98.9% on the latest run (86 of 87), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
+    "Pass rate: 100% on the latest run (87 of 87), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
     "Grounding: Claude Haiku 5.5 reads the whole compiled site on every question, cites each claim, and the server drops any citation it cannot verify.",
   ],
-  cardMetric: { value: 98.9, decimals: 1, suffix: "%", label: "Eval pass rate, latest run of 87 cases", bar: 98.9 },
+  cardMetric: { value: 100, suffix: "%", label: "Eval pass rate, latest run of 87 cases", bar: 100 },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1796852512/Ask_AI_mlynet.png",
   altText: "The Ask AI about Dan page on this site. Under the heading and a Powered by Claude label, a chat panel titled Start with a question offers three quick overview questions, buttons for recruiters, hiring managers, and designers or engineers, and a field to ask your own question. Below it, a How this works section begins.",
   metrics: [
-    { value: "84% → 98.9%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 87 cases, graded against written rubrics." },
+    { value: "84% → 100%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 87 cases, graded against written rubrics." },
     { value: "~1.4s", label: "Median answer time", description: "Across the full eval suite, with the site's knowledge read from cache." },
     { value: "+2 KB", label: "First-load JavaScript", description: "Gzipped. The chat panel loads only when someone opens it." },
   ],
@@ -121,7 +121,7 @@ const caseStudy: CaseStudy = {
             Nothing here is fine-tuned. The assistant is a general model given a carefully prepared set of sources and rules, and what makes it good is the test suite: 87 cases covering every curated question, questions built on false premises, off-limits topics, attempts to override its instructions, and style rules like keeping a metric's qualifier attached to its number. Simple rules are checked by script; judgment calls are graded by a second Claude model against a written rubric.
           </p>
           <p>
-            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, a run passed 73 out of 73. Since then the suite has grown to 87 cases, with guards against claims I withdrew from the site and checks for new content; the latest run passed 86 of 87. Several failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
+            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, a run passed 73 out of 73. Since then the suite has grown to 87 cases, with guards against claims I withdrew from the site and checks for new content; the latest run passed 87 of 87. Several failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
           </p>
           <p>
             I run the suite before any change to the assistant or the content it cites ships. The full method is on the <Link href="/ask" className="text-accent underline underline-offset-2">Ask AI page</Link>.

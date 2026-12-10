@@ -8,7 +8,7 @@ Dan Dechiara (spelled with a lowercase "c") is a founding and staff-level produc
 
 ## Experience at a glance
 
-Dan has 13 years of professional design experience, starting with his first design job in 2013.
+Dan has 13+ years of professional design experience, starting with his first design job in 2013.
 
 - Staff Product Designer, Campspot (Mar 2026 to present)
 - Founder and Lead Design Engineer, Infolines (Mar 2026 to present)
