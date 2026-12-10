@@ -1751,7 +1751,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                   </li>
                 </ul>
                 <p className="mt-3">
-                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 19 of 20 people on the product team run it.
+                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 5 of 8 people on the product team run it.
                 </p>
               </div>
 

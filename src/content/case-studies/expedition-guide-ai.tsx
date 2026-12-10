@@ -4,7 +4,7 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 5,
   slug: "expedition-guide-ai",
-  cardMetric: { value: 19, suffix: " of 20", label: "Product team members running it", bar: 95 },
+  cardMetric: { value: 5, suffix: " of 8", label: "Product team members running it", bar: 63 },
   title: "Expedition Guide AI",
   metric: "Multi-Agent Systems · Design Engineering · AI Governance",
   timeframe: "Since Dec 2025",
@@ -19,7 +19,7 @@ const caseStudy: CaseStudy = {
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
     { value: "12 days", label: "Bulk utility metering, revival to shipped", description: "Including QA and 5 days of dev time, against a 12-month development estimate." },
-    { value: "19 of 20", label: "Product team adoption", description: "Product team members using Expedition Guide, including both designers and the full PM group." },
+    { value: "5 of 8", label: "Product team adoption", description: "Product team members using Expedition Guide." },
     { value: "12 months", label: "In production", description: "Running in production for 12 months." },
     { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
   ],
@@ -85,7 +85,7 @@ const caseStudy: CaseStudy = {
             So I translated it into a set of skills. Same context, same guardrails, far lower bar to entry. A support team member gets the value without the setup.
           </p>
           <p>
-            Today 19 of 20 people on the product team use it, including both designers and the full PM group, along with 61% of the support team. It has been running in production for 12 months.
+            Today 5 of 8 people on the product team use it, along with 61% of the support team. It has been running in production for 12 months.
           </p>
           <p>
             Building both was the decision I would defend hardest. A tool only used by the people who could have built it themselves is not infrastructure. It is a personal workflow with extra steps.

@@ -60,7 +60,7 @@ Precision is the credibility. Never state these bare.
   54.3% to 95.1% (**controlled 90-session benchmark**, MVP vs. V2 guidance);
   input token spend down 59.6% (V2 vs. MVP); color token adoption 45.7% to
   73.8% (**component library, over seven months**)
-- Expedition Guide AI: 19 of 20 product team members use it; running in
+- Expedition Guide AI: 5 of 8 product team members use it; running in
   production for 12 months
 - Revenue Management: roughly 700 properties opened it in the last 90 days;
   981 over the last 12 months
