@@ -73,7 +73,7 @@ const DEFAULT_IMAGE_ALT = 'Dan Dechiara outdoors among large grey boulders, wear
 const PAGES = {
   welcome: {
     title: 'Dan Dechiara | Product Designer',
-    description: 'Dan Dechiara is a founding product designer and design leader with 13 years building 0-to-1 products, design systems, and growth strategy across SaaS platforms and consumer marketplaces. Explore case studies in product strategy, design systems, and accessibility.',
+    description: 'Dan Dechiara is a Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure, currently at Campspot. 13 years across SaaS platforms, consumer marketplaces, and defense research. Explore case studies in design systems, AI tooling, and accessibility.',
     ogType: 'website',
   },
   about: {
