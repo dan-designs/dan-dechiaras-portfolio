@@ -1601,7 +1601,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
     <div className={`min-h-[calc(100svh-57px)] py-8 ${showA11y ? 'lg:py-12' : 'md:py-12'}`}>
       {/* Bento Grid Layout */}
       <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 auto-rows-min`}>
-        {/* Main column: the story, then tools */}
+        {/* Main column: the story, AI workflow, then proficiencies */}
         <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} flex flex-col gap-6 min-w-0`}>
           {/* The Story */}
           <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
@@ -1661,6 +1661,75 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             </div>
           </div>
 
+          {/* AI Workflow */}
+          <section aria-labelledby="ai-workflow-heading" className="bg-surface border border-line rounded-2xl p-8">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Sparkles size={20} aria-hidden="true" />
+              <h2 id="ai-workflow-heading" className="heading-5 text-ink">AI Workflow</h2>
+            </div>
+            <div className="space-y-6 text-body">
+              <p>
+                I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
+              </p>
+
+              {/* The pipeline: each role inherits every decision made before it */}
+              <div className="bg-canvas border border-line rounded-2xl p-4 md:p-5 space-y-4">
+                <p id="ai-workflow-agents" className="label-base text-muted">The agents, in handoff order</p>
+                <ol aria-labelledby="ai-workflow-agents" className="flex flex-wrap items-center gap-y-2">
+                  {['Product', 'Research', 'Design', 'Frontend', 'Code review', 'QA', 'Technical writing'].map((role, i, roles) => (
+                    <li key={role} className="flex items-center">
+                      <span className="flex items-center gap-2 border border-line bg-surface rounded-lg px-2.5 py-1.5 text-sm text-ink">
+                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                        {role}
+                      </span>
+                      {i < roles.length - 1 && <ArrowRight size={14} className="mx-1.5 text-muted shrink-0" aria-hidden="true" />}
+                    </li>
+                  ))}
+                </ol>
+                <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-line">
+                  <span id="ai-workflow-mcp" className="label-base text-muted mr-1">Connected through MCP</span>
+                  <ul aria-labelledby="ai-workflow-mcp" className="flex flex-wrap gap-2">
+                    {['Figma', 'Jira', 'Confluence', 'Dovetail'].map(tool => (
+                      <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">{tool}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Two tiers */}
+              <div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <li className="border border-line rounded-xl p-4">
+                    <p className="label-base text-accent mb-1">Tier 1</p>
+                    <p className="text-ink font-bold">Full IDE version</p>
+                    <p className="body-sm text-muted mt-1">Full agent orchestration with direct repository access.</p>
+                  </li>
+                  <li className="border border-line rounded-xl p-4">
+                    <p className="label-base text-accent mb-1">Tier 2</p>
+                    <p className="text-ink font-bold">Lighter skills version</p>
+                    <p className="body-sm text-muted mt-1">Packaged as skills, with a far lower bar to entry.</p>
+                  </li>
+                </ul>
+                <p className="mt-3">
+                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 96% of the product team runs it.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
+                <ul className="flex flex-wrap gap-2" aria-labelledby="ai-workflow-stack">
+                  {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
+                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="border-l-2 border-accent pl-4 text-ink">
+                Guidance drifts from the codebase, and drifted guidance is worse than no guidance. I benchmark mine rather than assuming it works.
+              </p>
+            </div>
+          </section>
+
           {/* Skills Grid */}
           <div className={`bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative`}>
             {showA11y && (
@@ -1672,7 +1741,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             )}
             <div className="flex items-center gap-2 mb-6 text-accent">
               <Wrench size={20} aria-hidden="true" />
-              <h2 className="heading-5 text-[#f5f5f5]">Tools</h2>
+              <h2 className="heading-5 text-[#f5f5f5]">Proficiencies</h2>
             </div>
             <div className="grid sm:grid-cols-3 gap-6">
               <div>
@@ -1721,7 +1790,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </div>
         </div>
 
-        {/* Sidebar: experience, AI tooling, outside of work */}
+        {/* Sidebar: experience, then outside of work */}
         <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'} flex flex-col gap-6`}>
           {/* The Resume */}
           <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit">
@@ -1782,33 +1851,6 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               />
             </div>
           </div>
-
-          {/* AI Tooling */}
-          <section aria-labelledby="ai-tooling-heading" className="bg-surface border border-line rounded-2xl p-8">
-            <div className="flex items-center gap-2 mb-6 text-accent">
-              <Sparkles size={20} aria-hidden="true" />
-              <h2 id="ai-tooling-heading" className="heading-5 text-ink">AI Tooling</h2>
-            </div>
-            <div className="space-y-4 text-body">
-              <p>
-                I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
-              </p>
-              <p>
-                I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 96% of the product team runs it.
-              </p>
-              <div className="flex flex-wrap items-center gap-2">
-                <span id="ai-tooling-stack" className="text-xs font-mono text-muted">Stack:</span>
-                <ul className="flex flex-wrap gap-2" aria-labelledby="ai-tooling-stack">
-                  {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
-                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
-                  ))}
-                </ul>
-              </div>
-              <p>
-                Guidance drifts from the codebase, and drifted guidance is worse than no guidance. I benchmark mine rather than assuming it works.
-              </p>
-            </div>
-          </section>
 
           {/* Personal Interests */}
           <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8">
