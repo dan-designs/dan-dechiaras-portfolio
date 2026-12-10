@@ -1482,7 +1482,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
           {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
             <h1 id="hero-heading" className="sr-only" tabIndex={-1}>
-              Founding Product Designer and Design Leader building 0-to-1 products, design systems, and growth strategy.
+              Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
             </h1>
             <h2 className="heading-2 mb-6 text-[#f5f5f5]">
               Hey 👋 I'm <span className="text-accent">Dan!</span>
