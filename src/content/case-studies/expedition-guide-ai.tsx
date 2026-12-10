@@ -4,19 +4,20 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 5,
   slug: "expedition-guide-ai",
-  cardMetric: { value: 96, suffix: "%", label: "Product team adoption", bar: 96 },
+  cardMetric: { value: 19, suffix: " of 20", label: "Product team members running it", bar: 95 },
   title: "Expedition Guide AI",
   metric: "Multi-Agent Systems · Design Engineering · AI Governance",
   tags: ["AI Workflows", "Multi-Agent Systems", "MCP", "Design Systems", "Adoption"],
   problem: "A multi-agent pipeline of seven specialized Claude Code roles, connected through MCP to the tools the team already works in.",
-  arc: { name: "Maturing the Campspot Ecosystem", part: 2, total: 3 },
+  arc: { name: "Maturing the Campspot Ecosystem" },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png",
   altText: "The Expedition Guide AI repository open in VS Code: seven agent files from 1.pm.md to 7.tech-writer.md, command files such as sync-design-system.md and review-pr.md, a DESIGN.md color token reference in the editor, and a Claude Code panel.",
   metrics: [
     { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
     { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
     { value: "12 days", label: "Bulk utility metering, revival to shipped", description: "Including QA and 5 days of dev time, against a 12-month development estimate." },
-    { value: "96%", label: "Product team adoption", description: "Share of the product team using Expedition Guide." },
+    { value: "19 of 20", label: "Product team adoption", description: "Product team members using Expedition Guide, including both designers and the full PM group." },
+    { value: "12 months", label: "In production", description: "Running in production for 12 months." },
     { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
   ],
   content: [
@@ -81,7 +82,7 @@ const caseStudy: CaseStudy = {
             So I translated it into a set of skills. Same context, same guardrails, far lower bar to entry. A support team member gets the value without the setup.
           </p>
           <p>
-            Today 96% of the product team and 61% of the support team use it.
+            Today 19 of 20 people on the product team use it, including both designers and the full PM group, along with 61% of the support team. It has been running in production for 12 months.
           </p>
           <p>
             Building both was the decision I would defend hardest. A tool only used by the people who could have built it themselves is not infrastructure. It is a personal workflow with extra steps.
@@ -90,7 +91,20 @@ const caseStudy: CaseStudy = {
       )
     },
     {
-      title: "4. Governance before capability",
+      title: "4. Adoption was not automatic",
+      body: (
+        <div className="space-y-4 text-[#d4d4d4]">
+          <p>
+            Adoption was not automatic. One product manager preferred their own documentation style and did not want an agent writing in a voice that was not theirs. Rather than push the tool, I worked with them to train their PM agent on their own writing conventions. They adopted it and have been using it since. The lesson generalized: shipping the pipeline in two tiers, a full IDE version and a lighter skills version, was the same principle applied structurally. A tool only usable by people who could have built it themselves is not infrastructure.
+          </p>
+          <p>
+            Keeping it running is its own discipline. Model releases change how MCP connections behave and how auth between tools works, so every release is a triage window. I rebuild the affected path rather than wait for it to surface as a broken handoff.
+          </p>
+        </div>
+      )
+    },
+    {
+      title: "5. Governance before capability",
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
@@ -106,21 +120,21 @@ const caseStudy: CaseStudy = {
       )
     },
     {
-      title: "5. What it does not solve",
+      title: "6. What it does not solve",
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
             A pipeline is only as good as the context it carries, and context goes stale silently. I found that out the hard way when I audited this system a few months later and discovered the guidance file it was feeding every session had been pointing at token names that did not exist in our codebase for four months.
           </p>
           <p>
-            That story is part three of this arc.
+            That story is The Design System Audit.
           </p>
           <p>
             <Link
               href="/work/design-system-audit"
               className="inline-flex items-center gap-2 text-accent font-mono text-sm font-bold hover:text-accent-dark underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
             >
-              Read part three: The Design System Audit
+              Read The Design System Audit
             </Link>
           </p>
         </div>

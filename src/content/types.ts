@@ -70,8 +70,6 @@ export interface CaseStudyCardMetric {
 export interface CaseStudyArc {
   /** Shared by every part of the arc, e.g. "Maturing the Campspot Ecosystem" */
   name: string;
-  part: number;
-  total: number;
 }
 
 export interface ProcessTool {

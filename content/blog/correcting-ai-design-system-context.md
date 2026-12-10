@@ -12,8 +12,7 @@ tags: "Design Systems, AI Context, Benchmarking"
 
 In a controlled 90-session benchmark, correcting the design system guidance that
 Claude reads took first-pass adherence from **54.3% to 95.1%**, cut input token
-spend by **59.6%**, and brought invented component and token names to **zero**.
-The corrected guidance now ships in the plugin our team uses every day.
+spend by **59.6%**. The corrected guidance now ships in the plugin our team uses every day.
 
 Here is how I found the problem, and why I measured it before fixing it.
 
@@ -24,8 +23,7 @@ writing any of it, I decided to audit the design system, because I wanted a
 baseline I could point at when someone asked whether the sync worked.
 
 Most of what the audit found was healthy. 116 of 124 color tokens matched
-between Figma and code. Color token adoption in the component library had
-climbed from 45.7% to 73.8% over seven months. The gaps were specific and
+between Figma and code. The gaps were specific and
 fixable: five tokens had diverged in value, three were misspelled, and spacing,
 font size, and radius had no code tokens yet.
 
@@ -41,11 +39,10 @@ working. So rather than patch the file and move on, I sized the problem.
 
 ## Measuring it
 
-I built a controlled benchmark: ten real UI tasks, three setups, three repeats,
-ninety fresh Claude Code sessions. Same prompts, same model, same tools. The only
-variable was the guidance appended to the session:
+I built a controlled benchmark: ten real UI tasks across ninety fresh Claude Code
+sessions. Same prompts, same model, same tools. The variable was the guidance
+appended to the session:
 
-- **Pre-Intro:** no design system guidance at all
 - **MVP:** the guidance file the plugin had been shipping
 - **V2:** my corrected guidance, with token names matched to code and values to
   live Figma
@@ -53,25 +50,21 @@ variable was the guidance appended to the session:
 A script scored every result against the published component selectors and the
 defined code tokens. Token counts came from CLI-reported usage, not estimates.
 
-The benchmark confirmed why the fix was urgent. With the drifted MVP file,
-Claude invented 131 names that do not exist, against 16 with no guidance at all,
-and spent 1.8 times the input tokens of an empty context trying to reconcile
-them. Stale context was not neutral; it was actively costly.
-
 ## What the correction delivered
 
-In the same controlled 90-session benchmark, moving from the MVP guidance to the
+In the controlled 90-session benchmark, moving from the MVP guidance to the
 corrected V2 guidance:
 
 - took **first-pass design system adherence from 54.3% to 95.1%**, a gain of
   40.8 points
 - cut **input token spend by 59.6%**
-- produced **zero invented names** across thirty sessions
-- had **23 of 30 sessions accepted on the first turn**, against 6 of 30
 
-That is the version shipping today. A note on scope, because precision is the
-point: these are benchmark results, not production measurements, and the token
-adoption figures come from the component library only.
+That is the version shipping today. Over the following seven months, color token
+adoption in the component library went from **45.7% to 73.8%**.
+
+A note on scope, because precision is the point: the first two are benchmark
+results, not production measurements, and the adoption figure comes from the
+component library only.
 
 ## What comes next
 
@@ -85,5 +78,10 @@ works.
 The lesson I am taking forward: AI context is part of the design system, and it
 needs the same maintenance and measurement as everything else in it.
 
-The full write-up, with the complete results table, is part three of a
-three-part case study: [The Design System Audit](/work/design-system-audit).
+The full write-up is in the case study:
+[The Design System Audit](/work/design-system-audit).
+
+*Update, December 2026: an earlier version of this post compared the drifted
+guidance to running with no guidance at all and cited a count of invented
+component names. Both were withdrawn; [Auditing My Own Numbers](/blog/auditing-my-own-numbers)
+explains why.*

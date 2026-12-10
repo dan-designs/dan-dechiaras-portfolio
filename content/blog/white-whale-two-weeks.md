@@ -127,6 +127,6 @@ for a tool I did not know was coming. Strong patterns, systems, and
 documentation are what let a designer turn that tool into results, and they
 make designers one of the strongest assets a product team can have right now.
 
-The full pipeline story is part two of a three-part case study:
+The full pipeline story is in the case study
 [Expedition Guide AI](/work/expedition-guide-ai). The original feature work is in
 [Bulk Utility Metering & Pro Workflows](/work/bulk-utility-metering).

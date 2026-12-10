@@ -67,6 +67,7 @@ const caseStudy: CaseStudy = {
           <li><strong className="text-white">Primary Metric:</strong> 86% upsell adoption rate among enterprise clients pre-launch.</li>
           <li><strong className="text-white">Revenue Metric:</strong> Projected 3% booking fee revenue lift per reservation booked.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> $0 external API costs by utilizing our proprietary ML model instead of 3rd party services.</li>
+          <li><strong className="text-white">Reach:</strong> Roughly 700 properties opened revenue management in the last 90 days, and 981 over the last 12 months.</li>
           <li><strong className="text-white">Secondary Metric:</strong> A significant increase in user confidence scores, with 85% of testers stating they felt "more in control" of their business.</li>
           <li><strong className="text-white">The Human Connection:</strong> Owners went from dreading pricing to feeling in control of it, and a complex financial task became a competitive advantage.</li>
         </ul>
@@ -86,6 +87,7 @@ const caseStudy: CaseStudy = {
   metrics: [
     { label: "Adoption Rate", value: "86%", description: "Upsell adoption rate among enterprise clients pre-launch." },
     { label: "Revenue Lift", value: "+3%", description: "Projected booking fee revenue lift per reservation booked." },
+    { label: "Properties Using It", value: "981", description: "Properties that opened revenue management over the last 12 months; roughly 700 in the last 90 days." },
     { label: "API Costs", value: "$0", description: "Utilized proprietary ML model instead of 3rd party services." }
   ]
 };

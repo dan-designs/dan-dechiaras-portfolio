@@ -16,7 +16,7 @@ to the case study; the rest come from Dan's resume and were approved for use. --
 ## How Dan thinks
 
 - Frames work as decisions: what to build, what to cut, and what evidence would change his mind.
-- Measures what shipped and reports it even when it did not work. The design system audit found that the existing guidance performed worse than no guidance at all, and he published that result internally before fixing it.
+- Measures what shipped and reports it. The design system audit benchmarked the existing guidance against a corrected version in a controlled 90-session benchmark, and he published that result internally before fixing it.
 
 ## How Dan adopts new tooling
 

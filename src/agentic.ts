@@ -2,8 +2,8 @@
 // same data the site renders, so they never drift from the pages:
 //   /llms.txt               https://llmstxt.org
 //   /.well-known/ard.json   https://agenticresourcediscovery.org/spec/
-// All descriptions are existing site copy (meta descriptions, the homepage hero,
-// case study summaries, post frontmatter); nothing here is written separately.
+// Descriptions are site copy (meta descriptions, the homepage hero, case study
+// summaries, post frontmatter), plus AGENT_SUMMARY, the one agent-facing description.
 
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
@@ -16,12 +16,15 @@ const link = (title: string, path: string, notes: string) => `- [${title}](${abs
 /** The homepage hero's positioning line */
 const HERO_LINE = 'I make complicated systems legible enough to act on.';
 
+/** Who Dan is, for agents: the ARD description, mirrored at the top of llms.txt */
+const AGENT_SUMMARY = 'Dan Dechiara is a Staff Product Designer who builds. 13 years across B2B SaaS platforms, consumer marketplaces, and defense research. He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 19 of 20 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
+
 export function renderLlmsTxt(): string {
   const page = (path: string) => getPageMeta(path).description;
   return [
     '# Dan Dechiara',
     '',
-    `> ${page('/')}`,
+    `> ${AGENT_SUMMARY}`,
     '',
     `${HERO_LINE} This site is Dan Dechiara's portfolio: case studies, writing, and contact details.`,
     '',
@@ -32,6 +35,7 @@ export function renderLlmsTxt(): string {
     link('Work', '/work', page('/work')),
     link('Blog', '/blog', page('/blog')),
     link('Connect', '/connect', page('/connect')),
+    link('Resume', '/resume', page('/resume')),
     '',
     '## Case studies',
     '',
@@ -57,13 +61,17 @@ export function renderArdManifest(): string {
         displayName: 'Dan Dechiara portfolio guide (llms.txt)',
         type: 'text/plain',
         url: absolute('/llms.txt'),
-        description: getPageMeta('/').description,
+        description: AGENT_SUMMARY,
         representativeQueries: [
+          'Staff product designer who writes production code',
+          'Designers building multi-agent AI workflows',
+          'Design system architecture and governance at scale',
+          'Product designer with MCP and Claude Code experience',
+          'Designer who benchmarks AI tooling',
+          'Designing for trust in automated systems',
           'Who is Dan Dechiara?',
-          'What case studies has Dan Dechiara published?',
-          'How can I contact Dan Dechiara?',
         ],
-        tags: ['portfolio', 'product design', 'case studies'],
+        tags: ['portfolio', 'product design', 'design systems', 'agentic AI', 'case studies'],
       },
     ],
   };

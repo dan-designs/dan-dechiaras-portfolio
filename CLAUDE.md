@@ -56,6 +56,26 @@ Precision is the credibility. Never state these bare.
   originating from Carehop
 - Infolines: 95% first-pass logic accuracy, 100% Figma-to-deployed parity
 - Campspot Analytics: roughly 23 purpose-built dashboards
+- Design System Audit rests on exactly three figures: first-pass adherence
+  54.3% to 95.1% (**controlled 90-session benchmark**, MVP vs. V2 guidance);
+  input token spend down 59.6% (V2 vs. MVP); color token adoption 45.7% to
+  73.8% (**component library, over seven months**)
+- Expedition Guide AI: 19 of 20 product team members use it; running in
+  production for 12 months
+- Revenue Management: roughly 700 properties opened it in the last 90 days;
+  981 over the last 12 months
+- Campspot scope: 117-person company; two staff product designers covering 6+
+  product surfaces alongside roughly 60 engineers; 3,500+ operator customers
+- No revenue, ARR, or financial figures may be added anywhere on the site.
+
+## Withdrawn claims (never restore)
+
+- That the stale design system guidance performed worse than no guidance, or
+  any comparison to an empty context (no control condition was run)
+- Any count of invented component names (not reproducible)
+
+Withdrawn claims may only appear in "Auditing my own numbers" and the update
+note on the original post, as examples of what was withdrawn.
 
 ## Voice
 

@@ -78,5 +78,5 @@ Before I automate any of this, I want to know how far that file has drifted, and
 what the drift costs. That is the next thing I am going to measure rather than
 assume.
 
-The full story is part two of a three-part case study:
+The full story is in the case study
 [Expedition Guide AI](/work/expedition-guide-ai).
