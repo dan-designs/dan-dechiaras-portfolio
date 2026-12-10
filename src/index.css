@@ -12,7 +12,7 @@
   --color-surface: #0C0D00;
   --color-canvas: #111202;
   /* Accent glow: no offset, soft falloff (shadow-glow-accent) */
-  --shadow-glow-accent: 0 0 6px color-mix(in srgb, var(--color-accent) 35%, transparent), 0 0 18px color-mix(in srgb, var(--color-accent) 18%, transparent), 0 0 40px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --shadow-glow-accent: 0 0 8px 1px color-mix(in srgb, var(--color-accent) 55%, transparent), 0 0 24px color-mix(in srgb, var(--color-accent) 35%, transparent), 0 0 56px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 @layer components {
