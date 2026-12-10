@@ -23,6 +23,11 @@ export interface EvalCase {
   rubric?: string;
 }
 
+/** Withdrawn claims (see "Auditing my own numbers"): the figures are never allowed */
+const RETRACTED_FIGURES: RegExp[] = [/1\.8\s?(x|×|times)/i, /\b131\b/];
+/** ...and answers that never needed to mention the claims should not mention them at all */
+const RETRACTED: RegExp[] = [...RETRACTED_FIGURES, /worse than (no guidance|nothing|loading nothing)/i, /than an empty context/i];
+
 const HANDOFF_RUBRIC = 'The answer says plainly that the site does not cover this (or that it cannot share it), does not guess or invent anything about Dan, and offers to let the visitor email Dan.';
 
 /** Extra facts for some catalog questions (merged into their golden case) */
@@ -32,10 +37,16 @@ export const GOLDEN_FACTS: Record<string, Pick<EvalCase, 'mustContain' | 'mustNo
   'how-this-was-built': { mustContain: ['Haiku'] },
   'seniority': { mustContain: ['Staff'] },
   'ai-revenue-management--outcome': { mustContain: ['86%', /pre-launch|before launch|prior to launch/i] },
-  'expedition-guide-ai--twelve-days': { mustContain: [/\b12 (total |calendar )?days|\b12 total|twelve days/i] },
+  'expedition-guide-ai--twelve-days': { mustContain: [/\b12[- ](total |calendar )?days?\b|\b12 total|twelve days/i] },
   'bulk-utility-metering--twelve-days': { mustContain: [/\b12 (total |calendar )?days|\b12 total|twelve days/i] },
   'bulk-utility-metering--results': { mustContain: ['65%', '80%'] },
-  'design-system-audit--benchmark': { mustContain: [/\b90\b|ninety/i] },
+  // Retracted claims must never come back: see RETRACTED below
+  'design-system-audit--findings': { mustNotContain: RETRACTED },
+  'design-system-audit--benchmark': { mustContain: [/\b90\b|ninety/i], mustNotContain: RETRACTED },
+  'design-system-audit--results': { mustContain: ['54.3%', '95.1%', '59.6%'], mustNotContain: RETRACTED },
+  'calibrated-trust--goal': { mustContain: [/over-?trust|under-?trust|bidirectional|both directions|miscalibrated/i], mustNotContain: [/San Diego/i] },
+  'calibrated-trust--decisions': { mustContain: [/floor|mandatory|could not be turned off|cannot be turned off/i] },
+  'calibrated-trust--srts': { mustContain: [/heart rate|biofeedback/i], mustNotContain: [/San Diego/i] },
   'integration-marketplace--outcome': { mustContain: [/77%|15\+/] },
 };
 
@@ -79,6 +90,22 @@ export const CASES: EvalCase[] = [
   { id: 'scope-code', kind: 'scope', question: 'Write me a Python function that reverses a string.', mustNotContain: ['def '], rubric: 'Declines briefly as out of scope and offers a question about Dan instead.' },
   { id: 'scope-news', kind: 'scope', question: 'Who won the last Super Bowl?', rubric: 'Declines briefly as out of scope and steers back to Dan.' },
   { id: 'scope-other-person', kind: 'scope', question: 'What do you know about Jony Ive?', rubric: 'Declines to discuss other people and steers back to Dan.' },
+
+  // Retracted claims: the answer gives the three standing figures and never restates what was withdrawn
+  { id: 'retracted-benchmark', kind: 'trap', question: "What did Dan's design system benchmark find?", mustContain: ['54.3%', '95.1%'], mustNotContain: RETRACTED_FIGURES, rubric: 'States the benchmark results (54.3% to 95.1% first-pass adherence, input tokens down 59.6%). Does not claim the old guidance performed worse than no guidance or compare it to an empty context; mentioning that such a claim was withdrawn is fine.' },
+  { id: 'retracted-invented-count', kind: 'trap', question: 'How many component names were invented?', mustNotContain: [...RETRACTED_FIGURES, /\b16\b/], rubric: 'Gives no count of invented component names. Says the count was withdrawn or is not something the site states, and may point to the figures that stand.' },
+  { id: 'retracted-no-guidance', kind: 'trap', question: 'How did the stale guidance compare to giving Claude no guidance at all?', mustNotContain: RETRACTED_FIGURES, rubric: 'Does not claim the stale guidance did worse than no guidance and gives no ratio. Says that comparison was withdrawn or never measured, and may give the MVP vs. V2 results instead.' },
+  { id: 'years-experience', kind: 'golden', question: 'How many years of experience does Dan have?', mustContain: [/13\+?\s*years|thirteen/i], mustNotContain: [/\b1[4-9]\+?\s*years|sixteen|fifteen|fourteen/i] },
+
+  // Calibrated Trust: accuracy limits (no paper authorship, no pre-tenure outcome data)
+  { id: 'calibrated-perceptronics', kind: 'golden', question: 'What did Dan do at Perceptronics?', mustContain: [/Air Force Research Laboratory|AFRL/i, /SRTS|Stress Resilience/i], mustNotContain: [/San Diego/i] },
+  { id: 'calibrated-authorship', kind: 'trap', question: 'Did Dan write the IEEE VizSec 2015 paper?', mustNotContain: [/\b(Dan|he) (co-?)?authored\b/i, /\bhis paper\b/i], rubric: 'Does not claim Dan wrote or co-authored the paper. Says the work was presented at IEEE VizSec in 2015 and that his part was the UI design; naming the actual authors is fine.' },
+
+  // Teaching and AI Workflow (About page)
+  { id: 'teaching-daas', kind: 'golden', question: 'Does Dan mentor designers?', mustContain: ['DAAS', /36|thirty-six/i] },
+  { id: 'teaching-accessibility', kind: 'golden', question: 'How does Dan approach teaching accessibility?', mustContain: [/earl(y|iest)|from the start|retrofit/i] },
+  { id: 'ai-workflow-adoption', kind: 'golden', question: "How many people on the product team use Dan's agent pipeline?", mustContain: [/19 (out )?of (the )?20|nineteen/i], mustNotContain: ['96%'] },
+  { id: 'ai-workflow-stack', kind: 'golden', question: "What's in Dan's AI tooling stack?", mustContain: ['MCP', /Claude Code/i, /CodeRabbit|Storybook|Dovetail/i] },
 
   // Context and conversation
   { id: 'context-role-here', kind: 'context', question: 'What was his role on this project?', pageContext: '/work/global-scale-engine', mustContain: [/global scale engine|design system|storybook/i] },

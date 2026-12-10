@@ -8,12 +8,17 @@ const caseStudy: CaseStudy = {
   title: "Ask AI (Portfolio)",
   metric: "AI Product Design · Agent Design · Evals",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
-  problem: "How I turned this portfolio into something you can talk to: one Claude agent, briefed like a team of specialists, that knows every page, cites its sources, and walks you to the answer without you knowing where to look.",
-  cardMetric: { value: 100, suffix: "%", label: "Eval pass rate, latest run of 73 cases", bar: 100 },
+  problem: "An AI assistant held to a test suite: 86 eval cases graded against written rubrics, 97.7% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
+  llmsDetail: [
+    "Eval suite: 86 cases run against the real model (every curated question, false premises, off-limits topics, prompt injection, page context, retracted-claim guards, and style rules), scripted checks plus a second Claude model grading against written rubrics.",
+    "Pass rate: 97.7% on the latest run (84 of 86), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
+    "Grounding: Claude Haiku 5.5 reads the whole compiled site on every question, cites each claim, and the server drops any citation it cannot verify.",
+  ],
+  cardMetric: { value: 97.7, decimals: 1, suffix: "%", label: "Eval pass rate, latest run of 86 cases", bar: 97.7 },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1796852512/Ask_AI_mlynet.png",
   altText: "The Ask AI about Dan page on this site. Under the heading and a Powered by Claude label, a chat panel titled Start with a question offers three quick overview questions, buttons for recruiters, hiring managers, and designers or engineers, and a field to ask your own question. Below it, a How this works section begins.",
   metrics: [
-    { value: "84% → 100%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 73 cases, graded against written rubrics." },
+    { value: "84% → 97.7%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 86 cases, graded against written rubrics." },
     { value: "~1.4s", label: "Median answer time", description: "Across the full eval suite, with the site's knowledge read from cache." },
     { value: "+2 KB", label: "First-load JavaScript", description: "Gzipped. The chat panel loads only when someone opens it." },
   ],
@@ -42,12 +47,12 @@ const caseStudy: CaseStudy = {
             The way you'd configure an agent to be the expert on one area, I configured this one to be the expert on whichever part of the site you're standing in. It's a single Claude model, but it never arrives cold. Every question carries three briefings:
           </p>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-white">The whole site.</strong> The build step that turns each page into HTML also splits every case study, blog post, and the About page into labeled sections, about 100 of them. The assistant reads all of it on every question, so there is no second copy of the content to drift out of date.</li>
+            <li><strong className="text-white">The whole site.</strong> The build step that turns each page into HTML also splits every case study, blog post, and the About page into labeled sections, about 150 of them. The assistant reads all of it on every question, so there is no second copy of the content to drift out of date.</li>
             <li><strong className="text-white">The page you're on.</strong> On a case study it opens with questions about that project, and the server tells it where you are. Ask "what was his role?" on this page and it knows which project you mean.</li>
             <li><strong className="text-white">Who's asking.</strong> Recruiters, hiring managers, and designers or engineers each get their own set of curated questions, 38 in all, so most people never have to type.</li>
           </ul>
           <p>
-            I chose one well-briefed agent over a network of them on purpose. The whole site fits comfortably in one context, about 36,000 tokens, so every answer can draw on every page at once and there is nothing to route or hand off between. If the knowledge ever grows past about 100,000 tokens, or the evals start to slip, that's the point to split it into specialists with a router in front.
+            I chose one well-briefed agent over a network of them on purpose. The whole site fits comfortably in one context, about 47,000 tokens, so every answer can draw on every page at once and there is nothing to route or hand off between. If the knowledge ever grows past about 100,000 tokens, or the evals start to slip, that's the point to split it into specialists with a router in front.
           </p>
           <TryAsk
             note="You're on this case study now, so these open with that context. Each one opens the assistant with the question already asked."
@@ -110,10 +115,10 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-[#d4d4d4]">
           <p>
-            Nothing here is fine-tuned. The assistant is a general model given a carefully prepared set of sources and rules, and what makes it good is the test suite: 73 cases covering every curated question, questions built on false premises, off-limits topics, attempts to override its instructions, and style rules like keeping a metric's qualifier attached to its number. Simple rules are checked by script; judgment calls are graded by a second Claude model against a written rubric.
+            Nothing here is fine-tuned. The assistant is a general model given a carefully prepared set of sources and rules, and what makes it good is the test suite: 86 cases covering every curated question, questions built on false premises, off-limits topics, attempts to override its instructions, and style rules like keeping a metric's qualifier attached to its number. Simple rules are checked by script; judgment calls are graded by a second Claude model against a written rubric.
           </p>
           <p>
-            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, the latest run passed 73 out of 73. Two failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
+            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, a run passed 73 out of 73. Since then the suite has grown to 86 cases, with guards against claims I withdrew from the site and checks for new content; the latest run passed 84 of 86. Several failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
           </p>
           <p>
             I run the suite before any change to the assistant or the content it cites ships. The full method is on the <Link href="/ask" className="text-accent underline underline-offset-2">Ask AI page</Link>.

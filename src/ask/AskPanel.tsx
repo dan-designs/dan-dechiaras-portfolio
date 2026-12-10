@@ -7,6 +7,9 @@ import type { AskRequest } from './askEvents';
 
 const EMAIL = 'danpdech@gmail.com';
 
+/** Size of the eval suite (npm run eval); keep in step with the Ask AI case study */
+const EVAL_CASE_COUNT = 86;
+
 const ERROR_COPY: Record<ErrorCode, string> = {
   unavailable: "I couldn't answer that just now. Try again in a moment.",
   declined: "I can't help with that one. Try one of the questions below.",
@@ -192,7 +195,9 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
       <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-[#262626]">
         <div className="flex flex-col gap-1">
           <h2 id="ask-heading" ref={headingRef} tabIndex={-1} className="heading-5 text-[#f5f5f5] focus:outline-none">{isOverlay ? 'Ask AI about Dan' : 'Start with a question'}</h2>
-          {isOverlay && <p className="text-xs text-[#a3a3a3]">Powered by Claude</p>}
+          <Link href="/work/ask-ai" onClick={() => onSourceClick?.()} className="self-start text-xs text-muted underline underline-offset-2 decoration-line hover:text-ink hover:decoration-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            Built with Claude. {EVAL_CASE_COUNT} evals. Read how.
+          </Link>
           <p className="body-sm text-[#a3a3a3]">I'm still learning!</p>
         </div>
         <div className="flex items-center gap-1">

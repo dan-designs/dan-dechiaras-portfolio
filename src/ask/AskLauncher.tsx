@@ -72,7 +72,7 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
         onFocus={() => { loadPanel(); }}
         aria-expanded={open}
         aria-controls="ask-panel"
-        className={`fixed right-6 md:right-8 z-50 group flex items-center gap-2.5 rounded-full border border-[#262626] bg-[#0C0D00] text-[#f5f5f5] pl-1.5 pr-4 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${raised ? 'bottom-[156px] md:bottom-24' : 'bottom-[84px] md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
+        className={`fixed right-6 md:right-8 z-50 group flex items-center gap-2.5 rounded-full border border-[#262626] bg-[#0C0D00] text-[#f5f5f5] pl-1.5 pr-4 py-1.5 shadow-glow-accent hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${raised ? 'bottom-[156px] md:bottom-24' : 'bottom-[84px] md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
       >
         <span className="ask-orb flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-[#0C0D00] text-accent" aria-hidden="true">
           <Sparkles size={18} fill="currentColor" strokeWidth={1.5} />

@@ -286,7 +286,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
                       {post.image.credit}
                     </a>
                   ) : post.image.credit}{' '}
-                  on Unsplash
+                  on {post.image.source || 'Unsplash'}
                 </figcaption>
               )}
             </figure>

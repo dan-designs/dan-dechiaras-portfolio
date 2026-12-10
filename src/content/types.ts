@@ -36,6 +36,8 @@ export interface CaseStudy {
   cardVisual?: ReactNode;
   /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
   cardMetric?: CaseStudyCardMetric;
+  /** Extra lines under this case study's llms.txt entry */
+  llmsDetail?: string[];
   /** Case study page only: a second Cloudinary video below the hero, in the same player */
   /** pausedSecret: a Rabbit Hole entry slug shown only when a visitor pauses this video */
   secondaryVideo?: { url: string; ariaLabel: string; caption?: string; pausedSecret?: string };
@@ -70,8 +72,6 @@ export interface CaseStudyCardMetric {
 export interface CaseStudyArc {
   /** Shared by every part of the arc, e.g. "Maturing the Campspot Ecosystem" */
   name: string;
-  part: number;
-  total: number;
 }
 
 export interface ProcessTool {

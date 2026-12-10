@@ -13,14 +13,16 @@ export interface BlogPost {
   author: string;
   /** Topics for the blog index filters; from a comma-separated `tags` frontmatter field */
   tags: string[];
-  /** Optional header photo, served from its host's image CDN */
-  image?: { src: string; alt: string; credit?: string; creditUrl?: string };
+  /** Optional header photo: an Unsplash CDN URL, or a self-hosted file under /public (path starting with /) */
+  image?: { src: string; alt: string; credit?: string; creditUrl?: string; source?: string; sourceUrl?: string; width?: number; height?: number };
 }
 
 interface MarkdownModule {
   frontmatter: {
     title: string; date: string; description: string; author?: string; tags?: string;
     image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
+    /** Where the photo came from (Unsplash, Pexels) and its page there; plus the self-hosted file's pixel size */
+    imageSource?: string; imageSourceUrl?: string; imageWidth?: string; imageHeight?: string;
   };
   html: string;
 }
@@ -38,7 +40,12 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
     author: frontmatter.author || 'Dan Dechiara',
     tags: (frontmatter.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),
     image: frontmatter.image
-      ? { src: frontmatter.image, alt: frontmatter.imageAlt || '', credit: frontmatter.imageCredit, creditUrl: frontmatter.imageCreditUrl }
+      ? {
+          src: frontmatter.image, alt: frontmatter.imageAlt || '', credit: frontmatter.imageCredit, creditUrl: frontmatter.imageCreditUrl,
+          source: frontmatter.imageSource, sourceUrl: frontmatter.imageSourceUrl,
+          width: frontmatter.imageWidth ? Number(frontmatter.imageWidth) : undefined,
+          height: frontmatter.imageHeight ? Number(frontmatter.imageHeight) : undefined,
+        }
       : undefined,
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -49,7 +56,9 @@ export const formatPostDate = (date: string) =>
 
 /** Unsplash (imgix) delivery: AVIF/WebP via auto=format, cropped to the requested width */
 const UNSPLASH_WIDTHS = [480, 640, 828, 1080, 1280, 1600, 1920];
+/** Self-hosted images live in /public and are served as they are, already sized and compressed */
+export const isSelfHosted = (src: string) => src.startsWith('/');
 export const postImageUrl = (src: string, width: number, height?: number) =>
-  `${src}?auto=format&fit=crop&q=75&w=${width}${height ? `&h=${height}` : ''}`;
+  isSelfHosted(src) ? src : `${src}?auto=format&fit=crop&q=75&w=${width}${height ? `&h=${height}` : ''}`;
 export const postImageSrcSet = (src: string, aspect: number) =>
-  UNSPLASH_WIDTHS.map(w => `${postImageUrl(src, w, Math.round(w / aspect))} ${w}w`).join(', ');
+  isSelfHosted(src) ? undefined : UNSPLASH_WIDTHS.map(w => `${postImageUrl(src, w, Math.round(w / aspect))} ${w}w`).join(', ');

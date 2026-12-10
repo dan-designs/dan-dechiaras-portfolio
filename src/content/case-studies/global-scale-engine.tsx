@@ -4,11 +4,11 @@ const caseStudy: CaseStudy = {
   id: 1, 
   slug: "global-scale-engine",
   cardMetric: { value: 56, suffix: "%", label: "Handoff time cut, roughly", bar: 56 },
-  arc: { name: "Maturing the Campspot Ecosystem", part: 1, total: 3 },
+  arc: { name: "Maturing the Campspot Ecosystem" },
   title: "The Global Scale Engine", 
   metric: "Systems Architecture • Product Strategy", 
   tags: ["Design Leadership", "Engineering Transformation", "International Expansion"],
-  problem: "How I led a 4-phase design and engineering transformation to de-risk the business and unlock international expansion for Campspot.",
+  problem: "The design system and front-end refactor I argued for before there was an AI case for either. When agent workflows became viable, we already had the machine-readable source of truth they build from.",
   solution: "Led a 4-phase design and engineering transformation to scale the platform globally.",
   process: "Placeholder process text for The Global Scale Engine.",
   impact: "Successfully de-risked the business and unlocked international expansion for Campspot.",
@@ -24,6 +24,7 @@ const caseStudy: CaseStudy = {
       body: (
         <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
           <li><strong className="text-white">The Role:</strong> I served as the Design Leader overseeing the architectural overhaul and front-end refactor of our core product.</li>
+          <li><strong className="text-white">The Scale:</strong> Campspot is a 117-person company with 3,500+ operator customers. Two staff product designers cover 6+ product surfaces alongside roughly 60 engineers. The operator platform and internal tooling serve ~9,400 monthly users, and the consumer marketplace and per-park booking surfaces serve hundreds of thousands of travelers monthly.</li>
           <li><strong className="text-white">The Team:</strong> 1 PM, 2 Architects, 2 Designers, 4 Engineers (Contract), 2 QAs (Contract).</li>
           <li><strong className="text-white">The Timeline:</strong> Brand Refresh Aug 2023 - Dec 2023, Design System & UI Kit Build: Nov 2023 - Dev 2024, FE Refactor(Dev): Jan 2025 - Sep 2026 (Cutover)</li>
           <li><strong className="text-white">The Mission:</strong> Execute a multi-year refresh and modernization effort to future-proof our CX while maintaining delivery of 0-to-1 and growth features. This is often referred to as "changing the engine while the plane is in the air." Our objective was to resolve years of technical and design debt to enable global market potential and secure public sector contracts.</li>
@@ -78,6 +79,7 @@ const caseStudy: CaseStudy = {
         <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
           <li><strong className="text-white">What Didn’t Go Well:</strong> Managing a high ratio of contract resources required more documentation overhead than initially anticipated, which slightly delayed the initial Phase 1 rollout.</li>
           <li><strong className="text-white">Next Steps:</strong> Following the September 2026 cut-over, my priority is to use this new architecture to launch a localized version of the platform specifically for the UK market.</li>
+          <li><strong className="text-white">The Payoff Nobody Forecast:</strong> I argued for the design system and the front-end refactor before there was an AI case for either. The payoff arrived in a form nobody was forecasting: when agent workflows became viable, we already had a machine-readable source of truth for them to build from. Teams without one spent that year producing it.</li>
           <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved my ability to sell a technical "under-the-hood" initiative to executive leadership by anchoring it to growth and risk mitigation rather than just aesthetics.</li>
         </ul>
       )

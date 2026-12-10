@@ -46,6 +46,7 @@ export const QUESTIONS: CatalogQuestion[] = [
   { id: 'thirty-second-version', label: 'Give me the 30-second version of Dan.', audience: 'overview', topic: 'summary', priority: 1 },
   { id: 'role-looking-for', label: 'What kind of role is Dan looking for?', audience: 'overview', topic: 'goals', priority: 2, needsContent: ['what-dan-is-looking-for'] },
   { id: 'strongest-case-study', label: "What's his strongest case study, and why?", audience: 'overview', topic: 'work', priority: 3 },
+  { id: 'how-this-was-built', label: 'How was this assistant built?', audience: 'overview', topic: 'meta', priority: 4 },
 
   // For recruiters
   { id: 'ai-product-experience', label: "What's his experience with AI products?", audience: 'recruiter', topic: 'ai', priority: 1 },
@@ -62,7 +63,6 @@ export const QUESTIONS: CatalogQuestion[] = [
   // For designers and engineers
   { id: 'design-to-code', label: "What's his design-to-code workflow?", audience: 'builder', topic: 'workflow', priority: 1 },
   { id: 'tools', label: 'What tools does he build with?', audience: 'builder', topic: 'tools', priority: 2 },
-  { id: 'how-this-was-built', label: 'How was this assistant built?', audience: 'builder', topic: 'meta', priority: 3 },
 
   // In context on each case study (drafted from the page; Dan reviews)
   project('ask-ai', 1, 'specialists', "How does it know which page I'm on?", 'process'),
@@ -96,6 +96,10 @@ export const QUESTIONS: CatalogQuestion[] = [
   project('bulk-utility-metering', 1, 'problem', 'Why were park managers keeping a spreadsheet open?', 'problem'),
   project('bulk-utility-metering', 2, 'twelve-days', 'How was it finally built in 12 days?', 'outcome'),
   project('bulk-utility-metering', 3, 'results', 'What did the new workflow improve?', 'outcome'),
+
+  project('calibrated-trust', 1, 'goal', 'What was the trust calibration program trying to do?', 'problem'),
+  project('calibrated-trust', 2, 'decisions', 'Which design decisions mattered most?', 'decision'),
+  project('calibrated-trust', 3, 'srts', 'What was SRTS, and why is it still in service?', 'outcome'),
 ];
 
 export const questionById = (id: string) => QUESTIONS.find((q) => q.id === id);
