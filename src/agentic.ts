@@ -13,6 +13,9 @@ import { getPageMeta, SITE_URL } from './seo';
 const absolute = (path: string) => `${SITE_URL}${path}`;
 const link = (title: string, path: string, notes: string) => `- [${title}](${absolute(path)}): ${notes}`;
 
+/** For the ARD description: what is still running and maintained, not delivered once */
+const LIVE_SYSTEMS = 'Several of these systems are live and continuously maintained rather than one-off deliveries: Expedition Guide AI, the Campspot design system, and AI-Driven Revenue Management, with V4 in development.';
+
 /** The homepage hero's positioning line */
 const HERO_LINE = 'I make complicated systems legible enough to act on.';
 
@@ -39,7 +42,7 @@ export function renderLlmsTxt(): string {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), c.problem), ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
+    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), `${c.problem} (${c.timeframe} · ${c.status})`), ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
     '',
     '## Blog posts',
     '',
@@ -61,7 +64,7 @@ export function renderArdManifest(): string {
         displayName: 'Dan Dechiara portfolio guide (llms.txt)',
         type: 'text/plain',
         url: absolute('/llms.txt'),
-        description: AGENT_SUMMARY,
+        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS}`,
         representativeQueries: [
           'Staff product designer who writes production code',
           'Designers building multi-agent AI workflows',
@@ -70,6 +73,7 @@ export function renderArdManifest(): string {
           'Designer who benchmarks AI tooling',
           'Designing for trust in automated systems',
           'Who is Dan Dechiara?',
+          'Designer who maintains systems after launch',
         ],
         tags: ['portfolio', 'product design', 'design systems', 'agentic AI', 'case studies'],
       },

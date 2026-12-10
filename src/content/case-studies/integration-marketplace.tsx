@@ -6,6 +6,9 @@ const caseStudy: CaseStudy = {
   cardMetric: { value: 77, suffix: "%", label: "Churn reduced", bar: 77 },
   title: "The Integration Marketplace", 
   metric: "Growth Design • Platform Strategy", 
+  timeframe: "Dec 2023 – May 2024",
+  status: "Shipped",
+  statusShort: "Shipped",
   tags: ["Marketplace", "Integrations", "Growth Strategy"],
   problem: "Competitors offered more integrations, and parks were leaving for them: 97% of parks that left named a specific missing integration as the main reason.",
   solution: "A 'Marketplace & Middleware' strategy, focusing on high-volume connectors to double offerings in half the time.",
@@ -21,12 +24,15 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The Strategic Context",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
-          <li><strong className="text-white">The Role:</strong> I was the Platform Architect, responsible for transforming a closed system into an open ecosystem.</li>
-          <li><strong className="text-white">The Team:</strong> I collaborated with Product Management and External Partners to define the standards for our marketplace.</li>
-          <li><strong className="text-white">The Timeline:</strong> A fast-tracked, phased rollout designed to stem customer churn within two quarters.</li>
-          <li><strong className="text-white">The Mission:</strong> To scale our partner ecosystem and provide parks with the "plug-and-play" utility they were demanding.</li>
-        </ul>
+        <div className="space-y-4 text-body">
+          <p>This started as a hackathon project I pitched and led. The goal was narrow: help operators see what integrations were available to them. It became something else. The build served as the internal case study that got momentum behind the front-end refactor, which became The Global Scale Engine.</p>
+          <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+            <li><strong className="text-white">The Role:</strong> I was the Platform Architect, responsible for transforming a closed system into an open ecosystem.</li>
+            <li><strong className="text-white">The Team:</strong> I collaborated with Product Management and External Partners to define the standards for our marketplace.</li>
+            <li><strong className="text-white">The Timeline:</strong> A fast-tracked, phased rollout designed to stem customer churn within two quarters.</li>
+            <li><strong className="text-white">The Mission:</strong> To scale our partner ecosystem and provide parks with the "plug-and-play" utility they were demanding.</li>
+          </ul>
+        </div>
       )
     },
     {

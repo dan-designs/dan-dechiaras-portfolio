@@ -7,6 +7,9 @@ const caseStudy: CaseStudy = {
   slug: "ask-ai",
   title: "Ask AI (Portfolio)",
   metric: "AI Product Design · Agent Design · Evals",
+  timeframe: "Since 2026",
+  status: "Living system",
+  statusShort: "Living",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
   problem: "An AI assistant held to a test suite: 86 eval cases graded against written rubrics, 97.7% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
   llmsDetail: [

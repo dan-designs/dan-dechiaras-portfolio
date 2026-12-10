@@ -7,6 +7,9 @@ const caseStudy: CaseStudy = {
   cardMetric: { value: 65, suffix: "%", label: "Time-on-task cut", bar: 65 },
   title: "Bulk Utility Metering & Pro Workflows", 
   metric: "Core Product • Optimization", 
+  timeframe: "Oct 2026",
+  status: "Shipped",
+  statusShort: "Shipped",
   tags: ["Utility Metering", "Pro Workflows", "Feature Improvement"],
   problem: "Early architecture relied on 'Wizards' that were great for beginners but a nightmare for pros who had to enter hundreds of utility readings daily.",
   solution: "A custom, high-density grid system that supported keyboard shortcuts, bulk-pasting, and real-time validation.",
@@ -28,12 +31,15 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The Strategic Context",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
-          <li><strong className="text-white">The Role:</strong> I served as the design lead for our "Power User" tools.</li>
-          <li><strong className="text-white">The Team:</strong> I worked with front-end engineers to implement high-performance, keyboard-first UI patterns.</li>
-          <li><strong className="text-white">The Timeline:</strong> I carried this work across three years, with about 12 months of active design time. Six months of research and design readied it for a development effort estimated at 12 months, because the data tables it depended on did not exist yet. Each pause was a priority decision: other work carried more business impact at the time.</li>
-          <li><strong className="text-white">The Mission:</strong> To eliminate the "Click-Tax" on repetitive, high-density professional workflows.</li>
-        </ul>
+        <div className="space-y-4 text-body">
+          <p>I first scoped this in December 2022. It was estimated at over twelve months, which meant it never cleared the roadmap, and it sat. It was built in October 2026 in a two-week sprint and released in the late November build. Nothing about the problem got easier. The design system and the agent pipeline made it tractable, and I brought the opportunity to the COO and Head of Product myself rather than waiting for it to be prioritized. The scope, the risk, and the call were mine.</p>
+          <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+            <li><strong className="text-white">The Role:</strong> I served as the design lead for our "Power User" tools.</li>
+            <li><strong className="text-white">The Team:</strong> I worked with front-end engineers to implement high-performance, keyboard-first UI patterns.</li>
+            <li><strong className="text-white">The Timeline:</strong> I carried this work across three years, with about 12 months of active design time. Six months of research and design readied it for a development effort estimated at 12 months, because the data tables it depended on did not exist yet. Each pause was a priority decision: other work carried more business impact at the time.</li>
+            <li><strong className="text-white">The Mission:</strong> To eliminate the "Click-Tax" on repetitive, high-density professional workflows.</li>
+          </ul>
+        </div>
       )
     },
     {
