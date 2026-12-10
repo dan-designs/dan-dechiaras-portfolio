@@ -20,15 +20,15 @@ import calibratedTrust from './calibrated-trust';
 export const MAX_CASE_STUDIES = 9;
 
 export const CASE_STUDIES: CaseStudy[] = [
+  globalScaleEngine,
   expeditionGuideAi,
   designSystemAudit,
   aiRevenueManagement,
   calibratedTrust,
-  globalScaleEngine,
   infolines,
+  askAi,
   bulkUtilityMetering,
   integrationMarketplace,
-  askAi,
 ];
 
 if (CASE_STUDIES.length > MAX_CASE_STUDIES) {

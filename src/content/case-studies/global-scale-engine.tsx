@@ -8,7 +8,7 @@ const caseStudy: CaseStudy = {
   title: "The Global Scale Engine", 
   metric: "Systems Architecture • Product Strategy", 
   tags: ["Design Leadership", "Engineering Transformation", "International Expansion"],
-  problem: "How I led a 4-phase design and engineering transformation to de-risk the business and unlock international expansion for Campspot.",
+  problem: "The design system and front-end refactor I argued for before there was an AI case for either. When agent workflows became viable, we already had the machine-readable source of truth they build from.",
   solution: "Led a 4-phase design and engineering transformation to scale the platform globally.",
   process: "Placeholder process text for The Global Scale Engine.",
   impact: "Successfully de-risked the business and unlocked international expansion for Campspot.",

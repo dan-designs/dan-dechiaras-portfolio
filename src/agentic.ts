@@ -39,7 +39,7 @@ export function renderLlmsTxt(): string {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.map(c => link(c.title, caseStudyPath(c.slug), c.problem)),
+    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), c.problem), ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
     '',
     '## Blog posts',
     '',
