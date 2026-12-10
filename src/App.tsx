@@ -1604,288 +1604,292 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-8 ${showA11y ? 'lg:py-12' : 'md:py-12'}`}>
       {/* Bento Grid Layout */}
-      <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 auto-rows-min`}>
-        {/* Reading order: story, experience, teaching, AI workflow, proficiencies, outside of work.
-            From md up, experience sits beside the story and outside of work beside teaching. */}
-        {/* The Story */}
-        <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0 self-start`}>
-          {showA11y && (
-            <A11yTooltip 
-              title="Reading Order" 
-              description="CSS Grid is used for visual layout, but the DOM order remains logical for screen readers, ensuring the story is read before the sidebar."
-              position="top-right"
-            />
-          )}
-          <div className="flex items-center gap-3 mb-6 border-b border-[#262626] pb-4">
-            <div className="w-12 h-12 rounded-full border border-[#262626] overflow-hidden" aria-hidden="true">
-              <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
-            </div>
-            <div>
-              <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
-              <p className="label-base text-accent">My Story</p>
-            </div>
-          </div>
-          <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
-            <p>
-              I started by taking things apart.
-            </p>
-            <p>
-              Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
-            </p>
-            <p>
-              I studied Industrial and Product Design, which teaches you that how a thing is made and how it works are the same problem. By 2010 I was building websites for money.
-            </p>
-            <p>
-              Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
-            </p>
-            <p>
-              Everything since has been a version of that question.
-            </p>
-            <p>
-              At Campspot, revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch.
-            </p>
-            <p>
-              Lately it has meant AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven Claude Code roles connected through MCP to the tools the team already uses, and shipped it in two tiers so using it did not require being able to have built it. Then I benchmarked it across 90 controlled sessions, because everyone is shipping AI features and almost nobody is measuring whether their own tooling works.
-            </p>
-            <p>
-              I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
-            </p>
-            <p>
-              Still taking things apart. The things are just bigger now.
-            </p>
-          </div>
-        </div>
-
-        {/* The Resume */}
-        <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 h-fit self-start">
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Briefcase size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
-          </div>
-          <div className="space-y-6">
-            {EXPERIENCE.map(job => (
-              <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} />
-            ))}
-          </div>
-          {/* Campspot scope, so the titles above have a sense of size */}
-          <div className="mt-8 bg-canvas border border-line rounded-2xl p-4">
-            <h3 className="label-base text-muted mb-3">Campspot, for scale</h3>
-            <ul className="space-y-2 text-sm text-body">
-              <li>A 117-person company</li>
-              <li>Two staff product designers covering 6+ product surfaces alongside roughly 60 engineers</li>
-              <li>3,500+ operator customers</li>
-              <li>~9,400 monthly users on the operator platform and internal tooling, plus a consumer marketplace and per-park booking surfaces serving hundreds of thousands of travelers monthly</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Teaching */}
-        <section aria-labelledby="teaching-heading" className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-surface border border-line rounded-2xl p-8 min-w-0`}>
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <GraduationCap size={20} aria-hidden="true" />
-            <h2 id="teaching-heading" className="heading-5 text-ink">Teaching</h2>
-          </div>
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            {[
-              { value: '12', label: 'Cohorts of three' },
-              { value: '36', label: 'Designers mentored in DAAS' },
-              { value: '12', label: 'Shipped projects' },
-              { value: '36 of 36', label: 'Landed a first job in the field' },
-            ].map(stat => (
-              <div key={stat.label} className="bg-canvas border border-line rounded-xl p-4">
-                <dt className="label-base text-muted">{stat.label}</dt>
-                <dd className="font-mono font-bold text-2xl text-accent mt-1">{stat.value}</dd>
+      <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-6 items-start`}>
+        {/* Two columns, each stacking on its own so a tall card never leaves a gap beside it.
+            Main column: story, teaching, AI workflow, proficiencies. Sidebar: experience, outside of work. */}
+        <div className={`flex flex-col gap-6 min-w-0 ${showA11y ? 'lg:col-span-2' : 'md:col-span-2'}`}>
+          {/* The Story */}
+          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0">
+            {showA11y && (
+              <A11yTooltip 
+                title="Reading Order" 
+                description="CSS Grid is used for visual layout, but the DOM order remains logical for screen readers, ensuring the story is read before the sidebar."
+                position="top-right"
+              />
+            )}
+            <div className="flex items-center gap-3 mb-6 border-b border-[#262626] pb-4">
+              <div className="w-12 h-12 rounded-full border border-[#262626] overflow-hidden" aria-hidden="true">
+                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
               </div>
-            ))}
-          </dl>
-          <div className="space-y-4 text-body">
-            <p>
-              I co-founded DAAS with Adriel, Armin, and Shelby: a structured cross-functional mentorship program for designers coming out of bootcamps. Twelve cohorts of three, thirty-six people, twelve shipped projects. Every participant landed their first job in the field.
-            </p>
-            <p>
-              Accessibility is the thing I teach earliest. Not because compliance is interesting, but because a designer who carries it from the start never has to retrofit it, and the habit shows up as better judgment on small decisions long before it shows up as a passed audit. All thirty-six went through it.
-            </p>
-            <p>
-              At Campspot I have made the same argument to sales, marketing, and the leadership team, in terms of long-term business exposure rather than standards. International expansion turned that from a quality position into a requirement. Starting the fight early is the reason it was already handled.
-            </p>
-            <p>
-              I have mentored thirty to forty designers over the years and hired two juniors who outgrew the role they were hired into.
-            </p>
+              <div>
+                <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
+                <p className="label-base text-accent">My Story</p>
+              </div>
+            </div>
+            <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
+              <p>
+                I started by taking things apart.
+              </p>
+              <p>
+                Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
+              </p>
+              <p>
+                I studied Industrial and Product Design, which teaches you that how a thing is made and how it works are the same problem. By 2010 I was building websites for money.
+              </p>
+              <p>
+                Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
+              </p>
+              <p>
+                Everything since has been a version of that question.
+              </p>
+              <p>
+                At Campspot, revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch.
+              </p>
+              <p>
+                Lately it has meant AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven Claude Code roles connected through MCP to the tools the team already uses, and shipped it in two tiers so using it did not require being able to have built it. Then I benchmarked it across 90 controlled sessions, because everyone is shipping AI features and almost nobody is measuring whether their own tooling works.
+              </p>
+              <p>
+                I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
+              </p>
+              <p>
+                Still taking things apart. The things are just bigger now.
+              </p>
+            </div>
           </div>
-        </section>
 
-        {/* AI Workflow */}
-        <section aria-labelledby="ai-workflow-heading" className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-surface border border-line rounded-2xl p-8 min-w-0`}>
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Sparkles size={20} aria-hidden="true" />
-            <h2 id="ai-workflow-heading" className="heading-5 text-ink">AI Workflow</h2>
-          </div>
-          <div className="space-y-6 text-body">
-            <p>
-              I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
-            </p>
+          {/* Teaching */}
+          <section aria-labelledby="teaching-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <GraduationCap size={20} aria-hidden="true" />
+              <h2 id="teaching-heading" className="heading-5 text-ink">Teaching</h2>
+            </div>
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+              {[
+                { value: '12', label: 'Cohorts of three' },
+                { value: '36', label: 'Designers mentored in DAAS' },
+                { value: '12', label: 'Shipped projects' },
+                { value: '36 of 36', label: 'Landed a first job in the field' },
+              ].map(stat => (
+                <div key={stat.label} className="bg-canvas border border-line rounded-xl p-4">
+                  <dt className="label-base text-muted">{stat.label}</dt>
+                  <dd className="font-mono font-bold text-2xl text-accent mt-1">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="space-y-4 text-body">
+              <p>
+                I co-founded DAAS with Adriel, Armin, and Shelby: a structured cross-functional mentorship program for designers coming out of bootcamps. Twelve cohorts of three, thirty-six people, twelve shipped projects. Every participant landed their first job in the field.
+              </p>
+              <p>
+                Accessibility is the thing I teach earliest. Not because compliance is interesting, but because a designer who carries it from the start never has to retrofit it, and the habit shows up as better judgment on small decisions long before it shows up as a passed audit. All thirty-six went through it.
+              </p>
+              <p>
+                At Campspot I have made the same argument to sales, marketing, and the leadership team, in terms of long-term business exposure rather than standards. International expansion turned that from a quality position into a requirement. Starting the fight early is the reason it was already handled.
+              </p>
+              <p>
+                I have mentored thirty to forty designers over the years and hired two juniors who outgrew the role they were hired into.
+              </p>
+            </div>
+          </section>
 
-            {/* The pipeline: each role inherits every decision made before it */}
-            <div className="bg-canvas border border-line rounded-2xl p-4 md:p-5 space-y-4">
-              <p id="ai-workflow-agents" className="label-base text-muted">The agents, in handoff order</p>
-              <ol aria-labelledby="ai-workflow-agents" className="flex flex-wrap items-center gap-y-2">
-                {['Product', 'Research', 'Design', 'Frontend', 'Code review', 'QA', 'Technical writing'].map((role, i, roles) => (
-                  <li key={role} className="flex items-center">
-                    <span className="flex items-center gap-2 border border-line bg-surface rounded-lg px-2.5 py-1.5 text-sm text-ink">
-                      <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
-                      {role}
-                    </span>
-                    {i < roles.length - 1 && <ArrowRight size={14} className="mx-1.5 text-muted shrink-0" aria-hidden="true" />}
+          {/* AI Workflow */}
+          <section aria-labelledby="ai-workflow-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Sparkles size={20} aria-hidden="true" />
+              <h2 id="ai-workflow-heading" className="heading-5 text-ink">AI Workflow</h2>
+            </div>
+            <div className="space-y-6 text-body">
+              <p>
+                I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
+              </p>
+
+              {/* The pipeline: each role inherits every decision made before it */}
+              <div className="bg-canvas border border-line rounded-2xl p-4 md:p-5 space-y-4">
+                <p id="ai-workflow-agents" className="label-base text-muted">The agents, in handoff order</p>
+                <ol aria-labelledby="ai-workflow-agents" className="flex flex-wrap items-center gap-y-2">
+                  {['Product', 'Research', 'Design', 'Frontend', 'Code review', 'QA', 'Technical writing'].map((role, i, roles) => (
+                    <li key={role} className="flex items-center">
+                      <span className="flex items-center gap-2 border border-line bg-surface rounded-lg px-2.5 py-1.5 text-sm text-ink">
+                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                        {role}
+                      </span>
+                      {i < roles.length - 1 && <ArrowRight size={14} className="mx-1.5 text-muted shrink-0" aria-hidden="true" />}
+                    </li>
+                  ))}
+                </ol>
+                <div className="pt-4 border-t border-line">
+                  <p id="ai-workflow-mcp" className="label-base text-muted mb-3">Connected through MCP</p>
+                  <ul aria-labelledby="ai-workflow-mcp" className="flex flex-wrap gap-2">
+                    {MCP_CONNECTIONS.map(tool => (
+                      <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">{tool}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Two tiers */}
+              <div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <li className="border border-line rounded-xl p-4">
+                    <p className="label-base text-accent mb-1">Tier 1</p>
+                    <p className="text-ink font-bold">Full IDE version</p>
+                    <p className="body-sm text-muted mt-1">Full agent orchestration with direct repository access.</p>
                   </li>
-                ))}
-              </ol>
-              <div className="pt-4 border-t border-line">
-                <p id="ai-workflow-mcp" className="label-base text-muted mb-3">Connected through MCP</p>
-                <ul aria-labelledby="ai-workflow-mcp" className="flex flex-wrap gap-2">
-                  {MCP_CONNECTIONS.map(tool => (
-                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">{tool}</li>
+                  <li className="border border-line rounded-xl p-4">
+                    <p className="label-base text-accent mb-1">Tier 2</p>
+                    <p className="text-ink font-bold">Lighter skills version</p>
+                    <p className="body-sm text-muted mt-1">Packaged as skills, with a far lower bar to entry.</p>
+                  </li>
+                </ul>
+                <p className="mt-3">
+                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 19 of 20 people on the product team run it.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
+                <ul className="flex flex-wrap gap-2" aria-labelledby="ai-workflow-stack">
+                  {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
+                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
                   ))}
                 </ul>
               </div>
-            </div>
 
-            {/* Two tiers */}
-            <div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <li className="border border-line rounded-xl p-4">
-                  <p className="label-base text-accent mb-1">Tier 1</p>
-                  <p className="text-ink font-bold">Full IDE version</p>
-                  <p className="body-sm text-muted mt-1">Full agent orchestration with direct repository access.</p>
-                </li>
-                <li className="border border-line rounded-xl p-4">
-                  <p className="label-base text-accent mb-1">Tier 2</p>
-                  <p className="text-ink font-bold">Lighter skills version</p>
-                  <p className="body-sm text-muted mt-1">Packaged as skills, with a far lower bar to entry.</p>
-                </li>
-              </ul>
-              <p className="mt-3">
-                I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 19 of 20 people on the product team run it.
+              <p className="border-l-2 border-accent pl-4 text-ink">
+                Guidance drifts from the codebase, and drifted guidance costs you. I benchmark mine rather than assuming it works.
               </p>
             </div>
+          </section>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
-              <ul className="flex flex-wrap gap-2" aria-labelledby="ai-workflow-stack">
-                {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
-                  <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
-                ))}
-              </ul>
+          {/* Skills Grid */}
+          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0">
+            {showA11y && (
+              <A11yTooltip 
+                title="Reducing Audio Clutter" 
+                description="Decorative icons use aria-hidden='true' to prevent screen readers from announcing redundant visual information."
+                position="top-right"
+              />
+            )}
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Wrench size={20} aria-hidden="true" />
+              <h2 className="heading-5 text-[#f5f5f5]">Proficiencies</h2>
             </div>
-
-            <p className="border-l-2 border-accent pl-4 text-ink">
-              Guidance drifts from the codebase, and drifted guidance costs you. I benchmark mine rather than assuming it works.
-            </p>
-          </div>
-        </section>
-
-        {/* Skills Grid */}
-        <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0`}>
-          {showA11y && (
-            <A11yTooltip 
-              title="Reducing Audio Clutter" 
-              description="Decorative icons use aria-hidden='true' to prevent screen readers from announcing redundant visual information."
-              position="top-right"
-            />
-          )}
-          <div className="flex items-center gap-2 mb-6 text-accent">
-            <Wrench size={20} aria-hidden="true" />
-            <h2 className="heading-5 text-[#f5f5f5]">Proficiencies</h2>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-6">
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Design & Strategy</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>0-to-1 Product Design</li>
-                <li>Accessibility (WCAG 2.1 AA)</li>
-                <li>Design Systems (Tokens & Governance)</li>
-                <li>Dovetail</li>
-                <li>FigJam / Miro</li>
-                <li>Figma (Advanced / Systems)</li>
-                <li>Growth & Revenue Modeling</li>
-                <li>Maze</li>
-                <li>User Research & Testing</li>
-                <li>UserTesting.com</li>
-                <li>UX Architecture & Flows</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Engineering & Dev</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>CSS3 / Tailwind CSS / Sass</li>
-                <li>Git / Version Control</li>
-                <li>HTML5 / Semantic Markup</li>
-                <li>JavaScript / TypeScript</li>
-                <li>React (Component Level)</li>
-                <li>Storybook Integration</li>
-                <li>Vite / Build Tooling</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Product & Analytics</h3>
-              <ul className="space-y-2 text-sm text-[#d4d4d4]">
-                <li>A/B Testing Platforms</li>
-                <li>Agile / Scrum Methodologies</li>
-                <li>Cross-functional Leadership</li>
-                <li>Google Analytics</li>
-                <li>Jira / Linear / Asana</li>
-                <li>Looker</li>
-                <li>Loom</li>
-                <li>Mixpanel / Amplitude</li>
-                <li>Pendo</li>
-              </ul>
+            <div className="grid sm:grid-cols-3 gap-6">
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Design & Strategy</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>0-to-1 Product Design</li>
+                  <li>Accessibility (WCAG 2.1 AA)</li>
+                  <li>Design Systems (Tokens & Governance)</li>
+                  <li>Dovetail</li>
+                  <li>FigJam / Miro</li>
+                  <li>Figma (Advanced / Systems)</li>
+                  <li>Growth & Revenue Modeling</li>
+                  <li>Maze</li>
+                  <li>User Research & Testing</li>
+                  <li>UserTesting.com</li>
+                  <li>UX Architecture & Flows</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Engineering & Dev</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>CSS3 / Tailwind CSS / Sass</li>
+                  <li>Git / Version Control</li>
+                  <li>HTML5 / Semantic Markup</li>
+                  <li>JavaScript / TypeScript</li>
+                  <li>React (Component Level)</li>
+                  <li>Storybook Integration</li>
+                  <li>Vite / Build Tooling</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Product & Analytics</h3>
+                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                  <li>A/B Testing Platforms</li>
+                  <li>Agile / Scrum Methodologies</li>
+                  <li>Cross-functional Leadership</li>
+                  <li>Google Analytics</li>
+                  <li>Jira / Linear / Asana</li>
+                  <li>Looker</li>
+                  <li>Loom</li>
+                  <li>Mixpanel / Amplitude</li>
+                  <li>Pendo</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Personal Interests */}
-        <section aria-labelledby="outside-heading" className={`${showA11y ? 'lg:col-start-3 lg:row-start-2' : 'md:col-start-3 md:row-start-2'} bg-surface border border-line rounded-2xl p-8 self-start`}>
-          <div className="flex items-center gap-2 mb-4 text-accent">
-            <Disc size={20} aria-hidden="true" />
-            <h2 id="outside-heading" className="heading-5 text-ink">Outside of Work</h2>
+        <div className="flex flex-col gap-6 min-w-0">
+          {/* The Resume */}
+          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8">
+            <div className="flex items-center gap-2 mb-6 text-accent">
+              <Briefcase size={20} aria-hidden="true" />
+              <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
+            </div>
+            <div className="space-y-6">
+              {EXPERIENCE.map(job => (
+                <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} />
+              ))}
+            </div>
+            {/* Campspot scope, so the titles above have a sense of size */}
+            <div className="mt-8 bg-canvas border border-line rounded-2xl p-4">
+              <h3 className="label-base text-muted mb-3">Campspot, for scale</h3>
+              <ul className="space-y-2 text-sm text-body">
+                <li>A 117-person company</li>
+                <li>Two staff product designers covering 6+ product surfaces alongside roughly 60 engineers</li>
+                <li>3,500+ operator customers</li>
+                <li>~9,400 monthly users on the operator platform and internal tooling, plus a consumer marketplace and per-park booking surfaces serving hundreds of thousands of travelers monthly</li>
+              </ul>
+            </div>
           </div>
-          <p className="body-sm text-body">
-            I perform as Dan Knots, a DJ and live act built on hardware synths and drum machines. I also co-founded Tight Knit, a Richmond electronic music collective. It's where I practice owning something end to end: the brand, the build, and the night itself.
-          </p>
 
-          <h3 className="label-base text-muted mt-6 mb-3">What I've built there</h3>
-          <ul className="space-y-2.5 text-sm text-body">
-            <li className="flex gap-3">
-              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              <span>A brand system across our event series</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              <span><a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent underline-offset-2 hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              <span>DMX stage lighting, run from a laptop</span>
-            </li>
-          </ul>
+          {/* Personal Interests */}
+          <section aria-labelledby="outside-heading" className="bg-surface border border-line rounded-2xl p-8">
+            <div className="flex items-center gap-2 mb-4 text-accent">
+              <Disc size={20} aria-hidden="true" />
+              <h2 id="outside-heading" className="heading-5 text-ink">Outside of Work</h2>
+            </div>
+            <p className="body-sm text-body">
+              I perform as Dan Knots, a DJ and live act built on hardware synths and drum machines. I also co-founded Tight Knit, a Richmond electronic music collective. It's where I practice owning something end to end: the brand, the build, and the night itself.
+            </p>
 
-          <h3 id="outside-rig" className="label-base text-muted mt-6 mb-3">Rig</h3>
-          <ul aria-labelledby="outside-rig" className="flex flex-wrap gap-2">
-            {['Syntakt', 'Digitakt II', 'MicroFreak', 'TB-03'].map(gear => (
-              <li key={gear} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{gear}</li>
-            ))}
-          </ul>
+            <h3 className="label-base text-muted mt-6 mb-3">What I've built there</h3>
+            <ul className="space-y-2.5 text-sm text-body">
+              <li className="flex gap-3">
+                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>A brand system across our event series</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span><a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent underline-offset-2 hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>DMX stage lighting, run from a laptop</span>
+              </li>
+            </ul>
 
-          <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-line">
-            {[
-              { label: 'Tight Knit', href: TIGHT_KNIT_URL },
-              { label: 'Dan Knots', href: DAN_KNOTS_URL },
-            ].filter(link => !link.href.startsWith('TODO')).map(link => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-line rounded-full px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                {link.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-        </section>
+            <h3 id="outside-rig" className="label-base text-muted mt-6 mb-3">Rig</h3>
+            <ul aria-labelledby="outside-rig" className="flex flex-wrap gap-2">
+              {['Syntakt', 'Digitakt II', 'MicroFreak', 'TB-03'].map(gear => (
+                <li key={gear} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{gear}</li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-line">
+              {[
+                { label: 'Tight Knit', href: TIGHT_KNIT_URL },
+                { label: 'Dan Knots', href: DAN_KNOTS_URL },
+              ].filter(link => !link.href.startsWith('TODO')).map(link => (
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-line rounded-full px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  {link.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        </div>
 
       </div>
     </div>
