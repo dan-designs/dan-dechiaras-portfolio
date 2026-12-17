@@ -56,7 +56,7 @@ const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: st
       <div className="relative w-20 h-20 flex items-center justify-center">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
           <circle
-            className="text-[#262626]"
+            className="text-line"
             strokeWidth="8"
             stroke="currentColor"
             fill="transparent"
@@ -79,7 +79,7 @@ const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: st
         </svg>
         <span className="absolute text-accent font-bold text-xl">{fraction ? `${fraction.passed}/${fraction.total}` : score}</span>
       </div>
-      <span className="text-xs font-mono text-[#a3a3a3] uppercase tracking-wider text-center leading-tight">{label}</span>
+      <span className="text-xs font-mono text-muted uppercase tracking-wider text-center leading-tight">{label}</span>
     </div>
   );
 };
@@ -101,8 +101,8 @@ const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
     <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} w-full`}>
       <div className="w-full flex flex-col gap-6">
         <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1`}>
-          <h2 className="text-sm font-bold text-[#f5f5f5]">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
-          <p className={`text-sm text-[#a3a3a3] text-center ${showA11y ? 'lg:text-left' : 'md:text-left'}`}>
+          <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
+          <p className={`text-sm text-muted text-center ${showA11y ? 'lg:text-left' : 'md:text-left'}`}>
             <span className={`hidden ${showA11y ? 'lg:inline' : 'md:inline'}`}>Metrics based on desktop performance.</span>
             <span className={showA11y ? 'lg:hidden' : 'md:hidden'}>Metrics based on mobile performance.</span>
           </p>
@@ -209,7 +209,7 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
   const contentId = `a11y-feature-${item.title.replace(/\s+/g, '-').toLowerCase()}`;
 
   return (
-    <div className="bg-[#171717] border border-[#262626] rounded-xl overflow-hidden">
+    <div className="bg-raised border border-line rounded-xl overflow-hidden">
       <button 
         onClick={() => setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between p-4 text-left hover:bg-[#1a1c05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -220,21 +220,21 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
           <CheckCircle2 size={16} className="text-accent shrink-0" aria-hidden="true" />
           <span className="font-mono text-sm text-accent font-semibold">{item.title}</span>
         </div>
-        {isExpanded ? <ChevronUp size={16} className="text-accent shrink-0" aria-hidden="true" /> : <ChevronDown size={16} className="text-[#a3a3a3] shrink-0" aria-hidden="true" />}
+        {isExpanded ? <ChevronUp size={16} className="text-accent shrink-0" aria-hidden="true" /> : <ChevronDown size={16} className="text-muted shrink-0" aria-hidden="true" />}
       </button>
       
       {isExpanded && (
-        <div id={contentId} className="p-4 pt-0 border-t border-[#262626] mt-2">
-          <p className="text-sm text-[#d4d4d4] mt-3 mb-4">{item.description}</p>
+        <div id={contentId} className="p-4 pt-0 border-t border-line mt-2">
+          <p className="text-sm text-body mt-3 mb-4">{item.description}</p>
           
-          <div className="bg-[#0C0D00] p-3 rounded-md border border-[#262626] mb-3">
+          <div className="bg-surface p-3 rounded-md border border-line mb-3">
             <strong className="text-xs font-mono text-accent block mb-1">Why it matters:</strong>
-            <p className="text-sm text-[#a3a3a3]">{item.whyItMatters}</p>
+            <p className="text-sm text-muted">{item.whyItMatters}</p>
           </div>
           
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono text-[#888]">Impact:</span>
-            <span className="text-xs font-mono bg-[#262626] text-[#d4d4d4] px-2 py-1 rounded-sm">{item.impact}</span>
+            <span className="text-xs font-mono bg-line text-body px-2 py-1 rounded-sm">{item.impact}</span>
           </div>
         </div>
       )}
@@ -293,21 +293,21 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
 
   const renderSummaryItems = () => (
     <div className="grid grid-cols-2 gap-3 mb-6">
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.mobile.accessibility}</span>
-        <span className="text-[#a3a3a3] text-xs">Lighthouse A11y Score</span>
+        <span className="text-muted text-xs">Lighthouse A11y Score</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.passed}/{lighthouse.accessibilityChecks.total}</span>
-        <span className="text-[#a3a3a3] text-xs">Automated Checks Passed</span>
+        <span className="text-muted text-xs">Automated Checks Passed</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.colorContrast ? 'Pass' : 'Fail'}</span>
-        <span className="text-[#a3a3a3] text-xs">Color Contrast</span>
+        <span className="text-muted text-xs">Color Contrast</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.headingOrder ? 'Pass' : 'Fail'}</span>
-        <span className="text-[#a3a3a3] text-xs">Heading Order</span>
+        <span className="text-muted text-xs">Heading Order</span>
       </div>
     </div>
   );
@@ -315,12 +315,12 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
   if (isTablet) {
     if (!isActive) return null;
     return (
-      <aside aria-label="Accessibility Dashboard" className="fixed top-[57px] left-0 bottom-0 w-80 bg-[#0C0D00] border-r border-[#262626] overflow-y-auto z-40 p-6 shadow-2xl">
+      <aside aria-label="Accessibility Dashboard" className="fixed top-[57px] left-0 bottom-0 w-80 bg-surface border-r border-line overflow-y-auto z-40 p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-6">
           <h2 className="heading-4 text-accent flex items-center gap-2">
             <Eye size={20} /> A11Y X-RAY
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-[#1a1a1a] rounded-full text-[#a3a3a3] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+          <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
             <X size={20} />
           </button>
         </div>
@@ -328,7 +328,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
         {renderSummaryItems()}
         
         <div className="space-y-4" aria-live="polite">
-          <h3 className="heading-5 text-[#f5f5f5] mb-2">Active Features</h3>
+          <h3 className="heading-5 text-ink mb-2">Active Features</h3>
           {XRAY_DATA.map((item, idx) => (
             <A11yFeatureItem key={idx} item={item} />
           ))}
@@ -357,7 +357,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed bottom-[60px] left-0 right-0 bg-[#0C0D00] border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
+              className="fixed bottom-[60px] left-0 right-0 bg-surface border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
               role="dialog"
               aria-modal="true"
               aria-labelledby="sheet-title"
@@ -365,7 +365,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 id="sheet-title" className="heading-4 text-accent">A11Y X-RAY</h2>
-                <button onClick={onClose} className="p-2 hover:bg-[#1a1a1a] rounded-full text-[#a3a3a3] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+                <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
                   <X size={20} />
                 </button>
               </div>
@@ -373,7 +373,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
               {renderSummaryItems()}
               
               <div className="space-y-4" aria-live="polite">
-                <h3 className="heading-5 text-[#f5f5f5] mb-2">Active Features</h3>
+                <h3 className="heading-5 text-ink mb-2">Active Features</h3>
                 {XRAY_DATA.map((item, idx) => (
                   <A11yFeatureItem key={idx} item={item} />
                 ))}
@@ -1596,11 +1596,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
-// Outside of Work links. TODO(Dan): set DAN_KNOTS_URL; that link stays hidden until it's filled in
+// Outside of Work links
 // Tools the Expedition Guide agents reach through MCP (About page, AI Workflow)
 const MCP_CONNECTIONS = ['Figma', 'GitHub', 'Jira', 'Confluence', 'Dovetail', 'Pendo', 'Miro', 'Slack', 'Google Workspace', 'HubSpot'];
 const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
-const DAN_KNOTS_URL = 'TODO_DAN_KNOTS_URL';
+const DAN_KNOTS_URL = 'https://www.danknots.tech/';
 
 function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
@@ -2486,7 +2486,7 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
   };
 
   return (
-    <div role="status" aria-live="polite" className={`${positionClasses[position]} ${className} hidden lg:block max-w-xs bg-[#171717] border border-accent p-4 shadow-2xl z-40`}>
+    <div role="status" aria-live="polite" className={`${positionClasses[position]} ${className} hidden lg:block max-w-xs bg-raised border border-accent p-4 shadow-2xl z-40`}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
           <CheckCircle2 className="text-accent shrink-0 mt-0.5" size={16} aria-hidden="true" />
@@ -2505,7 +2505,7 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
         </button>
       </div>
       {!isCollapsed && (
-        <p className="body-sm text-[#d4d4d4] mt-2">
+        <p className="body-sm text-body mt-2">
           {description}
         </p>
       )}
@@ -2517,7 +2517,7 @@ function A11yExplainerCard() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div role="status" aria-live="polite" className="fixed top-[80px] right-6 hidden lg:block max-w-sm bg-[#171717] border border-accent p-5 shadow-2xl z-40">
+    <div role="status" aria-live="polite" className="fixed top-[80px] right-6 hidden lg:block max-w-sm bg-raised border border-accent p-5 shadow-2xl z-40">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
           <Eye className="text-accent shrink-0 mt-0.5" size={18} aria-hidden="true" />
@@ -2538,21 +2538,21 @@ function A11yExplainerCard() {
       
       {!isCollapsed && (
         <>
-          <p className="body-sm text-[#d4d4d4] mb-4 mt-3">
+          <p className="body-sm text-body mb-4 mt-3">
             "A11Y" is a numeronym for Accessibility (A, followed by 11 letters, followed by Y). It represents the practice of making digital experiences usable by everyone, regardless of disability.
           </p>
           <div className="flex flex-col gap-3">
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">WCAG 2.2 AA</h5>
-              <p className="text-xs text-[#a3a3a3]">The global standard for web accessibility, ensuring content is perceivable, operable, understandable, and robust.</p>
+              <p className="text-xs text-muted">The global standard for web accessibility, ensuring content is perceivable, operable, understandable, and robust.</p>
             </div>
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">Section 508</h5>
-              <p className="text-xs text-[#a3a3a3]">US federal law requiring electronic and information technology to be accessible.</p>
+              <p className="text-xs text-muted">US federal law requiring electronic and information technology to be accessible.</p>
             </div>
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">EN 301 549</h5>
-              <p className="text-xs text-[#a3a3a3]">The European standard specifying accessibility requirements for ICT products.</p>
+              <p className="text-xs text-muted">The European standard specifying accessibility requirements for ICT products.</p>
             </div>
           </div>
         </>
