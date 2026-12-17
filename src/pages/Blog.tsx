@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
-import { Link, useRouter, blogPostPath, pagePath } from '../router';
+import { useRouter, blogPostPath, pagePath } from '../router';
+import { TextLink } from '../components/ui';
 
 /** Both pages share one centered reading column at every width */
 const COLUMN = 'max-w-3xl mx-auto w-full';
@@ -150,12 +151,9 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                     <span>{post.author}</span>
                   </p>
                   <h2 className="heading-5 mb-3 text-balance">
-                    <Link
-                      href={blogPostPath(post.slug)}
-                      className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-                    >
+                    <TextLink variant="card" href={blogPostPath(post.slug)}>
                       {post.title}
-                    </Link>
+                    </TextLink>
                   </h2>
                   <p className="body-sm text-muted mb-4 line-clamp-3">{post.description}</p>
                   {post.tags.length > 0 && (
@@ -249,12 +247,9 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
   return (
     <article className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <Link
-          href={pagePath('blog')}
-          className="inline-flex items-center gap-2 text-muted hover:text-accent font-mono text-sm mb-8 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1 -ml-2"
-        >
+        <TextLink variant="back" href={pagePath('blog')} className="inline-flex">
           <ArrowLeft size={16} aria-hidden="true" /> Back to Blog
-        </Link>
+        </TextLink>
 
         <header className="mb-12 border-b border-line pb-12">
           <p className="label-base text-accent mb-4">

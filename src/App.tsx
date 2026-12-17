@@ -22,6 +22,7 @@ import { EXPERIENCE } from './content/resume';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
+import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
 const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
@@ -789,7 +790,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   <House size={14} aria-hidden="true" className="shrink-0" />
@@ -799,7 +800,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   <UserRound size={14} aria-hidden="true" className="shrink-0" />
@@ -809,7 +810,7 @@ export default function App() {
               <li className="relative group">
                 <Link
                   href={pagePath('work')}
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`${PRESS} ${FOCUS_RING} py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
                   <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0" />
@@ -819,7 +820,7 @@ export default function App() {
                   <div className="bg-surface border border-line rounded-2xl shadow-xl flex flex-col">
                     <Link
                       href={pagePath('work')}
-                      className="inline-block w-full text-left px-4 py-3 text-sm font-bold text-ink hover:text-accent hover:bg-hover transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-line cursor-pointer"
+                      className={`inline-block w-full text-left px-4 py-3 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line cursor-pointer`}
                     >
                       All Work ({PROJECTS.length})
                     </Link>
@@ -827,7 +828,7 @@ export default function App() {
                       <Link
                         key={p.id}
                         href={caseStudyPath(p.slug)}
-                        className="w-full text-left px-4 py-3 pl-8 text-sm font-bold text-ink hover:text-accent hover:bg-hover transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-line last:border-0 cursor-pointer flex items-center gap-2"
+                        className={`w-full text-left px-4 py-3 pl-8 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line last:border-0 cursor-pointer flex items-center gap-2`}
                       >
                         <span className="font-bold shrink-0">-</span>
                         {p.title}
@@ -839,7 +840,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
                   <Newspaper size={14} aria-hidden="true" className="shrink-0" />
@@ -849,7 +850,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   <MessageCircle size={14} aria-hidden="true" className="shrink-0" />
@@ -913,7 +914,7 @@ export default function App() {
             </button>
 
             <button 
-              className="lg:hidden text-ink hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+              className={`lg:hidden text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm p-1`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle navigation menu"
@@ -940,7 +941,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-ink'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'welcome' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   <House size={22} aria-hidden="true" className="shrink-0" />
@@ -950,7 +951,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-ink'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'about' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   <UserRound size={22} aria-hidden="true" className="shrink-0" />
@@ -962,7 +963,7 @@ export default function App() {
                   <div className="flex items-center justify-between">
                     <Link
                       href={pagePath('work')}
-                      className={`flex items-center gap-3 text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-ink'}`}
+                      className={`flex items-center gap-3 text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'work' ? 'text-accent' : 'text-ink'}`}
                       aria-current={currentPage === 'work' ? 'page' : undefined}
                     >
                       <BriefcaseBusiness size={22} aria-hidden="true" className="shrink-0" />
@@ -970,7 +971,7 @@ export default function App() {
                     </Link>
                     <button 
                       onClick={() => setIsMobileWorkOpen(!isMobileWorkOpen)}
-                      className="p-2 text-ink hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm`}
                       aria-label="Toggle work"
                       aria-expanded={isMobileWorkOpen}
                     >
@@ -981,7 +982,7 @@ export default function App() {
                     <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-line">
                       <Link
                         href={pagePath('work')}
-                        className="inline-block text-left text-lg font-bold text-ink hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                        className={`inline-block text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm`}
                       >
                         All Work ({PROJECTS.length})
                       </Link>
@@ -989,7 +990,7 @@ export default function App() {
                         <Link
                           key={p.id}
                           href={caseStudyPath(p.slug)}
-                          className="text-left text-lg font-bold text-ink hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 pl-4"
+                          className={`text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 pl-4`}
                         >
                           <span className="font-bold shrink-0">-</span>
                           {p.title}
@@ -1002,7 +1003,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'blog' ? 'text-accent' : 'text-ink'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'blog' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
                   <Newspaper size={22} aria-hidden="true" className="shrink-0" />
@@ -1012,7 +1013,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-ink'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'connect' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   <MessageCircle size={22} aria-hidden="true" className="shrink-0" />
@@ -1025,7 +1026,7 @@ export default function App() {
                     <span className="text-ink">Language</span>
                     <button 
                       onClick={() => setIsI18nOpen(!isI18nOpen)}
-                      className="p-2 text-ink hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 notranslate"
+                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 notranslate`}
                       aria-expanded={isI18nOpen}
                       aria-label="Select Language"
                     >
@@ -1043,7 +1044,7 @@ export default function App() {
                             setIsI18nOpen(false);
                             setIsMobileMenuOpen(false);
                           }}
-                          className={`text-left text-lg font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
+                          className={`text-left text-lg font-bold ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
                         >
                           <span className="text-2xl" aria-hidden="true">{lang.flag}</span>
                           <span>{lang.name}</span>
@@ -1084,26 +1085,27 @@ export default function App() {
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
-              <Link href={pagePath('welcome')} className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Home</Link>
-              <Link href={pagePath('about')} className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">About</Link>
+              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>
+              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>
               <div className="flex flex-col items-start gap-2">
-                <Link href={pagePath('work')} className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Work</Link>
+                <TextLink variant="muted" href={pagePath('work')} className="text-left w-fit">Work</TextLink>
                 <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-line ml-2 mt-2">
                   {PROJECTS.map(p => (
-                    <Link
-                      key={p.id} 
+                    <TextLink
+                      key={p.id}
+                      variant="muted"
                       href={caseStudyPath(p.slug)}
-                      className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-xs text-left"
+                      className="text-xs text-left"
                     >
                       {p.title}
-                    </Link>
+                    </TextLink>
                   ))}
                 </div>
               </div>
-              <Link href={pagePath('blog')} className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Blog</Link>
-              <Link href={pagePath('connect')} className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
+              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>
+              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>
               {/* Static file, not a route, so a plain anchor rather than Link */}
-              <a href="/llms.txt" className="inline-block text-muted hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
+              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>
               <Link
                 href="/rabbit-hole"
                 className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
@@ -1154,12 +1156,13 @@ export default function App() {
               <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
               <span>Built with accessibility in mind.</span>
             </p>
-            <Link
+            <TextLink
+              variant="accent"
               href={pagePath('connect')}
-              className={`text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 ${showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'} transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1`}
+              className={showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'}
             >
               Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-            </Link>
+            </TextLink>
           </div>
         </div>
       </footer>
@@ -1494,19 +1497,13 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Link
-                href={pagePath('work')}
-                className="inline-flex items-center gap-2 bg-accent text-canvas border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
-              >
+              <Button variant="primary" href={pagePath('work')}>
                 View Work
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <button 
-                onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}
-                className="inline-flex items-center gap-2 border-2 border-accent bg-transparent px-6 py-3 font-semibold hover:bg-accent/10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
-              >
+              </Button>
+              <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
                 AI Workflows
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -1518,22 +1515,26 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
             <h2 id="ethos-heading" className="heading-3 m-0">One problem, 13+ years</h2>
             <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
-              <a 
+              <TextLink
+                variant="accent"
+                native
                 href="https://www.deque.com/en-301-549-compliance/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 whitespace-nowrap"
+                className="whitespace-nowrap"
               >
                 About EN 301 549 <ExternalLink size={16} />
-              </a>
-              <a 
+              </TextLink>
+              <TextLink
+                variant="accent"
+                native
                 href="https://www.w3.org/WAI/WCAG22/quickref/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 whitespace-nowrap"
+                className="whitespace-nowrap"
               >
                 About W3C <ExternalLink size={16} />
-              </a>
+              </TextLink>
             </div>
           </div>
           <p className="body-base text-muted max-w-3xl text-left">
@@ -1573,12 +1574,9 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
       <section className="py-20 border-t border-line relative" aria-labelledby="preview-heading">
         <div className="flex items-center justify-between mb-6">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
-          <Link
-            href={pagePath('work')}
-            className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
-          >
+          <TextLink variant="accent" href={pagePath('work')}>
             View All <ArrowRight size={16} strokeWidth={2.5} />
-          </Link>
+          </TextLink>
         </div>
         <p className="body-base text-muted max-w-3xl text-left mb-12">
           Projects, in the order they built on each other.
@@ -1942,12 +1940,9 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
 
     return (
       <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
-        <Link
-          href={pagePath('work')}
-          className="flex items-center gap-2 text-muted hover:text-accent font-mono text-sm mb-8 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1 -ml-2"
-        >
+        <TextLink variant="back" href={pagePath('work')} className="flex">
           <ArrowLeft size={16} aria-hidden="true" /> Back to Work
-        </Link>
+        </TextLink>
 
         <div className="mb-12">
           {project.arc && (
@@ -2147,10 +2142,10 @@ function NotFoundPage() {
       <p className="label-base text-accent mb-4">404</p>
       <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Page not found</h1>
       <p className="body-base text-muted mb-8">That page doesn't exist or has moved.</p>
-      <Link href={pagePath('welcome')} className="inline-flex items-center gap-2 bg-accent text-canvas border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm">
+      <Button variant="primary" href={pagePath('welcome')}>
         Back to Home
         <ArrowRight size={18} aria-hidden="true" />
-      </Link>
+      </Button>
     </div>
   );
 }
@@ -2324,12 +2319,9 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         </div>
         <CaseStudyTimeline project={project} className="mb-4" />
         <h3 className="heading-5 mb-4">
-          <Link
-            href={caseStudyPath(project.slug)}
-            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-          >
+          <TextLink variant="card" href={caseStudyPath(project.slug)}>
             {project.title}
-          </Link>
+          </TextLink>
         </h3>
         <p className="body-sm text-muted mb-6 flex-grow line-clamp-2">
           {project.problem}
@@ -2412,12 +2404,9 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         </div>
         <CaseStudyTimeline project={project} className="mb-3" />
         <h2 className="heading-4 mb-4">
-          <Link
-            href={caseStudyPath(project.slug)}
-            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-          >
+          <TextLink variant="card" href={caseStudyPath(project.slug)}>
             {project.title}
-          </Link>
+          </TextLink>
         </h2>
         <p className="body-base text-muted mb-6 flex-grow line-clamp-2">
           {project.problem}
