@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
-  Eye, Keyboard, Zap, ArrowRight, CheckCircle2, Code2, 
+  Eye, Zap, ArrowRight, CheckCircle2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
