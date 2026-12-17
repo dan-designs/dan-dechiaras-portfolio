@@ -42,19 +42,19 @@ const caseStudy: CaseStudy = {
       title: "01. Origin & Thesis: The Experiment Behind the Product",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The concept for Infolines had been brewing for over <strong>two years</strong>. But the act of building it was born from a more urgent question: <span className="text-accent">What is the ceiling for a single designer, armed with AI and domain knowledge, no engineering team, no agency, no shortcuts?</span>
           </p>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The constraints were deliberate. The toolkit was fixed: <strong>Figma, VS Code, AI, and a decade of intimate knowledge</strong> of underground music scenes and event culture. No dev handoff. No sprint teams. No QA. Just one person stress-testing the edge of what modern AI tooling and product thinking can produce, live in production.
           </p>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The product itself was equally real. Independent event culture is being suffocated. Local promoters are fighting losing battles against algorithmic feeds that bury chronological, hyper-local content beneath engagement bait. Communities are scattered across group chats and noisy platforms. The signal-to-noise ratio for finding a genuine local show has never been worse.
           </p>
           <div className="border-l-2 border-accent pl-6 py-4 my-8 bg-accent/5 rounded-r-md">
             <p className="text-lg italic text-[#ccc] m-0">Infolines is a direct homage to the 1990s telephone information lines used in rave culture: clandestine, high-trust, noise-free. You called the line, you got what you came for. No algorithm. No ads. Just the information.</p>
           </div>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The vision: a <strong>two-sided marketplace</strong> that gives independent promoters simple publishing tools and gives attendees a curated, chronological, location-aware discovery feed, built with the same intent as the original.
           </p>
           <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Splitscreen-left_and_right_ux8kce.png" alt="Vintage flyer versus modern app interface" className="w-full rounded-lg my-8 border border-white/10" />
@@ -65,21 +65,21 @@ const caseStudy: CaseStudy = {
       title: "02. Technology: The Full Stack",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">Every technology choice was a <strong>business decision</strong>, not a personal preference. The goal was maximum reach, minimum overhead, and zero reliance on a second engineer.</p>
+          <p className="text-body">Every technology choice was a <strong>business decision</strong>, not a personal preference. The goal was maximum reach, minimum overhead, and zero reliance on a second engineer.</p>
           
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 my-6">
             {['Expo / React Native', 'Vite + React (PWA)', 'Supabase Postgres', 'Supabase Auth', 'Vercel', 'Resend', 'Namecheap DNS', 'GitHub', 'Gemini Pro', 'Google AI Studio', 'Figma', 'VS Code'].map(tech => (
-              <div key={tech} className="bg-[#1e1e1e] border border-accent/15 rounded-md py-2 px-3 font-mono text-xs text-accent text-center">{tech}</div>
+              <div key={tech} className="bg-chip border border-accent/15 rounded-md py-2 px-3 font-mono text-xs text-accent text-center">{tech}</div>
             ))}
           </div>
 
           <h3 className="heading-4 mt-8 text-white">Architecture: Two Sides, One Backbone</h3>
           
           <div className="flex flex-col md:flex-row items-stretch gap-4 my-8">
-            <div className="flex-1 bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
+            <div className="flex-1 bg-chip border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-xs text-accent tracking-wider mb-2">Promoter Side</div>
               <div className="text-base font-medium text-white mb-3">Vite + React PWA</div>
-              <ul className="list-disc pl-4 space-y-1 text-sm text-[#a3a3a3]">
+              <ul className="list-disc pl-4 space-y-1 text-sm text-muted">
                 <li>Web-native, no app store required</li>
                 <li>Zero install friction for organizers</li>
                 <li>Deployed via Vercel</li>
@@ -92,22 +92,22 @@ const caseStudy: CaseStudy = {
               <div className="bg-accent/10 border border-accent rounded-lg p-4 w-32 text-center">
                 <div className="font-mono text-[10px] uppercase text-accent mb-1">Backbone</div>
                 <div className="text-sm font-medium text-white mb-2">Supabase</div>
-                <div className="text-xs text-[#a3a3a3] leading-tight space-y-1 mt-2">
+                <div className="text-xs text-muted leading-tight space-y-1 mt-2">
                   <div>Postgres</div>
                   <div>Auth</div>
                   <div>Real-time</div>
                   <div>Storage</div>
                 </div>
               </div>
-              <div className="text-xs text-[#a3a3a3] font-mono whitespace-pre-wrap text-center mt-1">
+              <div className="text-xs text-muted font-mono whitespace-pre-wrap text-center mt-1">
                 {'+ Resend\n+ Namecheap'}
               </div>
             </div>
             
-            <div className="flex-1 bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
+            <div className="flex-1 bg-chip border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-xs text-accent tracking-wider mb-2">Attendee Side</div>
               <div className="text-base font-medium text-white mb-3">Expo / React Native</div>
-              <ul className="list-disc pl-4 space-y-1 text-sm text-[#a3a3a3]">
+              <ul className="list-disc pl-4 space-y-1 text-sm text-muted">
                 <li>Single codebase → iOS + Android</li>
                 <li>Native performance, location-aware</li>
                 <li>Chronological, algorithm-free feed</li>
@@ -117,10 +117,10 @@ const caseStudy: CaseStudy = {
             </div>
           </div>
 
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The decision to use <strong>Expo</strong> over separate native codebases was explicitly a market inclusion decision. Building Swift + Kotlin in parallel as a solo developer would have been unsustainable. Expo allowed a single codebase to reach both iOS and Android users at once, so the platform didn't fragment its audience along device lines before it even launched.
           </p>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             Similarly, the <strong>Vite + React</strong> stack for the Promoter PWA was a deliberate pivot away from the initially planned Next.js. After early testing, Next.js introduced routing overhead that created unnecessary friction for a lightweight promoter dashboard. Vite delivered a leaner, faster build with lower cognitive load for deployment.
           </p>
 
@@ -132,17 +132,17 @@ const caseStudy: CaseStudy = {
       title: "03. AI Methodology: Vibe Coding As A Systems Discipline",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The phrase "AI built this" misrepresents what actually happened. AI was the engine, but I was the architect, the reviewer, and the quality gate. The real story is about <strong>learning to orchestrate AI tools precisely</strong>, and knowing exactly where each tool breaks.
           </p>
           
           <h3 className="heading-4 mt-8 text-white">The Primary Tool: Gemini Pro</h3>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             Gemini Pro, operating within VS Code, served as the main logic workhorse. Backend architecture, Supabase schema definition, authentication flows, data modeling, state management: all of it went through Gemini. It worked very well for structured, systems-level tasks where clear constraints could be defined.
           </p>
           
           <h3 className="heading-4 mt-8 text-white">The Bottleneck: UI Translation</h3>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The breakdown came when the work shifted from logic to layout. Gemini Pro consistently failed to translate the high-fidelity Figma designs into accurate front-end code. Screenshots of design goals produced broken layouts. Descriptive prompts produced generic components. The back-and-forth was consuming hours without convergence.
           </p>
 
@@ -151,10 +151,10 @@ const caseStudy: CaseStudy = {
           </div>
 
           <h3 className="heading-4 mt-8 text-white">The Bridge: Google AI Studio as a Translation Layer</h3>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             The answer wasn't to push Gemini harder; it was to route the visual work through a different model entirely. <strong>Google AI Studio was deployed specifically and exclusively as a Figma-to-code translator.</strong> Figma screens were fed in. Raw, layout-accurate code came out. That code was then ported back into Gemini Pro, giving it a visual source of truth it could reason against rather than hallucinate from.
           </p>
-          <p className="text-[#d4d4d4]">
+          <p className="text-body">
             This was the turning point in the build. Once this loop was established, the UI bottleneck dissolved.
           </p>
 
@@ -169,7 +169,7 @@ const caseStudy: CaseStudy = {
                 <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">0{item.step}</div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-accent mb-2">{item.who}</div>
                 <div className="text-sm font-medium text-white mb-2">{item.title}</div>
-                <div className="text-xs text-[#a3a3a3] leading-relaxed">{item.body}</div>
+                <div className="text-xs text-muted leading-relaxed">{item.body}</div>
               </div>
             ))}
           </div>
@@ -184,7 +184,7 @@ const caseStudy: CaseStudy = {
       title: "04. Timeline: The 4-Week Sprint",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">From first commit to App Store submission in under a month. Every milestone below was earned through iteration, not inherited from a template.</p>
+          <p className="text-body">From first commit to App Store submission in under a month. Every milestone below was earned through iteration, not inherited from a template.</p>
           
           <div className="relative border-l border-accent/30 ml-3 md:ml-4 my-10 space-y-12">
             {[
@@ -195,7 +195,7 @@ const caseStudy: CaseStudy = {
               { date: 'APRIL 7, 2026', title: 'TestFlight Submission & Approval', body: "The Expo build was successfully packaged, passed Apple's review pipeline, and deployed to TestFlight. The iOS validation loop opened. Real users. Real devices. Real feedback. The product that started as a blank Figma file was now in someone's pocket.", flagLabel: 'MILESTONE', flagBody: 'Version 1 shipped to the Apple App Store. Development did not pause. The second version of the native app has already rolled out, expanding the feature set. Meanwhile, we are now on version 4 of the promoter PWA. Once the foundation was established and I could begin testing, I was able to make rapid, progressive improvements.', success: true }
             ].map((item, i) => (
               <div key={i} className="relative pl-8 md:pl-10">
-                <div className={'absolute top-1.5 -left-[9px] w-4 h-4 rounded-full border-2 bg-[#111202] ' + (item.success ? 'border-accent bg-accent' : 'border-red-500 bg-red-500')}></div>
+                <div className={'absolute top-1.5 -left-[9px] w-4 h-4 rounded-full border-2 ' + (item.success ? 'border-accent bg-accent' : 'border-red-500 bg-red-500')}></div>
                 <div className={'font-mono text-[10px] uppercase tracking-widest mb-2 ' + (item.success ? 'text-accent' : 'text-red-400')}>{item.date}</div>
                 <div className="text-xl font-sans font-bold text-white tracking-[0.01em] mb-2">{item.title}</div>
                 <div className="text-[14px] text-[#999] leading-relaxed mb-4">{item.body}</div>
@@ -215,32 +215,32 @@ const caseStudy: CaseStudy = {
       title: "05. Product Vision: What Infolines Is Actually Building",
       body: (
         <div className="space-y-6">
-          <p className="text-[#d4d4d4]">The V1 launch was a proof of architecture. The larger vision is a <strong>high-trust, community-native discovery network</strong>, one that scales with the density of its organizers, not the spend of its advertisers.</p>
+          <p className="text-body">The V1 launch was a proof of architecture. The larger vision is a <strong>high-trust, community-native discovery network</strong>, one that scales with the density of its organizers, not the spend of its advertisers.</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-            <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
+            <div className="bg-chip border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-[10px] text-accent tracking-widest uppercase mb-2">For Promoters</div>
               <div className="text-lg font-medium text-white mb-2">Zero friction broadcasting</div>
-              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A web-native dashboard means a promoter can list an event from any device, in any browser, without downloading an app. Events populate the attendee feed instantly. No gatekeeping. No algorithm deciding who sees it.</p>
+              <p className="text-[13px] text-muted leading-relaxed">A web-native dashboard means a promoter can list an event from any device, in any browser, without downloading an app. Events populate the attendee feed instantly. No gatekeeping. No algorithm deciding who sees it.</p>
             </div>
-            <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6">
+            <div className="bg-chip border border-accent/10 rounded-lg p-6">
               <div className="font-mono text-[10px] text-accent tracking-widest uppercase mb-2">For Attendees</div>
               <div className="text-lg font-medium text-white mb-2">Curated, local, chronological</div>
-              <p className="text-[13px] text-[#a3a3a3] leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening: ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
+              <p className="text-[13px] text-muted leading-relaxed">A native app feed that surfaces what's happening near you, when it's happening: ordered by time, filtered by taste, not manipulated by engagement metrics. The original info line, rebuilt for a phone.</p>
             </div>
           </div>
 
           <h3 className="heading-4 mt-8 text-white">The Scale Roadmap</h3>
-          <p className="text-[#d4d4d4]">The immediate strategy is deliberate localization. Anchor deeply in <strong>Richmond, VA</strong>: build real density, real trust, real usage before expanding the geographic footprint. A platform with 200 active users in one city is more valuable than 2,000 passive installs spread across 20 cities.</p>
+          <p className="text-body">The immediate strategy is deliberate localization. Anchor deeply in <strong>Richmond, VA</strong>: build real density, real trust, real usage before expanding the geographic footprint. A platform with 200 active users in one city is more valuable than 2,000 passive installs spread across 20 cities.</p>
 
           <div className="overflow-x-auto my-8 border border-white/10 rounded-lg" tabIndex={0} role="region" aria-label="Scale roadmap table">
             <table className="w-full min-w-[600px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/10 bg-[#1e1e1e]">
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Phase</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Focus</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-left">Target Outcome</th>
-                  <th className="font-mono text-[10px] tracking-widest uppercase text-[#a3a3a3] p-4 text-right">Status</th>
+                <tr className="border-b border-white/10 bg-chip">
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-muted p-4 text-left">Phase</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-muted p-4 text-left">Focus</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-muted p-4 text-left">Target Outcome</th>
+                  <th className="font-mono text-[10px] tracking-widest uppercase text-muted p-4 text-right">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -256,7 +256,7 @@ const caseStudy: CaseStudy = {
                     <td className="text-[13px] text-[#999] p-4 align-top">{row.focus}</td>
                     <td className="text-[13px] text-[#999] p-4 align-top">{row.target}</td>
                     <td className="p-4 align-top text-right w-[120px]">
-                      <span className={'inline-block font-mono text-[10px] px-2 py-1 rounded-[3px] ' + (row.active ? 'bg-accent/10 text-accent' : row.status.includes('PROGRESS') || row.status.includes('REVIEW') ? 'bg-[#ffaa00]/10 text-[#ffaa00]' : 'bg-white/5 text-[#a3a3a3]')}>{row.status}</span>
+                      <span className={'inline-block font-mono text-[10px] px-2 py-1 rounded-[3px] ' + (row.active ? 'bg-accent/10 text-accent' : row.status.includes('PROGRESS') || row.status.includes('REVIEW') ? 'bg-[#ffaa00]/10 text-[#ffaa00]' : 'bg-white/5 text-muted')}>{row.status}</span>
                     </td>
                   </tr>
                 ))}
@@ -275,10 +275,10 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-            <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6 sm:p-8">
+            <div className="bg-chip border border-accent/10 rounded-lg p-6 sm:p-8">
               <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">01</div>
               <div className="text-xl font-bold tracking-tight text-accent mb-3">The Product Journey</div>
-              <p className="text-[13px] text-[#a3a3a3] mb-6">What shipping a B2B2C marketplace solo actually teaches you.</p>
+              <p className="text-[13px] text-muted mb-6">What shipping a B2B2C marketplace solo actually teaches you.</p>
               <ul className="space-y-4">
                 {[
                   'Technical decisions are business decisions. Expo over native = cross-platform inclusion. Vite over Next.js = eliminating friction at the deployment layer. Every choice had downstream product consequences.',
@@ -295,10 +295,10 @@ const caseStudy: CaseStudy = {
               </ul>
             </div>
 
-            <div className="bg-[#1e1e1e] border border-accent/10 rounded-lg p-6 sm:p-8">
+            <div className="bg-chip border border-accent/10 rounded-lg p-6 sm:p-8">
               <div className="font-sans font-bold text-5xl text-accent/50 leading-none mb-3">02</div>
               <div className="text-xl font-bold tracking-tight text-accent mb-3">The AI Methodology</div>
-              <p className="text-[13px] text-[#a3a3a3] mb-6">What this experiment proved about AI-assisted development at scale.</p>
+              <p className="text-[13px] text-muted mb-6">What this experiment proved about AI-assisted development at scale.</p>
               <ul className="space-y-4">
                 {[
                   'AI does not lower the bar for technical knowledge. It raises the ceiling for what one technical person can ship. The gap between what AI can generate and what a live product needs to do is bridged by architectural judgment, not prompting skill.',

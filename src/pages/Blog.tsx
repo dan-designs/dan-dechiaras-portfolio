@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
-import { Link, useRouter, blogPostPath, pagePath } from '../router';
+import { useRouter, blogPostPath, pagePath } from '../router';
+import { TextLink } from '../components/ui';
 
 /** Both pages share one centered reading column at every width */
 const COLUMN = 'max-w-3xl mx-auto w-full';
@@ -17,8 +18,8 @@ const ALL_YEARS = [...new Set(BLOG_POSTS.map(post => post.date.slice(0, 4)))].so
 const postYear = (date: string) => date.slice(0, 4);
 const plural = (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`;
 /** The Filters trigger: same border, hover, and focus treatment as FILTER_CONTROL, as a square icon button matching the search height */
-const FILTER_ICON_BUTTON = 'relative inline-flex items-center justify-center shrink-0 size-[50px] border border-[#262626] hover:border-accent text-[#f5f5f5] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
-const FILTER_CONTROL = 'inline-flex items-center justify-center gap-2 border border-[#262626] hover:border-accent px-5 py-3 font-mono text-sm text-[#f5f5f5] rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const FILTER_ICON_BUTTON = 'relative inline-flex items-center justify-center shrink-0 size-[50px] border border-line hover:border-accent text-ink rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const FILTER_CONTROL = 'inline-flex items-center justify-center gap-2 border border-line hover:border-accent px-5 py-3 font-mono text-sm text-ink rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
   const { navigate } = useRouter();
@@ -64,7 +65,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
       <div className={COLUMN}>
         {/* Heading, search, and filter trigger share one line from md up; the post count lives in the search placeholder */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-          <h1 className="heading-2 text-[#f5f5f5]" tabIndex={-1}>Blog</h1>
+          <h1 className="heading-2 text-ink" tabIndex={-1}>Blog</h1>
           <div className="flex gap-3 w-full md:w-auto">
             <div className="relative flex-1 md:flex-none md:w-[352px]">
               <label htmlFor="blog-search" className="sr-only">Search posts</label>
@@ -76,7 +77,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                 onChange={e => setQuery(e.target.value)}
                 placeholder={activeCount > 0 ? `Search ${posts.length} of ${plural(BLOG_POSTS.length)}` : `Search ${plural(BLOG_POSTS.length)}`}
                 autoComplete="off"
-                className="w-full bg-[#0C0D00] border border-accent/40 hover:border-accent/70 focus:border-accent rounded-sm pl-11 pr-4 py-3 text-[#f5f5f5] placeholder:text-[#d4d4d4] placeholder:font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="w-full bg-surface border border-accent/40 hover:border-accent/70 focus:border-accent rounded-sm pl-11 pr-4 py-3 text-ink placeholder:text-body placeholder:font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               />
             </div>
             <button type="button" aria-haspopup="dialog" title="Filters" onClick={() => drawer.current?.showModal()} className={FILTER_ICON_BUTTON}>
@@ -84,7 +85,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
               {/* Icon-only; the accessible name stays "Filters" */}
               <span className="sr-only">Filters</span>
               {activeCount > 0 && (
-                <span className="absolute -top-2 -right-2 min-w-5 px-1.5 rounded-full bg-accent text-[#111202] text-xs font-mono font-bold leading-5 text-center">
+                <span className="absolute -top-2 -right-2 min-w-5 px-1.5 rounded-full bg-accent text-canvas text-xs font-mono font-bold leading-5 text-center">
                   <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
                 </span>
               )}
@@ -108,14 +109,14 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
               </li>
             ))}
             <li>
-              <button type="button" onClick={clearFilters} className="font-mono text-xs text-[#d4d4d4] underline underline-offset-4 hover:text-accent px-1 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Clear all</button>
+              <button type="button" onClick={clearFilters} className="font-mono text-xs text-body underline underline-offset-4 hover:text-accent px-1 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Clear all</button>
             </li>
           </ul>
         )}
 
         {posts.length === 0 && (
-          <div className="mt-8 border border-[#262626] rounded-2xl p-8 text-center">
-            <p className="body-base text-[#d4d4d4] mb-6">No posts match your search and filters.</p>
+          <div className="mt-8 border border-line rounded-2xl p-8 text-center">
+            <p className="body-base text-body mb-6">No posts match your search and filters.</p>
             <button type="button" onClick={() => { setQuery(''); clearFilters(); }} className={FILTER_CONTROL}>Clear search and filters</button>
           </div>
         )}
@@ -125,11 +126,11 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
             <li key={post.slug} className="flex">
               {/* The title link's ::before covers the card; the card click is a fallback for when its hover transform shrinks that overlay */}
               <article
-                className="group relative flex flex-col w-full bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer"
+                className="group relative flex flex-col w-full bg-surface border border-line rounded-2xl hover:border-accent transition-colors cursor-pointer"
                 onClick={(e) => { if (!e.defaultPrevented) navigate(blogPostPath(post.slug)); }}
               >
                 {post.image && (
-                  <div className="aspect-video bg-[#171717] border-b border-[#262626] overflow-hidden rounded-t-2xl">
+                  <div className="aspect-video bg-raised border-b border-line overflow-hidden rounded-t-2xl">
                     <img
                       src={postImageUrl(post.image.src, 828, 466)}
                       srcSet={postImageSrcSet(post.image.src, 16 / 9)}
@@ -150,25 +151,22 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                     <span>{post.author}</span>
                   </p>
                   <h2 className="heading-5 mb-3 text-balance">
-                    <Link
-                      href={blogPostPath(post.slug)}
-                      className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-                    >
+                    <TextLink variant="card" href={blogPostPath(post.slug)}>
                       {post.title}
-                    </Link>
+                    </TextLink>
                   </h2>
-                  <p className="body-sm text-[#a3a3a3] mb-4 line-clamp-3">{post.description}</p>
+                  <p className="body-sm text-muted mb-4 line-clamp-3">{post.description}</p>
                   {post.tags.length > 0 && (
                     <ul aria-label="Topics" className="flex flex-wrap gap-2 mb-6">
                       {post.tags.map(tag => (
-                        <li key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#111202]">{tag}</li>
+                        <li key={tag} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tag}</li>
                       ))}
                     </ul>
                   )}
                   {/* Primary-button styling; the title link above is the accessible target, so this is visual only */}
                   <div
                     aria-hidden="true"
-                    className="mt-auto self-start inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-5 py-2.5 text-sm font-semibold group-hover:bg-accent-dark transition-all duration-300 group-hover:scale-[1.02] rounded-sm"
+                    className="mt-auto self-start inline-flex items-center gap-2 bg-accent text-canvas border-2 border-transparent px-5 py-2.5 text-sm font-semibold group-hover:bg-accent-dark transition-all duration-300 group-hover:scale-[1.02] rounded-sm"
                   >
                     Read Post
                     <ArrowRight size={16} />
@@ -193,21 +191,21 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
         ref={drawer}
         aria-labelledby="blog-filters-title"
         onClick={e => { if (e.target === e.currentTarget) closeDrawer(); }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm bg-[#111202] text-[#f5f5f5] border-l border-[#262626] p-0 backdrop:bg-black/70"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm bg-canvas text-ink border-l border-line p-0 backdrop:bg-black/70"
       >
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-6 border-b border-[#262626]">
+          <div className="flex items-center justify-between p-6 border-b border-line">
             <h2 id="blog-filters-title" className="heading-5">Filter posts</h2>
-            <button type="button" onClick={closeDrawer} aria-label="Close filters" className="p-2 -m-2 text-[#d4d4d4] hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <button type="button" onClick={closeDrawer} aria-label="Close filters" className="p-2 -m-2 text-body hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <X size={20} aria-hidden="true" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto p-6 space-y-8">
             <fieldset>
-              <legend className="label-base text-[#d4d4d4] mb-4">Topic</legend>
+              <legend className="label-base text-body mb-4">Topic</legend>
               <div className="space-y-3">
                 {ALL_TAGS.map(tag => (
-                  <label key={tag} className="flex items-center gap-3 text-sm text-[#d4d4d4] cursor-pointer">
+                  <label key={tag} className="flex items-center gap-3 text-sm text-body cursor-pointer">
                     <input type="checkbox" checked={tags.includes(tag)} onChange={() => toggle(tags, setTags, tag)} className="size-4 accent-accent" />
                     <span className="flex-1">{tag}</span>
                     <span className="font-mono text-xs">{BLOG_POSTS.filter(post => post.tags.includes(tag)).length}</span>
@@ -217,10 +215,10 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
             </fieldset>
             {ALL_YEARS.length > 1 && (
               <fieldset>
-                <legend className="label-base text-[#d4d4d4] mb-4">Year</legend>
+                <legend className="label-base text-body mb-4">Year</legend>
                 <div className="space-y-3">
                   {ALL_YEARS.map(year => (
-                    <label key={year} className="flex items-center gap-3 text-sm text-[#d4d4d4] cursor-pointer">
+                    <label key={year} className="flex items-center gap-3 text-sm text-body cursor-pointer">
                       <input type="checkbox" checked={years.includes(year)} onChange={() => toggle(years, setYears, year)} className="size-4 accent-accent" />
                       <span className="flex-1">{year}</span>
                       <span className="font-mono text-xs">{BLOG_POSTS.filter(post => postYear(post.date) === year).length}</span>
@@ -230,9 +228,9 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
               </fieldset>
             )}
           </div>
-          <div className="flex gap-3 p-6 border-t border-[#262626]">
+          <div className="flex gap-3 p-6 border-t border-line">
             <button type="button" onClick={clearFilters} disabled={activeCount === 0} className={`${FILTER_CONTROL} disabled:opacity-50 disabled:cursor-not-allowed`}>Clear all</button>
-            <button type="button" onClick={closeDrawer} className="flex-1 bg-accent text-[#111202] px-5 py-3 font-semibold rounded-sm hover:bg-accent-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#111202]">
+            <button type="button" onClick={closeDrawer} className="flex-1 bg-accent text-canvas px-5 py-3 font-semibold rounded-sm hover:bg-accent-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
               Show {plural(posts.length)}
             </button>
           </div>
@@ -249,24 +247,21 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
   return (
     <article className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <Link
-          href={pagePath('blog')}
-          className="inline-flex items-center gap-2 text-[#a3a3a3] hover:text-accent font-mono text-sm mb-8 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1 -ml-2"
-        >
+        <TextLink variant="back" href={pagePath('blog')} className="inline-flex">
           <ArrowLeft size={16} aria-hidden="true" /> Back to Blog
-        </Link>
+        </TextLink>
 
-        <header className="mb-12 border-b border-[#262626] pb-12">
+        <header className="mb-12 border-b border-line pb-12">
           <p className="label-base text-accent mb-4">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
             <span>By {post.author}</span>
           </p>
           <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>{post.title}</h1>
-          <p className="body-lg text-[#a3a3a3]">{post.description}</p>
+          <p className="body-lg text-muted">{post.description}</p>
           {post.image && (
             <figure className="mt-10">
-              <div className="aspect-video bg-[#171717] border border-[#262626] rounded-2xl overflow-hidden">
+              <div className="aspect-video bg-raised border border-line rounded-2xl overflow-hidden">
                 <img
                   src={postImageUrl(post.image.src, 1280, 720)}
                   srcSet={postImageSrcSet(post.image.src, 16 / 9)}
@@ -279,7 +274,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
                 />
               </div>
               {post.image.credit && (
-                <figcaption className="text-xs text-[#a3a3a3] mt-3">
+                <figcaption className="text-xs text-muted mt-3">
                   Photo by{' '}
                   {post.image.creditUrl ? (
                     <a href={post.image.creditUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
@@ -303,7 +298,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
           )}
         </header>
 
-        <div className="blog-post text-[#d4d4d4] body-lg" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="blog-post text-body body-lg" dangerouslySetInnerHTML={{ __html: post.html }} />
       </div>
     </article>
   );

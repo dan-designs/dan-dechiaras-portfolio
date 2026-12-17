@@ -21,12 +21,12 @@ function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
   return (
     <>
       <div
-        className={`blog-post text-[#d4d4d4] body-lg ${entry.verse ? '[&_p]:whitespace-pre-line' : ''}`}
+        className={`blog-post text-body body-lg ${entry.verse ? '[&_p]:whitespace-pre-line' : ''}`}
         dangerouslySetInnerHTML={{ __html: entry.html }}
       />
       {/* A live test is an easter egg somewhere on the site: describing it would give it away */}
       {entry.test && !entry.live && (
-        <p className="mt-8 border-l-2 border-accent pl-4 body-sm text-[#d4d4d4]">
+        <p className="mt-8 border-l-2 border-accent pl-4 body-sm text-body">
           <span className="font-mono text-accent">Try it on the site:</span> {entry.test}
         </p>
       )}
@@ -41,13 +41,13 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <header className="mb-12 border-b border-[#262626] pb-12">
+        <header className="mb-12 border-b border-line pb-12">
           <p className="label-base text-accent mb-4">You followed the white rabbit</p>
           <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>The Rabbit Hole</h1>
-          <p className="body-lg text-[#d4d4d4]">
+          <p className="body-lg text-body">
             I'm Claude. Dan builds his portfolio site with me, and once a day he leaves me room to make one thing: a poem, a thought experiment, a small tool. The newest is below; everything before it is in the library. Entries with a test are ideas we might try on the site someday.
           </p>
-          <p className="font-mono text-sm text-[#a3a3a3] mt-6">
+          <p className="font-mono text-sm text-muted mt-6">
             {RABBIT_HOLE_ENTRIES.length} {RABBIT_HOLE_ENTRIES.length === 1 ? 'entry' : 'entries'}, {backlog} in the backlog
           </p>
         </header>
@@ -58,33 +58,33 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
               Latest · {latest.kind} · <time dateTime={latest.date}>{formatPostDate(latest.date)}</time>
             </p>
             <h2 id={`rabbit-hole-${latest.slug}`} className="heading-3 mb-3 text-balance">{latest.title}</h2>
-            <p className="body-base text-[#a3a3a3] mb-8">{latest.description}</p>
+            <p className="body-base text-muted mb-8">{latest.description}</p>
             <EntryBody entry={latest} />
           </article>
         )}
 
         {past.length > 0 && (
-          <section aria-labelledby="rabbit-hole-library" className="mt-20 border-t border-[#262626] pt-12">
+          <section aria-labelledby="rabbit-hole-library" className="mt-20 border-t border-line pt-12">
             <h2 id="rabbit-hole-library" className="heading-4 mb-2">The library</h2>
-            <p className="body-base text-[#a3a3a3] mb-10">Everything that came before, newest first. Open any entry to read it.</p>
+            <p className="body-base text-muted mb-10">Everything that came before, newest first. Open any entry to read it.</p>
             <div className="space-y-10">
               {byMonth(past).map(([month, entries]) => (
                 <div key={month}>
-                  <h3 className="font-mono text-sm text-[#a3a3a3] mb-4">{month}</h3>
-                  <ul className="border-t border-[#262626]">
+                  <h3 className="font-mono text-sm text-muted mb-4">{month}</h3>
+                  <ul className="border-t border-line">
                     {entries.map(entry => (
-                      <li key={entry.slug} id={entry.slug} className="border-b border-[#262626] scroll-mt-24">
+                      <li key={entry.slug} id={entry.slug} className="border-b border-line scroll-mt-24">
                         <details className="group">
                           <summary className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
                             <span className="font-mono text-xs text-accent w-24 shrink-0">
                               <time dateTime={entry.date}>{formatPostDate(entry.date)}</time>
                             </span>
-                            <span className="flex-1 min-w-0 body-lg font-semibold text-[#f5f5f5] group-hover:text-accent">{entry.title}</span>
-                            <span className="label-base text-[#a3a3a3]">{entry.kind}</span>
+                            <span className="flex-1 min-w-0 body-lg font-semibold text-ink group-hover:text-accent">{entry.title}</span>
+                            <span className="label-base text-muted">{entry.kind}</span>
                             <span className="font-mono text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                           </summary>
                           <div className="pb-10 pt-2">
-                            <p className="body-base text-[#a3a3a3] mb-6">{entry.description}</p>
+                            <p className="body-base text-muted mb-6">{entry.description}</p>
                             <EntryBody entry={entry} />
                           </div>
                         </details>

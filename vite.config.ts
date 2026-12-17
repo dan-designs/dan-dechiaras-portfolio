@@ -1,6 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
 import {defineConfig, loadEnv, type Plugin} from 'vite';
 import {marked} from 'marked';
 
@@ -64,9 +63,4 @@ function devApi(): Plugin {
 
 export default defineConfig({
   plugins: [markdownPosts(), react(), tailwindcss(), devApi()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, '.'),
-    },
-  },
 });

@@ -11,17 +11,17 @@ const caseStudy: CaseStudy = {
   status: "Living system",
   statusShort: "Living",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
-  problem: "An AI assistant held to a test suite: 91 eval cases graded against written rubrics, 96.7% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
+  problem: "An AI assistant held to a test suite: 91 eval cases graded against written rubrics, 98.9% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
   llmsDetail: [
     "Eval suite: 91 cases run against the real model (every curated question, false premises, off-limits topics, prompt injection, page context, retracted-claim guards, and style rules), scripted checks plus a second Claude model grading against written rubrics.",
-    "Pass rate: 96.7% on the latest run (88 of 91), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
+    "Pass rate: 98.9% on the latest run (90 of 91), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
     "Grounding: Claude Haiku 5.5 reads the whole compiled site on every question, cites each claim, and the server drops any citation it cannot verify.",
   ],
-  cardMetric: { value: 96.7, decimals: 1, suffix: "%", label: "Eval pass rate, latest run of 91 cases", bar: 96.7 },
+  cardMetric: { value: 98.9, decimals: 1, suffix: "%", label: "Eval pass rate, latest run of 91 cases", bar: 98.9 },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1796852512/Ask_AI_mlynet.png",
   altText: "The Ask AI about Dan page on this site. Under the heading and a Powered by Claude label, a chat panel titled Start with a question offers three quick overview questions, buttons for recruiters, hiring managers, and designers or engineers, and a field to ask your own question. Below it, a How this works section begins.",
   metrics: [
-    { value: "84% → 96.7%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 91 cases, graded against written rubrics." },
+    { value: "84% → 98.9%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 91 cases, graded against written rubrics." },
     { value: "~1.4s", label: "Median answer time", description: "Across the full eval suite, with the site's knowledge read from cache." },
     { value: "+2 KB", label: "First-load JavaScript", description: "Gzipped. The chat panel loads only when someone opens it." },
   ],
@@ -29,7 +29,7 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The decision: a portfolio that answers back",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             A portfolio is a document people skim, and everyone skims for something different. A recruiter wants titles and dates. A hiring manager wants a decision and its outcome. An engineer wants to know whether I can build. The answers were all on this site; they just weren't in the order any one person wanted.
           </p>
@@ -45,7 +45,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. One agent, briefed like a team of specialists",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             The way you'd configure an agent to be the expert on one area, I configured this one to be the expert on whichever part of the site you're standing in. It's a single Claude model, but it never arrives cold. Every question carries three briefings:
           </p>
@@ -70,7 +70,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Leading the conversation",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Answering a question isn't the same as getting someone what they came for. I designed the assistant to lead, so a visitor can follow it from a first question to the thing they actually needed.
           </p>
@@ -94,7 +94,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Grounded, or nothing",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Every answer cites the sections it came from, and the server checks each citation against the compiled site while the answer streams. Anything it can't find is dropped before it reaches you, so a made-up source never shows up on the page.
           </p>
@@ -116,12 +116,12 @@ const caseStudy: CaseStudy = {
     {
       title: "5. The tests are the training",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Nothing here is fine-tuned. The assistant is a general model given a carefully prepared set of sources and rules, and what makes it good is the test suite: 91 cases covering every curated question, questions built on false premises, off-limits topics, attempts to override its instructions, and style rules like keeping a metric's qualifier attached to its number. Simple rules are checked by script; judgment calls are graded by a second Claude model against a written rubric.
           </p>
           <p>
-            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, a run passed 73 out of 73. Since then the suite has grown to 91 cases, with guards against claims I withdrew from the site and checks for new content; the latest run passed 88 of 91. Several failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
+            The first run passed 84%. Almost every failure was the same thing: answers running long. A firmer length rule and a citation in every paragraph brought it to 95 to 97%, and teaching the server to forgive small citation slips, like a missing slash, brought the full suite to 100%. With this page's own questions added, a run passed 73 out of 73. Since then the suite has grown to 91 cases, with guards against claims I withdrew from the site and checks for new content; the latest run passed 90 of 91. Several failures along the way were my tests being too strict, not the assistant being wrong. Evals need evals.
           </p>
           <p>
             I run the suite before any change to the assistant or the content it cites ships. The full method is on the <Link href="/ask" className="text-accent underline underline-offset-2">Ask AI page</Link>.
@@ -132,7 +132,7 @@ const caseStudy: CaseStudy = {
     {
       title: "6. Fast, light, and accessible",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-white">Cached, so it's quick.</strong> It runs on Claude Haiku 5.5 with thinking off. The site's knowledge is identical for every visitor, so it's read from cache, and each question adds only about 20 new tokens. Median answers arrive in about 1.4 seconds.</li>
             <li><strong className="text-white">Out of the way until you want it.</strong> The chat panel loads only when you open it, so the site's first load grew by about 2 KB. The API key and the model SDK never reach your browser.</li>
@@ -144,7 +144,7 @@ const caseStudy: CaseStudy = {
     {
       title: "7. Retrospective",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-white">The rules were the product.</strong> The interface took days. Deciding what the assistant must never do, and proving it doesn't, is what made it worth shipping.</li>
             <li><strong className="text-white">Guided beats open-ended.</strong> A blank text box asks visitors to know what to ask. Curated questions and follow-ups let them explore without that burden.</li>

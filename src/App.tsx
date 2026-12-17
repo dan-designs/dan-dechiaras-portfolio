@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
-  Eye, Keyboard, Zap, ArrowRight, CheckCircle2, Code2, 
+  Eye, Zap, ArrowRight, CheckCircle2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
@@ -22,9 +22,9 @@ import { EXPERIENCE } from './content/resume';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
+import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
-// --- MAIN APP COMPONENT ---
 const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
 
 const LANGUAGES = [
@@ -447,7 +447,7 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   return (
     <button
       onClick={onToggle}
-      className={`absolute z-10 flex items-center justify-center w-11 h-11 rounded-full bg-[#0C0D00]/90 border border-[#737373] text-[#f5f5f5] hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      className={`absolute z-10 flex items-center justify-center w-11 h-11 rounded-full bg-surface/90 border border-faint text-ink hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
       aria-label={isPlaying ? 'Pause video' : 'Play video'}
     >
       {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
@@ -462,7 +462,7 @@ function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string
   const showSecret = !!secret && video.isPausedByUser && !video.isPlaying;
   return (
     <figure className="mt-8">
-      <div className={`w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative overflow-hidden ${showSecret ? 'max-md:aspect-auto' : ''}`}>
+      <div className={`w-full aspect-[21/9] bg-surface border border-line rounded-2xl relative overflow-hidden ${showSecret ? 'max-md:aspect-auto' : ''}`}>
         <video
           ref={video.ref}
           poster={video.poster}
@@ -482,19 +482,19 @@ function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string
           <section
             aria-label={`A poem found by pausing: ${secret.title}`}
             tabIndex={0}
-            className="relative md:absolute md:inset-0 md:overflow-y-auto bg-[#0C0D00]/90 backdrop-blur-sm px-6 py-5 md:px-10 md:py-8 animate-[fade-in_600ms_ease-out] motion-reduce:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            className="relative md:absolute md:inset-0 md:overflow-y-auto bg-surface/90 backdrop-blur-sm px-6 py-5 md:px-10 md:py-8 animate-[fade-in_600ms_ease-out] motion-reduce:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
           >
             <p className="label-sm font-mono text-accent mb-3">{secret.title}</p>
             <div
-              className="body-sm md:body-base text-[#d4d4d4] [&_p]:whitespace-pre-line [&_p]:mb-4 max-w-xl"
+              className="body-sm md:body-base text-body [&_p]:whitespace-pre-line [&_p]:mb-4 max-w-xl"
               dangerouslySetInnerHTML={{ __html: secret.html }}
             />
-            <p className="body-sm text-[#a3a3a3] mt-2 mb-10">Press play to put it back.</p>
+            <p className="body-sm text-muted mt-2 mb-10">Press play to put it back.</p>
           </section>
         )}
         <VideoToggle isPlaying={video.isPlaying} onToggle={video.toggle} className="bottom-3 right-3" />
       </div>
-      {caption && <figcaption className="body-sm text-[#d4d4d4] mt-3">{caption}</figcaption>}
+      {caption && <figcaption className="body-sm text-body mt-3">{caption}</figcaption>}
     </figure>
   );
 }
@@ -739,17 +739,17 @@ export default function App() {
   }, [path]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#111202] text-[#f5f5f5] selection:bg-accent selection:text-[#111202] font-sans">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-accent selection:text-canvas font-sans">
       {/* Skip to main content link for keyboard users */}
       <a 
         href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-[#111202] px-4 py-2 font-bold z-[60] rounded-sm"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-canvas px-4 py-2 font-bold z-[60] rounded-sm"
       >
         Skip to main content
       </a>
 
       {/* Header */}
-      <header className="h-[57px] border-b border-[#262626] sticky top-0 bg-[#111202]/90 backdrop-blur-md z-50">
+      <header className="h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
         <div className="w-full px-8 h-full flex justify-between items-center relative">
           <div className="relative flex items-center">
             <Link
@@ -790,7 +790,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   <House size={14} aria-hidden="true" className="shrink-0" />
@@ -800,7 +800,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   <UserRound size={14} aria-hidden="true" className="shrink-0" />
@@ -810,17 +810,17 @@ export default function App() {
               <li className="relative group">
                 <Link
                   href={pagePath('work')}
-                  className={`transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`${PRESS} ${FOCUS_RING} py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
                   <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0" />
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
-                  <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl shadow-xl flex flex-col">
+                  <div className="bg-surface border border-line rounded-2xl shadow-xl flex flex-col">
                     <Link
                       href={pagePath('work')}
-                      className="inline-block w-full text-left px-4 py-3 text-sm font-bold text-[#f5f5f5] hover:text-accent hover:bg-[#1a1a1a] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-[#262626] cursor-pointer"
+                      className={`inline-block w-full text-left px-4 py-3 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line cursor-pointer`}
                     >
                       All Work ({PROJECTS.length})
                     </Link>
@@ -828,7 +828,7 @@ export default function App() {
                       <Link
                         key={p.id}
                         href={caseStudyPath(p.slug)}
-                        className="w-full text-left px-4 py-3 pl-8 text-sm font-bold text-[#f5f5f5] hover:text-accent hover:bg-[#1a1a1a] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border-b border-[#262626] last:border-0 cursor-pointer flex items-center gap-2"
+                        className={`w-full text-left px-4 py-3 pl-8 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line last:border-0 cursor-pointer flex items-center gap-2`}
                       >
                         <span className="font-bold shrink-0">-</span>
                         {p.title}
@@ -840,7 +840,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
                   <Newspaper size={14} aria-hidden="true" className="shrink-0" />
@@ -850,7 +850,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`inline-flex items-center gap-1 xl:gap-1.5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   <MessageCircle size={14} aria-hidden="true" className="shrink-0" />
@@ -864,7 +864,7 @@ export default function App() {
             <div className="hidden lg:block relative">
               <button 
                 onClick={() => setIsI18nOpen(!isI18nOpen)}
-                className="flex items-center gap-1 text-[#f5f5f5] hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-xl notranslate"
+                className="flex items-center gap-1 text-ink hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-xl notranslate"
                 aria-haspopup="menu"
                 aria-expanded={isI18nOpen}
                 aria-label="Select Language"
@@ -874,13 +874,13 @@ export default function App() {
                 <ChevronDown size={14} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               {isI18nOpen && (
-                <div id="language-menu" role="menu" className="absolute top-full right-0 mt-2 w-32 bg-[#0C0D00] border border-[#262626] rounded-xl shadow-xl flex flex-col z-50 overflow-hidden notranslate">
+                <div id="language-menu" role="menu" className="absolute top-full right-0 mt-2 w-32 bg-surface border border-line rounded-xl shadow-xl flex flex-col z-50 overflow-hidden notranslate">
                   {LANGUAGES.map(lang => (
                     <button
                       key={lang.name}
                       role="menuitem"
                       onClick={() => handleLanguageChange(lang)}
-                      className={`text-left px-4 py-2 text-sm font-bold transition-all duration-300 hover:bg-[#1a1a1a] flex items-center gap-2 ${language === lang.name ? 'text-accent bg-[#1a1a1a]' : 'text-[#f5f5f5] hover:text-accent'}`}
+                      className={`text-left px-4 py-2 text-sm font-bold transition-all duration-300 hover:bg-hover flex items-center gap-2 ${language === lang.name ? 'text-accent bg-hover' : 'text-ink hover:text-accent'}`}
                     >
                       <span className="text-lg" aria-hidden="true">{lang.flag}</span>
                       <span>{lang.name}</span>
@@ -894,7 +894,7 @@ export default function App() {
               role="switch"
               aria-checked={showA11yFeatures}
               onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-              className={`hidden md:flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-[#1a1a1a] border-[#333] text-[#f5f5f5] hover:border-[#555] hover:bg-[#222]'}`}
+              className={`hidden md:flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
             >
               {!showA11yFeatures && (
                 <span className="absolute -top-1 -right-1 flex h-3 w-3">
@@ -902,19 +902,19 @@ export default function App() {
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
                 </span>
               )}
-              <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-[#a3a3a3] group-hover:text-[#f5f5f5]'} aria-hidden="true" />
+              <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
               <span className="label-base cursor-pointer font-bold tracking-widest">
                 A11Y X-RAY
               </span>
               <div 
-                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-[#737373] group-hover:bg-[#8a8a8a]'}`}
+                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
               >
-                <span className={`inline-block h-3 w-3 transform rounded-full bg-[#111202] transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
+                <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
               </div>
             </button>
 
             <button 
-              className="lg:hidden text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
+              className={`lg:hidden text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm p-1`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle navigation menu"
@@ -933,7 +933,7 @@ export default function App() {
           role="dialog" 
           aria-modal="true" 
           aria-label="Mobile Menu"
-          className="fixed inset-0 top-[57px] bg-[#111202] z-40 lg:hidden flex flex-col px-6 py-8 border-t border-[#262626] overflow-y-auto focus:outline-none"
+          className="fixed inset-0 top-[57px] bg-canvas z-40 lg:hidden flex flex-col px-6 py-8 border-t border-line overflow-y-auto focus:outline-none"
           onClick={(e) => { if ((e.target as HTMLElement).closest('a[href]')) setIsMobileMenuOpen(false); }}
         >
           <nav aria-label="Mobile Navigation">
@@ -941,7 +941,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('welcome')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'welcome' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'welcome' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
                   <House size={22} aria-hidden="true" className="shrink-0" />
@@ -951,7 +951,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('about')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'about' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'about' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
                   <UserRound size={22} aria-hidden="true" className="shrink-0" />
@@ -963,7 +963,7 @@ export default function App() {
                   <div className="flex items-center justify-between">
                     <Link
                       href={pagePath('work')}
-                      className={`flex items-center gap-3 text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'work' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                      className={`flex items-center gap-3 text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'work' ? 'text-accent' : 'text-ink'}`}
                       aria-current={currentPage === 'work' ? 'page' : undefined}
                     >
                       <BriefcaseBusiness size={22} aria-hidden="true" className="shrink-0" />
@@ -971,7 +971,7 @@ export default function App() {
                     </Link>
                     <button 
                       onClick={() => setIsMobileWorkOpen(!isMobileWorkOpen)}
-                      className="p-2 text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm`}
                       aria-label="Toggle work"
                       aria-expanded={isMobileWorkOpen}
                     >
@@ -979,10 +979,10 @@ export default function App() {
                     </button>
                   </div>
                   {isMobileWorkOpen && (
-                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-[#262626]">
+                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-line">
                       <Link
                         href={pagePath('work')}
-                        className="inline-block text-left text-lg font-bold text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                        className={`inline-block text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm`}
                       >
                         All Work ({PROJECTS.length})
                       </Link>
@@ -990,7 +990,7 @@ export default function App() {
                         <Link
                           key={p.id}
                           href={caseStudyPath(p.slug)}
-                          className="text-left text-lg font-bold text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 pl-4"
+                          className={`text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 pl-4`}
                         >
                           <span className="font-bold shrink-0">-</span>
                           {p.title}
@@ -1003,7 +1003,7 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('blog')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'blog' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'blog' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
                   <Newspaper size={22} aria-hidden="true" className="shrink-0" />
@@ -1013,20 +1013,20 @@ export default function App() {
               <li>
                 <Link
                   href={pagePath('connect')}
-                  className={`flex items-center gap-3 w-full text-left transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${currentPage === 'connect' ? 'text-accent' : 'text-[#f5f5f5]'}`}
+                  className={`flex items-center gap-3 w-full text-left ${PRESS} ${FOCUS_RING} ${currentPage === 'connect' ? 'text-accent' : 'text-ink'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
                   <MessageCircle size={22} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
               </li>
-              <li className="pt-4 border-t border-[#262626]">
+              <li className="pt-4 border-t border-line">
                 <div className="flex flex-col">
                   <div className="flex items-center justify-between">
-                    <span className="text-[#f5f5f5]">Language</span>
+                    <span className="text-ink">Language</span>
                     <button 
                       onClick={() => setIsI18nOpen(!isI18nOpen)}
-                      className="p-2 text-[#f5f5f5] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-2 notranslate"
+                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 notranslate`}
                       aria-expanded={isI18nOpen}
                       aria-label="Select Language"
                     >
@@ -1035,7 +1035,7 @@ export default function App() {
                     </button>
                   </div>
                   {isI18nOpen && (
-                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-[#262626] notranslate">
+                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-line notranslate">
                       {LANGUAGES.map(lang => (
                         <button
                           key={lang.name}
@@ -1044,7 +1044,7 @@ export default function App() {
                             setIsI18nOpen(false);
                             setIsMobileMenuOpen(false);
                           }}
-                          className={`text-left text-lg font-bold transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-[#f5f5f5] hover:text-accent'}`}
+                          className={`text-left text-lg font-bold ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
                         >
                           <span className="text-2xl" aria-hidden="true">{lang.flag}</span>
                           <span>{lang.name}</span>
@@ -1079,41 +1079,42 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className={`border-t border-[#262626] bg-[#111202] pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
+      <footer className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
           {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
-              <Link href={pagePath('welcome')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Home</Link>
-              <Link href={pagePath('about')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">About</Link>
+              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>
+              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>
               <div className="flex flex-col items-start gap-2">
-                <Link href={pagePath('work')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Work</Link>
-                <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-[#262626] ml-2 mt-2">
+                <TextLink variant="muted" href={pagePath('work')} className="text-left w-fit">Work</TextLink>
+                <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-line ml-2 mt-2">
                   {PROJECTS.map(p => (
-                    <Link
-                      key={p.id} 
+                    <TextLink
+                      key={p.id}
+                      variant="muted"
                       href={caseStudyPath(p.slug)}
-                      className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-xs text-left"
+                      className="text-xs text-left"
                     >
                       {p.title}
-                    </Link>
+                    </TextLink>
                   ))}
                 </div>
               </div>
-              <Link href={pagePath('blog')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Blog</Link>
-              <Link href={pagePath('connect')} className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">Connect</Link>
+              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>
+              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>
               {/* Static file, not a route, so a plain anchor rather than Link */}
-              <a href="/llms.txt" className="inline-block text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm text-left w-fit">llms.txt</a>
+              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>
               <Link
                 href="/rabbit-hole"
-                className="group relative inline-flex items-center w-fit mt-2 text-[#a3a3a3] hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
                   Follow The White Rabbit
                 </span>
                 <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
-                  <Rabbit size={24} className="text-[#a3a3a3] group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
+                  <Rabbit size={24} className="text-muted group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
                 </span>
               </Link>
             </div>
@@ -1124,43 +1125,44 @@ export default function App() {
           </div>
 
           {/* Row 2: social links, copyright, and micro CTA on one line; stacked and centered on small screens */}
-          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : 'md:grid md:grid-cols-[1fr_auto_1fr]'} pt-8 border-t border-[#262626]`}>
+          <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : 'md:grid md:grid-cols-[1fr_auto_1fr]'} pt-8 border-t border-line`}>
             <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm`}>
-              <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
                 <Linkedin size={20} aria-hidden="true" />
               </a>
-              <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
+              <a href="https://github.com/dan-designs" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Github">
                 <Github size={20} aria-hidden="true" />
               </a>
-              <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
+              <a href="https://res.cloudinary.com/datad8tms/image/upload/fl_attachment/v1772838222/Dan-Dechiara-Resume-2026_qwxw7p.pdf" download="Dan-Dechiara-Resume-2026.pdf" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Download Resume">
                 <Download size={20} aria-hidden="true" />
               </a>
-              <Link href={pagePath('resume')} className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Resume (web page)">
+              <Link href={pagePath('resume')} className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Resume (web page)">
                 <FileText size={20} aria-hidden="true" />
               </Link>
-              <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
+              <a href="mailto:danpdech@gmail.com" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Email">
                 <Mail size={20} aria-hidden="true" />
               </a>
-              <a href="tel:8045131200" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
+              <a href="tel:8045131200" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Phone">
                 <Phone size={20} aria-hidden="true" />
               </a>
-              <a href="https://www.youtube.com/@tightknit_rva" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
+              <a href="https://www.youtube.com/@tightknit_rva" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Youtube">
                 <Youtube size={20} aria-hidden="true" />
               </a>
-              <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-[#a3a3a3] hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
+              <a href="https://www.instagram.com/dan.dech/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="Instagram">
                 <Instagram size={20} aria-hidden="true" />
               </a>
             </div>
-            <p className="flex flex-col items-center text-center text-sm text-[#a3a3a3]">
+            <p className="flex flex-col items-center text-center text-sm text-muted">
               <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
               <span>Built with accessibility in mind.</span>
             </p>
-            <Link
+            <TextLink
+              variant="accent"
               href={pagePath('connect')}
-              className={`text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 ${showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'} transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1`}
+              className={showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'}
             >
               Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-            </Link>
+            </TextLink>
           </div>
         </div>
       </footer>
@@ -1171,7 +1173,7 @@ export default function App() {
           role="switch"
           aria-checked={showA11yFeatures}
           onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-          className={`w-full h-full flex items-center justify-between px-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 border-t ${showA11yFeatures ? 'bg-[#0C0D00] border-transparent text-accent shadow-[0_-10px_40px_rgba(213,219,86,0.15)]' : 'bg-[#0C0D00] border-[#262626] text-[#f5f5f5]'}`}
+          className={`w-full h-full flex items-center justify-between px-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 border-t ${showA11yFeatures ? 'bg-surface border-transparent text-accent shadow-[0_-10px_40px_rgba(213,219,86,0.15)]' : 'bg-surface border-line text-ink'}`}
         >
           <div className="flex items-center gap-3">
             {!showA11yFeatures && (
@@ -1203,8 +1205,6 @@ export default function App() {
     </div>
   );
 }
-
-// --- MODALS ---
 
 function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () => void }) {
   // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
@@ -1257,19 +1257,19 @@ function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () =>
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tool-modal-title">
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true"></div>
-      <div id="tool-modal" tabIndex={-1} className="relative bg-[#0C0D00] border border-[#262626] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
-        <div className="sticky top-0 bg-[#0C0D00]/90 backdrop-blur-md border-b border-[#262626] p-4 sm:p-6 flex justify-between items-center z-10">
+      <div id="tool-modal" tabIndex={-1} className="relative bg-surface border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
+        <div className="sticky top-0 bg-surface/90 backdrop-blur-md border-b border-line p-4 sm:p-6 flex justify-between items-center z-10">
           <div className="flex items-center gap-3">
             {tool.step > 0 && (
-              <div className="w-8 h-8 bg-[#262626] text-accent rounded-full flex items-center justify-center font-bold text-sm" aria-hidden="true">
+              <div className="w-8 h-8 bg-line text-accent rounded-full flex items-center justify-center font-bold text-sm" aria-hidden="true">
                 {tool.step}
               </div>
             )}
-            <h2 id="tool-modal-title" className="heading-4 text-[#f5f5f5]">{tool.tool}</h2>
+            <h2 id="tool-modal-title" className="heading-4 text-ink">{tool.tool}</h2>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 text-[#a3a3a3] hover:text-accent hover:bg-[#1a1a1a] rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2 text-muted hover:text-accent hover:bg-hover rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Close modal"
           >
             <X size={24} aria-hidden="true" />
@@ -1281,19 +1281,19 @@ function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () =>
             <span className="px-3 py-1 bg-accent/10 border border-accent/20 text-accent rounded-full text-xs font-mono uppercase tracking-widest">
               {tool.type}
             </span>
-            <span className="text-sm text-[#a3a3a3] uppercase tracking-wider font-bold">
+            <span className="text-sm text-muted uppercase tracking-wider font-bold">
               {tool.use}
             </span>
           </div>
           
           <div>
-            <h3 className="text-lg font-bold text-[#f5f5f5] mb-2">Overview</h3>
-            <p className="body-base text-[#d4d4d4]">{tool.description}</p>
+            <h3 className="text-lg font-bold text-ink mb-2">Overview</h3>
+            <p className="body-base text-body">{tool.description}</p>
           </div>
           
           <div>
-            <h3 className="text-lg font-bold text-[#f5f5f5] mb-2">Strengths in Workflow</h3>
-            <p className="body-base text-[#d4d4d4]">{tool.strengths}</p>
+            <h3 className="text-lg font-bold text-ink mb-2">Strengths in Workflow</h3>
+            <p className="body-base text-body">{tool.strengths}</p>
           </div>
         </div>
       </div>
@@ -1349,15 +1349,15 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="workflow-modal-title">
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true"></div>
-      <div id="workflow-modal" tabIndex={-1} className="relative bg-[#0C0D00] border border-[#262626] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
-        <div className="sticky top-0 bg-[#0C0D00]/90 backdrop-blur-md border-b border-[#262626] p-4 sm:p-6 flex justify-between items-center z-10">
+      <div id="workflow-modal" tabIndex={-1} className="relative bg-surface border border-line rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
+        <div className="sticky top-0 bg-surface/90 backdrop-blur-md border-b border-line p-4 sm:p-6 flex justify-between items-center z-10">
           <div className="flex items-center gap-2 text-accent">
             <Zap size={24} aria-hidden="true" />
-            <h2 id="workflow-modal-title" className="heading-4 text-[#f5f5f5]">AI Tooling & Workflows</h2>
+            <h2 id="workflow-modal-title" className="heading-4 text-ink">AI Tooling & Workflows</h2>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 text-[#a3a3a3] hover:text-accent hover:bg-[#1a1a1a] rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="p-2 text-muted hover:text-accent hover:bg-hover rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Close modal"
           >
             <X size={24} aria-hidden="true" />
@@ -1366,36 +1366,36 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
         
         <div className="p-6 space-y-8">
           <div>
-            <p className="body-base text-[#d4d4d4] mb-4">
+            <p className="body-base text-body mb-4">
               I run AI across the entire product process, from ideation through prototyping, code refinement, and research synthesis. AI is the engine. The designer is still the architect, the reviewer, and the quality gate.
             </p>
-            <p className="body-base text-[#d4d4d4] mb-4">
+            <p className="body-base text-body mb-4">
               The point of these workflows is to produce live, functional prototypes for rigorous testing and validation, sidestepping the constraints that come with testing on Figma prototypes. I have shipped production products this way, and what I bring is the methodology, not the tool list.
             </p>
-            <p className="body-base text-[#d4d4d4] mb-4">
+            <p className="body-base text-body mb-4">
               After validating prototypes with users via Maze, I transpose the prototype to Figma using MCP or code-to-Figma plugins to refine components, finalize designs, and prep files for handoff. This has empowered me to routinely deliver code snippets while ensuring developers retain full ownership of the production environment.
             </p>
-            <p className="body-base text-[#d4d4d4] mb-4">
+            <p className="body-base text-body mb-4">
               I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
             </p>
             <img 
               src="https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png"
               alt="Multi-agent AI workflow routing and configuration using MCP" 
-              className="w-full rounded-xl border border-[#262626] shadow-md my-6"
+              className="w-full rounded-xl border border-line shadow-md my-6"
             />
-            <p className="body-base text-[#d4d4d4] mb-6">
+            <p className="body-base text-body mb-6">
               While adapting to these workflows, I am shifting design strategies to best integrate AI tools while respecting compliance, security, and privacy when doing sensitive work. This paradigm shift was a driving factor behind the <span className="text-accent font-bold">INFOLINES</span> project, which was a 1-month sprint utilizing purely Gemini and Google AI Studio to achieve an efficient generation and prototyping flow.
             </p>
           </div>
           
           <div>
-            <h3 className="heading-5 text-[#f5f5f5] mb-4 border-b border-[#262626] pb-2">Toolkit</h3>
+            <h3 className="heading-5 text-ink mb-4 border-b border-line pb-2">Toolkit</h3>
             <div className="flex flex-wrap gap-2">
               {PROCESS_TOOLS.filter(t => t.tool !== 'Claude Design / Figma').sort((a, b) => a.tool.localeCompare(b.tool)).map(tool => (
                 <button 
                   key={tool.tool} 
                   onClick={() => window.dispatchEvent(new CustomEvent('open-tool', { detail: tool }))}
-                  className="px-3 py-1 bg-[#111202] border border-[#262626] rounded-full text-xs font-mono text-[#a3a3a3] hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="px-3 py-1 bg-canvas border border-line rounded-full text-xs font-mono text-muted hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {tool.tool}
                 </button>
@@ -1404,7 +1404,7 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
           </div>
 
           <div>
-            <h3 className="heading-5 text-[#f5f5f5] mb-4 border-b border-[#262626] pb-2">The Process Loop</h3>
+            <h3 className="heading-5 text-ink mb-4 border-b border-line pb-2">The Process Loop</h3>
             <ol className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
                 PROCESS_TOOLS.find(t => t.tool === 'Gemini'),
@@ -1419,13 +1419,13 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
               ].map((step) => step && (
                 <li 
                   key={step.tool} 
-                  className="text-left bg-[#111202] border border-[#333] p-4 rounded-lg shadow-md relative"
+                  className="text-left bg-canvas border border-[#333] p-4 rounded-lg shadow-md relative"
                 >
-                  <div className="absolute -top-2 -left-2 w-5 h-5 bg-[#262626] text-[#a3a3a3] rounded-full flex items-center justify-center font-bold text-[10px]" aria-hidden="true">
+                  <div className="absolute -top-2 -left-2 w-5 h-5 bg-line text-muted rounded-full flex items-center justify-center font-bold text-[10px]" aria-hidden="true">
                     {step.step}
                   </div>
-                  <h4 className="font-bold text-[#f5f5f5] text-sm mt-1">{step.tool}</h4>
-                  <p className="text-[10px] text-[#a3a3a3] mt-1 uppercase tracking-wider">{step.use}</p>
+                  <h4 className="font-bold text-ink text-sm mt-1">{step.tool}</h4>
+                  <p className="text-[10px] text-muted mt-1 uppercase tracking-wider">{step.use}</p>
                 </li>
               ))}
             </ol>
@@ -1433,11 +1433,11 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 border border-accent/20 text-accent rounded-full text-xs font-mono uppercase tracking-widest">
                 <RefreshCw size={12} /> Loop & Refine
               </div>
-              <div className="bg-[#111202] border border-accent/20 rounded-xl p-4 w-full max-w-2xl">
+              <div className="bg-canvas border border-accent/20 rounded-xl p-4 w-full max-w-2xl">
                 <h4 className="font-bold text-accent mb-2 flex items-center gap-2">
                   <CheckCircle2 size={16} /> Security & Privacy First
                 </h4>
-                <p className="text-sm text-[#a3a3a3]">
+                <p className="text-sm text-muted">
                   Security and privacy are foundational to my work. Most of my AI utilization is currently focused on experimentation and prototyping. Strict sign-off is always secured from the Head of Security, C-Suite, and Leadership to mitigate risk, ensure compliance, and protect proprietary data before any prompts are fed into AI tools and before AI-generated code reaches production environments.
                 </p>
               </div>
@@ -1448,8 +1448,6 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
     </div>
   );
 }
-
-// --- PAGE COMPONENTS ---
 
 function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
@@ -1484,10 +1482,10 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             <h1 id="hero-heading" className="sr-only" tabIndex={-1}>
               Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
             </h1>
-            <h2 className="heading-2 mb-6 text-[#f5f5f5]">
+            <h2 className="heading-2 mb-6 text-ink">
               Hey 👋 I'm <span className="text-accent">Dan!</span>
             </h2>
-            <div className="body-base text-[#f5f5f5] space-y-4 mb-8">
+            <div className="body-base text-ink space-y-4 mb-8">
               <p>
                 I'm a product designer, builder, big wall climber, and techno DJ.
               </p>
@@ -1499,52 +1497,50 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Link
-                href={pagePath('work')}
-                className="inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
-              >
+              <Button variant="primary" href={pagePath('work')}>
                 View Work
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <button 
-                onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}
-                className="inline-flex items-center gap-2 border-2 border-accent bg-transparent px-6 py-3 font-semibold hover:bg-accent/10 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm"
-              >
+              </Button>
+              <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
                 AI Workflows
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       {/* Ethos Section */}
-      <section className="py-20 border-t border-[#262626] relative" aria-labelledby="ethos-heading">
+      <section className="py-20 border-t border-line relative" aria-labelledby="ethos-heading">
         <div className="mb-12 flex flex-col items-start">
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
             <h2 id="ethos-heading" className="heading-3 m-0">One problem, 13+ years</h2>
             <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
-              <a 
+              <TextLink
+                variant="accent"
+                native
                 href="https://www.deque.com/en-301-549-compliance/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 whitespace-nowrap"
+                className="whitespace-nowrap"
               >
                 About EN 301 549 <ExternalLink size={16} />
-              </a>
-              <a 
+              </TextLink>
+              <TextLink
+                variant="accent"
+                native
                 href="https://www.w3.org/WAI/WCAG22/quickref/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 whitespace-nowrap"
+                className="whitespace-nowrap"
               >
                 About W3C <ExternalLink size={16} />
-              </a>
+              </TextLink>
             </div>
           </div>
-          <p className="body-base text-[#a3a3a3] max-w-3xl text-left">
+          <p className="body-base text-muted max-w-3xl text-left">
             In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.
           </p>
-          <p className="body-base text-[#a3a3a3] max-w-3xl text-left mt-4">
+          <p className="body-base text-muted max-w-3xl text-left mt-4">
             Every system eventually asks someone to act on what they can't see inside. I make that moment survivable.
           </p>
         </div>
@@ -1575,17 +1571,14 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
       </section>
 
       {/* Work Preview Section */}
-      <section className="py-20 border-t border-[#262626] relative" aria-labelledby="preview-heading">
+      <section className="py-20 border-t border-line relative" aria-labelledby="preview-heading">
         <div className="flex items-center justify-between mb-6">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
-          <Link
-            href={pagePath('work')}
-            className="text-accent hover:text-accent-dark font-mono text-sm font-bold flex items-center gap-1 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1"
-          >
+          <TextLink variant="accent" href={pagePath('work')}>
             View All <ArrowRight size={16} strokeWidth={2.5} />
-          </Link>
+          </TextLink>
         </div>
-        <p className="body-base text-[#a3a3a3] max-w-3xl text-left mb-12">
+        <p className="body-base text-muted max-w-3xl text-left mb-12">
           Projects, in the order they built on each other.
         </p>
 
@@ -1618,7 +1611,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             Main column: story, teaching, AI workflow, proficiencies. Sidebar: experience, outside of work. */}
         <div className={`flex flex-col gap-6 min-w-0 ${showA11y ? 'lg:col-span-2' : 'md:col-span-2'}`}>
           {/* The Story */}
-          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0">
+          <div className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
             {showA11y && (
               <A11yTooltip 
                 title="Reading Order" 
@@ -1626,8 +1619,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 position="top-right"
               />
             )}
-            <div className="flex items-center gap-3 mb-6 border-b border-[#262626] pb-4">
-              <div className="w-12 h-12 rounded-full border border-[#262626] overflow-hidden" aria-hidden="true">
+            <div className="flex items-center gap-3 mb-6 border-b border-line pb-4">
+              <div className="w-12 h-12 rounded-full border border-line overflow-hidden" aria-hidden="true">
                 <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
               </div>
               <div>
@@ -1635,7 +1628,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 <p className="label-base text-accent">My Story</p>
               </div>
             </div>
-            <div className="prose prose-invert max-w-none text-[#d4d4d4] space-y-4">
+            <div className="prose prose-invert max-w-none text-body space-y-4">
               <p>
                 I started by taking things apart.
               </p>
@@ -1771,7 +1764,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
           </section>
 
           {/* Skills Grid */}
-          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative min-w-0">
+          <div className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
             {showA11y && (
               <A11yTooltip 
                 title="Reducing Audio Clutter" 
@@ -1781,12 +1774,12 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             )}
             <div className="flex items-center gap-2 mb-6 text-accent">
               <Wrench size={20} aria-hidden="true" />
-              <h2 className="heading-5 text-[#f5f5f5]">Proficiencies</h2>
+              <h2 className="heading-5 text-ink">Proficiencies</h2>
             </div>
             <div className="grid sm:grid-cols-3 gap-6">
               <div>
-                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Design & Strategy</h3>
-                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Design & Strategy</h3>
+                <ul className="space-y-2 text-sm text-body">
                   <li>0-to-1 Product Design</li>
                   <li>Accessibility (WCAG 2.1 AA)</li>
                   <li>Design Systems (Tokens & Governance)</li>
@@ -1801,8 +1794,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 </ul>
               </div>
               <div>
-                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Engineering & Dev</h3>
-                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Engineering & Dev</h3>
+                <ul className="space-y-2 text-sm text-body">
                   <li>CSS3 / Tailwind CSS / Sass</li>
                   <li>Git / Version Control</li>
                   <li>HTML5 / Semantic Markup</li>
@@ -1813,8 +1806,8 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 </ul>
               </div>
               <div>
-                <h3 className="label-lg text-[#a3a3a3] mb-3 border-b border-[#262626] pb-2">Product & Analytics</h3>
-                <ul className="space-y-2 text-sm text-[#d4d4d4]">
+                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Product & Analytics</h3>
+                <ul className="space-y-2 text-sm text-body">
                   <li>A/B Testing Platforms</li>
                   <li>Agile / Scrum Methodologies</li>
                   <li>Cross-functional Leadership</li>
@@ -1832,10 +1825,10 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
 
         <div className="flex flex-col gap-6 min-w-0">
           {/* The Resume */}
-          <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8">
+          <div className="bg-surface border border-line rounded-2xl p-8">
             <div className="flex items-center gap-2 mb-6 text-accent">
               <Briefcase size={20} aria-hidden="true" />
-              <h2 className="heading-5 text-[#f5f5f5]">Experience</h2>
+              <h2 className="heading-5 text-ink">Experience</h2>
             </div>
             <div className="space-y-6">
               {EXPERIENCE.map(job => (
@@ -1911,7 +1904,7 @@ function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }
   const arc = project.arc;
   const parts = PROJECTS.filter(p => p.arc?.name === arc.name);
   return (
-    <nav aria-labelledby="arc-nav-heading" className="mt-16 border-t border-[#262626] pt-12">
+    <nav aria-labelledby="arc-nav-heading" className="mt-16 border-t border-line pt-12">
       <p className="label-base text-accent mb-2">Story arc · {parts.length} case studies</p>
       <h2 id="arc-nav-heading" className="heading-3 mb-6">{arc.name}</h2>
       <ol className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-4`}>
@@ -1920,15 +1913,15 @@ function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }
             {p.id === project.id ? (
               <div aria-current="page" className="h-full bg-accent/10 border border-accent rounded-2xl p-6">
                 <p className="label-base text-accent mb-2">You are here</p>
-                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+                <p className="heading-5 text-ink">{p.title}</p>
               </div>
             ) : (
               <Link
                 href={caseStudyPath(p.slug)}
-                className="block h-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="block h-full bg-surface border border-line rounded-2xl p-6 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <p className="label-base text-[#a3a3a3] mb-2">Case study</p>
-                <p className="heading-5 text-[#f5f5f5]">{p.title}</p>
+                <p className="label-base text-muted mb-2">Case study</p>
+                <p className="heading-5 text-ink">{p.title}</p>
               </Link>
             )}
           </li>
@@ -1947,12 +1940,9 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
 
     return (
       <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
-        <Link
-          href={pagePath('work')}
-          className="flex items-center gap-2 text-[#a3a3a3] hover:text-accent font-mono text-sm mb-8 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-2 py-1 -ml-2"
-        >
+        <TextLink variant="back" href={pagePath('work')} className="flex">
           <ArrowLeft size={16} aria-hidden="true" /> Back to Work
-        </Link>
+        </TextLink>
 
         <div className="mb-12">
           {project.arc && (
@@ -1960,7 +1950,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           )}
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map(tag => (
-              <span key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#0C0D00]">
+              <span key={tag} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">
                 {tag}
               </span>
             ))}
@@ -1972,11 +1962,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           <CaseStudyTimeline project={project} className="mb-8" />
           
           {project.heroVisual ? (
-            <div className="w-full bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 md:p-10">
+            <div className="w-full bg-surface border border-line rounded-2xl p-6 md:p-10">
               <div className="max-w-3xl mx-auto">{project.heroVisual}</div>
             </div>
           ) : (
-          <div className="w-full aspect-[21/9] bg-[#0C0D00] border border-[#262626] rounded-2xl relative flex items-center justify-center overflow-hidden">
+          <div className="w-full aspect-[21/9] bg-surface border border-line rounded-2xl relative flex items-center justify-center overflow-hidden">
             {project.videoUrl ? (
               <>
                 <video 
@@ -2021,7 +2011,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             ) : (
               <>
                 <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-                <div className="text-[#a3a3a3] font-mono text-sm z-10">[{project.title} Hero Image]</div>
+                <div className="text-muted font-mono text-sm z-10">[{project.title} Hero Image]</div>
               </>
             )}
           </div>
@@ -2030,7 +2020,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
         </div>
 
         {/* Deep Dive Content */}
-        <div className={`grid ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-12 border-t border-[#262626] pt-12`}>
+        <div className={`grid ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-12 border-t border-line pt-12`}>
           <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} space-y-12 min-w-0`}>
             {project.content ? (
               project.content.map((section: CaseStudySection, index: number) => (
@@ -2038,7 +2028,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
                   <h2 className="heading-3 mb-4 flex items-center gap-2">
                     <span className="text-accent font-mono text-sm">0{index + 1}.</span> {section.title.replace(/^\d+\.\s*/, '')}
                   </h2>
-                  <div className="body-lg text-[#d4d4d4]">{section.body}</div>
+                  <div className="body-lg text-body">{section.body}</div>
                 </section>
               ))
             ) : (
@@ -2047,43 +2037,43 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
                   <h2 className="heading-3 mb-4 flex items-center gap-2">
                     <span className="text-accent font-mono text-sm">01.</span> The Problem
                   </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.problem}</p>
+                  <p className="body-lg text-body">{project.problem}</p>
                 </section>
                 
                 <section>
                   <h2 className="heading-3 mb-4 flex items-center gap-2">
                     <span className="text-accent font-mono text-sm">02.</span> The Process
                   </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.process}</p>
+                  <p className="body-lg text-body">{project.process}</p>
                 </section>
 
                 <section>
                   <h2 className="heading-3 mb-4 flex items-center gap-2">
                     <span className="text-accent font-mono text-sm">03.</span> The Solution
                   </h2>
-                  <p className="body-lg text-[#d4d4d4]">{project.solution}</p>
+                  <p className="body-lg text-body">{project.solution}</p>
                 </section>
               </>
             )}
           </div>
 
           <div className={`${showA11y ? 'lg:col-span-1' : 'md:col-span-1'}`}>
-            <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-6 sticky top-24">
-              <h3 className="heading-5 mb-4 border-b border-[#262626] pb-2">Key Metrics</h3>
+            <div className="bg-surface border border-line rounded-2xl p-6 sticky top-24">
+              <h3 className="heading-5 mb-4 border-b border-line pb-2">Key Metrics</h3>
               {project.metrics ? (
                 <div className="space-y-6">
                   {project.metrics.map((m: CaseStudyMetric, idx: number) => (
                     <div key={idx}>
                       <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>
-                      <div className="text-[#f5f5f5] font-medium mb-1">{m.label}</div>
-                      <p className="text-[#a3a3a3] text-sm">{m.description}</p>
+                      <div className="text-ink font-medium mb-1">{m.label}</div>
+                      <p className="text-muted text-sm">{m.description}</p>
                     </div>
                   ))}
                 </div>
               ) : (
                 <>
                   <div className="text-3xl font-bold text-accent mb-2">{project.metric.split(' ')[0]}</div>
-                  <p className="text-[#a3a3a3] text-sm">{project.metric.substring(project.metric.indexOf(' ') + 1)}</p>
+                  <p className="text-muted text-sm">{project.metric.substring(project.metric.indexOf(' ') + 1)}</p>
                 </>
               )}
               
@@ -2130,7 +2120,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             position="top-center"
           />
         )}
-        <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Latest Projects</h1>
+        <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Latest Projects</h1>
       </div>
 
       <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8`}>
@@ -2150,12 +2140,12 @@ function NotFoundPage() {
   return (
     <div className="w-full min-h-[calc(100svh-57px)] flex flex-col items-center justify-center text-center py-12">
       <p className="label-base text-accent mb-4">404</p>
-      <h1 className="heading-2 mb-4 text-[#f5f5f5]" tabIndex={-1}>Page not found</h1>
-      <p className="body-base text-[#a3a3a3] mb-8">That page doesn't exist or has moved.</p>
-      <Link href={pagePath('welcome')} className="inline-flex items-center gap-2 bg-accent text-[#111202] border-2 border-transparent px-6 py-3 font-semibold hover:bg-accent-dark transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-accent/50 focus-visible:outline-none rounded-sm">
+      <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Page not found</h1>
+      <p className="body-base text-muted mb-8">That page doesn't exist or has moved.</p>
+      <Button variant="primary" href={pagePath('welcome')}>
         Back to Home
         <ArrowRight size={18} aria-hidden="true" />
-      </Link>
+      </Button>
     </div>
   );
 }
@@ -2179,7 +2169,7 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
       )}
       
       <div className="w-full max-w-2xl text-center mb-10">
-        <div className="w-24 h-24 rounded-full mx-auto mb-6 overflow-hidden border border-[#262626]" aria-hidden="true">
+        <div className="w-24 h-24 rounded-full mx-auto mb-6 overflow-hidden border border-line" aria-hidden="true">
            <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
         </div>
         <h1 className="heading-3 mb-2" tabIndex={-1}>Dan Dechiara</h1>
@@ -2221,13 +2211,11 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
-// --- HELPER COMPONENTS ---
-
 function PrincipleCard({ icon, title, description, showA11y, a11yNote }: { icon: React.ReactNode, title: string, description: string, showA11y: boolean, a11yNote: string }) {
   return (
-    <div className="bg-[#0C0D00] border border-[#262626] rounded-2xl p-8 relative group">
+    <div className="bg-surface border border-line rounded-2xl p-8 relative group">
       {showA11y && (
-        <div className="label-sm absolute -top-3 -right-3 bg-accent text-[#111202] px-2 py-1 z-10 shadow-lg hidden lg:block">
+        <div className="label-sm absolute -top-3 -right-3 bg-accent text-canvas px-2 py-1 z-10 shadow-lg hidden lg:block">
           A11y Note
         </div>
       )}
@@ -2235,7 +2223,7 @@ function PrincipleCard({ icon, title, description, showA11y, a11yNote }: { icon:
         {icon}
       </div>
       <h3 className="heading-5 mb-3">{title}</h3>
-      <p className="body-base text-[#a3a3a3] mb-4">
+      <p className="body-base text-muted mb-4">
         {description}
       </p>
       
@@ -2255,7 +2243,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
   // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
   const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="bg-[#0C0D00] border border-[#262626] rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
+    <article className="bg-surface border border-line rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
       {showA11y && project.id === 1 && (
         <A11yTooltip 
           title="Focus Management" 
@@ -2270,7 +2258,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
           position="top-right"
         />
       )}
-      <div className="aspect-video bg-[#171717] border-b border-[#262626] relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
+      <div className="aspect-video bg-raised border-b border-line relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
             <video 
@@ -2317,7 +2305,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-            <div className="text-[#a3a3a3] font-mono text-sm z-10">[{project.title} Visual]</div>
+            <div className="text-muted font-mono text-sm z-10">[{project.title} Visual]</div>
           </>
         )}
       </div>
@@ -2331,18 +2319,15 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         </div>
         <CaseStudyTimeline project={project} className="mb-4" />
         <h3 className="heading-5 mb-4">
-          <Link
-            href={caseStudyPath(project.slug)}
-            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-          >
+          <TextLink variant="card" href={caseStudyPath(project.slug)}>
             {project.title}
-          </Link>
+          </TextLink>
         </h3>
-        <p className="body-sm text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
+        <p className="body-sm text-muted mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
-        <div className="mt-auto flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
+        <div className="mt-auto flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
       </div>
@@ -2356,8 +2341,8 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
   // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
   const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="group relative flex flex-col bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
-      <div className="aspect-video bg-[#171717] border-b border-[#262626] relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
+    <article className="group relative flex flex-col bg-surface border border-line rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
+      <div className="aspect-video bg-raised border-b border-line relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
             <video 
@@ -2404,7 +2389,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         ) : (
           <>
             <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-            <div className="text-[#a3a3a3] font-mono text-sm z-10">[{project.title} Visual]</div>
+            <div className="text-muted font-mono text-sm z-10">[{project.title} Visual]</div>
           </>
         )}
       </div>
@@ -2419,23 +2404,20 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         </div>
         <CaseStudyTimeline project={project} className="mb-3" />
         <h2 className="heading-4 mb-4">
-          <Link
-            href={caseStudyPath(project.slug)}
-            className="inline-block text-left hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm before:absolute before:inset-0 cursor-pointer"
-          >
+          <TextLink variant="card" href={caseStudyPath(project.slug)}>
             {project.title}
-          </Link>
+          </TextLink>
         </h2>
-        <p className="body-base text-[#a3a3a3] mb-6 flex-grow line-clamp-2">
+        <p className="body-base text-muted mb-6 flex-grow line-clamp-2">
           {project.problem}
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
-        <div className="mt-auto mb-6 flex items-center text-sm text-[#a3a3a3] group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
+        <div className="mt-auto mb-6 flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
         <ul className="flex flex-wrap gap-2 relative z-10" aria-label="Technologies used">
           {project.tags.map((tag: string) => (
-            <li key={tag} className="text-xs font-mono border border-[#262626] px-2 py-1 text-[#d4d4d4] bg-[#111202]">
+            <li key={tag} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">
               {tag}
             </li>
           ))}
@@ -2447,12 +2429,12 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
 
 function ResumeItem({ role, company, period }: { role: string, company: string, period: string }) {
   return (
-    <div className="border-l-2 border-[#262626] pl-4 relative">
+    <div className="border-l-2 border-line pl-4 relative">
       <div className="absolute w-2 h-2 bg-accent rounded-full -left-[5px] top-1.5"></div>
-      <h3 className="text-sm font-bold text-[#f5f5f5]">{role}</h3>
+      <h3 className="text-sm font-bold text-ink">{role}</h3>
       <div className="flex flex-col mt-1 gap-1">
-        <span className="text-sm text-[#a3a3a3]">{company}</span>
-        <span className="label-base text-[#a3a3a3]">{period}</span>
+        <span className="text-sm text-muted">{company}</span>
+        <span className="label-base text-muted">{period}</span>
       </div>
     </div>
   );
@@ -2465,14 +2447,14 @@ function LinkTreeButton({ icon, label, subtext, href, download }: { icon: React.
       target="_blank"
       rel="noopener noreferrer"
       download={download}
-      className="flex items-center p-4 bg-[#0C0D00] border border-[#262626] rounded-2xl hover:border-accent hover:bg-accent hover:text-[#111202] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#111202]"
+      className="flex items-center p-4 bg-surface border border-line rounded-2xl hover:border-accent hover:bg-accent hover:text-canvas transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
     >
-      <div className="mr-4 text-accent group-hover:text-[#111202] transition-colors">
+      <div className="mr-4 text-accent group-hover:text-canvas transition-colors">
         {icon}
       </div>
       <div className="flex-grow text-left">
         <div className="font-bold">{label}</div>
-        <div className="text-xs font-mono text-[#a3a3a3] group-hover:text-[#111202]/70 transition-colors">{subtext}</div>
+        <div className="text-xs font-mono text-muted group-hover:text-canvas/70 transition-colors">{subtext}</div>
       </div>
       <ExternalLink size={18} className="opacity-0 group-hover:opacity-100 transition-opacity" />
     </a>
