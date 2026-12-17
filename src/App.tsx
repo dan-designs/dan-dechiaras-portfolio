@@ -24,7 +24,6 @@ import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 
-// --- MAIN APP COMPONENT ---
 const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
 
 const LANGUAGES = [
@@ -1204,8 +1203,6 @@ export default function App() {
   );
 }
 
-// --- MODALS ---
-
 function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () => void }) {
   // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
   const onCloseRef = useRef(onClose);
@@ -1448,8 +1445,6 @@ function WorkflowModal({ onClose }: { onClose: () => void }) {
     </div>
   );
 }
-
-// --- PAGE COMPONENTS ---
 
 function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
@@ -2220,8 +2215,6 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
     </div>
   );
 }
-
-// --- HELPER COMPONENTS ---
 
 function PrincipleCard({ icon, title, description, showA11y, a11yNote }: { icon: React.ReactNode, title: string, description: string, showA11y: boolean, a11yNote: string }) {
   return (
