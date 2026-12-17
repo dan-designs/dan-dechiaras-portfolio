@@ -27,7 +27,7 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The problem with pointing AI at a codebase",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             A design system is only useful to an AI tool if the tool knows it exists. Point a model at a repository and ask for UI and it will produce something plausible and wrong: invented component names, hard-coded colors, patterns that look like yours from a distance. The output is confident, which is what makes it expensive.
           </p>
@@ -40,7 +40,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. Building a product team out of agents",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             I built Expedition Guide as a multi-agent pipeline running Claude Code sub-agents inside VS Code, with seven specialized roles: product management, UX research, design, frontend, code review, QA, and technical writing. Each one carries its own context, its own guardrails, and its own definition of done.
           </p>
@@ -74,7 +74,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Two tiers, because adoption is a design problem",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             The first version was built for engineers and designers who live in an IDE. It is the more capable one: full agent orchestration, direct repository access, design-to-code and code-to-design both working through the Figma and Claude Code MCP connection.
           </p>
@@ -96,7 +96,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Adoption was not automatic",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Adoption was not automatic. One product manager preferred their own documentation style and did not want an agent writing in a voice that was not theirs. Rather than push the tool, I worked with them to train their PM agent on their own writing conventions. They adopted it and have been using it since. The lesson generalized: shipping the pipeline in two tiers, a full IDE version and a lighter skills version, was the same principle applied structurally. A tool only usable by people who could have built it themselves is not infrastructure.
           </p>
@@ -109,7 +109,7 @@ const caseStudy: CaseStudy = {
     {
       title: "5. Governance before capability",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Everything here runs under explicit approval. Sign-off from the Head of Security, the C-suite, and leadership before any prompt touches proprietary data, and before any AI-generated code reaches a production environment.
           </p>
@@ -125,7 +125,7 @@ const caseStudy: CaseStudy = {
     {
       title: "6. What it does not solve",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             A pipeline is only as good as the context it carries, and context goes stale silently. I found that out the hard way when I audited this system later and found the guidance file it was feeding every session had drifted from the codebase.
           </p>

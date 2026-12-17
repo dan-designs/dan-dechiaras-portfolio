@@ -29,7 +29,7 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The decision: a portfolio that answers back",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             A portfolio is a document people skim, and everyone skims for something different. A recruiter wants titles and dates. A hiring manager wants a decision and its outcome. An engineer wants to know whether I can build. The answers were all on this site; they just weren't in the order any one person wanted.
           </p>
@@ -45,7 +45,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. One agent, briefed like a team of specialists",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             The way you'd configure an agent to be the expert on one area, I configured this one to be the expert on whichever part of the site you're standing in. It's a single Claude model, but it never arrives cold. Every question carries three briefings:
           </p>
@@ -70,7 +70,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Leading the conversation",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Answering a question isn't the same as getting someone what they came for. I designed the assistant to lead, so a visitor can follow it from a first question to the thing they actually needed.
           </p>
@@ -94,7 +94,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Grounded, or nothing",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Every answer cites the sections it came from, and the server checks each citation against the compiled site while the answer streams. Anything it can't find is dropped before it reaches you, so a made-up source never shows up on the page.
           </p>
@@ -116,7 +116,7 @@ const caseStudy: CaseStudy = {
     {
       title: "5. The tests are the training",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Nothing here is fine-tuned. The assistant is a general model given a carefully prepared set of sources and rules, and what makes it good is the test suite: 91 cases covering every curated question, questions built on false premises, off-limits topics, attempts to override its instructions, and style rules like keeping a metric's qualifier attached to its number. Simple rules are checked by script; judgment calls are graded by a second Claude model against a written rubric.
           </p>
@@ -132,7 +132,7 @@ const caseStudy: CaseStudy = {
     {
       title: "6. Fast, light, and accessible",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-white">Cached, so it's quick.</strong> It runs on Claude Haiku 5.5 with thinking off. The site's knowledge is identical for every visitor, so it's read from cache, and each question adds only about 20 new tokens. Median answers arrive in about 1.4 seconds.</li>
             <li><strong className="text-white">Out of the way until you want it.</strong> The chat panel loads only when you open it, so the site's first load grew by about 2 KB. The API key and the model SDK never reach your browser.</li>
@@ -144,7 +144,7 @@ const caseStudy: CaseStudy = {
     {
       title: "7. Retrospective",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-white">The rules were the product.</strong> The interface took days. Deciding what the assistant must never do, and proving it doesn't, is what made it worth shipping.</li>
             <li><strong className="text-white">Guided beats open-ended.</strong> A blank text box asks visitors to know what to ask. Curated questions and follow-ups let them explore without that burden.</li>

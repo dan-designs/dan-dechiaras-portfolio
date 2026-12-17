@@ -26,7 +26,7 @@ const caseStudy: CaseStudy = {
       body: (
         <div className="space-y-4 text-body">
           <p>This started as a hackathon project I pitched and led. The goal was narrow: help operators see what integrations were available to them. It became something else. The build served as the internal case study that got momentum behind the front-end refactor, which became The Global Scale Engine.</p>
-          <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <ul className="list-disc pl-5 space-y-2 text-body">
             <li><strong className="text-white">The Role:</strong> I was the Platform Architect, responsible for transforming a closed system into an open ecosystem.</li>
             <li><strong className="text-white">The Team:</strong> I collaborated with Product Management and External Partners to define the standards for our marketplace.</li>
             <li><strong className="text-white">The Timeline:</strong> A fast-tracked, phased rollout designed to stem customer churn within two quarters.</li>
@@ -38,7 +38,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. Identifying the Opportunity",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The "Silent" Problem:</strong> We were losing market share to competitors simply because they had more "logos" on their integration page, even if their core product was inferior.</li>
           <li><strong className="text-white">The Proof:</strong> An analysis of churned accounts revealed that 97% of lost parks cited a specific missing integration as their primary reason for leaving.</li>
           <li><strong className="text-white">The Gap:</strong> Our custom-build approach to integrations was a bottleneck. We were building slowly while the market was moving exponentially.</li>
@@ -49,7 +49,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Solution & Execution",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Hypothesis:</strong> By utilizing middlewares and a standardized "App Store" UI, we could satisfy the majority of user requests while significantly reducing internal engineering strain.</li>
           <li><strong className="text-white">Systemic Thinking:</strong> I created a "Tiered Integration Framework," using Effort + Return vs. Request Volume to decide between a direct build or a middleware connection.</li>
           <li><strong className="text-white">Simplifying the Journey:</strong> I designed a self-service marketplace where users could discover, vet, and "Boomerang" back to our platform once their specific tool was supported.</li>
@@ -59,7 +59,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Validation & Iteration",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Testing:</strong> We launched a "Coming Soon" marketplace segment to track click-intent, using that data to prioritize which integrations to build next.</li>
           <li><strong className="text-white">The Feedback:</strong> Partners found our initial API documentation too rigid. I led a redesign of the developer portal to lower the barrier for entry.</li>
           <li><strong className="text-white">The Pivot:</strong> We moved from a purely "Internal Setup" to a "Self-Service Install," allowing parks to manage their own connections and reducing support tickets by 40%.</li>
@@ -69,7 +69,7 @@ const caseStudy: CaseStudy = {
     {
       title: "5. Business Impact & Results",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">Primary Metric:</strong> Reduced churn by 77% by letting parks connect the third-party tools they already use.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> Unlocked 15+ new integrations, filling critical functional gaps.</li>
           <li><strong className="text-white">Secondary Metric:</strong> 60% reduction in manual engineering hours per integration by utilizing the middleware strategy.</li>
@@ -80,7 +80,7 @@ const caseStudy: CaseStudy = {
     {
       title: "6. Retrospective & Leadership Growth",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">What Didn’t Go Well:</strong> We underestimated the "Quality Control" needed for 3rd party middlewares, which required a post-launch "Cleanup" phase for data consistency.</li>
           <li><strong className="text-white">Next Steps:</strong> Opening the marketplace to 3rd party developers to create a truly decentralized "App Store" for the camping industry.</li>
           <li><strong className="text-white">The Leadership Takeaway:</strong> This project demonstrated my ability to make defensive strategic moves that turn into offensive market-share wins.</li>

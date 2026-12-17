@@ -24,7 +24,7 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The Strategic Context",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Role:</strong> I acted as the Lead Product Strategist, bridging the gap between Data Science and the end-user.</li>
           <li><strong className="text-white">The Team:</strong> 1 PM, 1 Product Designer, 2 Data Scientists, 2 Engineers 1, QA.</li>
           <li><strong className="text-white">The Timeline:</strong> 0-to-1 build over 8 months Jan 2025 - Aug 2025, moving from raw data models to a live, predictive feedback loop.</li>
@@ -35,7 +35,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. Identifying the Opportunity",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The "Silent" Problem:</strong> Our users were leaving significant revenue on the table due to static pricing, while external revenue management tools were too expensive and were built to work hotels vs campgrounds which have different setups and needs.</li>
           <li><strong className="text-white">More Details:</strong> Market research showed that "Novice" users were intimidated by revenue management, while "Pro" users felt handcuffed by our existing system's lack of granular control.</li>
           <li><strong className="text-white">The Gap:</strong> Most revenue management tools and competing AI features provide a "Price" without the "Why." I identified that building trust through Explainable AI was the only way to drive adoption in a risk-averse industry.</li>
@@ -46,7 +46,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Solution & Execution",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Hypothesis:</strong> If we visualize the expected return and the logic behind an AI suggestion, users will feel confident enough to automate their most critical business lever.</li>
           <li><strong className="text-white">Systemic Thinking:</strong> I designed a dual-interface system: a "Strategic Dashboard" for high-literacy managers and a "Guided Action" flow for novice owners.</li>
           <li><strong className="text-white">Simplifying the Journey:</strong> We focused on real-time feedback loops where every manual override helped the proprietary ML model learn the user's specific business goals.</li>
@@ -56,7 +56,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Validation & Iteration",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Testing:</strong> We conducted intensive usability sessions focused on "Trust Benchmarks"-measuring how much information was required before a user felt safe clicking "Apply."</li>
           <li><strong className="text-white">The Feedback:</strong> Users initially felt overwhelmed by the data density. I led a pivot to "Progressive Disclosure," hiding the math unless the user explicitly asked to see the "Why."</li>
           <li><strong className="text-white">The Pivot:</strong> We shifted from a purely automated system to a "Human-in-the-Loop" model, allowing users to set guardrails that the AI had to respect.</li>
@@ -66,7 +66,7 @@ const caseStudy: CaseStudy = {
     {
       title: "5. Business Impact & Results",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+        <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">Primary Metric:</strong> 86% upsell adoption rate among enterprise clients pre-launch.</li>
           <li><strong className="text-white">Revenue Metric:</strong> Projected 3% booking fee revenue lift per reservation booked.</li>
           <li><strong className="text-white">Efficiency Metric:</strong> $0 external API costs by utilizing our proprietary ML model instead of 3rd party services.</li>
@@ -80,7 +80,7 @@ const caseStudy: CaseStudy = {
       title: "6. Retrospective & Leadership Growth",
       body: (
         <div className="space-y-4 text-body">
-          <ul className="list-disc pl-5 space-y-2 text-[#d4d4d4]">
+          <ul className="list-disc pl-5 space-y-2 text-body">
             <li><strong className="text-white">What Didn’t Go Well:</strong> The initial data visualizations were too academic. I had to learn to "speak hospitality" rather than "speak data science" to make the tool resonate.</li>
             <li><strong className="text-white">Next Steps:</strong> Enhancing the ML model to include hyper-local event data (festivals, weather) to further refine predictive accuracy.</li>
             <li><strong className="text-white">The Leadership Takeaway:</strong> This project proved I can lead in the "AI/ML" space by focusing on Human-Centric Trust rather than just technical capability.</li>

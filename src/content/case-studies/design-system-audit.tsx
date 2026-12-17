@@ -45,7 +45,7 @@ const caseStudy: CaseStudy = {
     {
       title: "1. Five copies, thirteen steps",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             A three-year-old design system had accumulated guidance nobody had re-tested. A controlled 90-session benchmark took first-pass adherence from 54.3% to 95.1% while cutting input token spend 59.6%. Color token adoption in the component library went from 45.7% to 73.8% over the following seven months.
           </p>
@@ -64,7 +64,7 @@ const caseStudy: CaseStudy = {
     {
       title: "2. What the audit found",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             The audit found the drift I expected. 116 of 124 color tokens matched between Figma and code; five had diverged in value and three were misspelled. Spacing, font size, and radius sat at 0%, because no code tokens existed for them at all; Figma had 17 spacing and 8 radius variables with nothing on the other side to match.
           </p>
@@ -80,7 +80,7 @@ const caseStudy: CaseStudy = {
     {
       title: "3. Sizing it with a controlled benchmark",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             I built a controlled benchmark to size it: ten real UI tasks across ninety fresh Claude Code sessions. Same prompts, same model, same tools. The variable was the guidance, the MVP file the plugin had been shipping against a corrected V2. A script scored every result against the published component selectors and the defined code tokens, and token counts came from CLI-reported usage rather than estimates.
           </p>
@@ -93,7 +93,7 @@ const caseStudy: CaseStudy = {
     {
       title: "4. Correcting the guidance",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%. Those corrected files are now shipped in the plugin.
           </p>
@@ -117,7 +117,7 @@ const caseStudy: CaseStudy = {
     {
       title: "5. What the tokens made possible",
       body: (
-        <div className="space-y-4 text-[#d4d4d4]">
+        <div className="space-y-4 text-body">
           <p>
             Color token adoption in the component library went from 45.7% to 73.8% over the following seven months.
           </p>

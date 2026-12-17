@@ -12,14 +12,14 @@ export function TryAsk({ title = 'Try it', note, prompts }: { title?: string; no
         <Sparkles size={14} fill="currentColor" aria-hidden="true" />
         {title}
       </p>
-      {note && <p className="body-sm text-[#d4d4d4] mt-2">{note}</p>}
+      {note && <p className="body-sm text-body mt-2">{note}</p>}
       <ul className="flex flex-col gap-2 mt-3">
         {prompts.map(prompt => (
           <li key={prompt.label}>
             <button
               type="button"
               onClick={() => askAI(prompt)}
-              className="w-full text-left body-sm text-[#f5f5f5] bg-[#0C0D00] border border-[#262626] rounded-lg px-3.5 py-2.5 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full text-left body-sm text-ink bg-surface border border-line rounded-lg px-3.5 py-2.5 hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {prompt.label}
             </button>
