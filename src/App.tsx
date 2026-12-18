@@ -24,6 +24,8 @@ import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
+import { ViewContext, getSequencer, loadSequencer, persistView, requestToggleFocus, type View } from './view';
+import { ViewToggle } from './ViewToggle';
 
 const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
 
@@ -45,7 +47,7 @@ const getInitialLanguage = () => {
 };
 
 // `fraction` renders a passed/total count (e.g. Agentic Browsing "2/4") instead of a 0-100 score
-const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: string, fraction?: { passed: number, total: number } }) => {
+export const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: string, fraction?: { passed: number, total: number } }) => {
   const radius = 36;
   const circumference = 2 * Math.PI * radius;
   const ratio = fraction ? (fraction.total ? fraction.passed / fraction.total : 0) : (score ?? 0) / 100;
@@ -96,7 +98,7 @@ const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en
   month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
 });
 
-const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
+export const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
   return (
     <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} w-full`}>
       <div className="w-full flex flex-col gap-6">
@@ -131,7 +133,7 @@ const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
   );
 };
 
-function useMediaQuery(query: string) {
+export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
@@ -147,7 +149,7 @@ function useMediaQuery(query: string) {
   return matches;
 }
 
-const XRAY_DATA = [
+export const XRAY_DATA = [
   { 
     title: "Accessible Animation", 
     description: "Animation is hidden from screen readers using aria-hidden. A static aria-label provides the full context once.",
@@ -201,6 +203,12 @@ const XRAY_DATA = [
     description: "Abstract image placeholders use role='img' and descriptive aria-labels so assistive technologies don't skip them as empty divs.",
     whyItMatters: "Images that convey meaning must have text alternatives so blind users understand the visual context.",
     impact: "Medium"
+  },
+  {
+    title: "View Switch",
+    description: "The page and instrument icons are a radio group named 'Site view', each with a text label, so screen readers announce both choices and which one is on. The choice is applied before first paint.",
+    whyItMatters: "Icon-only controls are silent without text alternatives. Announcing the state tells a screen reader user what changed, and applying it before paint spares everyone a flash of the wrong layout.",
+    impact: "High"
   }
 ];
 
@@ -242,7 +250,7 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
   );
 }
 
-function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: boolean, onClose: () => void, isTablet: boolean, isMobile: boolean }) {
+export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: boolean, onClose: () => void, isTablet: boolean, isMobile: boolean }) {
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -390,7 +398,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
 
 // Serves a small Cloudinary WebM/MP4 (q_auto, 800px wide) instead of the raw upload.
 // Loads nothing until on-screen, never autoplays under reduced motion, and pairs with VideoToggle.
-function useProjectVideo(src?: string) {
+export function useProjectVideo(src?: string) {
   const ref = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isOnScreen, setIsOnScreen] = useState(false);
@@ -443,7 +451,7 @@ function useProjectVideo(src?: string) {
   };
 }
 
-function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boolean, onToggle: (e: React.MouseEvent) => void, className?: string }) {
+export function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boolean, onToggle: (e: React.MouseEvent) => void, className?: string }) {
   return (
     <button
       onClick={onToggle}
@@ -455,7 +463,7 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   );
 }
 
-function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string, ariaLabel: string, caption?: string, pausedSecret?: string }) {
+export function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string, ariaLabel: string, caption?: string, pausedSecret?: string }) {
   const video = useProjectVideo(url);
   // A Rabbit Hole entry that only appears when a visitor pauses the video themselves
   const secret = pausedSecret ? RABBIT_HOLE_ENTRIES.find(entry => entry.slug === pausedSecret) : undefined;
@@ -508,7 +516,7 @@ function CaseStudyTimeline({ project, className = '' }: { project: CaseStudy; cl
   );
 }
 
-function OptimizedImage({
+export function OptimizedImage({
   src,
   alt,
   className,
@@ -570,7 +578,35 @@ function OptimizedImage({
   );
 }
 
-export default function App() {
+/**
+ * Picks the view: the page view below, or the Sequencer (src/sequencer), which
+ * loads as its own chunk. initialView comes from the inline script in
+ * index.html in the browser, and from the prerender pass on the server.
+ */
+export default function App({ initialView = 'classic' }: { initialView?: View }) {
+  const [view, setViewState] = useState<View>(initialView);
+  const Sequencer = getSequencer();
+
+  const setView = (next: View) => {
+    if (next === view) return;
+    requestToggleFocus();
+    persistView(next);
+    const show = () => {
+      setViewState(next);
+      window.scrollTo(0, 0);
+    };
+    if (next === 'sequencer' && !getSequencer()) loadSequencer().then(show);
+    else show();
+  };
+
+  return (
+    <ViewContext.Provider value={{ view, setView }}>
+      {view === 'sequencer' && Sequencer ? <Sequencer /> : <ClassicApp />}
+    </ViewContext.Provider>
+  );
+}
+
+function ClassicApp() {
   // The URL is the source of truth for the current page and case study
   const { path } = useRouter();
   const { page: currentPage, projectId: selectedProject, postSlug } = parseRoute(path);
@@ -890,6 +926,10 @@ export default function App() {
               )}
             </div>
 
+            <div className="hidden md:block">
+              <ViewToggle id="header" variant="classic" />
+            </div>
+
             <button 
               role="switch"
               aria-checked={showA11yFeatures}
@@ -1019,6 +1059,10 @@ export default function App() {
                   <MessageCircle size={22} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
+              </li>
+              <li className="md:hidden pt-4 border-t border-line flex items-center justify-between">
+                <span className="text-ink" aria-hidden="true">View</span>
+                <ViewToggle id="mobile-menu" variant="classic" />
               </li>
               <li className="pt-4 border-t border-line">
                 <div className="flex flex-col">
@@ -1599,8 +1643,8 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
 // Outside of Work links
 // Tools the Expedition Guide agents reach through MCP (About page, AI Workflow)
 const MCP_CONNECTIONS = ['Figma', 'GitHub', 'Jira', 'Confluence', 'Dovetail', 'Pendo', 'Miro', 'Slack', 'Google Workspace', 'HubSpot'];
-const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
-const DAN_KNOTS_URL = 'https://www.danknots.tech/';
+export const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
+export const DAN_KNOTS_URL = 'https://www.danknots.tech/';
 
 function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
@@ -2472,7 +2516,7 @@ function ExternalLink({ size, className }: { size: number, className?: string })
   );
 }
 
-function A11yTooltip({ title, description, position = 'top-right', className = '' }: { title: string, description: string, position?: 'top-right' | 'top-left' | 'top-right-inset' | 'top-left-inset' | 'top-center' | 'bottom' | 'static', className?: string }) {
+export function A11yTooltip({ title, description, position = 'top-right', className = '' }: { title: string, description: string, position?: 'top-right' | 'top-left' | 'top-right-inset' | 'top-left-inset' | 'top-center' | 'bottom' | 'static', className?: string }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const positionClasses = {
@@ -2513,7 +2557,7 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
   );
 }
 
-function A11yExplainerCard() {
+export function A11yExplainerCard() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
