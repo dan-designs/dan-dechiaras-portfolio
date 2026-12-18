@@ -5,14 +5,25 @@ import { EXPERIENCE, HIGHLIGHTS, RESUME_PDF } from '../content/resume';
 const COLUMN = 'max-w-3xl mx-auto w-full';
 const LINK = 'text-accent underline underline-offset-2 hover:text-accent-dark rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-const SKILLS: { group: string; items: string[] }[] = [
+export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Design', items: ['0-to-1 product design', 'Design systems (tokens and governance)', 'Decision support and trust in automation', 'Accessibility (WCAG 2.1 AA, Section 508)', 'User research and testing', 'UX architecture and flows'] },
   { group: 'AI and engineering', items: ['Claude, Claude Code, MCP', 'Multi-agent workflows and evals', 'React, TypeScript, Vite', 'Tailwind CSS, Sass', 'Storybook, GitHub, Vercel, CodeRabbit'] },
   { group: 'Product', items: ['Figma, FigJam, Miro', 'Jira, Confluence, Dovetail, Maze', 'Pendo, Mixpanel, Amplitude, Looker', 'Cross-functional leadership'] },
 ];
 
+/** The resume's opening lines, shared with the instrument view's resume */
+export const RESUME_SUMMARY = [
+  'Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.',
+  '13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.',
+];
+
+export const TEACHING = [
+  'Co-founded DAAS, a structured cross-functional mentorship program for designers coming out of bootcamps: twelve cohorts of three, thirty-six people, twelve shipped projects. Every participant landed their first job in the field.',
+  'Mentored thirty to forty designers over the years and hired two juniors who outgrew the role they were hired into.',
+];
+
 /** Roles grouped under their company, in order of each company's most recent role */
-function groupByCompany() {
+export function groupByCompany() {
   const groups: { company: string; roles: { role: string; period: string }[] }[] = [];
   for (const job of EXPERIENCE) {
     const group = groups.find(g => g.company === job.company);
@@ -30,10 +41,10 @@ export function ResumePage() {
       <header className="space-y-4 border-b border-line pb-8">
         <h1 className="heading-2 text-ink" tabIndex={-1}>Dan Dechiara</h1>
         <p className="body-lg text-body">
-          Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
+          {RESUME_SUMMARY[0]}
         </p>
         <p className="text-body">
-          13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.
+          {RESUME_SUMMARY[1]}
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-muted">
           <li><a href="mailto:danpdech@gmail.com" className={LINK}>danpdech@gmail.com</a></li>
@@ -76,8 +87,7 @@ export function ResumePage() {
       <section aria-labelledby="resume-teaching" className="space-y-3">
         <h2 id="resume-teaching" className="heading-4 text-ink">Teaching and mentorship</h2>
         <ul className="list-disc pl-5 space-y-2 text-body body-sm">
-          <li>Co-founded DAAS, a structured cross-functional mentorship program for designers coming out of bootcamps: twelve cohorts of three, thirty-six people, twelve shipped projects. Every participant landed their first job in the field.</li>
-          <li>Mentored thirty to forty designers over the years and hired two juniors who outgrew the role they were hired into.</li>
+          {TEACHING.map(line => <li key={line}>{line}</li>)}
         </ul>
       </section>
 

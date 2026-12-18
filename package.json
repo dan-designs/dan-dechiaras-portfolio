@@ -16,7 +16,9 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.1.14",
     "@upstash/ratelimit": "^2.2.4",
