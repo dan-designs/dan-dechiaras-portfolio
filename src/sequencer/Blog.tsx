@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, blogPostPath, pagePath } from '../router';
-import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
+import { BLOG_POSTS, findPost, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { padNumber } from './data';
 import { Wire, XrayNotes } from './shared';
 import { postPlace } from '../places';
@@ -95,7 +95,7 @@ export function SeqBlogIndex() {
 
 /** A post on the tape deck: the counter and the tape run with your reading */
 export function SeqBlogPost({ slug }: { slug: string }) {
-  const post = BLOG_POSTS.find(p => p.slug === slug);
+  const post = findPost(slug);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -130,7 +130,7 @@ export function SeqBlogPost({ slug }: { slug: string }) {
       <header data-place="head" className="seq-panel seq-post-head">
         <Link href={pagePath('blog')} className="seq-back">◂ Sample library</Link>
         <p className="seq-eyebrow">
-          Sample {padNumber(n + 1)} · <time dateTime={post.date}>{formatPostDate(post.date)}</time> · By {post.author}
+          {post.draft ? 'Draft' : `Sample ${padNumber(n + 1)}`} · <time dateTime={post.date}>{formatPostDate(post.date)}</time> · By {post.author}
         </p>
         <h1 className="seq-display seq-post-h1" tabIndex={-1}>{post.title}</h1>
         <p className="seq-lede">{post.description}</p>

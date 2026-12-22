@@ -1,5 +1,5 @@
 import { CASE_STUDIES } from './content/case-studies';
-import { BLOG_POSTS, postImageUrl, isSelfHosted } from './content/blog';
+import { findPost, postImageUrl, isSelfHosted } from './content/blog';
 import { parseRoute, normalizePath } from './router';
 import { cloudinarySrcSet, HERO_PORTRAIT } from './images';
 
@@ -131,7 +131,7 @@ export function getPageMeta(pathname: string): PageMeta {
     };
   }
 
-  const post = postSlug ? BLOG_POSTS.find(p => p.slug === postSlug) : undefined;
+  const post = postSlug ? findPost(postSlug) : undefined;
   if (post) {
     return {
       title: `${post.title} | ${SITE_NAME}`,

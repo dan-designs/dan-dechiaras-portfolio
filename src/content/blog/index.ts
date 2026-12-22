@@ -4,6 +4,8 @@ export interface BlogPost {
   /** URL segment, from the file name: content/blog/<slug>.md -> /blog/<slug> */
   slug: string;
   title: string;
+  /** Not published: the file is in content/blog/drafts, which only the dev server reads */
+  draft: boolean;
   /** YYYY-MM-DD */
   date: string;
   description: string;
@@ -30,12 +32,15 @@ interface MarkdownModule {
 }
 
 const modules = import.meta.glob<MarkdownModule>('/content/blog/*.md', { eager: true, import: 'default' });
+const drafts = import.meta.env.DEV
+  ? import.meta.glob<MarkdownModule>('/content/blog/drafts/*.md', { eager: true, import: 'default' })
+  : {};
 
-/** Every post in content/blog, newest first */
-export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
+const ALL_POSTS: BlogPost[] = Object.entries({ ...modules, ...drafts })
   .map(([file, { frontmatter, html }]) => ({
     slug: file.split('/').pop()!.replace(/\.md$/, ''),
     title: frontmatter.title,
+    draft: file.includes('/drafts/'),
     date: frontmatter.date,
     description: frontmatter.description,
     html,
@@ -52,6 +57,12 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
       : undefined,
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
+
+/** Every published post in content/blog, newest first */
+export const BLOG_POSTS = ALL_POSTS.filter(post => !post.draft);
+
+/** One post by its URL. On the dev server this finds drafts too, so they can be read in place */
+export const findPost = (slug: string) => ALL_POSTS.find(post => post.slug === slug);
 
 /** "2026-11-30" -> "Nov 30, 2026", fixed to UTC so prerendered HTML matches hydration */
 export const formatPostDate = (date: string) =>

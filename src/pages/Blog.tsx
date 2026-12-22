@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
-import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
+import { BLOG_POSTS, findPost, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { useRouter, blogPostPath, pagePath } from '../router';
 import { TextLink } from '../components/ui';
 import { CARD_IMAGE_SIZES } from '../images';
@@ -241,7 +241,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
 }
 
 export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boolean }) {
-  const post = BLOG_POSTS.find(p => p.slug === slug);
+  const post = findPost(slug);
   if (!post) return null;
 
   return (

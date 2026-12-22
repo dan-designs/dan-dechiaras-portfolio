@@ -1,6 +1,6 @@
 import { normalizePath } from './navigation';
 import { CASE_STUDIES } from './content/case-studies';
-import { BLOG_POSTS } from './content/blog';
+import { BLOG_POSTS, findPost } from './content/blog';
 
 export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'ask' | 'rabbit-hole' | 'resume' | 'not-found';
 
@@ -25,7 +25,7 @@ export function parseRoute(pathname: string): Route {
     if (caseStudy) return { page: 'work', ...none, projectId: caseStudy.id };
   }
   if (first === 'blog' && second && rest.length === 0) {
-    const post = BLOG_POSTS.find(p => p.slug === second);
+    const post = findPost(second);
     if (post) return { page: 'blog', ...none, postSlug: post.slug };
   }
   return { page: 'not-found', ...none };
