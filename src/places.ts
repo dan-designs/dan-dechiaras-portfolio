@@ -134,8 +134,13 @@ function goToPlace(pathname: string, place: Place) {
 
 /** Restores a place after a switch, and holds it while fonts and media settle, until the visitor moves */
 export function restorePlace(pathname: string, place: Place) {
-  goToPlace(pathname, place);
-  const observer = new ResizeObserver(() => goToPlace(pathname, place));
+  holdWhileSettling(() => goToPlace(pathname, place));
+}
+
+/** Scrolls now, and again whenever the page changes height, until it settles or the visitor takes over */
+export function holdWhileSettling(go: () => void) {
+  go();
+  const observer = new ResizeObserver(go);
   observer.observe(document.body);
   const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
   const stop = () => {

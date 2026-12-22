@@ -541,7 +541,7 @@ function WriteUp({ study }: { study: CaseStudy }) {
       <Monitor study={study} />
       {study.secondaryVideo && <SecondaryVideo {...study.secondaryVideo} />}
       {study.content.map((s, i) => (
-        <section key={i} data-place={sectionPlace(i)} className="seq-case-section" aria-labelledby={`seq-writeup-${i + 1}`}>
+        <section key={i} id={sectionPlace(i)} data-place={sectionPlace(i)} className="seq-case-section" aria-labelledby={`seq-writeup-${i + 1}`}>
           <h3 id={`seq-writeup-${i + 1}`} className="seq-display seq-section-h">{s.title}</h3>
           <div data-place-flow className="seq-prose">{s.body}</div>
         </section>

@@ -26,7 +26,7 @@ import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 import { flushSync } from 'react-dom';
 import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
-import { capturePlace, projectPlace, restorePlace, sectionPlace } from './places';
+import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
 import { HOME_INTRO, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
 import { ModeSwitch } from './ModeSwitch';
@@ -599,7 +599,8 @@ export default function App({ initialMode = 'classic' }: { initialMode?: Mode })
   // The Lab renders after load, so the browser's own jump to a #section finds nothing: do it once the page is there
   useEffect(() => {
     if (initialMode !== 'lab' || window.location.hash.length < 2) return;
-    document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) holdWhileSettling(() => target.scrollIntoView({ behavior: 'instant' }));
   }, [initialMode]);
 
   const setMode = async (next: Mode) => {
