@@ -59,8 +59,8 @@ has to be in the Lab. That sounded easy until I checked, and the Lab was missing
 most of my About page, the metrics on several case studies and the language
 picker. All of that is in there now.
 
-The rule is also what frees me up to explore. When an idea in the Lab falls flat, nobody
-loses access to anything, and I can throw it out and try another.
+The rule is also what frees me up to explore. When an idea in the Lab falls
+flat, nobody loses access to anything, and I can throw it out and try another.
 
 ## The switch took the most work
 
@@ -73,9 +73,10 @@ your choice.
 
 The switch sits in the header on every page because it changes the whole site,
 the way a light and dark setting would. I built three versions to compare. One
-turned my logo into a power button, but it read as on or off and never told you that the other side was called Classic. Another was a tab on the
-edge of the window, and it covered text on a phone. The one I kept is a plain
-two-position hardware switch with both names always showing.
+turned my logo into a power button, but it read as on or off and never told you
+that the other side was called Classic. Another was a tab on the edge of the
+window, and it covered text on a phone. The one I kept is a plain two-position
+hardware switch with both names always showing.
 
 `TODO(dan): your own reason for picking the hardware switch, if it's different from this.`
 
@@ -98,21 +99,31 @@ quality I'd like more software to have.
 
 `TODO(dan): something specific about playing the Syntakt live that shaped how you think about interfaces.`
 
-The Lab's home page borrows that. My career runs left to right by year, the rows
-are the themes I keep coming back to, and a lit step is a project. You can press
-play and watch it go by.
+The Lab's home page borrows that. My whole career runs left to right, from 2010
+to now. The jobs sit along the top like clips in a music program, starting with
+my photo, and the projects are lit steps underneath. Press a job and the work I
+did there lights up. One button lights everything to do with AI, or with
+trusting it.
 
-Two of the case studies go further and play as patterns, with separate lanes for
-product, design and engineering. Real projects overlap like that. A decision in
-one lane sets a limit in another, and a written case study tends to flatten it
-into a tidy order. I'm still finding out whether the grid makes that easier to
-follow or just more interesting to look at.
+The Work page is a bank of patterns. Filter it and the projects that match
+change color, while the rest go dark and stay where they are, the way a muted
+track does.
+
+Open a project and it plays as a pattern too, with separate lanes for product,
+design and engineering. Real projects overlap like that. A decision in one lane
+sets a limit in another, and a written case study tends to flatten it into a
+tidy order. The grid also shows what I left out. Some of the empty steps are
+there because the written version never says what happened at that point.
+
+I'm still finding out whether the grid makes a project easier to follow or just
+more interesting to look at. The full write-up sits underneath either way.
 
 ## Both have to be accessible
 
 This part isn't an experiment. Both sides are built to be used with a keyboard,
-both respect reduced motion, and there's a plain list under the grid of projects
-for anyone who'd rather read than decode it. I've
+both respect reduced motion, and everything on a grid is also written out below
+it for anyone who'd rather read than decode it. The filter colors each come with
+a shape, so you don't need to tell the colors apart. I've
 [shipped accessibility claims I hadn't tested](/blog/lighthouse-said-100) on
 this site before, so I'm careful about how I say this.
 
