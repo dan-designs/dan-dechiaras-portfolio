@@ -1029,7 +1029,7 @@ html[data-view="sequencer"] body {
   grid-template-rows: auto auto repeat(3, 52px);
   gap: 6px;
 }
-.seq-pgrid > * { grid-row: var(--wr); grid-column: var(--wc) / span var(--ws); }
+.seq-pgrid > * { grid-row: var(--wr) / span var(--wrs); grid-column: var(--wc) / span var(--ws); }
 
 .seq-pgrid-lane { display: flex; align-items: center; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2); }
 .seq-pgrid-section {
@@ -1072,6 +1072,68 @@ html[data-view="sequencer"] body {
 
 .seq-writeup .seq-section-h { font-size: 26px; }
 
+/* Crossovers: where two or more lanes act at one step. Amber outline and a diamond, in every lens */
+.seq-cross-mark { display: block; margin-top: 2px; font-size: 9px; line-height: 1; color: var(--seq-signal-2); }
+.seq-pgrid-band { outline: 1px solid var(--seq-signal-2); outline-offset: 2px; pointer-events: none; }
+.seq-pgrid-legend-cross { margin-left: 10px; color: var(--seq-signal-2); }
+
+/* The lens switcher: secondary, beside the grid */
+.seq-lens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 16px; }
+.seq-lens-set { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; }
+.seq-lens-legend { float: left; margin-right: 6px; padding: 0; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-3); }
+.seq-lens-opt { position: relative; cursor: pointer; }
+.seq-lens-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seq-lens-opt span {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px;
+  border: 1px solid var(--seq-line-2); background: var(--seq-step);
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2);
+}
+/* The radio's state shows as a lamp (filled or hollow) as well as color */
+.seq-lens-opt span::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--seq-ink-3); border-radius: 50%; }
+.seq-lens-opt input:checked + span { border-color: var(--seq-signal); color: var(--seq-ink); }
+.seq-lens-opt input:checked + span::before { background: var(--seq-signal); border-color: var(--seq-signal); }
+.seq-lens-opt:hover span { border-color: var(--seq-ink-3); }
+.seq-lens-opt input:focus-visible + span { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
+.seq-lens-status { margin: 0; font-size: 11px; line-height: 1.5; color: var(--seq-ink-3); }
+
+/* With a lens: that lane's keys light in lime; other beats go dark like unlit LEDs, crossovers excepted */
+.seq-pattern[data-lens] .seq-pkey.is-trig { background: var(--seq-step); border-color: var(--seq-line-2); border-style: dashed; }
+.seq-pattern[data-lens] .seq-pkey.is-trig::before { background: var(--seq-ink-4); }
+.seq-pattern[data-lens] .seq-pkey.is-trig.is-cross { background: var(--seq-lit); border-color: var(--seq-lit-edge); border-style: solid; }
+.seq-pattern[data-lens] .seq-pkey.is-trig.is-cross::before { background: var(--seq-ink-3); }
+.seq-pattern[data-lens="product"] .seq-pkey.is-trig.is-product,
+.seq-pattern[data-lens="design"] .seq-pkey.is-trig.is-design,
+.seq-pattern[data-lens="engineering"] .seq-pkey.is-trig.is-engineering { background: var(--seq-signal); border: 1px solid var(--seq-signal-hi); }
+.seq-pattern[data-lens="product"] .seq-pkey.is-trig.is-product::before,
+.seq-pattern[data-lens="design"] .seq-pkey.is-trig.is-design::before,
+.seq-pattern[data-lens="engineering"] .seq-pkey.is-trig.is-engineering::before { background: var(--seq-bg); }
+.seq-pattern[data-lens] .seq-pgrid-lane { color: var(--seq-ink-3); }
+.seq-pattern[data-lens="product"] .seq-pgrid-lane.is-product,
+.seq-pattern[data-lens="design"] .seq-pgrid-lane.is-design,
+.seq-pattern[data-lens="engineering"] .seq-pgrid-lane.is-engineering { color: var(--seq-ink); }
+.seq-pattern[data-lens="product"] .seq-pgrid-lane.is-product::before,
+.seq-pattern[data-lens="design"] .seq-pgrid-lane.is-design::before,
+.seq-pattern[data-lens="engineering"] .seq-pgrid-lane.is-engineering::before { content: "▸"; margin-right: 6px; color: var(--seq-signal); }
+
+/* The list follows the lens: the lane's beats and every crossover stay bright, the rest step back but stay readable */
+.seq-beat-led { display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 1px; border: 1px solid var(--seq-ink-4); }
+.seq-beat-cross { display: block; margin-top: 6px; color: var(--seq-signal-2); }
+.seq-pattern[data-lens] .seq-beat:not(.is-cross) .seq-beat-h { color: var(--seq-ink-2); }
+.seq-pattern[data-lens] .seq-beat:not(.is-cross) .seq-beat-body p { color: var(--seq-ink-3); }
+.seq-pattern[data-lens="product"] .seq-beat.is-product .seq-beat-h,
+.seq-pattern[data-lens="design"] .seq-beat.is-design .seq-beat-h,
+.seq-pattern[data-lens="engineering"] .seq-beat.is-engineering .seq-beat-h { color: var(--seq-ink); }
+.seq-pattern[data-lens="product"] .seq-beat.is-product .seq-beat-body p,
+.seq-pattern[data-lens="design"] .seq-beat.is-design .seq-beat-body p,
+.seq-pattern[data-lens="engineering"] .seq-beat.is-engineering .seq-beat-body p { color: var(--seq-ink-2); }
+.seq-pattern[data-lens="product"] .seq-beat.is-product .seq-beat-led,
+.seq-pattern[data-lens="design"] .seq-beat.is-design .seq-beat-led,
+.seq-pattern[data-lens="engineering"] .seq-beat.is-engineering .seq-beat-led { background: var(--seq-signal); border-color: var(--seq-signal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seq-pkey, .seq-pgrid-lane, .seq-beat-h, .seq-beat-body p, .seq-beat-led { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+}
+
 @media (max-width: 1023px) {
   .seq-pattern-head { grid-template-columns: minmax(0, 1fr); }
   .seq-pattern-outcome { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--seq-line); }
@@ -1084,7 +1146,7 @@ html[data-view="sequencer"] body {
 @media (max-width: 767px) {
   .seq-pgrid-head { flex-direction: column; gap: 6px; }
   .seq-pgrid { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 3px 6px; }
-  .seq-pgrid > * { grid-row: var(--nr); grid-column: var(--nc) / span var(--ns); }
+  .seq-pgrid > * { grid-row: var(--nr) / span var(--nrs); grid-column: var(--nc) / span var(--ns); }
   .seq-pgrid-lane { justify-content: center; padding-bottom: 4px; font-size: 10px; }
   .seq-pgrid-section { margin-top: 8px; padding-bottom: 4px; }
   .seq-pgrid-range { display: inline; }
@@ -1096,4 +1158,7 @@ html[data-view="sequencer"] body {
   .seq-beat { grid-template-columns: minmax(0, 1fr); }
   .seq-beat-meta, .seq-beat-h, .seq-beat-body, .seq-beat-gated { grid-column: 1; grid-row: auto; }
   .seq-beat-meta { margin-bottom: 6px; }
+  .seq-cross-mark { display: inline; margin: 0 0 0 4px; }
+  .seq-pgrid-band { outline-offset: 2px; }
+  .seq-lens-legend { float: none; width: 100%; margin-bottom: 2px; }
 }
