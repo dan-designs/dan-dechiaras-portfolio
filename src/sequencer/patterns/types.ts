@@ -13,7 +13,7 @@ export type Lane = 'product' | 'design' | 'engineering';
 export type Section = 'problem' | 'bet' | 'build' | 'result';
 
 /** A body of work, for grouping patterns later */
-export type Bank = 'campspot' | 'infolines' | 'lab' | 'tight-knit';
+export type Bank = 'campspot' | 'infolines' | 'perceptronics' | 'site' | 'lab' | 'tight-knit';
 
 interface TrigBase {
   /** Stable id, unique within its pattern; chains will reference it */

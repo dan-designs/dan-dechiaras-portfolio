@@ -33,6 +33,9 @@ export function renderPatternsLlms(): string {
   for (const pattern of PATTERNS) {
     const study = CASE_STUDIES.find(c => c.slug === pattern.slug);
     if (!study) continue;
+    // Every beat traces to a section of the published case study, named in full or by the start of its title
+    const stray = pattern.trigs.find(t => !study.content?.some(s => s.title.startsWith(t.source)));
+    if (stray) throw new Error(`Pattern "${pattern.slug}": beat "${stray.id}" cites "${stray.source}", which is not a section of the case study`);
     const cross = crossovers(pattern);
     const beats = inOrder(pattern);
     lines.push(`### [${study.title}](${SITE_URL}${caseStudyPath(pattern.slug)})`, '', pattern.summary, `Outcome: ${pattern.outcome}`, '');

@@ -1,6 +1,14 @@
 import type { Bank, Lane, OpenTrig, Pattern, Section, Trig } from './types';
 import infolines from './infolines';
 import aiRevenueManagement from './ai-revenue-management';
+import globalScaleEngine from './global-scale-engine';
+import expeditionGuideAi from './expedition-guide-ai';
+import designSystemAudit from './design-system-audit';
+import integrationMarketplace from './integration-marketplace';
+import bulkUtilityMetering from './bulk-utility-metering';
+import calibratedTrust from './calibrated-trust';
+import readingYourOwnNervousSystem from './reading-your-own-nervous-system';
+import askAi from './ask-ai';
 
 export type { Bank, Chain, GatedTrig, Lane, OpenTrig, Pattern, Section, Trig } from './types';
 
@@ -9,7 +17,7 @@ export const LANE_ORDER: Lane[] = ['product', 'design', 'engineering'];
 export const LANE_LABEL: Record<Lane, string> = { product: 'Product', design: 'Design', engineering: 'Engineering' };
 export const SECTION_ORDER: Section[] = ['problem', 'bet', 'build', 'result'];
 export const SECTION_LABEL: Record<Section, string> = { problem: 'Problem', bet: 'Bet', build: 'Build', result: 'Result' };
-export const BANK_LABEL: Record<Bank, string> = { campspot: 'Campspot', infolines: 'Infolines', lab: 'Lab', 'tight-knit': 'Tight Knit' };
+export const BANK_LABEL: Record<Bank, string> = { campspot: 'Campspot', infolines: 'Infolines', perceptronics: 'Perceptronics', site: 'This site', lab: 'Lab', 'tight-knit': 'Tight Knit' };
 
 /** Steps 1 to 4 are the Problem, 5 to 8 the Bet, 9 to 12 the Build, 13 to 16 the Result */
 export const sectionOf = (step: number): Section => SECTION_ORDER[Math.floor((step - 1) / 4)];
@@ -66,9 +74,12 @@ function check(p: Pattern) {
   }
 }
 
-// TODO(dan): patterns for the other eight case studies. Until then the Work page shows their
-// picture in the pattern's place, and the Design System Audit, which has no picture, an unlit grid.
-export const PATTERNS: Pattern[] = [infolines, aiRevenueManagement];
+export const PATTERNS: Pattern[] = [
+  infolines, aiRevenueManagement,
+  // Drafted from the published case studies; Dan's review is pending
+  globalScaleEngine, expeditionGuideAi, designSystemAudit, integrationMarketplace, bulkUtilityMetering,
+  calibratedTrust, readingYourOwnNervousSystem, askAi,
+];
 PATTERNS.forEach(check);
 
 export const patternBySlug = (slug: string): Pattern | undefined => PATTERNS.find(p => p.slug === slug);
