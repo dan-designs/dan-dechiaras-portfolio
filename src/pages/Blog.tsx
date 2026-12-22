@@ -3,13 +3,12 @@ import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-reac
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { useRouter, blogPostPath, pagePath } from '../router';
 import { TextLink } from '../components/ui';
+import { CARD_IMAGE_SIZES } from '../images';
 import { postPlace } from '../places';
 
-/** Both pages share one centered reading column at every width */
+/** A post reads in one centered column; the index uses the full page width, like Work */
 const COLUMN = 'max-w-3xl mx-auto w-full';
 const IMAGE_SIZES = '(min-width: 816px) 768px, calc(100vw - 48px)';
-/** Index cards sit two across from sm up */
-const CARD_IMAGE_SIZES = '(min-width: 816px) 372px, (min-width: 640px) calc(50vw - 36px), calc(100vw - 48px)';
 /** Cards render in blocks of this size; the next block loads as the reader nears the end of the list */
 const PAGE_SIZE = 16;
 
@@ -63,7 +62,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
 
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
-      <div className={COLUMN}>
+      <div>
         {/* Heading, search, and filter trigger share one line from md up; the post count lives in the search placeholder */}
         <div data-place="head" className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           <h1 className="heading-2 text-ink" tabIndex={-1}>Blog</h1>
@@ -122,7 +121,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
           </div>
         )}
 
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <ul className={`mt-8 grid grid-cols-1 ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8`}>
           {shown.map(post => (
             <li key={post.slug} data-place={postPlace(post.slug)} className="flex">
               {/* The title link's ::before covers the card; the card click is a fallback for when its hover transform shrinks that overlay */}
@@ -145,18 +144,18 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                     />
                   </div>
                 )}
-                <div className="p-6 flex flex-col flex-1">
+                <div className="p-8 flex flex-col flex-1">
                   <p className="label-base text-accent mb-3">
                     <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                     <span aria-hidden="true"> · </span>
                     <span>{post.author}</span>
                   </p>
-                  <h2 className="heading-5 mb-3 text-balance">
+                  <h2 className="heading-4 mb-4 text-balance">
                     <TextLink variant="card" href={blogPostPath(post.slug)}>
                       {post.title}
                     </TextLink>
                   </h2>
-                  <p className="body-sm text-muted mb-4 line-clamp-3">{post.description}</p>
+                  <p className="body-base text-muted mb-6 line-clamp-3">{post.description}</p>
                   {post.tags.length > 0 && (
                     <ul aria-label="Topics" className="flex flex-wrap gap-2 mb-6">
                       {post.tags.map(tag => (
