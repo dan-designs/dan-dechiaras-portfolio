@@ -3,6 +3,8 @@ import { Link, caseStudyPath, pagePath } from '../router';
 import { askAI } from '../ask/askEvents';
 import { FIRST_YEAR, YEARS, TRACKS, PATTERNS, PROJECTS, trackLanes, projectBySlug, type Pattern } from './data';
 import { Wire, XrayNotes } from './shared';
+import { ProjectList } from './ProjectList';
+import { ETHOS, ETHOS_TITLE, HOME_INTRO, PRINCIPLES, PROJECTS_INTRO } from '../content/home';
 
 const STEP_MS = 5000;
 
@@ -77,7 +79,8 @@ export function SeqHome() {
   const columnOf = (year: number) => year - FIRST_YEAR + 2;
 
   return (
-    <div className="seq-home">
+    <>
+    <div className="seq-home" data-place="hero">
       <XrayNotes notes={[
         { title: 'Step Grid Semantics', description: 'Each lit step is one native button named with its project, years, and track, and it reports aria-pressed when selected. Empty steps are drawn in CSS and hidden from screen readers.' },
         { title: 'Live Readout', description: 'The readout and the guide are polite live regions: choosing a step or a pattern announces the project without moving focus.' },
@@ -211,5 +214,39 @@ export function SeqHome() {
         </div>
       </aside>
     </div>
+
+    <div className="seq-home-notes">
+      <section aria-labelledby="seq-intro-h" className="seq-panel seq-note-panel">
+        <h2 id="seq-intro-h" className="seq-display seq-note-h">Hey, I'm Dan!</h2>
+        <div className="seq-prose">{HOME_INTRO.map(line => <p key={line}>{line}</p>)}</div>
+        <button type="button" className="seq-btn seq-btn-outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>AI Workflows ▸</button>
+      </section>
+
+      <section aria-labelledby="seq-ethos-h" data-place="ethos" className="seq-panel seq-note-panel">
+        <h2 id="seq-ethos-h" className="seq-display seq-note-h">{ETHOS_TITLE}</h2>
+        <div className="seq-prose">{ETHOS.map(line => <p key={line}>{line}</p>)}</div>
+        <ul className="seq-principles">
+          {PRINCIPLES.map(p => (
+            <li key={p.title}>
+              <h3 className="seq-display seq-principle-h">{p.title}</h3>
+              <p>{p.description}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="seq-note-links">
+          <a href="https://www.deque.com/en-301-549-compliance/" target="_blank" rel="noopener noreferrer">About EN 301 549<span className="sr-only"> (opens in a new tab)</span> ↗</a>
+          <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">About W3C<span className="sr-only"> (opens in a new tab)</span> ↗</a>
+        </p>
+      </section>
+    </div>
+
+    <section aria-labelledby="seq-plain-h" className="seq-plain-section">
+      <div className="seq-plain-head">
+        <h2 id="seq-plain-h" className="seq-display seq-note-h">Every step, written out</h2>
+        <p className="seq-legend">{PROJECTS_INTRO}</p>
+      </div>
+      <ProjectList />
+    </section>
+    </>
   );
 }

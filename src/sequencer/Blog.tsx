@@ -3,6 +3,7 @@ import { Link, blogPostPath, pagePath } from '../router';
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { padNumber } from './data';
 import { Wire, XrayNotes } from './shared';
+import { postPlace } from '../places';
 
 const ALL_TAGS = [...new Set(BLOG_POSTS.flatMap(post => post.tags))].sort();
 const plural = (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`;
@@ -41,7 +42,7 @@ export function SeqBlogIndex() {
         { title: 'Announced Results', description: 'A status message tells screen readers how many posts match after every search or filter change, without moving focus.' },
         { title: 'Reducing Audio Clutter', description: 'Waveforms are drawn from each post\u2019s name and hidden from screen readers; the date, title, and summary carry the meaning.' },
       ]} />
-      <header className="seq-panel seq-page-head">
+      <header data-place="head" className="seq-panel seq-page-head">
         <div>
           <p className="seq-eyebrow">F3 · Blog</p>
           <h1 className="seq-display seq-h1 seq-h1-sm" tabIndex={-1}>Sample library</h1>
@@ -74,11 +75,11 @@ export function SeqBlogIndex() {
       ) : (
         <ol className="seq-samples">
           {posts.map(post => (
-            <li key={post.slug} className="seq-panel seq-sample">
+            <li key={post.slug} data-place={postPlace(post.slug)} className="seq-panel seq-sample">
               <span className="seq-sample-n" aria-hidden="true">{padNumber(BLOG_POSTS.indexOf(post) + 1)}</span>
               <Waveform seed={post.slug} />
               <div className="seq-sample-text">
-                <p className="seq-eyebrow"><time dateTime={post.date}>{formatPostDate(post.date)}</time>{post.tags.length > 0 && <> · {post.tags.join(' · ')}</>}</p>
+                <p className="seq-eyebrow"><time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.author}{post.tags.length > 0 && <> · {post.tags.join(' · ')}</>}</p>
                 <h2 className="seq-display seq-sample-title">
                   <Link href={blogPostPath(post.slug)}>{post.title}</Link>
                 </h2>
@@ -126,7 +127,7 @@ export function SeqBlogPost({ slug }: { slug: string }) {
 
   return (
     <article className="seq-post">
-      <header className="seq-panel seq-post-head">
+      <header data-place="head" className="seq-panel seq-post-head">
         <Link href={pagePath('blog')} className="seq-back">◂ Sample library</Link>
         <p className="seq-eyebrow">
           Sample {padNumber(n + 1)} · <time dateTime={post.date}>{formatPostDate(post.date)}</time> · By {post.author}
@@ -164,7 +165,7 @@ export function SeqBlogPost({ slug }: { slug: string }) {
         </figure>
       )}
 
-      <div id="seq-post-body" className="seq-panel seq-post-body blog-post seq-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+      <div id="seq-post-body" data-place="body" data-place-flow className="seq-panel seq-post-body blog-post seq-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
       <nav aria-label="More posts" className="seq-case-next">
         {older ? (

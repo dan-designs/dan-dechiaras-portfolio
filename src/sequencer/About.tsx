@@ -1,8 +1,10 @@
-import { OptimizedImage, TIGHT_KNIT_URL, DAN_KNOTS_URL } from '../App';
+import { OptimizedImage } from '../App';
+import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from '../content/about';
 import { HERO_PORTRAIT } from '../images';
 import { EXPERIENCE } from '../content/resume';
 import { Link, pagePath } from '../router';
 import { Wire, XrayNotes } from './shared';
+import { padNumber } from './data';
 
 interface Module {
   k: string;
@@ -72,6 +74,7 @@ export function SeqAbout() {
       </section>
 
       <div className="seq-about-lower">
+        <div className="seq-stack">
         <section aria-labelledby="seq-operator-h" className="seq-panel seq-operator">
           <OptimizedImage
             src={HERO_PORTRAIT.src}
@@ -97,7 +100,24 @@ export function SeqAbout() {
           </div>
         </section>
 
-        <section aria-labelledby="seq-rack-h" className="seq-panel seq-panel-deep seq-rack">
+        <section aria-labelledby="seq-story-h" data-place="story" className="seq-panel seq-note-panel">
+          <h2 id="seq-story-h" className="seq-display seq-note-h">My story</h2>
+          <div data-place-flow className="seq-prose">{STORY.map(line => <p key={line}>{line}</p>)}</div>
+        </section>
+
+        <section aria-labelledby="seq-about-teach-h" data-place="teaching" className="seq-panel seq-note-panel">
+          <h2 id="seq-about-teach-h" className="seq-display seq-note-h">Teaching</h2>
+          <dl className="seq-stats">
+            {TEACHING_STATS.map(stat => (
+              <div key={stat.label}><dt>{stat.label}</dt><dd className="seq-display">{stat.value}</dd></div>
+            ))}
+          </dl>
+          <div data-place-flow className="seq-prose">{TEACHING_STORY.map(line => <p key={line}>{line}</p>)}</div>
+        </section>
+        </div>
+
+        <div className="seq-stack">
+        <section aria-labelledby="seq-rack-h" data-place="experience" className="seq-panel seq-panel-deep seq-rack">
           <h2 id="seq-rack-h" className="seq-eyebrow">Rack · Every role, newest first</h2>
           <ol>
             {EXPERIENCE.map(job => (
@@ -108,9 +128,59 @@ export function SeqAbout() {
               </li>
             ))}
           </ol>
+          <h3 id="seq-scale-h" className="seq-eyebrow">Campspot, for scale</h3>
+          <ul aria-labelledby="seq-scale-h" className="seq-bullets seq-scale">{CAMPSPOT_SCALE.map(line => <li key={line}>{line}</li>)}</ul>
           <Link href={pagePath('resume')} className="seq-btn seq-btn-outline">Full resume ▸</Link>
         </section>
+
+        <section aria-labelledby="seq-workflow-h" data-place="ai-workflow" className="seq-panel seq-note-panel">
+          <h2 id="seq-workflow-h" className="seq-display seq-note-h">AI Workflow</h2>
+          <div className="seq-prose"><p>{AI_WORKFLOW.intro}</p></div>
+          <h3 id="seq-agents-h" className="seq-eyebrow">The agents, in handoff order</h3>
+          <ol aria-labelledby="seq-agents-h" className="seq-tags">
+            {AI_WORKFLOW.agents.map((role, i) => <li key={role}>{padNumber(i + 1)} {role}</li>)}
+          </ol>
+          <h3 id="seq-mcp-h" className="seq-eyebrow">Connected through MCP</h3>
+          <ul aria-labelledby="seq-mcp-h" className="seq-tags">{AI_WORKFLOW.connections.map(tool => <li key={tool}>{tool}</li>)}</ul>
+          <ul className="seq-tiers">
+            {AI_WORKFLOW.tiers.map(tier => (
+              <li key={tier.label}><p className="seq-eyebrow">{tier.label}</p><p className="seq-display seq-principle-h">{tier.name}</p><p>{tier.detail}</p></li>
+            ))}
+          </ul>
+          <div className="seq-prose"><p>{AI_WORKFLOW.tiersNote}</p></div>
+          <h3 id="seq-stack-h" className="seq-eyebrow">Stack</h3>
+          <ul aria-labelledby="seq-stack-h" className="seq-tags">{AI_WORKFLOW.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+          <div className="seq-prose"><p><strong>{AI_WORKFLOW.closing}</strong></p></div>
+        </section>
+
+        <section aria-labelledby="seq-outside-h" data-place="outside" className="seq-panel seq-note-panel">
+          <h2 id="seq-outside-h" className="seq-display seq-note-h">Outside of Work</h2>
+          <div className="seq-prose"><p>{OUTSIDE.intro}</p></div>
+          <h3 id="seq-built-h" className="seq-eyebrow">What I've built there</h3>
+          <ul aria-labelledby="seq-built-h" className="seq-bullets">
+            {OUTSIDE.built.map(item => (
+              <li key={item.text}>
+                {item.link && <a href={item.link.href} target="_blank" rel="noopener noreferrer">{item.link.label}<span className="sr-only"> (opens in a new tab)</span></a>}{item.text}
+              </li>
+            ))}
+          </ul>
+          <h3 id="seq-rig-h" className="seq-eyebrow">Rig</h3>
+          <ul aria-labelledby="seq-rig-h" className="seq-tags">{OUTSIDE.rig.map(gear => <li key={gear}>{gear}</li>)}</ul>
+        </section>
+        </div>
       </div>
+
+      <section aria-labelledby="seq-prof-h" data-place="proficiencies" className="seq-panel seq-note-panel">
+        <h2 id="seq-prof-h" className="seq-display seq-note-h">Proficiencies</h2>
+        <div className="seq-skills">
+          {PROFICIENCIES.map(group => (
+            <div key={group.title}>
+              <h3 className="seq-display seq-skills-h">{group.title}</h3>
+              <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

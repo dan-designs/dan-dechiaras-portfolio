@@ -21,6 +21,7 @@ export function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
   return (
     <>
       <div
+        data-place-flow
         className={`blog-post text-body body-lg ${entry.verse ? '[&_p]:whitespace-pre-line' : ''}`}
         dangerouslySetInnerHTML={{ __html: entry.html }}
       />
@@ -43,7 +44,7 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
-        <header className="mb-12 border-b border-line pb-12">
+        <header data-place="head" className="mb-12 border-b border-line pb-12">
           <p className="label-base text-accent mb-4">You followed the white rabbit</p>
           <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>The Rabbit Hole</h1>
           <p className="body-lg text-body">
@@ -55,7 +56,7 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
         </header>
 
         {latest && (
-          <article id={latest.slug} aria-labelledby={`rabbit-hole-${latest.slug}`} className="scroll-mt-24">
+          <article id={latest.slug} data-place="latest" aria-labelledby={`rabbit-hole-${latest.slug}`} className="scroll-mt-24">
             <p className="label-base text-accent mb-3">
               Latest · {latest.kind} · <time dateTime={latest.date}>{formatPostDate(latest.date)}</time>
             </p>
@@ -66,7 +67,7 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
         )}
 
         {past.length > 0 && (
-          <section aria-labelledby="rabbit-hole-library" className="mt-20 border-t border-line pt-12">
+          <section data-place="library" aria-labelledby="rabbit-hole-library" className="mt-20 border-t border-line pt-12">
             <h2 id="rabbit-hole-library" className="heading-4 mb-2">The library</h2>
             <p className="body-base text-muted mb-10">Everything that came before, newest first. Open any entry to read it.</p>
             <div className="space-y-10">

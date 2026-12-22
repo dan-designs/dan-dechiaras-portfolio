@@ -15,7 +15,7 @@ export function Wire({ children }: { children: ReactNode }) {
   return <span className="seq-wire" aria-hidden="true">{children}</span>;
 }
 
-/** X-Ray notes for the page: the shared tooltips, racked in a row above the panels (desktop only, like the page view) */
+/** X-Ray notes for the page: the shared tooltips, racked in a row above the panels (desktop only, like Classic) */
 export function XrayNotes({ notes }: { notes: { title: string; description: string }[] }) {
   const { xray } = useSeq();
   if (!xray) return null;

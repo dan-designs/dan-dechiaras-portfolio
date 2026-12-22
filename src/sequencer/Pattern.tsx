@@ -9,7 +9,8 @@ import {
   crossovers, inOrder, isOpen, sectionOf, stepsOf, trigAt,
   type Lane, type Pattern, type Section, type Trig,
 } from './patterns';
-import { Monitor, MorePatterns } from './Work';
+import { Monitor, MorePatterns, ArcLinks, KeyMetrics, OutLink } from './Work';
+import { sectionPlace } from '../places';
 import { Wire, XrayNotes, useSeq } from './shared';
 
 /** Where each beat's detail lives in the plain list */
@@ -531,17 +532,18 @@ function WriteUp({ study }: { study: CaseStudy }) {
     <section aria-labelledby="seq-writeup-h" className="seq-panel seq-case-article seq-writeup">
       <header className="seq-case-intro">
         <h2 id="seq-writeup-h" className="seq-display seq-plist-h">The full write-up</h2>
-        <p className="seq-eyebrow">{study.arc ? `${study.arc.name} · ` : ''}{study.timeframe} · {study.status}</p>
+        <p className="seq-eyebrow">{study.arc ? `${study.arc.name} · ` : ''}{study.metric} · {study.timeframe} · {study.status}</p>
         <ul className="seq-tags" aria-label="Tags">
           {study.tags.map(tag => <li key={tag}>{tag}</li>)}
         </ul>
+        <OutLink study={study} />
       </header>
       <Monitor study={study} />
       {study.secondaryVideo && <SecondaryVideo {...study.secondaryVideo} />}
       {study.content.map((s, i) => (
-        <section key={i} className="seq-case-section" aria-labelledby={`seq-writeup-${i + 1}`}>
+        <section key={i} data-place={sectionPlace(i)} className="seq-case-section" aria-labelledby={`seq-writeup-${i + 1}`}>
           <h3 id={`seq-writeup-${i + 1}`} className="seq-display seq-section-h">{s.title}</h3>
-          <div className="seq-prose">{s.body}</div>
+          <div data-place-flow className="seq-prose">{s.body}</div>
         </section>
       ))}
     </section>
@@ -583,7 +585,7 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
         { title: 'The Whole Story, Plainly', description: 'Under the grid, every beat is written out in step order with its lane and step, readable top to bottom without touching the grid.' },
       ]} />
 
-      <header className="seq-panel seq-case-head seq-pattern-head">
+      <header data-place="head" className="seq-panel seq-case-head seq-pattern-head">
         <div className="seq-case-title">
           <Link href={pagePath('work')} className="seq-back">◂ Pattern bank</Link>
           <p className="seq-eyebrow">Pattern {padNumber(project.number)} · {BANK_LABEL[pattern.bank]} · {project.status}</p>
@@ -603,6 +605,8 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
       />
       <PatternList pattern={pattern} cross={cross} lens={lens} fill={fill} playhead={playhead} />
       <WriteUp study={study} />
+      <KeyMetrics study={study} />
+      <ArcLinks study={study} />
       <MorePatterns slug={study.slug} />
     </div>
   );

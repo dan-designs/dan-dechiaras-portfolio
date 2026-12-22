@@ -52,7 +52,7 @@ export interface GatedTrig extends TrigBase {
 export type Trig = OpenTrig | GatedTrig;
 
 export interface Pattern {
-  /** Matches the case study's slug: the pattern is how /work/<slug> plays in the instrument view */
+  /** Matches the case study's slug: the pattern is how /work/<slug> plays in the Sequencer */
   slug: string;
   bank: Bank;
   title: string;

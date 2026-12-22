@@ -8,10 +8,10 @@
     <meta name="description" content="Dan Dechiara is a founding product designer and design leader with 13+ years building 0-to-1 products, design systems, and growth strategy across SaaS platforms and consumer marketplaces. Explore case studies in product strategy, design systems, and accessibility." />
     <title>Dan Dechiara | Product Designer</title>
     <!-- Charts animate only when JavaScript runs; without it they render their final state (see "Charts" in index.css) -->
-    <!-- The view (page or instrument, src/view.ts) is chosen here, before first paint. ?view=page or ?view=instrument sets it -->
-    <script>(function(d){d.classList.add('js');var v='classic';try{var q=new URLSearchParams(location.search).get('view');if(q==='page'||q==='instrument')localStorage.setItem('dd-view',q==='page'?'classic':'sequencer');if(localStorage.getItem('dd-view')==='sequencer')v='sequencer'}catch(e){}d.dataset.view=v;if(v==='sequencer')d.classList.add('seq-pending')})(document.documentElement)</script>
-    <!-- Until the instrument view's markup is in place, hide the root rather than flash the page view; never for more than 3s -->
-    <style>html[data-view=sequencer]{background:#0B0C08}.seq-pending #root{visibility:hidden;animation:seq-reveal 0s 3s forwards}@keyframes seq-reveal{to{visibility:visible}}</style>
+    <!-- The mode (Classic or Lab, src/mode.ts) is chosen here, before first paint: ?mode=classic|lab, then the saved choice, then Classic. ?variant= alone previews the Lab without saving. Older ?view=page|instrument links still work -->
+    <script>(function(d){d.classList.add('js');var q=new URLSearchParams(location.search),v=q.get('view'),m=q.get('mode')||(v==='instrument'?'lab':v==='page'?'classic':''),set=m==='lab'||m==='classic';try{if(set)localStorage.setItem('dd-mode',m);else m=q.has('variant')?'lab':localStorage.getItem('dd-mode')}catch(e){}m=m==='lab'?'lab':'classic';d.dataset.mode=m;if(m==='lab')d.classList.add('lab-pending')})(document.documentElement)</script>
+    <!-- Until the Lab has rendered, hide the prerendered Classic page rather than flash it; never for more than 3s -->
+    <style>html[data-mode=lab]{background:#0B0C08}.lab-pending #root{visibility:hidden;animation:lab-reveal 0s 3s forwards}@keyframes lab-reveal{to{visibility:visible}}</style>
   </head>
   <body>
     <div id="root"></div>

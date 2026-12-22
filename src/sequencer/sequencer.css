@@ -1,12 +1,12 @@
 /*
- * The instrument view (src/sequencer). Everything here is scoped to
- * html[data-view="sequencer"] or to .seq-* classes, so the page view's
+ * The Sequencer, a Lab variant (src/sequencer). Everything here is scoped to
+ * html[data-variant="sequencer"] or to .seq-* classes, so Classic's
  * computed styles never change. Tokens come from the Sequencer reference:
  * signal (#D5DB56) is the LED for "on" and is used only for active, selected,
  * playhead, and focus; the second signal (#FF9A4D) marks pattern paths and the X-Ray.
  */
 
-html[data-view="sequencer"] {
+html[data-variant="sequencer"] {
   --seq-bg: #0B0C08;
   --seq-panel: #16170F;
   --seq-deep: #121309;
@@ -53,7 +53,7 @@ html[data-view="sequencer"] {
   color-scheme: dark;
 }
 
-html[data-view="sequencer"] body {
+html[data-variant="sequencer"] body {
   background: var(--seq-bg);
   color: var(--seq-ink);
   font-family: var(--seq-mono);
@@ -281,21 +281,26 @@ html[data-view="sequencer"] body {
 
 .seq-modes { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
 
-.seq-viewtoggle { display: flex; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.seq-viewtoggle-option {
+.seq-modeswitch { display: flex; margin: 0; padding: 0; border: 0; min-width: 0; }
+.seq-modeswitch-option {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
+  gap: 6px;
   height: 36px;
+  padding: 0 12px;
   border: 1px solid var(--seq-line-2);
-  color: var(--seq-ink-3);
+  color: var(--seq-ink-2);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.seq-viewtoggle-option:hover { color: var(--seq-ink); }
-.seq-viewtoggle-option:has(input:checked) { background: var(--seq-bg); color: var(--seq-signal); border-color: var(--seq-signal); }
-.seq-viewtoggle-option:has(input:focus-visible) { outline: 2px solid var(--seq-signal); outline-offset: 3px; }
+.seq-modeswitch-option + .seq-modeswitch-option { margin-left: -1px; }
+.seq-modeswitch-option:hover { color: var(--seq-ink); }
+.seq-modeswitch-option:has(input:checked) { z-index: 1; background: var(--seq-bg); color: var(--seq-signal); border-color: var(--seq-signal); }
+.seq-modeswitch-option:has(input:focus-visible) { z-index: 2; outline: 2px solid var(--seq-signal); outline-offset: 3px; }
+.seq-modeswitch-beta { font-size: 10px; letter-spacing: 0.04em; text-transform: none; color: var(--seq-ink-3); }
 
 .seq-xray-btn {
   display: inline-flex;
@@ -842,7 +847,66 @@ html[data-view="sequencer"] body {
 .seq-talkback .body-lg, .seq-talkback .body-base { font-size: 13px; line-height: 1.75; }
 
 /* The A11Y X-Ray mobile sheet sits on the page's own edge here: there is no bottom bar */
-.seq ~ #a11y-bottom-sheet, html[data-view="sequencer"] #a11y-bottom-sheet { bottom: 0; }
+.seq ~ #a11y-bottom-sheet, html[data-variant="sequencer"] #a11y-bottom-sheet { bottom: 0; }
+
+/* ---------- The same content, written out: panels and lists Classic also shows ---------- */
+
+.seq-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.seq-note-panel { padding: 24px 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+.seq-note-panel > * { max-width: 78ch; }
+.seq-note-panel > dl, .seq-note-panel > .seq-principles, .seq-note-panel > .seq-tiers, .seq-note-panel > .seq-skills { width: 100%; max-width: none; }
+.seq-note-panel > h3.seq-eyebrow { margin-bottom: -8px; }
+.seq-note-h { margin: 0; font-size: clamp(26px, 2.6vw, 34px); color: var(--seq-ink); }
+.seq-principle-h { margin: 0; font-size: 20px; color: var(--seq-ink); }
+
+.seq-home-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; }
+.seq-principles, .seq-tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.seq-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seq-principles li, .seq-tiers li { padding: 14px; border: 1px solid var(--seq-line-2); display: flex; flex-direction: column; gap: 8px; }
+.seq-principles p, .seq-tiers p { margin: 0; }
+.seq-principles p, .seq-tiers p:last-child { font-size: 12px; line-height: 1.7; color: var(--seq-ink-2); }
+.seq-note-links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.seq-stats { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.seq-stats > div { padding: 12px; border: 1px solid var(--seq-line-2); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.seq-stats dt { font-size: 10px; line-height: 1.5; color: var(--seq-ink-3); }
+.seq-stats dd { margin: 0; font-size: 26px; color: var(--seq-ink); }
+.seq-rack .seq-scale { padding-left: 1.2em; font-size: 11px; color: var(--seq-ink-2); }
+.seq-rack .seq-scale li { display: list-item; padding: 0; border: 0; }
+
+.seq-plain-section { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.seq-plain-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.seq-plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.seq-plain-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) 220px; gap: 18px; padding: 20px 22px; }
+.seq-plain-n { font-size: 11px; color: var(--seq-ink-3); padding-top: 4px; }
+.seq-plain-main { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.seq-plain-title { margin: 0; font-size: 26px; }
+.seq .seq-plain-title a { color: var(--seq-ink); text-decoration: none; }
+.seq .seq-plain-title a:hover { color: var(--seq-signal); text-decoration: underline; text-underline-offset: 4px; }
+.seq-plain-text { margin: 0; max-width: 78ch; font-size: 13px; line-height: 1.75; color: var(--seq-ink-2); }
+.seq-plain-metric { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 11px; line-height: 1.5; color: var(--seq-ink-2); }
+.seq-plain-metric strong { font-size: 28px; color: var(--seq-ink); }
+
+.seq-pattern .seq-mixer-channels { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.seq-arc { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.seq-arc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.seq-arc li > * { height: 100%; padding: 14px; border: 1px solid var(--seq-line-2); display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--seq-ink); text-decoration: none; }
+.seq .seq-arc a { color: var(--seq-ink); }
+.seq .seq-arc a:hover { border-color: var(--seq-signal); color: var(--seq-signal); }
+.seq-arc .is-here { border-color: var(--seq-signal); }
+
+.seq-foot-language { padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+
+@media (max-width: 1023px) {
+  .seq-home-notes, .seq-principles { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .seq-note-panel { padding: 18px 16px; }
+  .seq-tiers, .seq-arc ol { grid-template-columns: 1fr; }
+  .seq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seq-plain-head { flex-direction: column; align-items: flex-start; }
+  .seq-plain-head .seq-legend { text-align: left; }
+  .seq-plain-item { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
+}
 
 /* ---------- Motion: only for visitors who haven't asked for less ---------- */
 
@@ -907,10 +971,10 @@ html[data-view="sequencer"] body {
   .seq { padding: 12px; gap: 10px; }
   .seq-head { gap: 8px; }
   .seq .seq-brand { padding: 10px 12px; }
-  .seq-brand-name { font-size: 22px; }
+  .seq-brand-name { font-size: 18px; letter-spacing: 0.03em; }
   .seq-brand-sub { display: none; }
   .seq-modes { padding: 0 8px; gap: 6px; }
-  .seq-viewtoggle-option { width: 36px; height: 36px; }
+  .seq-modeswitch-option { padding: 0 8px; letter-spacing: 0.04em; }
   .seq-xray-btn { padding: 0 9px; }
   .seq .seq-key { padding: 7px 8px; font-size: 11px; letter-spacing: 0.1em; }
   .seq .seq-key[aria-current="page"]::after { top: 8px; right: 7px; }

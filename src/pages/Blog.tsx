@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-reac
 import { BLOG_POSTS, formatPostDate, postImageUrl, postImageSrcSet } from '../content/blog';
 import { useRouter, blogPostPath, pagePath } from '../router';
 import { TextLink } from '../components/ui';
+import { postPlace } from '../places';
 
 /** Both pages share one centered reading column at every width */
 const COLUMN = 'max-w-3xl mx-auto w-full';
@@ -64,7 +65,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
       <div className={COLUMN}>
         {/* Heading, search, and filter trigger share one line from md up; the post count lives in the search placeholder */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+        <div data-place="head" className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           <h1 className="heading-2 text-ink" tabIndex={-1}>Blog</h1>
           <div className="flex gap-3 w-full md:w-auto">
             <div className="relative flex-1 md:flex-none md:w-[352px]">
@@ -123,7 +124,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
 
         <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {shown.map(post => (
-            <li key={post.slug} className="flex">
+            <li key={post.slug} data-place={postPlace(post.slug)} className="flex">
               {/* The title link's ::before covers the card; the card click is a fallback for when its hover transform shrinks that overlay */}
               <article
                 className="group relative flex flex-col w-full bg-surface border border-line rounded-2xl hover:border-accent transition-colors cursor-pointer"
@@ -251,7 +252,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
           <ArrowLeft size={16} aria-hidden="true" /> Back to Blog
         </TextLink>
 
-        <header className="mb-12 border-b border-line pb-12">
+        <header data-place="head" className="mb-12 border-b border-line pb-12">
           <p className="label-base text-accent mb-4">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
@@ -298,7 +299,7 @@ export function BlogPostPage({ slug, showA11y }: { slug: string, showA11y: boole
           )}
         </header>
 
-        <div className="blog-post text-body body-lg" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div data-place="body" data-place-flow className="blog-post text-body body-lg" dangerouslySetInnerHTML={{ __html: post.html }} />
       </div>
     </article>
   );

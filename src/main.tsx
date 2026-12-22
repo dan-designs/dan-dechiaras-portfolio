@@ -3,18 +3,16 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {LazyMotion, MotionConfig, domAnimation} from 'motion/react';
 import App from './App.tsx';
 import {Router} from './router';
-import {initialView, loadSequencer} from './view';
+import {applyMode, initialMode, loadLab, type Mode} from './mode';
 import '@fontsource-variable/space-grotesk';
 import './index.css';
 
-const view = initialView();
-
-const app = (
+const app = (mode: Mode) => (
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
         <Router>
-          <App initialView={view} />
+          <App initialMode={mode} />
         </Router>
       </LazyMotion>
     </MotionConfig>
@@ -22,23 +20,26 @@ const app = (
 );
 
 const root = document.getElementById('root')!;
+const reveal = () => document.documentElement.classList.remove('lab-pending');
 
-// Production pages are prerendered to static HTML (scripts/prerender.mjs), so
-// React attaches to the existing markup. The dev server serves an empty root.
-// A Sequencer page was swapped in from its <template> before first paint; it
-// hydrates once the Sequencer chunk has loaded. If the markup in the root is
-// not the view the visitor chose (no template, as in dev), render it fresh.
-function start() {
-  const markupView = root.dataset.view || (root.hasChildNodes() ? 'classic' : '');
-  if (markupView === view) {
-    hydrateRoot(root, app);
-    return;
-  }
-  root.replaceChildren();
-  createRoot(root).render(app);
-  // Rendered here rather than swapped in (the dev server, or a page without a template): show it now
-  document.documentElement.classList.remove('seq-pending');
+// Production pages are prerendered to static HTML in Classic
+// (scripts/prerender.mjs), so React attaches to the existing markup. The dev
+// server serves an empty root.
+function startClassic() {
+  applyMode('classic');
+  if (root.hasChildNodes()) hydrateRoot(root, app('classic'));
+  else createRoot(root).render(app('classic'));
+  reveal();
 }
 
-if (view === 'sequencer') loadSequencer().then(start);
-else start();
+// The Lab renders in the browser only, in place of the prerendered page
+function startLab() {
+  applyMode('lab');
+  root.replaceChildren();
+  createRoot(root).render(app('lab'));
+  reveal();
+}
+
+// If the Lab can't load (offline, or a deploy replaced its files), show Classic; the saved choice stands for next time
+if (initialMode() === 'lab') loadLab().then(startLab, startClassic);
+else startClassic();

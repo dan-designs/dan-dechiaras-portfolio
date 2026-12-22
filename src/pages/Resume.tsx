@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react';
 import { Link, caseStudyPath } from '../router';
+import { jobPlace } from '../places';
 import { EXPERIENCE, HIGHLIGHTS, RESUME_PDF } from '../content/resume';
 
 const COLUMN = 'max-w-3xl mx-auto w-full';
@@ -11,7 +12,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Product', items: ['Figma, FigJam, Miro', 'Jira, Confluence, Dovetail, Maze', 'Pendo, Mixpanel, Amplitude, Looker', 'Cross-functional leadership'] },
 ];
 
-/** The resume's opening lines, shared with the instrument view's resume */
+/** The resume's opening lines, shared with the Lab's resume */
 export const RESUME_SUMMARY = [
   'Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.',
   '13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.',
@@ -38,7 +39,7 @@ export function ResumePage() {
   const groups = groupByCompany();
   return (
     <article className={`${COLUMN} py-8 md:py-12 space-y-12`}>
-      <header className="space-y-4 border-b border-line pb-8">
+      <header data-place="head" className="space-y-4 border-b border-line pb-8">
         <h1 className="heading-2 text-ink" tabIndex={-1}>Dan Dechiara</h1>
         <p className="body-lg text-body">
           {RESUME_SUMMARY[0]}
@@ -59,8 +60,8 @@ export function ResumePage() {
 
       <section aria-labelledby="resume-experience" className="space-y-10">
         <h2 id="resume-experience" className="heading-4 text-ink">Experience</h2>
-        {groups.map(group => (
-          <div key={group.company} className="space-y-3">
+        {groups.map((group, i) => (
+          <div key={group.company} data-place={jobPlace(i)} className="space-y-3">
             <h3 className="heading-5 text-ink">{group.company}</h3>
             <ul className="space-y-1">
               {group.roles.map(r => (
@@ -84,14 +85,14 @@ export function ResumePage() {
         ))}
       </section>
 
-      <section aria-labelledby="resume-teaching" className="space-y-3">
+      <section data-place="teaching" aria-labelledby="resume-teaching" className="space-y-3">
         <h2 id="resume-teaching" className="heading-4 text-ink">Teaching and mentorship</h2>
         <ul className="list-disc pl-5 space-y-2 text-body body-sm">
           {TEACHING.map(line => <li key={line}>{line}</li>)}
         </ul>
       </section>
 
-      <section aria-labelledby="resume-skills" className="space-y-6">
+      <section data-place="skills" aria-labelledby="resume-skills" className="space-y-6">
         <h2 id="resume-skills" className="heading-4 text-ink">Skills</h2>
         <div className="grid gap-6 sm:grid-cols-3">
           {SKILLS.map(s => (
@@ -105,7 +106,7 @@ export function ResumePage() {
         </div>
       </section>
 
-      <section aria-labelledby="resume-education" className="space-y-2">
+      <section data-place="education" aria-labelledby="resume-education" className="space-y-2">
         <h2 id="resume-education" className="heading-4 text-ink">Education</h2>
         <p className="text-body">James Madison University, graduated May 2013</p>
       </section>

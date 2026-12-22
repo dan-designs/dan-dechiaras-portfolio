@@ -5,10 +5,13 @@ import { getPageMeta } from '../seo';
 import { CASE_STUDIES } from '../content/case-studies';
 import { RESUME_PDF } from '../content/resume';
 import { AskLauncher } from '../ask/AskLauncher';
-import { ViewToggle } from '../ViewToggle';
-import { A11yDashboard, A11yExplainerCard, LighthouseFooter, useMediaQuery } from '../App';
+import { ModeSwitch } from '../ModeSwitch';
+import { activeVariant, isoWeek } from '../lab/variants';
+import { LanguageKeys } from './Language';
+import { A11yDashboard, A11yExplainerCard, LighthouseFooter, ToolModal, WorkflowModal, useMediaQuery } from '../App';
+import type { ProcessTool } from '../content/types';
 import { SeqContext, Wire } from './shared';
-// The instrument view's fonts and styles travel with this chunk, so the page view never loads them.
+// The Sequencer's fonts and styles travel with this chunk, so Classic never loads them.
 // On a prerendered Sequencer page, scripts/prerender.mjs links the same file in the <head> before first paint.
 import '@fontsource-variable/martian-mono/wght.css';
 import '@fontsource/barlow-condensed/700.css';
@@ -37,7 +40,7 @@ const SOCIALS = [
   { href: 'https://www.instagram.com/dan.dech/', label: 'Instagram', Icon: Instagram, external: true },
 ];
 
-/** The instrument view: the same routes as the page view, played as a step sequencer */
+/** The Sequencer, a Lab variant: the same routes as Classic, played as a step sequencer */
 export default function SequencerApp() {
   const { path } = useRouter();
   const { page, projectId, postSlug } = parseRoute(path);
@@ -46,7 +49,7 @@ export default function SequencerApp() {
   const isMobile = useMediaQuery('(max-width: 767px)');
   const study = projectId !== null ? CASE_STUDIES.find(c => c.id === projectId) : undefined;
 
-  // Same page bookkeeping as the page view: title, description, canonical, and focus to the new page's h1
+  // Same page bookkeeping as Classic: title, description, canonical, and focus to the new page's h1
   const firstRender = useRef(true);
   useEffect(() => {
     const meta = getPageMeta(path);
@@ -58,6 +61,20 @@ export default function SequencerApp() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
+  // The AI workflow and tool dialogs are Classic's own, opened by the same events
+  const [tool, setTool] = useState<ProcessTool | null>(null);
+  const [workflow, setWorkflow] = useState(false);
+  useEffect(() => {
+    const onTool = (e: Event) => setTool((e as CustomEvent).detail);
+    const onWorkflow = () => setWorkflow(true);
+    window.addEventListener('open-tool', onTool);
+    window.addEventListener('open-workflow', onWorkflow);
+    return () => {
+      window.removeEventListener('open-tool', onTool);
+      window.removeEventListener('open-workflow', onWorkflow);
+    };
+  }, []);
+
   const section = page === 'not-found' ? null : page === 'welcome' ? null : page;
 
   return (
@@ -65,7 +82,7 @@ export default function SequencerApp() {
       <div className={`seq${xray ? ' seq-xray-on' : ''}`}>
         <a href="#main-content" className="seq-skip">Skip to main content</a>
 
-        <header className="seq-head">
+        <header data-site-header className="seq-head">
           <Link href={pagePath('welcome')} className="seq-panel seq-brand">
             <span className="seq-brand-name">Dan Dechiara</span>
             <span className="sr-only">, Home</span>
@@ -90,7 +107,7 @@ export default function SequencerApp() {
           </nav>
 
           <div className="seq-panel seq-modes">
-            <ViewToggle id="seq-header" variant="sequencer" />
+            <ModeSwitch id="seq-header" variant="lab" />
             <button
               type="button"
               role="switch"
@@ -121,7 +138,7 @@ export default function SequencerApp() {
 
         {page !== 'ask' && <AskLauncher pageContext={path} raised={!!study?.figmaLink} />}
 
-        <footer className={`seq-foot${isTablet && xray ? ' seq-main-docked' : ''}`}>
+        <footer data-place="footer" className={`seq-foot${isTablet && xray ? ' seq-main-docked' : ''}`}>
           <div className="seq-foot-grid">
             <nav aria-label="Site map" className="seq-panel seq-patchlist">
               <p className="seq-eyebrow" aria-hidden="true">Patch list</p>
@@ -151,6 +168,10 @@ export default function SequencerApp() {
               <LighthouseFooter showA11y={xray} />
             </div>
           </div>
+          <div className="seq-panel seq-foot-language">
+            <p className="seq-eyebrow" aria-hidden="true">Language</p>
+            <LanguageKeys />
+          </div>
           <div className="seq-panel seq-foot-bar">
             <ul className="seq-socials">
               {SOCIALS.map(({ href, label, Icon, external }) => (
@@ -170,10 +191,13 @@ export default function SequencerApp() {
             <p className="seq-copy">
               <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
               <span>Built with accessibility in mind.</span>
+              <span>Lab variant: {activeVariant().name}, week {isoWeek(new Date()).week}</span>
             </p>
             <Link href={pagePath('connect')} className="seq-btn seq-btn-outline">Get in touch ▸</Link>
           </div>
         </footer>
+        {tool && <ToolModal tool={tool} onClose={() => setTool(null)} />}
+        {workflow && <WorkflowModal onClose={() => setWorkflow(false)} />}
       </div>
     </SeqContext.Provider>
   );

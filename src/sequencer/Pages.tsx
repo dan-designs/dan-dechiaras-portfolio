@@ -11,6 +11,7 @@ import { formatPostDate } from '../content/blog';
 import { padNumber, YEARS } from './data';
 import { Waveform } from './Blog';
 import { Wire, XrayNotes } from './shared';
+import { jobPlace } from '../places';
 
 const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
 
@@ -30,7 +31,7 @@ export function SeqConnect() {
         { title: 'Frictionless Access', description: 'Forms can be accessibility barriers. Providing direct links to email and phone ensures users can communicate using their preferred, accessible tools.' },
         { title: 'Interactive Focus & Contrast', description: 'Focus states use a high-contrast 2px outline with an offset, in the same signal color the instrument uses for active and selected.' },
       ]} />
-      <header className="seq-panel seq-page-head">
+      <header data-place="head" className="seq-panel seq-page-head">
         <div>
           <p className="seq-eyebrow">F4 · Connect</p>
           <h1 className="seq-display seq-h1 seq-h1-sm" tabIndex={-1}>Patch bay</h1>
@@ -40,7 +41,7 @@ export function SeqConnect() {
           <p><strong className="seq-display">Dan Dechiara</strong><span>Richmond, VA · plug into any output</span></p>
         </div>
       </header>
-      <section aria-label="Outputs" className="seq-panel seq-panel-deep seq-bay">
+      <section data-place="links" aria-label="Outputs" className="seq-panel seq-panel-deep seq-bay">
         <Wire>ul · a[href] · no forms</Wire>
         <ul>
           {JACKS.map((jack, i) => (
@@ -73,12 +74,12 @@ export function SeqConnect() {
   );
 }
 
-/** Resume: the setlist. Same facts as /resume in the page view and the PDF */
+/** Resume: the setlist. Same facts as /resume in Classic and the PDF */
 export function SeqResume() {
   const groups = groupByCompany();
   return (
     <article className="seq-resume">
-      <header className="seq-panel seq-page-head seq-resume-head">
+      <header data-place="head" className="seq-panel seq-page-head seq-resume-head">
         <div>
           <p className="seq-eyebrow">Pad D · Just the resume</p>
           <h1 className="seq-display seq-h1 seq-h1-sm" tabIndex={-1}>Dan Dechiara</h1>
@@ -99,7 +100,7 @@ export function SeqResume() {
         <h2 id="seq-setlist-h" className="seq-eyebrow">Setlist · Experience, newest first</h2>
         <ol>
           {groups.map((group, i) => (
-            <li key={group.company} className="seq-set">
+            <li key={group.company} data-place={jobPlace(i)} className="seq-set">
               <span className="seq-set-n" aria-hidden="true">{padNumber(groups.length - i)}</span>
               <div className="seq-set-main">
                 <h3 className="seq-display seq-set-co">{group.company}</h3>
@@ -125,11 +126,11 @@ export function SeqResume() {
       </section>
 
       <div className="seq-resume-lower">
-        <section aria-labelledby="seq-teach-h" className="seq-panel">
+        <section data-place="teaching" aria-labelledby="seq-teach-h" className="seq-panel">
           <h2 id="seq-teach-h" className="seq-eyebrow">Teaching and mentorship</h2>
           <ul className="seq-bullets">{TEACHING.map(line => <li key={line}>{line}</li>)}</ul>
         </section>
-        <section aria-labelledby="seq-skills-h" className="seq-panel">
+        <section data-place="skills" aria-labelledby="seq-skills-h" className="seq-panel">
           <h2 id="seq-skills-h" className="seq-eyebrow">Skills</h2>
           <div className="seq-skills">
             {SKILLS.map(s => (
@@ -140,7 +141,7 @@ export function SeqResume() {
             ))}
           </div>
         </section>
-        <section aria-labelledby="seq-edu-h" className="seq-panel">
+        <section data-place="education" aria-labelledby="seq-edu-h" className="seq-panel">
           <h2 id="seq-edu-h" className="seq-eyebrow">Education</h2>
           <p>James Madison University, graduated May 2013</p>
         </section>
@@ -155,7 +156,7 @@ export function SeqRabbitHole() {
   const backlog = RABBIT_HOLE_ENTRIES.filter(entry => entry.test && !entry.live).length;
   return (
     <div className="seq-rabbit-page">
-      <header className="seq-panel seq-page-head">
+      <header data-place="head" className="seq-panel seq-page-head">
         <div>
           <p className="seq-eyebrow seq-signal-2">You followed the white rabbit · Hidden track</p>
           <h1 className="seq-display seq-h1 seq-h1-sm" tabIndex={-1}>The Rabbit Hole</h1>
@@ -165,7 +166,7 @@ export function SeqRabbitHole() {
       </header>
 
       {latest && (
-        <article id={latest.slug} aria-labelledby={`seq-rabbit-${latest.slug}`} className="seq-panel seq-rabbit-latest">
+        <article id={latest.slug} data-place="latest" aria-labelledby={`seq-rabbit-${latest.slug}`} className="seq-panel seq-rabbit-latest">
           <div className="seq-deck" aria-hidden="true">
             <span className="seq-deck-counter">B-1</span>
             <Waveform seed={latest.slug} bars={64} />
@@ -178,7 +179,7 @@ export function SeqRabbitHole() {
       )}
 
       {past.length > 0 && (
-        <section aria-labelledby="seq-rabbit-library" className="seq-panel seq-panel-deep seq-rabbit-library">
+        <section data-place="library" aria-labelledby="seq-rabbit-library" className="seq-panel seq-panel-deep seq-rabbit-library">
           <h2 id="seq-rabbit-library" className="seq-eyebrow">The library · everything that came before</h2>
           {byMonth(past).map(([month, entries]) => (
             <div key={month}>
@@ -212,7 +213,7 @@ export function SeqRabbitHole() {
 /** 404: a dead channel */
 export function SeqNotFound() {
   return (
-    <div className="seq-panel seq-panel-deep seq-404">
+    <div data-place="head" className="seq-panel seq-panel-deep seq-404">
       <div className="seq-404-grid" aria-hidden="true">
         {YEARS.slice(0, 12).map(year => <span key={year} />)}
       </div>

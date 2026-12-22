@@ -1,4 +1,4 @@
-// What the instrument view adds on top of the case studies: which track each
+// What the Sequencer adds on top of the case studies: which track each
 // project plays on, which years it lights, and the guide's lines. Titles,
 // timeframes, metrics, and section bodies come from src/content/case-studies,
 // so the two views never disagree. Every number keeps its qualifier (CLAUDE.md).

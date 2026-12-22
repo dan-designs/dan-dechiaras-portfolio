@@ -6,6 +6,8 @@ import { FULL_WIDTH_IMAGE_SIZES } from '../images';
 import type { CaseStudy, CaseStudyMetric } from '../content/types';
 import { PROJECTS, TRACKS, LANES, laneFor, meterLevel, padNumber, projectBySlug, sectionName, type TrackId, type SeqProject } from './data';
 import { Wire, XrayNotes } from './shared';
+import { ProjectList } from './ProjectList';
+import { sectionPlace } from '../places';
 
 const SLOTS = 12;
 
@@ -42,7 +44,8 @@ export function SeqWork() {
   };
 
   return (
-    <div className="seq-work">
+    <>
+    <div className="seq-work" data-place="head">
       <XrayNotes notes={[
         { title: 'Pads Report State', description: 'Pads and track filters are buttons with aria-pressed, so screen readers hear which pattern is loaded and which filter is on.' },
         { title: 'EN 301 549 Contrast', description: 'Pads outside the filter dim their LEDs and borders, never their text, so every label keeps at least 4.5:1 contrast.' },
@@ -107,10 +110,16 @@ export function SeqWork() {
         </Link>
       </aside>
     </div>
+
+    <section aria-labelledby="seq-plain-h" className="seq-plain-section">
+      <h2 id="seq-plain-h" className="seq-display seq-note-h">Every pattern, written out</h2>
+      <ProjectList />
+    </section>
+    </>
   );
 }
 
-/** The case study's picture: a chart, a video, or an image, exactly as the page view shows it */
+/** The case study's picture: a chart, a video, or an image, exactly as Classic shows it */
 export function Monitor({ study }: { study: CaseStudy }) {
   const video = useProjectVideo(study.videoUrl);
   if (study.heroVisual) return <div className="seq-monitor seq-monitor-chart">{study.heroVisual}</div>;
@@ -191,7 +200,6 @@ export function SeqCase({ study }: { study: CaseStudy }) {
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
   const narration = useNarration();
-  const metrics: CaseStudyMetric[] = study.metrics ?? (study.cardMetric ? [{ value: project.metric, label: project.metricLabel, description: '' }] : []);
 
   // The playhead follows the reader: the section crossing the upper third of the screen is the one now playing
   useEffect(() => {
@@ -255,7 +263,7 @@ export function SeqCase({ study }: { study: CaseStudy }) {
         { title: 'Data Visualization', description: 'Mixer meters are hidden from screen readers; each value is written out with its label and qualifier right beside it.' },
       ]} />
 
-      <header className="seq-panel seq-case-head">
+      <header data-place="head" className="seq-panel seq-case-head">
         <div className="seq-case-title">
           <Link href={pagePath('work')} className="seq-back">◂ Pattern bank</Link>
           <p className="seq-eyebrow">Pattern {padNumber(project.number)} · {project.status}</p>
@@ -314,7 +322,7 @@ export function SeqCase({ study }: { study: CaseStudy }) {
       <div className="seq-case-body">
         <article className="seq-panel seq-case-article" aria-labelledby="seq-case-intro">
           <div className="seq-case-intro">
-            <p className="seq-eyebrow">{study.arc ? `${study.arc.name} · ` : ''}{study.timeframe} · {study.status}</p>
+            <p className="seq-eyebrow">{study.arc ? `${study.arc.name} · ` : ''}{study.metric} · {study.timeframe} · {study.status}</p>
             <p id="seq-case-intro" className="seq-lede">{study.problem}</p>
             <ul className="seq-tags" aria-label="Tags">
               {study.tags.map(tag => <li key={tag}>{tag}</li>)}
@@ -323,37 +331,20 @@ export function SeqCase({ study }: { study: CaseStudy }) {
           <Monitor study={study} />
           {study.secondaryVideo && <SecondaryVideo {...study.secondaryVideo} />}
           {sections.map((s, i) => (
-            <section key={i} id={`section-${i + 1}`} className={`seq-case-section${i === current ? ' is-now' : ''}`} aria-labelledby={`section-${i + 1}-h`}>
+            <section key={i} id={`section-${i + 1}`} data-place={sectionPlace(i)} className={`seq-case-section${i === current ? ' is-now' : ''}`} aria-labelledby={`section-${i + 1}-h`}>
               <p className="seq-eyebrow seq-lane-tag" aria-hidden="true">
                 {laneFor(s.title, i, total)}{i === current ? ' · Now playing' : ''}
               </p>
               <h2 id={`section-${i + 1}-h`} className="seq-display seq-section-h" tabIndex={-1}>
                 <span className="seq-section-n">{padNumber(i + 1)}.</span> {sectionName(s.title)}
               </h2>
-              <div className="seq-prose">{s.body}</div>
+              <div data-place-flow className="seq-prose">{s.body}</div>
             </section>
           ))}
         </article>
 
         <div className="seq-case-rail">
-          {metrics.length > 0 && (
-            <section aria-labelledby="seq-mixer-h" className="seq-panel seq-panel-deep seq-mixer">
-              <h2 id="seq-mixer-h" className="seq-eyebrow">Mixer · Key metrics</h2>
-              <ul className="seq-mixer-channels">
-                {metrics.map(m => {
-                  const { level, percent } = meterLevel(m.value);
-                  return (
-                    <li key={m.label}>
-                      <Meter level={level} leds={20} dim={!percent} />
-                      <span className="seq-display seq-mixer-value">{m.value}</span>
-                      <span className="seq-mixer-label">{m.label}</span>
-                      {m.description && <span className="seq-mixer-desc">{m.description}</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
+          <KeyMetrics study={study} />
 
           <aside aria-label="Guide cue notes" className="seq-panel seq-cues">
             <p className="seq-eyebrow" aria-hidden="true">Guide · Cue notes</p>
@@ -380,17 +371,70 @@ export function SeqCase({ study }: { study: CaseStudy }) {
             >
               Ask about this bar ▸
             </button>
-            {study.figmaLink && (
-              <a href={study.figmaLink} target="_blank" rel="noopener noreferrer" className="seq-btn seq-btn-outline">
-                {study.figmaLink.includes('figma.com') ? 'Request case study' : 'Visit website'} ↗<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
+            <OutLink study={study} />
           </aside>
         </div>
       </div>
 
+      <ArcLinks study={study} />
       <MorePatterns slug={study.slug} />
     </div>
+  );
+}
+
+/** The case study's key metrics as mixer channels: every value is written out with its label and qualifier */
+export function KeyMetrics({ study }: { study: CaseStudy }) {
+  const project = projectBySlug(study.slug) as SeqProject;
+  const metrics: CaseStudyMetric[] = study.metrics ?? (study.cardMetric ? [{ value: project.metric, label: project.metricLabel, description: '' }] : []);
+  if (!metrics.length) return null;
+  return (
+    <section aria-labelledby="seq-mixer-h" className="seq-panel seq-panel-deep seq-mixer">
+      <h2 id="seq-mixer-h" className="seq-eyebrow">Mixer · Key metrics</h2>
+      <ul className="seq-mixer-channels">
+        {metrics.map(m => {
+          const { level, percent } = meterLevel(m.value);
+          return (
+            <li key={m.label}>
+              <Meter level={level} leds={20} dim={!percent} />
+              <span className="seq-display seq-mixer-value">{m.value}</span>
+              <span className="seq-mixer-label">{m.label}</span>
+              {m.description && <span className="seq-mixer-desc">{m.description}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** Where the case study leads outside the site */
+export function OutLink({ study }: { study: CaseStudy }) {
+  if (!study.figmaLink) return null;
+  return (
+    <a href={study.figmaLink} target="_blank" rel="noopener noreferrer" className="seq-btn seq-btn-outline">
+      {study.figmaLink.includes('figma.com') ? 'Request case study' : 'Visit website'} ↗<span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** Every case study in the same story arc, in site order, with this one marked */
+export function ArcLinks({ study }: { study: CaseStudy }) {
+  if (!study.arc) return null;
+  const parts = PROJECTS.filter(p => p.study.arc?.name === study.arc?.name);
+  return (
+    <nav data-place="arc" aria-labelledby="seq-arc-h" className="seq-panel seq-arc">
+      <p className="seq-eyebrow">Story arc · {parts.length} case studies</p>
+      <h2 id="seq-arc-h" className="seq-display seq-note-h">{study.arc.name}</h2>
+      <ol>
+        {parts.map(p => (
+          <li key={p.slug}>
+            {p.slug === study.slug
+              ? <span aria-current="page" className="is-here"><span className="seq-eyebrow">You are here</span>{p.study.title}</span>
+              : <Link href={caseStudyPath(p.slug)}><span className="seq-eyebrow">Case study</span>{p.study.title}</Link>}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 

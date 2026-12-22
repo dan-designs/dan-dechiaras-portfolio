@@ -23,7 +23,7 @@ const template = readFileSync(join(dist, 'index.html'), 'utf-8');
 const ROOT_DIV = '<div id="root"></div>';
 if (!template.includes(ROOT_DIV)) throw new Error('dist/index.html has no empty #root to fill');
 
-const { render, PRERENDER_ROUTES, UNLISTED_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest, renderWorkStatus } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const { render, PRERENDER_ROUTES, UNLISTED_ROUTES, getPageMeta, renderHeadTags, SITE_URL, renderLlmsTxt, renderArdManifest, renderWorkStatus, placesFor, DEFAULT_VARIANT } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
 
 // index.html carries a default <title> and description for the dev server; each page gets its own here
 const TITLE_RE = /\s*<title>[\s\S]*?<\/title>/;
@@ -39,33 +39,42 @@ const pages = [
   { route: '/404', file: '404.html' },
 ];
 
-// Each page carries both views. The page view fills #root, so crawlers and
-// visitors without JavaScript get it. The instrument view waits in a <template>
-// (inert: not rendered, not read by assistive tech, not indexed); when the
-// visitor chose it, the inline script right after swaps it into #root before
-// first paint, and src/main.tsx hydrates it.
-const SWAP_SCRIPT = `<script>(function(d){var t=d.getElementById('seq-view'),r=d.getElementById('root');if(t&&d.documentElement.dataset.view==='sequencer'){r.replaceChildren(t.content.cloneNode(true));r.dataset.view='sequencer';d.documentElement.seqReady&&d.documentElement.seqReady()}})(document)</script>`;
-
-// The Sequencer's stylesheet ships in its own chunk. For a visitor who chose it,
-// this script adds the link (and preloads its two display fonts) as the <head>
-// is parsed. #root stays hidden until both the stylesheet and the swapped-in
-// markup are ready (seqReady counts down from two), so the first frame is
-// styled. Page view visitors never download any of it.
+// Each page is prerendered in Classic, the canonical version. The Lab renders in
+// the browser from the same routes. For a visitor who chose the Lab, this script
+// starts fetching the default variant while the <head> is still being parsed;
+// Classic visitors never download any of it.
 const assets = readdirSync(join(dist, 'assets'));
 const findAsset = (re) => {
   const file = assets.find((name) => re.test(name));
   if (!file) throw new Error(`dist/assets has no file matching ${re}`);
   return `/assets/${file}`;
 };
-const SEQ_CSS = findAsset(/^SequencerApp-.*\.css$/);
-const SEQ_FONTS = [findAsset(/^martian-mono-latin-wght-normal-.*\.woff2$/), findAsset(/^barlow-condensed-latin-700-normal-.*\.woff2$/)];
-const SEQ_HEAD_SCRIPT = `<script>(function(d){var e=d.documentElement;if(e.dataset.view!=='sequencer')return;var n=2;e.seqReady=function(){if(!--n)e.classList.remove('seq-pending')};${JSON.stringify(SEQ_FONTS)}.forEach(function(h){var f=d.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='';f.href=h;d.head.appendChild(f)});var l=d.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(SEQ_CSS)};l.onload=l.onerror=e.seqReady;d.head.appendChild(l)})(document)</script>`;
+const LAB_JS = findAsset(new RegExp(`^${DEFAULT_VARIANT.chunk}-.*\\.js$`));
+const LAB_CSS = findAsset(new RegExp(`^${DEFAULT_VARIANT.chunk}-.*\\.css$`));
+const LAB_HEAD_SCRIPT = `<script>(function(d){if(d.documentElement.dataset.mode!=='lab')return;[['modulepreload',${JSON.stringify(LAB_JS)}],['preload',${JSON.stringify(LAB_CSS)}]].forEach(function(p){var l=d.createElement('link');l.rel=p[0];if(p[0]==='preload')l.as='style';l.href=p[1];d.head.appendChild(l)})})(document)</script>`;
+
+// Switching modes lands on the matching place (src/places.ts), so both modes
+// must have every place on the route's map, and nothing off the map
+const placesIn = (html) => [...html.matchAll(/data-place="([^"]+)"/g)].map((m) => m[1]);
+function checkPlaces(route, mode, html) {
+  const found = placesIn(html);
+  const expected = placesFor(route);
+  const missing = expected.filter((key) => !found.includes(key));
+  const extra = found.filter((key) => !expected.includes(key));
+  const twice = found.filter((key, i) => found.indexOf(key) !== i);
+  if (missing.length || extra.length || twice.length) {
+    throw new Error(`Places on ${route} (${mode}) don't match src/places.ts. Missing: ${missing.join(', ') || 'none'}. Not on the map: ${extra.join(', ') || 'none'}. Repeated: ${twice.join(', ') || 'none'}.`);
+  }
+}
 
 const rendered = [];
 for (const { route, file } of pages) {
+  const classic = render(route);
+  checkPlaces(route, 'classic', classic);
+  checkPlaces(route, 'lab', render(route, 'lab'));
   const html = headTemplate
-    .replace(/\n\s*<\/head>/, `\n${renderHeadTags(getPageMeta(route))}\n    ${SEQ_HEAD_SCRIPT}\n  </head>`)
-    .replace(ROOT_DIV, `<div id="root">${render(route)}</div>\n    <template id="seq-view">${render(route, 'sequencer')}</template>\n    ${SWAP_SCRIPT}`);
+    .replace(/\n\s*<\/head>/, `\n${renderHeadTags(getPageMeta(route))}\n    ${LAB_HEAD_SCRIPT}\n  </head>`)
+    .replace(ROOT_DIV, () => `<div id="root">${classic}</div>`);
   const out = join(dist, file);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
