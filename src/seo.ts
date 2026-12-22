@@ -1,10 +1,13 @@
 import { CASE_STUDIES } from './content/case-studies';
+import { JOB_TITLE } from './content/home';
 import { findPost, postImageUrl, isSelfHosted } from './content/blog';
 import { parseRoute, normalizePath } from './router';
 import { cloudinarySrcSet, HERO_PORTRAIT } from './images';
 
 export const SITE_URL = 'https://www.dandesigns.io';
 const SITE_NAME = 'Dan Dechiara';
+/** Ends every page title except home's, which leads with the name */
+const TITLE_SUFFIX = `${SITE_NAME}, ${JOB_TITLE}`;
 
 export interface PageMeta {
   title: string;
@@ -26,17 +29,20 @@ export interface PageMeta {
   /** Above-the-fold image to fetch early; must match the <picture> AVIF source srcset and sizes exactly */
   preloadImage?: { srcset: string; sizes: string };
   /** schema.org structured data, written as <script type="application/ld+json"> */
-  jsonLd?: object;
+  jsonLd: object;
 }
 
-/** Person structured data for the pages that describe Dan: home, About, and the resume */
-export const PERSON_JSON_LD = {
-  '@context': 'https://schema.org',
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Structured data on every page. Only facts already on the site */
+const PERSON_JSON_LD = {
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: 'Dan Dechiara',
-  jobTitle: 'Staff Product Designer',
+  jobTitle: JOB_TITLE,
   worksFor: { '@type': 'Organization', name: 'Campspot', url: 'https://www.campspot.com' },
-  url: 'https://www.dandesigns.io',
+  url: SITE_URL,
   sameAs: [
     'https://www.linkedin.com/in/dan-dechiara-b6131566/',
     'https://github.com/dan-designs',
@@ -53,6 +59,17 @@ export const PERSON_JSON_LD = {
     'Web accessibility',
   ],
 };
+
+const WEBSITE_JSON_LD = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+  author: { '@id': PERSON_ID },
+};
+
+/** Who Dan is and what this site is, plus whatever the page itself describes */
+const structuredData = (...items: object[]) => ({ '@context': 'https://schema.org', '@graph': [PERSON_JSON_LD, WEBSITE_JSON_LD, ...items] });
 
 const CLOUDINARY = 'https://res.cloudinary.com/datad8tms';
 const OG_TRANSFORM = 'c_fill,g_auto,w_1200,h_630,f_jpg,q_auto';
@@ -72,42 +89,42 @@ const DEFAULT_IMAGE_ALT = 'Dan Dechiara outdoors among large grey boulders, wear
 
 const PAGES = {
   welcome: {
-    title: 'Dan Dechiara | Product Designer',
-    description: 'Dan Dechiara is a Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure, currently at Campspot. 13+ years across SaaS platforms, consumer marketplaces, and defense research. Explore case studies in design systems, AI tooling, and accessibility.',
+    title: `${SITE_NAME} | ${JOB_TITLE}`,
+    description: `Dan Dechiara is a ${JOB_TITLE} at Campspot, focused on B2B SaaS, design systems, and agentic AI infrastructure. 13+ years of experience.`,
     ogType: 'website',
   },
   about: {
-    title: 'About | Dan Dechiara',
-    description: 'Dan Dechiara is a founding and staff-level product designer with 13+ years of experience taking products 0-to-1, then building the systems, growth levers, and practices that scale them.',
+    title: `About | ${TITLE_SUFFIX}`,
+    description: `Dan Dechiara, ${JOB_TITLE}: 13+ years taking products 0-to-1, then building the systems, growth levers, and practices that scale them.`,
     ogType: 'profile',
   },
   work: {
-    title: 'Work | Dan Dechiara',
-    description: 'Case studies by Dan Dechiara in product strategy, design systems, revenue management, integrations, and AI-native product work, from 0-to-1 launches to platform transformations.',
+    title: `Work | ${TITLE_SUFFIX}`,
+    description: `Case studies by Dan Dechiara, ${JOB_TITLE}: product strategy, design systems, revenue management, integrations, and AI-native product work.`,
     ogType: 'website',
   },
   blog: {
-    title: 'Blog | Dan Dechiara',
+    title: `Blog | ${TITLE_SUFFIX}`,
     description: 'Writing by Dan Dechiara on product design, accessibility, and building with AI.',
     ogType: 'website',
   },
   connect: {
-    title: 'Connect | Dan Dechiara',
+    title: `Connect | ${TITLE_SUFFIX}`,
     description: 'Contact Dan Dechiara by email, phone, or LinkedIn, or download his resume.',
     ogType: 'website',
   },
   ask: {
-    title: 'Ask AI about Dan | Dan Dechiara',
+    title: `Ask AI about Dan | ${TITLE_SUFFIX}`,
     description: "Ask questions about Dan Dechiara's work and experience. Answers are AI-generated from this site and cite their sources.",
     ogType: 'website',
   },
   resume: {
-    title: 'Resume | Dan Dechiara',
-    description: 'Resume of Dan Dechiara, Staff Product Designer at Campspot: 13+ years across B2B SaaS, consumer marketplaces, and defense research, with design systems and agentic AI infrastructure.',
+    title: `Resume | ${TITLE_SUFFIX}`,
+    description: `Resume of Dan Dechiara, ${JOB_TITLE} at Campspot: 13+ years across B2B SaaS, consumer marketplaces, and defense research.`,
     ogType: 'profile',
   },
   'rabbit-hole': {
-    title: 'The Rabbit Hole | Dan Dechiara',
+    title: `The Rabbit Hole | ${TITLE_SUFFIX}`,
     description: 'A sketchbook Claude keeps between coding sessions on this site: writing, thought experiments, and small tools.',
     ogType: 'website',
     noindex: true,
@@ -122,20 +139,21 @@ export function getPageMeta(pathname: string): PageMeta {
 
   if (page === 'not-found') {
     return {
-      title: `Page not found | ${SITE_NAME}`,
+      title: `Page not found | ${TITLE_SUFFIX}`,
       description: "That page doesn't exist or has moved.",
       ogType: 'website',
       image: DEFAULT_IMAGE,
       imageAlt: DEFAULT_IMAGE_ALT,
       noindex: true,
+      jsonLd: structuredData(),
     };
   }
 
   const post = postSlug ? findPost(postSlug) : undefined;
   if (post) {
     return {
-      title: `${post.title} | ${SITE_NAME}`,
-      description: post.description,
+      title: `${post.title} | ${TITLE_SUFFIX}`,
+      description: post.metaDescription,
       canonical,
       ogType: 'article',
       image: post.image
@@ -146,6 +164,7 @@ export function getPageMeta(pathname: string): PageMeta {
       imageAlt: post.image?.alt || DEFAULT_IMAGE_ALT,
       publishedTime: post.date,
       author: post.author,
+      jsonLd: structuredData(),
     };
   }
 
@@ -153,8 +172,8 @@ export function getPageMeta(pathname: string): PageMeta {
   if (caseStudy) {
     const media = caseStudy.imageUrl || caseStudy.videoUrl;
     return {
-      title: `${caseStudy.title} | ${SITE_NAME}`,
-      description: caseStudy.problem,
+      title: `${caseStudy.title} | ${TITLE_SUFFIX}`,
+      description: caseStudy.summary,
       canonical,
       ogType: 'article',
       image: media ? ogImageFrom(media) : DEFAULT_IMAGE,
@@ -162,12 +181,19 @@ export function getPageMeta(pathname: string): PageMeta {
       imageAlt: media
         ? (caseStudy.altText && caseStudy.altText.length <= 420 ? caseStudy.altText : caseStudy.ariaLabel || caseStudy.title)
         : DEFAULT_IMAGE_ALT,
+      jsonLd: structuredData({
+        '@type': 'CreativeWork',
+        name: caseStudy.title,
+        description: caseStudy.summary,
+        url: canonical,
+        author: { '@id': PERSON_ID },
+        isPartOf: { '@id': WEBSITE_ID },
+      }),
     };
   }
 
   const preloadImage = page === 'welcome' ? { srcset: cloudinarySrcSet(HERO_PORTRAIT.src, 'avif'), sizes: HERO_PORTRAIT.sizes } : undefined;
-  const jsonLd = page === 'welcome' || page === 'about' || page === 'resume' ? PERSON_JSON_LD : undefined;
-  return { ...PAGES[page], canonical, image: DEFAULT_IMAGE, imageAlt: DEFAULT_IMAGE_ALT, preloadImage, jsonLd };
+  return { ...PAGES[page], canonical, image: DEFAULT_IMAGE, imageAlt: DEFAULT_IMAGE_ALT, preloadImage, jsonLd: structuredData() };
 }
 
 const escapeAttr = (value: string) =>
@@ -201,7 +227,7 @@ export function renderHeadTags(meta: PageMeta): string {
     `<meta name="twitter:image" content="${escapeAttr(meta.image)}" />`,
     `<meta name="twitter:image:alt" content="${escapeAttr(meta.imageAlt)}" />`,
     // JSON in a <script>: escape "<" so no value can close the tag early
-    meta.jsonLd ? `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>` : '',
+    `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`,
   ];
   return tags.filter(Boolean).map(t => `    ${t}`).join('\n');
 }

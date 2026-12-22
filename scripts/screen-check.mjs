@@ -110,9 +110,15 @@ function check(file) {
     const other = [...new Set((text ?? '').match(OTHER_TITLES) ?? [])];
     if (other.length) fail('Second job title', `${where}: ${other.join(', ')}`);
   }
+  const person = ld.find((item) => item['@type'] === 'Person');
+  if (ld.length && person?.jobTitle !== TITLE) fail('Structured data', `no Person with the title ${TITLE}`);
+  if (ld.length && !ld.some((item) => item['@type'] === 'WebSite')) fail('Structured data', 'no WebSite');
+  if (relative(dist, file).startsWith('work/')) {
+    const work = ld.find((item) => item['@type'] === 'CreativeWork');
+    if (!work?.name || !work.description || !work.author) fail('Structured data', 'no CreativeWork with a name, description, and author');
+  }
   for (const item of ld) {
     if (item.invalid) fail('Structured data', 'invalid JSON');
-    if (item['@type'] === 'Person' && item.jobTitle && item.jobTitle !== TITLE) fail('Second job title', `JSON-LD: ${item.jobTitle}`);
   }
 
   const joined = joins(body);
@@ -129,7 +135,7 @@ function check(file) {
 
   const description = meta('description');
   if (!description) fail('Missing', 'meta description');
-  else if (description.length > DESCRIPTION_MAX) notes.push(`description is ${description.length} characters (aim for ${DESCRIPTION_MAX})`);
+  else if (description.length > DESCRIPTION_MAX) fail('Description', `${description.length} characters; the limit is ${DESCRIPTION_MAX}`);
   if (!doc.querySelector('h1')) fail('Missing', 'h1');
   if (!ld.length) fail('Missing', 'JSON-LD');
 
@@ -147,9 +153,22 @@ const results = files.map(check);
 const seen = new Map();
 for (const r of results) {
   if (!r.description) continue;
-  if (seen.has(r.description)) r.notes.push(`same description as ${seen.get(r.description)}`);
+  if (seen.has(r.description)) r.fails.push({ rule: 'Description', detail: `same as ${seen.get(r.description)}` });
   else seen.set(r.description, r.page);
 }
+
+// llms.txt: opens with who Dan is, and lists exactly the case studies and posts that exist
+const llms = readFileSync(join(dist, 'llms.txt'), 'utf-8');
+const guide = { page: 'llms.txt', fails: [], notes: [], text: llms };
+const opening = llms.split('\n').find((line) => line.startsWith('> ')) ?? '';
+for (const fact of ['Dan Dechiara', TITLE, 'Campspot']) if (!opening.includes(fact)) guide.fails.push({ rule: 'llms.txt', detail: `the opening line doesn't say ${fact}` });
+for (const other of new Set(opening.match(OTHER_TITLES) ?? [])) guide.fails.push({ rule: 'Second job title', detail: `opening line: ${other}` });
+if (llms.includes('\u2014')) guide.fails.push({ rule: 'Em dash', detail: 'in llms.txt' });
+const listed = new Set([...llms.matchAll(/\]\(https?:\/\/[^/)]+\/((?:work|blog)\/[^)]+)\)/g)].map((m) => `${m[1]}.html`));
+const published = new Set(results.map((r) => r.page).filter((p) => /^(work|blog)\//.test(p)));
+for (const p of published) if (!listed.has(p)) guide.fails.push({ rule: 'llms.txt', detail: `doesn't list ${p}` });
+for (const p of listed) if (!published.has(p)) guide.fails.push({ rule: 'llms.txt', detail: `lists ${p}, which doesn't exist` });
+results.push(guide);
 
 const total = results.reduce((n, r) => n + r.fails.length, 0);
 const byRule = {};
@@ -159,7 +178,7 @@ const home = results.find((r) => r.page === 'index.html');
 const report = [
   '# Screen check',
   '',
-  `${total === 0 ? 'Pass' : 'Fail'}: ${total} problem${total === 1 ? '' : 's'} on ${results.filter((r) => r.fails.length).length} of ${results.length} pages.`,
+  `${total === 0 ? 'Pass' : 'Fail'}: ${total} problem${total === 1 ? '' : 's'} in ${results.filter((r) => r.fails.length).length} of ${results.length} files (every page, plus llms.txt).`,
   '',
   ...(total ? ['| Problem | Count | Pages |', '|---|---|---|', ...Object.entries(byRule).map(([rule, r]) => `| ${rule} | ${r.count} | ${r.pages.size} |`), ''] : []),
   '## By page',
@@ -184,5 +203,5 @@ mkdirSync(join(root, 'reports'), { recursive: true });
 writeFileSync(join(root, 'reports', 'screen-check.md'), report);
 
 for (const [rule, r] of Object.entries(byRule)) console.log(`${String(r.count).padStart(4)}  ${rule} (${r.pages.size} pages)`);
-console.log(`${total === 0 ? 'Passed' : 'Failed'}: ${total} problems on ${results.length} pages. See reports/screen-check.md`);
+console.log(`${total === 0 ? 'Passed' : 'Failed'}: ${total} problems in ${results.length} files. See reports/screen-check.md`);
 process.exit(total ? 1 : 0);

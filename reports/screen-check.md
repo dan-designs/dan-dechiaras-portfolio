@@ -1,19 +1,15 @@
 # Screen check
 
-Fail: 608 problems on 28 of 28 pages.
+Fail: 520 problems in 28 of 29 files (every page, plus llms.txt).
 
 | Problem | Count | Pages |
 |---|---|---|
-| Second job title | 63 | 28 |
 | Run-together words | 520 | 28 |
-| Missing | 25 | 25 |
 
 ## By page
 
 ### 404.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -29,15 +25,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### about.html
 
-- **Second job title:** description: founding and staff-level product designer
-- **Second job title:** og:description: founding and staff-level product designer
-- **Second job title:** twitter:description: founding and staff-level product designer
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -68,12 +58,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- Note: description is 185 characters (aim for 155)
 
 ### ask.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -88,12 +75,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### blog.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -122,12 +106,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### blog/ask-about-dan.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -143,13 +124,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 167 characters (aim for 155)
 
 ### blog/auditing-my-own-numbers.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -165,13 +142,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 183 characters (aim for 155)
 
 ### blog/calibrated-trust-ten-years-early.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -187,13 +160,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 212 characters (aim for 155)
 
 ### blog/correcting-ai-design-system-context.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -209,13 +178,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 257 characters (aim for 155)
 
 ### blog/design-systems-newest-reader.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -231,13 +196,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 204 characters (aim for 155)
 
 ### blog/lighthouse-said-100.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -253,13 +214,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 157 characters (aim for 155)
 
 ### blog/parallel-run-portfolio.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -275,12 +232,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### blog/two-designers-sixty-engineers.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -296,13 +250,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 227 characters (aim for 155)
 
 ### blog/white-whale-two-weeks.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -318,13 +268,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 218 characters (aim for 155)
 
 ### connect.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -340,16 +286,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### index.html
 
-- **Second job title:** page title: Product Designer
-- **Second job title:** og:title: Product Designer
-- **Second job title:** twitter:title: Product Designer
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
-- **Second job title:** hero: product designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -371,12 +310,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- Note: description is 280 characters (aim for 155)
 
 ### rabbit-hole.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -398,12 +334,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### resume.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -428,12 +361,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- Note: description is 182 characters (aim for 155)
 
 ### work.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -455,13 +385,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 177 characters (aim for 155)
 
 ### work/ai-revenue-management.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -479,12 +405,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### work/ask-ai.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -505,13 +428,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 190 characters (aim for 155)
 
 ### work/bulk-utility-metering.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -530,12 +449,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### work/calibrated-trust.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -555,12 +471,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### work/design-system-audit.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -587,13 +500,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 196 characters (aim for 155)
 
 ### work/expedition-guide-ai.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -613,12 +522,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### work/global-scale-engine.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -637,13 +543,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 198 characters (aim for 155)
 
 ### work/infolines.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -665,13 +567,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 177 characters (aim for 155)
 
 ### work/integration-marketplace.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -691,12 +589,9 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
 
 ### work/reading-your-own-nervous-system.html
 
-- **Second job title:** logo text: Design Engineer
-- **Second job title:** logo name: Design Engineer, Product Builder, Founding Designer
 - **Run-together words:** DechiaraDan
 - **Run-together words:** modeClassic
 - **Run-together words:** ClassicLab
@@ -716,8 +611,10 @@ Fail: 608 problems on 28 of 28 pages.
 - **Run-together words:** BlogConnect
 - **Run-together words:** txtFollow
 - **Run-together words:** DechiaraBuilt
-- **Missing:** JSON-LD
-- Note: description is 181 characters (aim for 155)
+
+### llms.txt
+
+- No problems
 
 ## What a screener reads on the home page
 
@@ -726,7 +623,7 @@ Each block-level element starts a new line. A tool that strips tags without addi
 ```text
 Skip to main content
 Dan DechiaraDan D
-/ Design Engineer
+/ Staff Product Designer
 Home
 About
 Work
@@ -739,7 +636,7 @@ A11Y X-RAY
 A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 Hey 👋 I'm Dan!
-I'm a product designer, builder, big wall climber, and techno DJ.
+I'm a Staff Product Designer, builder, big wall climber, and techno DJ.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 I make complicated systems legible enough to act on.
 View Work

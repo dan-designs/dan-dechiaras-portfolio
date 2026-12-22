@@ -27,7 +27,7 @@ import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_
 import { flushSync } from 'react-dom';
 import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
 import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
-import { HOME_INTRO, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
+import { HOME_INTRO, JOB_TITLE, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
 import { ModeSwitch } from './ModeSwitch';
 import { CategoryMark } from './components/CategoryMark';
@@ -35,7 +35,10 @@ import { CATEGORIES } from './content/categories';
 import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from './workFilter';
 import { LabHint } from './LabHint';
 
-const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
+// Decorative: played once in the browser, then the logo settles on JOB_TITLE. The prerendered
+// HTML and the logo's accessible name only ever hold JOB_TITLE.
+const LOGO_LABELS = ['Design Engineer', 'Product Builder', 'Founding Designer'];
+const LOGO_LABEL_MS = 1100;
 
 export const LANGUAGES = [
   { name: 'English', flag: '🇺🇸', code: 'en' },
@@ -643,7 +646,7 @@ function ClassicApp() {
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
-  const [titleIndex, setTitleIndex] = useState(0);
+  const [logoLabel, setLogoLabel] = useState(JOB_TITLE);
 
   // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
   const [language, setLanguage] = useState('English');
@@ -771,14 +774,16 @@ function ClassicApp() {
     window.location.reload();
   };
 
-  // Rotating title freezes on one title when the user prefers reduced motion
+  // The logo runs through its labels once, under five seconds, and stays on the title.
+  // It never leaves the title when the user prefers reduced motion
   const prefersReducedMotion = useReducedMotion();
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % TITLES.length);
-    }, 3000);
-    return () => clearInterval(interval);
+    const timers = [...LOGO_LABELS, JOB_TITLE].map((label, i) => setTimeout(() => setLogoLabel(label), (i + 1) * LOGO_LABEL_MS));
+    return () => {
+      timers.forEach(clearTimeout);
+      setLogoLabel(JOB_TITLE);
+    };
   }, [prefersReducedMotion]);
 
   // Scroll to top on page change
@@ -820,23 +825,23 @@ function ClassicApp() {
           <div className="relative flex items-center">
             <Link
               href={pagePath('welcome')}
-              aria-label="Dan Dechiara, Design Engineer, Product Builder, Founding Designer - Home"
+              aria-label={`Dan Dechiara, ${JOB_TITLE} - Home`}
               className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
             >
               <span aria-hidden="true" className="flex items-center">
                 <span className="hidden lg:inline">Dan Dechiara</span>
                 <span className="lg:hidden">Dan D</span>
-                <div className="relative h-[1.2em] inline-flex max-md:hidden lg:hidden min-[87.5rem]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
-                  <AnimatePresence mode="popLayout">
+                <div className="relative h-[1.2em] inline-flex max-[50rem]:hidden lg:hidden min-[87.5rem]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
+                  <AnimatePresence mode="popLayout" initial={false}>
                     <m.span
-                      key={titleIndex}
+                      key={logoLabel}
                       initial={{ rotateX: 90, opacity: 0 }}
                       animate={{ rotateX: 0, opacity: 1 }}
                       exit={{ rotateX: -90, opacity: 0 }}
                       transition={{ duration: 0.5, ease: "easeInOut" }}
                       className="absolute left-0 origin-center whitespace-nowrap"
                     >
-                      {TITLES[titleIndex]}
+                      {`/ ${logoLabel}`}
                     </m.span>
                   </AnimatePresence>
                 </div>

@@ -95,7 +95,7 @@ export function SeqAbout() {
               <a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer">Tight Knit<span className="sr-only"> (opens in a new tab)</span></a>.
             </p>
             <p>
-              Founding and staff-level product designer, 13+ years in. He takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. AI is the engine; the designer is the architect and the quality gate.
+              Staff Product Designer, 13+ years in. He takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. AI is the engine; the designer is the architect and the quality gate.
             </p>
           </div>
         </section>

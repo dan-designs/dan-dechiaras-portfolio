@@ -34,11 +34,11 @@ export interface CaseStudy {
   tags: string[];
   /** The work itself is about AI, machine learning, or trust in automated recommendations. Only where the case study says so */
   ai?: true;
-  /** One sentence, 110 characters at most, from the case study's own copy: every card and list, in Classic and the Lab */
+  /** One sentence, 110 characters at most, from the case study's own copy: every card and list, in Classic and the Lab, and the meta description */
   summary: string;
   /** What the work was about, for the Work page's filters. The first is its home: the track it plays on in the Lab */
   categories: [CategoryId, ...CategoryId[]];
-  /** The case study's opening line, also its meta description */
+  /** The case study's opening line */
   problem: string;
   solution?: string;
   process?: string;

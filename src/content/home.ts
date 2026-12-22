@@ -1,7 +1,10 @@
 // The home page's copy. Classic and the Lab both read it from here.
 
+/** Dan's one title: the logo, page titles, metadata, structured data, and llms.txt all read it from here */
+export const JOB_TITLE = 'Staff Product Designer';
+
 export const HOME_INTRO = [
-  "I'm a product designer, builder, big wall climber, and techno DJ.",
+  "I'm a Staff Product Designer, builder, big wall climber, and techno DJ.",
   'Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.',
   'I make complicated systems legible enough to act on.',
 ];

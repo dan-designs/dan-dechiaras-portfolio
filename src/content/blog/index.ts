@@ -9,6 +9,8 @@ export interface BlogPost {
   /** YYYY-MM-DD */
   date: string;
   description: string;
+  /** For search results and link previews, 155 characters at most; the description, unless that is too long */
+  metaDescription: string;
   /** Rendered at build time by the markdown-posts plugin in vite.config.ts */
   html: string;
   /** Byline; defaults to the site owner */
@@ -21,7 +23,7 @@ export interface BlogPost {
 
 interface MarkdownModule {
   frontmatter: {
-    title: string; date: string; description: string; author?: string; tags?: string;
+    title: string; date: string; description: string; metaDescription?: string; author?: string; tags?: string;
     image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
     /** Where the photo came from (Unsplash, Pexels) and its page there; plus the self-hosted file's pixel size */
     imageSource?: string; imageSourceUrl?: string; imageWidth?: string; imageHeight?: string;
@@ -43,6 +45,7 @@ const ALL_POSTS: BlogPost[] = Object.entries({ ...modules, ...drafts })
     draft: file.includes('/drafts/'),
     date: frontmatter.date,
     description: frontmatter.description,
+    metaDescription: frontmatter.metaDescription || frontmatter.description,
     html,
     author: frontmatter.author || 'Dan Dechiara',
     tags: (frontmatter.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),

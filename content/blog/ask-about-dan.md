@@ -2,6 +2,7 @@
 title: "I gave my portfolio a voice, and taught it when to stay quiet"
 date: "2026-12-09"
 description: "My site now answers questions about my work, from my own pages, with sources you can check. Here is how I built it to be trusted, and the 70 tests that keep it honest."
+metaDescription: "My site now answers questions about my work, from my own pages, with sources you can check. How I built it to be trusted, and tested."
 author: "Dan Dechiara"
 image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4"
 imageAlt: "A vintage silver microphone on a stand, lit against a blur of warm stage lights."
