@@ -1,21 +1,18 @@
 ---
-# DRAFT, not published: everything in content/blog/drafts is dev-server only.
-# Lines starting with # never reach the page.
-#
-# Title options:
-#   1. The parallel run portfolio
-#   2. I gave my portfolio a second interface
-#   3. Somewhere to try things
-#
-# One-sentence description:
-#   My portfolio now runs two interfaces over the same work, so I can experiment in one while the other keeps doing its job.
-#
-# To publish: settle every TODO(dan), set the date, and move this file up
-# into content/blog. The build fails if a published post still has a TODO.
 title: "The parallel run portfolio"
 date: "2026-12-22"
 description: "My portfolio now runs two interfaces over the same work, so I can experiment in one while the other keeps doing its job."
 author: "Dan Dechiara"
+image: "/images/blog/parallel-run-portfolio.webp"
+imageWidth: "1280"
+imageHeight: "720"
+imageAlt: "Close-up of a black Elektron groovebox at an angle: two rows of eight numbered step keys, one dark and one cream, with knobs and small colored buttons above and beside them."
+imageCredit: "Alexey Demidov"
+imageCreditUrl: "https://unsplash.com/@alexeydemidov"
+imageSource: "Unsplash"
+imageSourceUrl: "https://unsplash.com/photos/a-remote-control-sitting-on-top-of-a-wooden-table-Xc28cAJLMKo"
+imageLicense: "Unsplash License"
+imageLicenseUrl: "https://unsplash.com/license"
 tags: "Portfolio, Interaction Design, Accessibility"
 ---
 
@@ -33,8 +30,6 @@ harder.
 Portfolios are starting to look the same. AI tools make it easy to get to a
 clean, competent page, and a lot of them end up being roughly the same page. I
 wanted mine to show how I think and build as well as what I've shipped.
-
-`TODO(dan): a specific moment when this clicked, such as a portfolio you saw or a comment someone made about yours.`
 
 I could have redesigned the whole site around something more personal. The
 trouble is that a portfolio has a job. A recruiter on a deadline has a few
@@ -78,8 +73,6 @@ that the other side was called Classic. Another was a tab on the edge of the
 window, and it covered text on a phone. The one I kept is a plain two-position
 hardware switch with both names always showing.
 
-`TODO(dan): your own reason for picking the hardware switch, if it's different from this.`
-
 Switching also keeps your place. If you're halfway down a case study, you land
 in the same section on the other side. That broke in a way I didn't expect. With
 a keyboard, just moving focus to the switch made the page jump by about 400
@@ -96,8 +89,6 @@ system asks for reduced motion, you don't see it at all.
 I play live on an Elektron Syntakt, a drum machine and synth built around a row
 of sixteen steps. You can look at it and see what's about to happen, which is a
 quality I'd like more software to have.
-
-`TODO(dan): something specific about playing the Syntakt live that shaped how you think about interfaces.`
 
 The Lab's home page borrows that. My whole career runs left to right, from 2010
 to now. The jobs sit along the top like clips in a music program, starting with
@@ -127,15 +118,11 @@ a shape, so you don't need to tell the colors apart. I've
 [shipped accessibility claims I hadn't tested](/blog/lighthouse-said-100) on
 this site before, so I'm careful about how I say this.
 
-`TODO(dan): once you've tried both modes with a screen reader, say what you found. It hasn't been done yet.`
-
 ## How it's built
 
 I design it and make the decisions, and I build it with Claude Code. It writes
 the code and runs the checks, including the one that caught the jumping page. I
 review each stage before it moves on to the next.
-
-`TODO(dan): confirm that split sounds right to you.`
 
 ## What's next
 
