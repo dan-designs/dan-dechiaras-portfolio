@@ -78,7 +78,7 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
           <Sparkles size={18} fill="currentColor" strokeWidth={1.5} />
         </span>
         <span className="flex flex-col items-start leading-tight">
-          <span className="body-sm font-bold">Ask AI<span className="max-md:sr-only"> about Dan</span></span>
+          <span className="body-sm font-bold">Ask AI<span className="max-md:sr-only"> about Dan</span></span>{' '}
           <span className="text-[11px] text-muted">Powered by Claude</span>
         </span>
       </button>

@@ -81,8 +81,8 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
                           <summary className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
                             <span className="font-mono text-xs text-accent w-24 shrink-0">
                               <time dateTime={entry.date}>{formatPostDate(entry.date)}</time>
-                            </span>
-                            <span className="flex-1 min-w-0 body-lg font-semibold text-ink group-hover:text-accent">{entry.title}</span>
+                            </span>{' '}
+                            <span className="flex-1 min-w-0 body-lg font-semibold text-ink group-hover:text-accent">{entry.title}</span>{' '}
                             <span className="label-base text-muted">{entry.kind}</span>
                             <span className="font-mono text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                           </summary>

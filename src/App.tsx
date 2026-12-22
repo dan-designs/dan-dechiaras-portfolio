@@ -109,35 +109,34 @@ const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en
   month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
 });
 
+/** One device's tiles. Desktop and mobile are separate, labeled groups, and each screen size shows one */
+const LighthouseScores = ({ device }: { device: 'desktop' | 'mobile' }) => (
+  <>
+    {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
+      <div key={id} className="flex w-full">
+        <LighthouseGauge score={lighthouse[device][id]} label={label} />
+      </div>
+    ))}
+    <div className="flex col-span-2 w-full">
+      <LighthouseGauge fraction={lighthouse.agenticBrowsing[device]} label="Agentic Browsing" />
+    </div>
+  </>
+);
+
 export const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
   return (
-    <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} w-full`}>
-      <div className="w-full flex flex-col gap-6">
-        <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1`}>
-          <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
-          <p className={`text-sm text-muted text-center ${showA11y ? 'lg:text-left' : 'md:text-left'}`}>
-            <span className={`hidden ${showA11y ? 'lg:inline' : 'md:inline'}`}>Metrics based on desktop performance.</span>
-            <span className={showA11y ? 'lg:hidden' : 'md:hidden'}>Metrics based on mobile performance.</span>
-          </p>
+    <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1 w-full`}>
+      <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
+      <div role="group" aria-labelledby="lighthouse-desktop" className={`hidden ${showA11y ? 'lg:block' : 'md:block'} w-full`}>
+        <p id="lighthouse-desktop" className="text-sm text-muted mb-6">Desktop scores</p>
+        <div className="flex flex-row justify-between gap-4 w-full">
+          <LighthouseScores device="desktop" />
         </div>
-        
-        <div className={`grid grid-cols-2 gap-y-8 gap-x-4 ${showA11y ? 'lg:flex lg:flex-row lg:justify-between lg:gap-4' : 'md:flex md:flex-row md:justify-between md:gap-4'} w-full`}>
-          {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
-            <React.Fragment key={id}>
-              <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
-                <LighthouseGauge score={lighthouse.desktop[id]} label={label} />
-              </div>
-              <div className={`flex ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
-                <LighthouseGauge score={lighthouse.mobile[id]} label={label} />
-              </div>
-            </React.Fragment>
-          ))}
-          <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
-            <LighthouseGauge fraction={lighthouse.agenticBrowsing.desktop} label="Agentic Browsing" />
-          </div>
-          <div className={`flex col-span-2 ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
-            <LighthouseGauge fraction={lighthouse.agenticBrowsing.mobile} label="Agentic Browsing" />
-          </div>
+      </div>
+      <div role="group" aria-labelledby="lighthouse-mobile" className={`${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
+        <p id="lighthouse-mobile" className="text-sm text-muted text-center mb-6">Mobile scores</p>
+        <div className="grid grid-cols-2 gap-y-8 gap-x-4 w-full">
+          <LighthouseScores device="mobile" />
         </div>
       </div>
     </div>
@@ -518,11 +517,18 @@ export function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url:
   );
 }
 
+/** The line at the foot of a card. The title is the card's one link, so this is a cue, named for whoever reads only the text */
+function CardCue({ title }: { title: string }) {
+  return <span>Read the <span className="sr-only">{title.replace(/^The /, '')} </span>case study</span>;
+}
+
 /** When the work happened and where it stands now, one quiet line under the category label */
 function CaseStudyTimeline({ project, className = '' }: { project: CaseStudy; className?: string }) {
+  // Narrow screens show statusShort, the status's first word; screen readers hear all of it at every width
+  const rest = project.status.startsWith(project.statusShort) ? project.status.slice(project.statusShort.length) : '';
   return (
     <p className={`label-sm text-muted ${className}`}>
-      {project.timeframe} · <span className="sm:hidden" aria-hidden="true">{project.statusShort}</span><span className="sr-only sm:not-sr-only">{project.status}</span>
+      {project.timeframe} · {rest ? <>{project.statusShort}<span className="max-sm:sr-only">{rest}</span></> : project.status}
     </p>
   );
 }
@@ -829,8 +835,7 @@ function ClassicApp() {
               className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
             >
               <span aria-hidden="true" className="flex items-center">
-                <span className="hidden lg:inline">Dan Dechiara</span>
-                <span className="lg:hidden">Dan D</span>
+                <span>Dan D<span className="hidden lg:inline">echiara</span></span>{' '}
                 <div className="relative h-[1.2em] inline-flex max-[50rem]:hidden lg:hidden min-[87.5rem]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <m.span
@@ -894,17 +899,18 @@ function ClassicApp() {
                       className={`inline-block w-full text-left px-4 py-3 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line cursor-pointer`}
                     >
                       All Work ({PROJECTS.length})
-                    </Link>
-                    {PROJECTS.map(p => (
+                    </Link>{' '}
+                    {PROJECTS.flatMap(p => [
                       <Link
                         key={p.id}
                         href={caseStudyPath(p.slug)}
                         className={`w-full text-left px-4 py-3 pl-8 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line last:border-0 cursor-pointer flex items-center gap-2`}
                       >
-                        <span className="font-bold shrink-0">-</span>
+                        <span className="font-bold shrink-0" aria-hidden="true">-</span>{' '}
                         {p.title}
-                      </Link>
-                    ))}
+                      </Link>,
+                      ' ',
+                    ])}
                   </div>
                 </div>
               </li>
@@ -1066,7 +1072,7 @@ function ClassicApp() {
                           href={caseStudyPath(p.slug)}
                           className={`text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 pl-4`}
                         >
-                          <span className="font-bold shrink-0">-</span>
+                          <span className="font-bold shrink-0" aria-hidden="true">-</span>{' '}
                           {p.title}
                         </Link>
                       ))}
@@ -1159,12 +1165,12 @@ function ClassicApp() {
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
-              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>
-              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>
+              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>{' '}
+              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>{' '}
               <div className="flex flex-col items-start gap-2">
                 <TextLink variant="muted" href={pagePath('work')} className="text-left w-fit">Work</TextLink>
                 <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-line ml-2 mt-2">
-                  {PROJECTS.map(p => (
+                  {PROJECTS.flatMap(p => [
                     <TextLink
                       key={p.id}
                       variant="muted"
@@ -1172,14 +1178,15 @@ function ClassicApp() {
                       className="text-xs text-left"
                     >
                       {p.title}
-                    </TextLink>
-                  ))}
+                    </TextLink>,
+                    ' ',
+                  ])}
                 </div>
               </div>
-              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>
-              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>
+              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>{' '}
+              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>{' '}
               {/* Static file, not a route, so a plain anchor rather than Link */}
-              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>
+              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>{' '}
               <Link
                 href="/rabbit-hole"
                 className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
@@ -1227,7 +1234,7 @@ function ClassicApp() {
               </a>
             </div>
             <p className="flex flex-col items-center text-center text-sm text-muted">
-              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>{' '}
               <span>Built with accessibility in mind.</span>
             </p>
             <TextLink
@@ -1557,7 +1564,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
             </h1>
             <h2 className="heading-2 mb-6 text-ink">
-              Hey 👋 I'm <span className="text-accent">Dan!</span>
+              Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
             </h2>
             <div className="body-base text-ink space-y-4 mb-8">
               {HOME_INTRO.map(line => <p key={line}>{line}</p>)}
@@ -1580,7 +1587,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
         <div className="mb-12 flex flex-col items-start">
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
             <h2 id="ethos-heading" className="heading-3 m-0">{ETHOS_TITLE}</h2>
-            <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
+            <div className="flex flex-row flex-wrap lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
               <TextLink
                 variant="accent"
                 native
@@ -1589,7 +1596,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 rel="noopener noreferrer"
                 className="whitespace-nowrap"
               >
-                About EN 301 549 <ExternalLink size={16} />
+                EN 301 549 guide<span className="sr-only"> (opens in a new tab)</span> <ExternalLink size={16} aria-hidden="true" />
               </TextLink>
               <TextLink
                 variant="accent"
@@ -1599,7 +1606,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 rel="noopener noreferrer"
                 className="whitespace-nowrap"
               >
-                About W3C <ExternalLink size={16} />
+                WCAG 2.2 reference<span className="sr-only"> (opens in a new tab)</span> <ExternalLink size={16} aria-hidden="true" />
               </TextLink>
             </div>
           </div>
@@ -1638,7 +1645,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
         <div className="flex items-center justify-between mb-6">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
           <TextLink variant="accent" href={pagePath('work')}>
-            View All <ArrowRight size={16} strokeWidth={2.5} />
+            View All<span className="sr-only"> Projects</span> <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
           </TextLink>
         </div>
         <p className="body-base text-muted max-w-3xl text-left mb-12">
@@ -1680,11 +1687,11 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             )}
             <div className="flex items-center gap-3 mb-6 border-b border-line pb-4">
               <div className="w-12 h-12 rounded-full border border-line overflow-hidden" aria-hidden="true">
-                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
+                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
               </div>
               <div>
                 <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
-                <p className="label-base text-accent">My Story</p>
+                <h2 className="label-base text-accent">My Story</h2>
               </div>
             </div>
             <div data-place-flow className="prose prose-invert max-w-none text-body space-y-4">
@@ -1729,7 +1736,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                   {AI_WORKFLOW.agents.map((role, i, roles) => (
                     <li key={role} className="flex items-center">
                       <span className="flex items-center gap-2 border border-line bg-surface rounded-lg px-2.5 py-1.5 text-sm text-ink">
-                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>{' '}
                         {role}
                       </span>
                       {i < roles.length - 1 && <ArrowRight size={14} className="mx-1.5 text-muted shrink-0" aria-hidden="true" />}
@@ -1765,9 +1772,10 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               <div className="flex flex-wrap items-center gap-2">
                 <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
                 <ul className="flex flex-wrap gap-2" aria-labelledby="ai-workflow-stack">
-                  {AI_WORKFLOW.stack.map(tool => (
-                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
-                  ))}
+                  {AI_WORKFLOW.stack.flatMap(tool => [
+                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>,
+                    ' ',
+                  ])}
                 </ul>
               </div>
 
@@ -1921,11 +1929,12 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             <p className="label-base text-accent mb-4">{project.arc.name}</p>
           )}
           <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.map(tag => (
+            {project.tags.flatMap(tag => [
               <span key={tag} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">
                 {tag}
-              </span>
-            ))}
+              </span>,
+              ' ',
+            ])}
           </div>
           <h1 className="heading-1 mb-6" tabIndex={-1}>{project.title}</h1>
           <div className="inline-block bg-accent/10 border border-accent/30 text-accent px-4 py-2 font-mono text-sm mb-3">
@@ -2036,8 +2045,8 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
                 <div className="space-y-6">
                   {project.metrics.map((m: CaseStudyMetric, idx: number) => (
                     <div key={idx}>
-                      <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>
-                      <div className="text-ink font-medium mb-1">{m.label}</div>
+                      <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>{' '}
+                      <div className="text-ink font-medium mb-1">{m.label}</div>{' '}
                       <p className="text-muted text-sm">{m.description}</p>
                     </div>
                   ))}
@@ -2173,7 +2182,7 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
       
       <div data-place="head" className="w-full max-w-2xl text-center mb-10">
         <div className="w-24 h-24 rounded-full mx-auto mb-6 overflow-hidden border border-line" aria-hidden="true">
-           <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
+           <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
         </div>
         <h1 className="heading-3 mb-2" tabIndex={-1}>Dan Dechiara</h1>
       </div>
@@ -2331,7 +2340,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
-          View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
       </div>
     </article>
@@ -2416,7 +2425,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
-          Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
         <ul className="flex flex-wrap gap-2 relative z-10" aria-label="Technologies used">
           {project.tags.map((tag: string) => (
@@ -2436,7 +2445,7 @@ function ResumeItem({ role, company, period }: { role: string, company: string, 
       <div className="absolute w-2 h-2 bg-accent rounded-full -left-[5px] top-1.5"></div>
       <h3 className="text-sm font-bold text-ink">{role}</h3>
       <div className="flex flex-col mt-1 gap-1">
-        <span className="text-sm text-muted">{company}</span>
+        <span className="text-sm text-muted">{company}</span>{' '}
         <span className="label-base text-muted">{period}</span>
       </div>
     </div>

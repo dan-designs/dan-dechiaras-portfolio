@@ -56,8 +56,8 @@ export default function TrendLine({
       data-motion={motion}
       className={`${SVG_CLASS} ${className}`}
     >
-      <title id={`${id}-title`}>{title}</title>
-      <desc id={`${id}-desc`}>{desc}</desc>
+      <title id={`${id}-title`}>{title}</title>{' '}
+      <desc id={`${id}-desc`}>{desc}</desc>{' '}
       <defs>
         <clipPath id={`${id}-reveal`}>
           {/* Scaled from the left edge to reveal the line; a transform, so no layout work */}
@@ -65,13 +65,13 @@ export default function TrendLine({
         </clipPath>
       </defs>
 
-      <text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>
-      {note && <text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>}
+      <text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>{' '}
+      {note && <><text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>{' '}</>}
 
       {gridlines.map(tick => (
         <g key={tick}>
           <line x1={PLOT_LEFT} x2={PLOT_RIGHT} y1={y(tick)} y2={y(tick)} strokeWidth={1} strokeDasharray={tick === 0 ? undefined : '2 4'} className={AXIS} />
-          <text x={PLOT_LEFT - 8} y={y(tick) + 3} fontSize={9} textAnchor="end" className={NOTE}>{formatCount(tick, 0, '', suffix)}</text>
+          <text x={PLOT_LEFT - 8} y={y(tick) + 3} fontSize={9} textAnchor="end" className={NOTE}>{formatCount(tick, 0, '', suffix)}</text>{' '}
         </g>
       ))}
 
@@ -82,8 +82,8 @@ export default function TrendLine({
           <circle cx={x(i)} cy={y(p.value)} r={4} className="fill-accent" data-anim="fade" />
           <text x={x(i)} y={y(p.value) - 12} fontSize={16} textAnchor={anchor(i)} className={`${NUMERAL} ${i === points.length - 1 ? 'fill-accent' : 'fill-neutral-100'}`} {...countAttributes(p.value, decimals, '', suffix)}>
             {formatCount(p.value, decimals, '', suffix)}
-          </text>
-          <text x={x(i)} y={PLOT_BOTTOM + 20} fontSize={9} textAnchor={anchor(i)} className={LABEL}>{p.label}</text>
+          </text>{' '}
+          <text x={x(i)} y={PLOT_BOTTOM + 20} fontSize={9} textAnchor={anchor(i)} className={LABEL}>{p.label}</text>{' '}
         </g>
       ))}
     </svg>

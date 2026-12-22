@@ -57,7 +57,7 @@ test('validation limits', () => {
 });
 
 test('answer() streams filtered events with a fake model', async () => {
-  const deltas = ['He builds with Figma [[/about#dan-dechiara]] [[made/up#id]].', '\n<followups>design-to-code, tools, bogus</followups>'];
+  const deltas = ['He builds with Figma [[/about#my-story]] [[made/up#id]].', '\n<followups>design-to-code, tools, bogus</followups>'];
   let sent: any;
   const fake = { messages: { stream(params: any) {
     sent = params;
@@ -69,7 +69,7 @@ test('answer() streams filtered events with a fake model', async () => {
   const events: ChatEvent[] = [];
   for await (const e of answer(validate({ questionId: 'tools', history: [{ role: 'user', text: 'a' }, { role: 'assistant', text: 'b' }] }) as any, fake)) events.push(e);
   const text = events.filter((e) => e.type === 'text').map((e: any) => e.text).join('');
-  assert.equal(text, 'He builds with Figma [[/about#dan-dechiara]] .');
+  assert.equal(text, 'He builds with Figma [[/about#my-story]] .');
   const done = events.at(-1) as any;
   assert.equal(done.type, 'done');
   assert.deepEqual(done.citations.map((c: any) => c.href), ['/about']);

@@ -64,7 +64,7 @@ const caseStudy: CaseStudy = {
           </div>
           <img
             src="/images/work/srts-ipad.webp"
-            alt="The SRTS iPad application interface."
+            alt="The SRTS home screen on an iPad, divided into four sections: Know How, Techniques, Games, and Review."
             width={1000}
             height={815}
             loading="lazy"

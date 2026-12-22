@@ -168,7 +168,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                     aria-hidden="true"
                     className="mt-auto self-start inline-flex items-center gap-2 bg-accent text-canvas border-2 border-transparent px-5 py-2.5 text-sm font-semibold group-hover:bg-accent-dark transition-all duration-300 group-hover:scale-[1.02] rounded-sm"
                   >
-                    Read Post
+                    <span>Read Post<span className="sr-only">: {post.title}</span></span>
                     <ArrowRight size={16} />
                   </div>
                 </div>
@@ -204,13 +204,14 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
             <fieldset>
               <legend className="label-base text-body mb-4">Topic</legend>
               <div className="space-y-3">
-                {ALL_TAGS.map(tag => (
+                {ALL_TAGS.flatMap(tag => [
                   <label key={tag} className="flex items-center gap-3 text-sm text-body cursor-pointer">
                     <input type="checkbox" checked={tags.includes(tag)} onChange={() => toggle(tags, setTags, tag)} className="size-4 accent-accent" />
-                    <span className="flex-1">{tag}</span>
+                    <span className="flex-1">{tag}</span>{' '}
                     <span className="font-mono text-xs">{BLOG_POSTS.filter(post => post.tags.includes(tag)).length}</span>
-                  </label>
-                ))}
+                  </label>,
+                  ' ',
+                ])}
               </div>
             </fieldset>
             {ALL_YEARS.length > 1 && (
@@ -220,7 +221,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
                   {ALL_YEARS.map(year => (
                     <label key={year} className="flex items-center gap-3 text-sm text-body cursor-pointer">
                       <input type="checkbox" checked={years.includes(year)} onChange={() => toggle(years, setYears, year)} className="size-4 accent-accent" />
-                      <span className="flex-1">{year}</span>
+                      <span className="flex-1">{year}</span>{' '}
                       <span className="font-mono text-xs">{BLOG_POSTS.filter(post => postYear(post.date) === year).length}</span>
                     </label>
                   ))}

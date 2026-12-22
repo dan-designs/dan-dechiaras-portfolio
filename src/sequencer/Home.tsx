@@ -316,8 +316,8 @@ export function SeqHome() {
           ))}
         </ul>
         <p className="seq-note-links">
-          <a href="https://www.deque.com/en-301-549-compliance/" target="_blank" rel="noopener noreferrer">About EN 301 549<span className="sr-only"> (opens in a new tab)</span> ↗</a>
-          <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">About W3C<span className="sr-only"> (opens in a new tab)</span> ↗</a>
+          <a href="https://www.deque.com/en-301-549-compliance/" target="_blank" rel="noopener noreferrer">EN 301 549 guide<span className="sr-only"> (opens in a new tab)</span> ↗</a>
+          <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2 reference<span className="sr-only"> (opens in a new tab)</span> ↗</a>
         </p>
       </section>
     </div>

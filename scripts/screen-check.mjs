@@ -20,7 +20,7 @@ if (!existsSync(join(dist, 'index.html'))) {
 const TITLE = 'Staff Product Designer';
 // Any of these in an identity position is a second title. The lookbehind lets the real one through
 const OTHER_TITLES = /(?<!Staff )\bProduct Designer\b|\bDesign Engineer\b|\bProduct Builder\b|\bFounding (?:Product )?Designer\b|\b(?:founding and )?staff-level product designer\b|\bUX\/UI Designer\b/gi;
-const GENERIC_LINK = /^(read more|click here|learn more|view project|view more|read post|see more|more|here)$/i;
+const GENERIC_LINK = /^(read more|click here|learn more|view project|view more|read post|see more|more|here|view all)$/i;
 const DESCRIPTION_MAX = 155;
 
 const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
@@ -37,7 +37,7 @@ function pieces(node) {
       if (n.text) { out.push({ text: n.text, block }); block = false; }
       return;
     }
-    if (n.nodeType !== NodeType.ELEMENT_NODE || SKIP.has(n.tagName)) return;
+    if (n.nodeType !== NodeType.ELEMENT_NODE || SKIP.has(n.tagName) || n.hasAttribute('hidden')) return;
     if (n.tagName === 'IMG') {
       const alt = n.getAttribute('alt');
       if (alt) { out.push({ text: ` ${alt} `, block: true }); block = true; }

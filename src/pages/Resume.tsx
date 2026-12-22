@@ -66,7 +66,7 @@ export function ResumePage() {
             <ul className="space-y-1">
               {group.roles.map(r => (
                 <li key={r.period} className="flex flex-wrap justify-between gap-x-4 text-body">
-                  <span>{r.role}</span>
+                  <span>{r.role}</span>{' '}
                   <span className="label-base text-muted">{r.period}</span>
                 </li>
               ))}
@@ -99,7 +99,7 @@ export function ResumePage() {
             <div key={s.group}>
               <h3 className="label-base text-muted mb-2">{s.group}</h3>
               <ul className="space-y-1 text-body body-sm">
-                {s.items.map(item => <li key={item}>{item}</li>)}
+                {s.items.flatMap(item => [<li key={item}>{item}</li>, ' '])}
               </ul>
             </div>
           ))}

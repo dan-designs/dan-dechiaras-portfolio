@@ -18,7 +18,7 @@ const caseStudy: CaseStudy = {
   process: "Placeholder process text for The Global Scale Engine.",
   impact: "Successfully de-risked the business and unlocked international expansion for Campspot.",
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1773077944/Systems_Project_xswb3k.png",
-  altText: "Campspot Design System Collage",
+  altText: "Three overlapping design system pages: accent colors named Glow, Glacial, Lilac, Bud, Sunset, Pollen, and Mint; a Storybook component list; and a table of Campspot semantic tokens for light and dark mode.",
   ariaLabel: "Campspot Design System documentation and Storybook component library",
   ariaDescribedBy: "systems-desc",
   ariaDescription: "A collage showing color palettes, Storybook UI, and semantic token tables for light and dark modes.",

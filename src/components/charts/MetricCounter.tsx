@@ -27,7 +27,7 @@ export default function MetricCounter({
       <p className="flex items-baseline gap-3">
         <span className="font-mono font-bold text-2xl text-accent tabular-nums" {...countAttributes(value, decimals, prefix, suffix)}>
           {formatCount(value, decimals, prefix, suffix)}
-        </span>
+        </span>{' '}
         <span className="label-base text-neutral-300">{label}</span>
       </p>
       {bar !== undefined && (

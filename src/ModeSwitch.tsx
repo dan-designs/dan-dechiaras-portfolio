@@ -71,9 +71,10 @@ export function ModeSwitch({ id }: { id: string }) {
 
   return (
     <fieldset data-mode-switch data-position={position} className="mode-switch notranslate" aria-describedby={tipId} {...handlers}>
-      <legend className="sr-only">Site mode</legend>
+      <legend className="sr-only">Site mode</legend>{' '}
       <span className="mode-switch-cap" aria-hidden="true" />
-      {OPTIONS.map(({ mode: value, label, beta }) => (
+      {/* The ' ' between parts keeps their words apart in plain text; flex and grid layouts don't draw it */}
+      {OPTIONS.flatMap(({ mode: value, label, beta }) => [
         <label key={value} className="mode-switch-option">
           <input
             ref={position === value ? checkedRef : undefined}
@@ -85,10 +86,11 @@ export function ModeSwitch({ id }: { id: string }) {
             className="sr-only"
           />
           <span className="mode-switch-led" aria-hidden="true" />
-          {label}
+          {label}{' '}
           {beta && <span className="mode-switch-beta">beta</span>}
-        </label>
-      ))}
+        </label>,
+        ' ',
+      ])}
       {tip}
     </fieldset>
   );
