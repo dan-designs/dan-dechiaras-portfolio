@@ -111,7 +111,7 @@ export function SeqWork() {
 }
 
 /** The case study's picture: a chart, a video, or an image, exactly as the page view shows it */
-function Monitor({ study }: { study: CaseStudy }) {
+export function Monitor({ study }: { study: CaseStudy }) {
   const video = useProjectVideo(study.videoUrl);
   if (study.heroVisual) return <div className="seq-monitor seq-monitor-chart">{study.heroVisual}</div>;
   if (study.videoUrl) {
@@ -245,9 +245,6 @@ export function SeqCase({ study }: { study: CaseStudy }) {
 
   const bars = total * 2;
   const playhead = ((current + progress) / total) * 100;
-  const index = PROJECTS.findIndex(p => p.slug === study.slug);
-  const prev = PROJECTS[index - 1];
-  const next = PROJECTS[index + 1];
   const section = sections[current];
 
   return (
@@ -392,20 +389,30 @@ export function SeqCase({ study }: { study: CaseStudy }) {
         </div>
       </div>
 
-      <nav aria-label="More patterns" className="seq-case-next">
-        {prev ? (
-          <Link href={caseStudyPath(prev.slug)} className="seq-panel seq-next-link">
-            <span className="seq-eyebrow">◂ Pattern {padNumber(prev.number)}</span>
-            <span className="seq-display">{prev.study.title}</span>
-          </Link>
-        ) : <span />}
-        {next ? (
-          <Link href={caseStudyPath(next.slug)} className="seq-panel seq-next-link is-next">
-            <span className="seq-eyebrow">Pattern {padNumber(next.number)} ▸</span>
-            <span className="seq-display">{next.study.title}</span>
-          </Link>
-        ) : <span />}
-      </nav>
+      <MorePatterns slug={study.slug} />
     </div>
+  );
+}
+
+/** Previous and next case studies, in bank order */
+export function MorePatterns({ slug }: { slug: string }) {
+  const index = PROJECTS.findIndex(p => p.slug === slug);
+  const prev = PROJECTS[index - 1];
+  const next = PROJECTS[index + 1];
+  return (
+    <nav aria-label="More patterns" className="seq-case-next">
+      {prev ? (
+        <Link href={caseStudyPath(prev.slug)} className="seq-panel seq-next-link">
+          <span className="seq-eyebrow">◂ Pattern {padNumber(prev.number)}</span>
+          <span className="seq-display">{prev.study.title}</span>
+        </Link>
+      ) : <span />}
+      {next ? (
+        <Link href={caseStudyPath(next.slug)} className="seq-panel seq-next-link is-next">
+          <span className="seq-eyebrow">Pattern {padNumber(next.number)} ▸</span>
+          <span className="seq-display">{next.study.title}</span>
+        </Link>
+      ) : <span />}
+    </nav>
   );
 }

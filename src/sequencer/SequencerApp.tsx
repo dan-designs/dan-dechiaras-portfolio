@@ -15,6 +15,8 @@ import '@fontsource/barlow-condensed/700.css';
 import './sequencer.css';
 import { SeqHome } from './Home';
 import { SeqWork, SeqCase } from './Work';
+import { SeqPattern } from './Pattern';
+import { patternBySlug } from './patterns';
 import { SeqAbout } from './About';
 import { SeqBlogIndex, SeqBlogPost } from './Blog';
 import { SeqConnect, SeqResume, SeqRabbitHole, SeqNotFound, SeqAsk } from './Pages';
@@ -107,7 +109,7 @@ export default function SequencerApp() {
         <main id="main-content" className={`seq-main${isTablet && xray ? ' seq-main-docked' : ''}`}>
           {xray && <A11yExplainerCard />}
           {page === 'welcome' && <SeqHome />}
-          {page === 'work' && (study ? <SeqCase study={study} /> : <SeqWork />)}
+          {page === 'work' && (study ? <CasePage study={study} /> : <SeqWork />)}
           {page === 'about' && <SeqAbout />}
           {page === 'blog' && (postSlug ? <SeqBlogPost slug={postSlug} /> : <SeqBlogIndex />)}
           {page === 'connect' && <SeqConnect />}
@@ -175,4 +177,10 @@ export default function SequencerApp() {
       </div>
     </SeqContext.Provider>
   );
+}
+
+/** A case study with a pattern plays as one; the rest keep the arrangement view */
+function CasePage({ study }: { study: (typeof CASE_STUDIES)[number] }) {
+  const pattern = patternBySlug(study.slug);
+  return pattern ? <SeqPattern study={study} pattern={pattern} /> : <SeqCase study={study} />;
 }

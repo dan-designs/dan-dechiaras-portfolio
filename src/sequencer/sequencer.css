@@ -1002,3 +1002,98 @@ html[data-view="sequencer"] body {
   .seq-socials { justify-content: center; }
   .seq-main-docked { padding-left: 0; }
 }
+
+/* ---------- Pattern: a case study as three lanes by sixteen steps ----------
+ * Lime is the light for "on" and amber the second signal; neither appears
+ * here until a lens or a crossover gives it a job. With no lens, every lane
+ * carries equal weight, so beats are lit in the neutral step color.
+ */
+
+/* Links on this page take their text color; lime is kept for focus and the lens */
+.seq .seq-pattern a { color: inherit; }
+.seq .seq-pattern .seq-back { color: var(--seq-ink-2); }
+.seq .seq-pattern .seq-back:hover { color: var(--seq-ink); }
+.seq-pattern-head { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: stretch; padding: 18px 22px; }
+.seq-pattern-summary { margin-top: 12px; max-width: 72ch; }
+.seq-pattern-outcome { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-left: 22px; border-left: 1px solid var(--seq-line); }
+.seq-pattern-outcome-text { margin: 0; font-family: var(--seq-display); font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--seq-ink); }
+
+.seq-pgrid-panel { position: relative; padding: 16px 18px 20px; }
+.seq-pgrid-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+.seq-pgrid-head .seq-eyebrow { margin: 0; }
+.seq-pgrid-legend { margin: 0; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--seq-ink-3); }
+
+.seq-pgrid {
+  display: grid;
+  grid-template-columns: 120px repeat(4, minmax(0, 1fr)) 10px repeat(4, minmax(0, 1fr)) 10px repeat(4, minmax(0, 1fr)) 10px repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto repeat(3, 52px);
+  gap: 6px;
+}
+.seq-pgrid > * { grid-row: var(--wr); grid-column: var(--wc) / span var(--ws); }
+
+.seq-pgrid-lane { display: flex; align-items: center; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2); }
+.seq-pgrid-section {
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--seq-line-2);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--seq-ink);
+  text-decoration: none;
+}
+.seq-pgrid-section:hover { border-bottom-color: var(--seq-ink-3); }
+.seq-pgrid-range { color: var(--seq-ink-3); letter-spacing: 0.06em; }
+.seq-pgrid-num { font-size: 10px; text-align: center; color: var(--seq-ink-3); }
+
+/* A key: an empty step is an outline; a beat is a filled key (shape and fill, not color alone) */
+.seq-pkey { display: block; min-height: 30px; background: var(--seq-step); border: 1px solid var(--seq-line); }
+.seq-pkey.is-trig { background: var(--seq-lit); border-color: var(--seq-lit-edge); position: relative; }
+.seq-pkey.is-trig::before { content: ""; position: absolute; top: 6px; left: 6px; width: 12px; height: 3px; background: var(--seq-ink-3); }
+.seq-pkey.is-trig:hover { border-color: var(--seq-ink-2); }
+.seq-pgrid a:focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
+
+/* The plain list: the whole story in step order */
+.seq-plist { display: flex; flex-direction: column; gap: 14px; }
+.seq-plist-section { padding: 22px 28px 8px; scroll-margin-top: 16px; }
+.seq-plist-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; }
+.seq-plist-head .seq-eyebrow { margin: 0; }
+.seq-plist-h { margin: 0; font-size: 32px; }
+.seq-beats { list-style: none; margin: 0; padding: 0; }
+.seq-beat { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 24px; padding: 18px 0; border-top: 1px solid var(--seq-line); scroll-margin-top: 16px; }
+.seq-beat-meta { grid-column: 1; grid-row: 1 / span 2; margin: 2px 0 0; }
+.seq-beat-h { grid-column: 2; margin: 0 0 8px; font-size: 22px; }
+.seq-beat-body, .seq-beat-gated { grid-column: 2; }
+.seq-beat-body p { margin: 0; max-width: 74ch; font-size: 13.5px; line-height: 1.75; color: var(--seq-ink-2); }
+.seq-beat-body p + p { margin-top: 0.55em; }
+.seq-beat-k { margin-right: 8px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-3); }
+.seq-beat-body .seq-beat-evidence { color: var(--seq-ink); }
+.seq-beat-gated { margin: 0; font-size: 13px; color: var(--seq-ink-3); }
+.seq-beat:target { box-shadow: inset 3px 0 0 var(--seq-ink-3); padding-left: 14px; }
+
+.seq-writeup .seq-section-h { font-size: 26px; }
+
+@media (max-width: 1023px) {
+  .seq-pattern-head { grid-template-columns: minmax(0, 1fr); }
+  .seq-pattern-outcome { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--seq-line); }
+  .seq-pgrid { grid-template-columns: 96px repeat(4, minmax(0, 1fr)) 6px repeat(4, minmax(0, 1fr)) 6px repeat(4, minmax(0, 1fr)) 6px repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .seq-pgrid-lane { font-size: 10px; letter-spacing: 0.06em; }
+  .seq-pgrid-range { display: none; }
+}
+
+/* Narrow: the grid turns on its side. Steps run down, lanes become columns, and the whole pattern still shows at once */
+@media (max-width: 767px) {
+  .seq-pgrid-head { flex-direction: column; gap: 6px; }
+  .seq-pgrid { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 3px 6px; }
+  .seq-pgrid > * { grid-row: var(--nr); grid-column: var(--nc) / span var(--ns); }
+  .seq-pgrid-lane { justify-content: center; padding-bottom: 4px; font-size: 10px; }
+  .seq-pgrid-section { margin-top: 8px; padding-bottom: 4px; }
+  .seq-pgrid-range { display: inline; }
+  .seq-pgrid-num { align-self: center; text-align: left; line-height: 1; }
+  .seq-pkey { min-height: 0; height: 24px; }
+  .seq-pkey.is-trig::before { top: 4px; left: 4px; width: 8px; height: 2px; }
+  .seq-plist-section { padding: 18px 16px 4px; }
+  .seq-plist-h { font-size: 26px; }
+  .seq-beat { grid-template-columns: minmax(0, 1fr); }
+  .seq-beat-meta, .seq-beat-h, .seq-beat-body, .seq-beat-gated { grid-column: 1; grid-row: auto; }
+  .seq-beat-meta { margin-bottom: 6px; }
+}
