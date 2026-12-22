@@ -12,6 +12,7 @@
     "audit": "node scripts/lighthouse-audit.mjs",
     "test": "node --test bot/tests/*.test.ts",
     "eval": "node bot/evals/run.ts",
+    "screen-check": "node scripts/screen-check.mjs",
     "ask:export": "node scripts/ask-export.mjs"
   },
   "dependencies": {
