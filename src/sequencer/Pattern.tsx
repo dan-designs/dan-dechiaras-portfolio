@@ -62,62 +62,288 @@ const narrowRow = (step: number) => {
   return 2 + s * 5 + 1 + ((step - 1) % 4);
 };
 
-/** The pattern at a glance: a beat is a lit key that links to its place in the story below */
-function PatternGrid({ pattern, cross, lens, onLens }: { pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void }) {
+/** Grid focus and selection: one cell is in the tab order at a time (roving tabindex) */
+type Cell = { step: number; lane: Lane };
+const cellKey = (c: Cell) => `${c.step}-${c.lane}`;
+const NARROW = '(max-width: 767px)';
+
+function sectionCrumb(step: number) {
+  return SECTION_LABEL[sectionOf(step)];
+}
+
+/**
+ * The pattern at a glance. ARIA rows are lanes and columns are steps, as on
+ * a wide screen; the rows use display: contents, so each cell is still placed
+ * by the CSS grid in either orientation. Every beat is a real link into the
+ * story below, so before scripts load (or without them) the grid is a table
+ * of contents; once live, arrow keys move and Enter or Space opens a beat.
+ */
+function PatternGrid({
+  pattern, cross, lens, onLens, live, focus, setFocus, open, onOpen, playhead, sweep,
+}: {
+  pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void;
+  live: boolean; focus: Cell; setFocus: (c: Cell) => void;
+  open: Trig | null; onOpen: (t: Trig | null) => void;
+  playhead: number | null; sweep: number | null;
+}) {
+  const head = sweep ?? playhead;
+  const steps = Array.from({ length: STEPS }, (_, i) => i + 1);
+
+  const moveTo = (grid: HTMLElement, next: Cell) => {
+    setFocus(next);
+    grid.querySelector<HTMLElement>(`[data-cell="${cellKey(next)}"]`)?.focus();
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]');
+    if (!el) return;
+    const [stepText, lane] = (el.dataset.cell as string).split('-') as [string, Lane];
+    const step = Number(stepText);
+    const l = LANE_ORDER.indexOf(lane);
+    // Arrow keys follow what is on screen: on a phone the grid is turned, so steps run down
+    const narrow = window.matchMedia(NARROW).matches;
+    const stepKeys = narrow ? { prev: 'ArrowUp', next: 'ArrowDown' } : { prev: 'ArrowLeft', next: 'ArrowRight' };
+    const laneKeys = narrow ? { prev: 'ArrowLeft', next: 'ArrowRight' } : { prev: 'ArrowUp', next: 'ArrowDown' };
+    let next: Cell | null = null;
+    if (e.key === stepKeys.prev) next = { step: Math.max(1, step - 1), lane };
+    else if (e.key === stepKeys.next) next = { step: Math.min(STEPS, step + 1), lane };
+    else if (e.key === laneKeys.prev) next = { step, lane: LANE_ORDER[Math.max(0, l - 1)] };
+    else if (e.key === laneKeys.next) next = { step, lane: LANE_ORDER[Math.min(LANE_ORDER.length - 1, l + 1)] };
+    else if (e.key === 'Home') next = { step: 1, lane: e.ctrlKey ? LANE_ORDER[0] : lane };
+    else if (e.key === 'End') next = { step: STEPS, lane: e.ctrlKey ? LANE_ORDER[LANE_ORDER.length - 1] : lane };
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const trig = trigAt(pattern, step, lane);
+      if (trig) onOpen(open?.id === trig.id ? null : trig);
+      return;
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      onOpen(null);
+      return;
+    }
+    if (next) {
+      e.preventDefault();
+      moveTo(e.currentTarget, next);
+    }
+  };
+
   return (
-    <nav aria-labelledby="seq-pgrid-h" className="seq-panel seq-panel-deep seq-pgrid-panel">
-      <Wire>nav · a[href="#beat"]</Wire>
+    <section aria-labelledby="seq-pgrid-h" className="seq-panel seq-panel-deep seq-pgrid-panel">
+      <Wire>div[role=grid] · roving tabindex</Wire>
       <div className="seq-pgrid-head">
-        <h2 id="seq-pgrid-h" className="seq-eyebrow">The pattern · jump to a beat</h2>
-        <p className="seq-pgrid-legend" aria-hidden="true">
-          Rows are lanes, columns are steps. A lit key is a beat. <span className="seq-pgrid-legend-cross">◆ Lanes cross</span>
+        <h2 id="seq-pgrid-h" className="seq-eyebrow">The pattern</h2>
+        <p id="seq-pgrid-hint" className="seq-pgrid-legend">
+          Each lane is a line of sixteen steps. A lit key is a beat; select one to read it here.
+          <span className="seq-pgrid-legend-cross" aria-hidden="true">◆ Lanes cross</span>
         </p>
       </div>
       <LensSwitch pattern={pattern} cross={cross} lens={lens} onLens={onLens} />
-      <div className="seq-pgrid">
-        {LANE_ORDER.map((lane, l) => (
-          <span key={lane} className={`seq-pgrid-lane is-${lane}`} style={place([l + 3, 1], [1, l + 2])} aria-hidden="true">
-            {LANE_LABEL[lane]}
-          </span>
-        ))}
+      <div className="seq-pgrid" onKeyDown={live ? onKeyDown : undefined}>
         {SECTION_ORDER.map((section, s) => (
           <a
             key={section}
             href={`#${sectionId(section)}`}
-            className="seq-pgrid-section"
+            className={`seq-pgrid-section${head && sectionOf(head) === section ? ' is-now' : ''}`}
+            aria-current={playhead && sectionOf(playhead) === section ? 'location' : undefined}
             style={place([1, 2 + s * 5, 4], [2 + s * 5, 1, 4])}
           >
             {SECTION_LABEL[section]}
             <span className="seq-pgrid-range" aria-hidden="true"> · {stepsOf(section)[0]}–{stepsOf(section)[3]}</span>
           </a>
         ))}
-        {Array.from({ length: STEPS }, (_, i) => i + 1).map(step => (
-          <StepColumn key={step} pattern={pattern} step={step} lanes={cross.get(step)} />
+        {steps.map(step => cross.has(step) && (
+          <span key={`band-${step}`} className="seq-pgrid-band" style={place([3, wideCol(step), 1, 3], [narrowRow(step), 2, 3])} aria-hidden="true" />
         ))}
+        {head && (
+          <span className="seq-pgrid-playhead" style={place([2, wideCol(head), 1, 4], [narrowRow(head), 1, 4])} aria-hidden="true" />
+        )}
+        <div role="grid" aria-labelledby="seq-pgrid-h" aria-describedby="seq-pgrid-hint" className="seq-contents">
+          <div role="row" className="seq-contents">
+            <span role="columnheader" className="sr-only">Lane</span>
+            {steps.map(step => (
+              <span
+                key={step}
+                role="columnheader"
+                className={`seq-pgrid-num${cross.has(step) ? ' is-cross' : ''}${head === step ? ' is-now' : ''}`}
+                style={place([2, wideCol(step)], [narrowRow(step), 1])}
+              >
+                <span aria-hidden="true">{padNumber(step)}</span>
+                <span className="sr-only">Step {step}, {sectionCrumb(step)}</span>
+                {cross.has(step) && <span className="seq-cross-mark" aria-hidden="true">◆</span>}
+              </span>
+            ))}
+          </div>
+          {LANE_ORDER.map((lane, l) => (
+            <div role="row" key={lane} className="seq-contents">
+              <span role="rowheader" className={`seq-pgrid-lane is-${lane}`} style={place([l + 3, 1], [1, l + 2])}>
+                {LANE_LABEL[lane]}
+              </span>
+              {steps.map(step => {
+                const trig = trigAt(pattern, step, lane);
+                const lanes = cross.get(step);
+                const cell = { step, lane };
+                const tabIndex = live ? (cellKey(cell) === cellKey(focus) ? 0 : -1) : undefined;
+                const hit = sweep === step ? ' is-hit' : '';
+                return (
+                  <span role="gridcell" key={step} className="seq-pcell" style={place([l + 3, wideCol(step)], [narrowRow(step), l + 2])}>
+                    {trig ? (
+                      <a
+                        href={`#${beatId(trig)}`}
+                        data-cell={cellKey(cell)}
+                        tabIndex={tabIndex}
+                        className={`seq-pkey is-trig is-${lane}${lanes ? ' is-cross' : ''}${open?.id === trig.id ? ' is-open' : ''}${hit}`}
+                        aria-expanded={live ? open?.id === trig.id : undefined}
+                        aria-controls={live && open?.id === trig.id ? 'seq-tdetail' : undefined}
+                        onClick={live ? e => { e.preventDefault(); setFocus(cell); onOpen(open?.id === trig.id ? null : trig); } : undefined}
+                      >
+                        <span className="sr-only">{LANE_LABEL[lane]}, step {step}, {sectionCrumb(step)}: {trig.title}{lanes ? `, ${crossWith(lane, lanes)}` : ''}</span>
+                      </a>
+                    ) : (
+                      <span data-cell={cellKey(cell)} tabIndex={tabIndex} className={`seq-pkey${hit}`} onClick={live ? () => setFocus(cell) : undefined}>
+                        <span className="sr-only">{LANE_LABEL[lane]}, step {step}: no beat</span>
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+      {open && <TrigDetail trig={open} lanes={cross.get(open.step)} onClose={() => onOpen(null)} />}
+    </section>
+  );
+}
+
+/** The selected beat, opened inline under the grid. Only the fields it has are shown */
+function TrigDetail({ trig, lanes, onClose }: { trig: Trig; lanes?: Lane[]; onClose: () => void }) {
+  const rows: [string, string][] = isOpen(trig)
+    ? ([
+      ['What happened', trig.what],
+      ['Why', trig.why],
+      ['Tradeoff', trig.tradeoff],
+      trig.lock ? [`Set by ${LANE_LABEL[trig.lock.by]}`, trig.lock.note] : undefined,
+      ['Evidence', trig.evidence],
+    ].filter((r): r is [string, string] => !!r && !!r[1]))
+    : [];
+  return (
+    <div
+      id="seq-tdetail"
+      role="region"
+      aria-labelledby="seq-tdetail-h"
+      className="seq-tdetail"
+      onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } }}
+    >
+      <Wire>div[role=region] · inline, no modal</Wire>
+      <p className="seq-eyebrow seq-tdetail-meta">
+        Step {padNumber(trig.step)} · {SECTION_LABEL[sectionOf(trig.step)]} · {LANE_LABEL[trig.lane]}
+        {lanes && <span className="seq-beat-cross"><span aria-hidden="true">◆ </span>{crossWith(trig.lane, lanes).replace(/^c/, 'C')}</span>}
+      </p>
+      <h3 id="seq-tdetail-h" className="seq-display seq-tdetail-h">{trig.title}</h3>
+      {rows.length ? (
+        <dl className="seq-tdetail-fields">
+          {rows.map(([k, v]) => (
+            <div key={k} className={k === 'Evidence' ? 'is-evidence' : undefined}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="seq-beat-gated">Details available on request.</p>
+      )}
+      <div className="seq-tdetail-actions">
+        <a href={`#${beatId(trig)}`}>Read it in the story ▾</a>
+        <button type="button" onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A slim strip that stays at the top while the story is read: sixteen step
+ * lamps with the playhead on the step being read, and the four section names
+ * as jump links.
+ */
+function StoryStrip({ pattern, lens, playhead }: { pattern: Pattern; lens: Lane | null; playhead: number | null }) {
+  return (
+    <nav aria-label="Story position" className="seq-panel seq-pstrip">
+      <ul className="seq-pstrip-sections">
+        {SECTION_ORDER.map(section => (
+          <li key={section}>
+            <a
+              href={`#${sectionId(section)}`}
+              className={playhead && sectionOf(playhead) === section ? 'is-now' : undefined}
+              aria-current={playhead && sectionOf(playhead) === section ? 'location' : undefined}
+            >
+              {SECTION_LABEL[section]}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="seq-pstrip-steps" aria-hidden="true">
+        {Array.from({ length: STEPS }, (_, i) => i + 1).map(step => {
+          const here = pattern.trigs.filter(t => t.step === step);
+          const lit = here.length > 0;
+          const inLens = !!lens && here.some(t => t.lane === lens);
+          return (
+            <span
+              key={step}
+              className={`seq-pstrip-step${lit ? ' is-lit' : ''}${inLens ? ' is-lens' : ''}${playhead === step ? ' is-now' : ''}`}
+            />
+          );
+        })}
       </div>
     </nav>
   );
 }
 
-function StepColumn({ pattern, step, lanes }: { pattern: Pattern; step: number; lanes?: Lane[] }) {
-  return (
-    <>
-      <span className={`seq-pgrid-num${lanes ? ' is-cross' : ''}`} style={place([2, wideCol(step)], [narrowRow(step), 1])} aria-hidden="true">
-        {padNumber(step)}{lanes && <span className="seq-cross-mark">◆</span>}
-      </span>
-      {lanes && <span className="seq-pgrid-band" style={place([3, wideCol(step), 1, 3], [narrowRow(step), 2, 3])} aria-hidden="true" />}
-      {LANE_ORDER.map((lane, l) => {
-        const trig = trigAt(pattern, step, lane);
-        const style = place([l + 3, wideCol(step)], [narrowRow(step), l + 2]);
-        if (!trig) return <span key={lane} className="seq-pkey" style={style} aria-hidden="true" />;
-        return (
-          <a key={lane} href={`#${beatId(trig)}`} className={`seq-pkey is-trig is-${lane}${lanes ? ' is-cross' : ''}`} style={style}>
-            <span className="sr-only">{LANE_LABEL[lane]}, step {step}, {SECTION_LABEL[sectionOf(step)]}: {trig.title}{lanes ? `, ${crossWith(lane, lanes)}` : ''}</span>
-          </a>
-        );
-      })}
-    </>
-  );
+/** Playhead = scroll position: the beat crossing a line 40% down the window is the step being read */
+function usePlayhead(): number | null {
+  const [step, setStep] = useState<number | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const list = document.querySelector('.seq-plist');
+      if (!list) return;
+      const box = list.getBoundingClientRect();
+      if (box.top > line || box.bottom < line) { setStep(null); return; }
+      let current: number | null = null;
+      for (const beat of list.querySelectorAll<HTMLElement>('[data-step]')) {
+        if (beat.getBoundingClientRect().top <= line) current = Number(beat.dataset.step);
+        else break;
+      }
+      setStep(current ?? 1);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(read); };
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return step;
+}
+
+/** On load the playhead runs the pattern once, lighting each step as it passes; never with reduced motion */
+function useLoadSweep(slug: string): number | null {
+  const [step, setStep] = useState<number | null>(null);
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    let s = 0;
+    const timer = window.setInterval(() => {
+      s += 1;
+      if (s > STEPS) { window.clearInterval(timer); setStep(null); return; }
+      setStep(s);
+    }, 70);
+    return () => { window.clearInterval(timer); setStep(null); };
+  }, [slug]);
+  return step;
 }
 
 /** Read the pattern through one lane: a native radio group, kept in step with ?lens= */
@@ -153,7 +379,7 @@ function LensSwitch({ pattern, cross, lens, onLens }: { pattern: Pattern; cross:
 /** One beat, written out in full: the plain list is the whole story with no interaction */
 function Beat({ trig, lanes }: { trig: Trig; lanes?: Lane[] }) {
   return (
-    <li id={beatId(trig)} className={`seq-beat is-${trig.lane}${lanes ? ' is-cross' : ''}`}>
+    <li id={beatId(trig)} data-step={trig.step} className={`seq-beat is-${trig.lane}${lanes ? ' is-cross' : ''}`}>
       <p className="seq-eyebrow seq-beat-meta">
         <span className="seq-beat-led" aria-hidden="true" />Step {padNumber(trig.step)} · {LANE_LABEL[trig.lane]}
         {lanes && <span className="seq-beat-cross"><span aria-hidden="true">◆ </span>{crossWith(trig.lane, lanes).replace(/^c/, 'C')}</span>}
@@ -174,10 +400,11 @@ function Beat({ trig, lanes }: { trig: Trig; lanes?: Lane[] }) {
   );
 }
 
-function PatternList({ pattern, cross }: { pattern: Pattern; cross: Crossings }) {
+function PatternList({ pattern, cross, lens, playhead }: { pattern: Pattern; cross: Crossings; lens: Lane | null; playhead: number | null }) {
   const beats = inOrder(pattern);
   return (
     <div className="seq-plist">
+      <StoryStrip pattern={pattern} lens={lens} playhead={playhead} />
       {SECTION_ORDER.map(section => {
         const inSection = beats.filter(t => sectionOf(t.step) === section);
         const lanes = new Set<Lane>(inSection.map(t => t.lane));
@@ -231,10 +458,23 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
   const [lens, setLens] = useState<Lane | null>(null);
   useEffect(() => { setLens(readLens()); }, [study.slug]);
   const chooseLens = (next: Lane | null) => { setLens(next); writeLens(next); };
+  // The grid becomes a keyboard widget once scripts run; until then its keys are plain links
+  const [live, setLive] = useState(false);
+  useEffect(() => { setLive(true); }, []);
+  const first = inOrder(pattern)[0];
+  const [focus, setFocus] = useState<Cell>({ step: first.step, lane: first.lane });
+  const [open, setOpen] = useState<Trig | null>(null);
+  useEffect(() => {
+    setOpen(null);
+    setFocus({ step: first.step, lane: first.lane });
+  }, [study.slug]);
+  const playhead = usePlayhead();
+  const sweep = useLoadSweep(study.slug);
   return (
     <div className="seq-case seq-pattern" data-lens={lens ?? undefined}>
       <XrayNotes notes={[
-        { title: 'Keys Are Links', description: 'Each lit key links to its beat in the story below, and each section label to its part, so the grid works as a table of contents with or without JavaScript.' },
+        { title: 'A Real Grid', description: 'The pattern is an ARIA grid: one Tab stop, arrow keys to move (they follow the screen, so on a phone Down is the next step), Enter or Space to open a beat inline below, and Escape to close it. Each key is still a link, so before scripts load it jumps to the beat in the story.' },
+        { title: 'Playhead Follows the Reader', description: 'The step being read is marked in the grid and in the strip that stays at the top of the story, and its section link carries aria-current. The opening sweep runs only when the visitor allows motion.' },
         { title: 'One Order at Every Width', description: 'On a phone the grid turns on its side instead of scrolling or paging. The markup is the same, so reading and tab order stay step by step at every width.' },
         { title: 'A Lens, Not a Filter', description: 'Focusing on a lane is a native radio group that brightens one lane and dims the rest without hiding anything. Lit and dimmed keys differ in fill and outline as well as color, and the choice is kept in the address so a link opens the same lens.' },
         { title: 'Where Lanes Cross', description: 'Steps where two lanes act together carry a diamond marker and an outline, and each key there is announced as a crossover with the other lane. Crossovers stay lit in every lens.' },
@@ -254,8 +494,12 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
         </div>
       </header>
 
-      <PatternGrid pattern={pattern} cross={cross} lens={lens} onLens={chooseLens} />
-      <PatternList pattern={pattern} cross={cross} />
+      <PatternGrid
+        pattern={pattern} cross={cross} lens={lens} onLens={chooseLens}
+        live={live} focus={focus} setFocus={setFocus} open={open} onOpen={setOpen}
+        playhead={playhead} sweep={sweep}
+      />
+      <PatternList pattern={pattern} cross={cross} lens={lens} playhead={playhead} />
       <WriteUp study={study} />
       <MorePatterns slug={study.slug} />
     </div>

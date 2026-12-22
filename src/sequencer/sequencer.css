@@ -1029,7 +1029,7 @@ html[data-view="sequencer"] body {
   grid-template-rows: auto auto repeat(3, 52px);
   gap: 6px;
 }
-.seq-pgrid > * { grid-row: var(--wr) / span var(--wrs); grid-column: var(--wc) / span var(--ws); }
+.seq-pgrid > *, .seq-pgrid .seq-contents > * { grid-row: var(--wr) / span var(--wrs); grid-column: var(--wc) / span var(--ws); }
 
 .seq-pgrid-lane { display: flex; align-items: center; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2); }
 .seq-pgrid-section {
@@ -1134,6 +1134,63 @@ html[data-view="sequencer"] body {
   .seq-pkey, .seq-pgrid-lane, .seq-beat-h, .seq-beat-body p, .seq-beat-led { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
 }
 
+/* The grid as a widget: rows only group cells for assistive tech, the CSS grid still places every cell */
+.seq-contents { display: contents; }
+.seq-pcell { display: block; min-width: 0; }
+.seq-pcell > .seq-pkey { height: 100%; }
+.seq-pgrid .seq-pkey:focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; position: relative; z-index: 2; }
+.seq-pgrid-lane, .seq-pgrid-num { position: relative; }
+/* The open beat: a raised notch under the key, in ink, plus aria-expanded */
+.seq-pkey.is-trig.is-open { box-shadow: inset 0 0 0 2px var(--seq-ink); }
+.seq-pkey.is-trig.is-open::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; margin-left: -5px; background: var(--seq-ink); clip-path: polygon(50% 100%, 0 0, 100% 0); }
+
+/* The playhead: the step being read, a lime bar over its column */
+.seq-pgrid-playhead { border-top: 2px solid var(--seq-signal); background: color-mix(in srgb, var(--seq-signal) 7%, transparent); pointer-events: none; margin-top: -4px; }
+.seq-pgrid-num.is-now { color: var(--seq-signal); }
+.seq-pgrid-section.is-now { border-bottom-color: var(--seq-signal); }
+.seq-pkey.is-hit { border-color: var(--seq-signal-hi); }
+.seq-pkey.is-trig.is-hit { background: var(--seq-signal-hi); }
+
+/* Detail, inline under the grid */
+.seq-tdetail { position: relative; margin-top: 20px; padding: 18px 20px; background: var(--seq-panel); border: 1px solid var(--seq-line-2); border-top: 2px solid var(--seq-ink-3); }
+.seq-tdetail-meta { margin: 0 0 6px; }
+.seq-tdetail-h { margin: 0 0 12px; font-size: 26px; }
+.seq-tdetail-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; margin: 0; }
+.seq-tdetail-fields dt { margin-bottom: 4px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-3); }
+.seq-tdetail-fields dd { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--seq-ink-2); }
+.seq-tdetail-fields .is-evidence dd { color: var(--seq-ink); }
+.seq-tdetail-actions { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+.seq .seq-pattern .seq-tdetail-actions a { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--seq-ink-2); }
+.seq-tdetail-actions button {
+  min-height: 30px; padding: 0 12px; border: 1px solid var(--seq-line-2); background: var(--seq-step);
+  font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2); cursor: pointer;
+}
+.seq-tdetail-actions button:hover { border-color: var(--seq-ink-3); color: var(--seq-ink); }
+.seq-tdetail-actions :focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
+
+/* The story strip: stays at the top while the list is read */
+.seq-pstrip { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 18px; padding: 10px 18px; }
+.seq-pstrip-sections { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.seq .seq-pattern .seq-pstrip-sections a { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--seq-ink-3); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.seq .seq-pattern .seq-pstrip-sections a:hover { color: var(--seq-ink); }
+.seq .seq-pattern .seq-pstrip-sections a.is-now { color: var(--seq-ink); border-bottom-color: var(--seq-signal); }
+.seq-pstrip-sections a:focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
+.seq-pstrip-steps { flex: 1; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+.seq-pstrip-step { height: 8px; border: 1px solid var(--seq-line-2); }
+.seq-pstrip-step:nth-child(4n) { margin-right: 4px; }
+.seq-pstrip-step.is-lit { background: var(--seq-lit); border-color: var(--seq-lit-edge); }
+.seq-pattern[data-lens] .seq-pstrip-step.is-lit { background: transparent; border-color: var(--seq-lit-edge); }
+.seq-pattern[data-lens] .seq-pstrip-step.is-lens { background: var(--seq-lit); }
+.seq-pstrip-step.is-now { height: 12px; background: var(--seq-signal); border-color: var(--seq-signal-hi); }
+.seq-plist-section, .seq-beat { scroll-margin-top: 56px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seq-pgrid-playhead { transition: none; }
+  .seq-pstrip-step { transition: background-color 120ms ease, height 120ms ease; }
+  .seq-tdetail { animation: seq-tdetail-in 180ms ease-out; }
+  @keyframes seq-tdetail-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+
 @media (max-width: 1023px) {
   .seq-pattern-head { grid-template-columns: minmax(0, 1fr); }
   .seq-pattern-outcome { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--seq-line); }
@@ -1146,12 +1203,12 @@ html[data-view="sequencer"] body {
 @media (max-width: 767px) {
   .seq-pgrid-head { flex-direction: column; gap: 6px; }
   .seq-pgrid { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 3px 6px; }
-  .seq-pgrid > * { grid-row: var(--nr) / span var(--nrs); grid-column: var(--nc) / span var(--ns); }
+  .seq-pgrid > *, .seq-pgrid .seq-contents > * { grid-row: var(--nr) / span var(--nrs); grid-column: var(--nc) / span var(--ns); }
   .seq-pgrid-lane { justify-content: center; padding-bottom: 4px; font-size: 10px; }
   .seq-pgrid-section { margin-top: 8px; padding-bottom: 4px; }
   .seq-pgrid-range { display: inline; }
   .seq-pgrid-num { align-self: center; text-align: left; line-height: 1; }
-  .seq-pkey { min-height: 0; height: 24px; }
+  .seq-pkey, .seq-pcell > .seq-pkey { min-height: 0; height: 24px; }
   .seq-pkey.is-trig::before { top: 4px; left: 4px; width: 8px; height: 2px; }
   .seq-plist-section { padding: 18px 16px 4px; }
   .seq-plist-h { font-size: 26px; }
@@ -1161,4 +1218,11 @@ html[data-view="sequencer"] body {
   .seq-cross-mark { display: inline; margin: 0 0 0 4px; }
   .seq-pgrid-band { outline-offset: 2px; }
   .seq-lens-legend { float: none; width: 100%; margin-bottom: 2px; }
+  .seq-pgrid-playhead { border-top: 0; border-left: 2px solid var(--seq-signal); margin: 0 0 0 -6px; }
+  .seq-pkey.is-trig.is-open::after { display: none; }
+  .seq-tdetail { padding: 14px; }
+  .seq-tdetail-h { font-size: 22px; }
+  .seq-pstrip { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px; }
+  .seq-pstrip-sections { justify-content: space-between; }
+  .seq-pstrip-step:nth-child(4n) { margin-right: 2px; }
 }
