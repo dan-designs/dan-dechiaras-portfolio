@@ -1,10 +1,6 @@
 # Screen check
 
-Fail: 1 problem in 1 of 29 files (every page, plus llms.txt).
-
-| Problem | Count | Pages |
-|---|---|---|
-| Run-together words | 1 | 1 |
+Pass: 0 problems in 0 of 29 files (every page, plus llms.txt).
 
 ## By page
 
@@ -66,7 +62,7 @@ Fail: 1 problem in 1 of 29 files (every page, plus llms.txt).
 
 ### index.html
 
-- **Run-together words:** workResume
+- No problems
 
 ### rabbit-hole.html
 
@@ -138,7 +134,7 @@ Work
 All Work (10) - The Global Scale Engine - Expedition Guide AI - The Design System Audit - AI-Driven Revenue Management - Calibrated Trust - Reading Your Own Nervous System - INFOLINES - Ask AI (Portfolio) - Bulk Utility Metering & Pro Workflows - The Integration Marketplace
 Blog
 Connect
-🇺🇸
+EN
 Site mode Classic Lab beta
 A11Y X-RAY
 A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera.
@@ -147,7 +143,7 @@ Hey 👋 I'm Dan!
 I'm a Staff Product Designer, builder, big wall climber, and techno DJ.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 I make complicated systems legible enough to act on.
-View workResume
+View work Resume
 One problem, 13+ years
 EN 301 549 guide (opens in a new tab) WCAG 2.2 reference (opens in a new tab)
 In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.

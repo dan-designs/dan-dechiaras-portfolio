@@ -942,13 +942,13 @@ function ClassicApp() {
             <div className="hidden lg:block relative">
               <button 
                 onClick={() => setIsI18nOpen(!isI18nOpen)}
-                className="flex items-center gap-1 text-ink hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-xl notranslate"
+                className="flex items-center gap-1 text-ink hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-sm font-bold notranslate"
                 aria-haspopup="menu"
                 aria-expanded={isI18nOpen}
-                aria-label="Select Language"
+                aria-label={`${(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}, Select Language`}
                 aria-controls={isI18nOpen ? "language-menu" : undefined}
               >
-                <span>{LANGUAGES.find(l => l.name === language)?.flag || '🇺🇸'}</span>
+                <span>{(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}</span>
                 <ChevronDown size={14} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               {isI18nOpen && (
@@ -960,7 +960,7 @@ function ClassicApp() {
                       onClick={() => handleLanguageChange(lang)}
                       className={`text-left px-4 py-2 text-sm font-bold transition-all duration-300 hover:bg-hover flex items-center gap-2 ${language === lang.name ? 'text-accent bg-hover' : 'text-ink hover:text-accent'}`}
                     >
-                      <span className="text-lg" aria-hidden="true">{lang.flag}</span>
+                      <span className="w-6 text-xs font-mono text-muted" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
                       <span>{lang.name}</span>
                     </button>
                   ))}
@@ -976,12 +976,6 @@ function ClassicApp() {
               onClick={() => setShowA11yFeatures(!showA11yFeatures)}
               className={`hidden md:flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
             >
-              {!showA11yFeatures && (
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-                </span>
-              )}
               <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
               <span className="label-base cursor-pointer font-bold tracking-widest">
                 A11Y X-RAY
@@ -1109,9 +1103,9 @@ function ClassicApp() {
                       onClick={() => setIsI18nOpen(!isI18nOpen)}
                       className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 notranslate`}
                       aria-expanded={isI18nOpen}
-                      aria-label="Select Language"
+                      aria-label={`${(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}, Select Language`}
                     >
-                      <span className="text-2xl">{LANGUAGES.find(l => l.name === language)?.flag || '🇺🇸'}</span>
+                      <span className="text-lg font-bold">{(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}</span>
                       <ChevronDown size={24} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
                   </div>
@@ -1127,7 +1121,7 @@ function ClassicApp() {
                           }}
                           className={`text-left text-lg font-bold ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
                         >
-                          <span className="text-2xl" aria-hidden="true">{lang.flag}</span>
+                          <span className="w-8 text-sm font-mono text-muted" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
                           <span>{lang.name}</span>
                         </button>
                       ))}
@@ -1258,12 +1252,6 @@ function ClassicApp() {
           className={`w-full h-full flex items-center justify-between px-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 border-t ${showA11yFeatures ? 'bg-surface border-transparent text-accent shadow-[0_-10px_40px_rgba(213,219,86,0.15)]' : 'bg-surface border-line text-ink'}`}
         >
           <div className="flex items-center gap-3">
-            {!showA11yFeatures && (
-              <span className="relative flex h-3 w-3">
-                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-              </span>
-            )}
             <Accessibility size={20} className="text-current" aria-hidden="true" />
             <span className="label-base font-bold tracking-widest">
               A11Y X-RAY
@@ -1574,7 +1562,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               <Button variant="primary" href={pagePath('work')}>
                 View work
                 <ArrowRight size={18} aria-hidden="true" />
-              </Button>
+              </Button>{' '}
               <Button variant="outline" href={pagePath('resume')}>
                 Resume
               </Button>
