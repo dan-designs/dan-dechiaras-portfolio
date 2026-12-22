@@ -11,6 +11,8 @@ const caseStudy: CaseStudy = {
   statusShort: "Living",
   tags: ["Design Systems", "Design Tokens", "AI Context", "Benchmarking"],
   ai: true,
+  summary: "A controlled 90-session benchmark took first-pass design system adherence from 54.3% to 95.1%.",
+  categories: ["infra", "ai"],
   problem: "A three-year-old design system had accumulated guidance nobody had re-tested. A controlled 90-session benchmark took first-pass adherence from 54.3% to 95.1% while cutting input token spend 59.6%.",
   arc: { name: "Maturing the Campspot Ecosystem" },
   ariaLabel: "Chart: in a controlled 90-session benchmark, first-pass design system adherence rose from 54.3% with the MVP guidance to 95.1% with the V2 guidance, up 40.8 points.",

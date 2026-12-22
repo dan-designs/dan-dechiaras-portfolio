@@ -10,6 +10,8 @@ const caseStudy: CaseStudy = {
   status: "Shipped",
   statusShort: "Shipped",
   tags: ["Marketplace", "Integrations", "Growth Strategy"],
+  summary: "Parks were leaving over missing integrations, so I opened the platform up: churn reduced by 77%.",
+  categories: ["infra"],
   problem: "Competitors offered more integrations, and parks were leaving for them: 97% of parks that left named a specific missing integration as the main reason.",
   solution: "A 'Marketplace & Middleware' strategy, focusing on high-volume connectors to double offerings in half the time.",
   process: "Created a 'Tiered Integration Framework'. Moved from a purely 'Internal Setup' to a 'Self-Service Install'.",

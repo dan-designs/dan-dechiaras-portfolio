@@ -12,6 +12,8 @@ const caseStudy: CaseStudy = {
   statusShort: "Living",
   tags: ["AI Workflows", "Multi-Agent Systems", "MCP", "Design Systems", "Adoption"],
   ai: true,
+  summary: "A pipeline of seven specialized Claude Code roles, connected through MCP to the tools the team already uses.",
+  categories: ["ai"],
   problem: "A multi-agent pipeline of seven specialized Claude Code roles, connected through MCP to the tools the team already works in.",
   arc: { name: "Maturing the Campspot Ecosystem" },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png",

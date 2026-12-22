@@ -7,6 +7,7 @@
 
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
+import { EXPERIENCE } from './content/resume';
 import { blogPostPath, caseStudyPath } from './router';
 import { getPageMeta, SITE_URL } from './seo';
 
@@ -48,7 +49,11 @@ export function renderLlmsTxt(): string {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), `${c.problem} (${c.timeframe} · ${c.status})`), ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
+    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), `${c.summary} (${c.timeframe} · ${c.status})`), `  - ${c.problem}`, ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
+    '',
+    '## Roles',
+    '',
+    ...EXPERIENCE.map(job => `- ${job.role}, ${job.company} (${job.period})${job.summary ? `: ${job.summary}` : ''}`),
     '',
     '## Blog posts',
     '',

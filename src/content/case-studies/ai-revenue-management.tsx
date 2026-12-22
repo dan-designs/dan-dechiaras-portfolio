@@ -11,6 +11,8 @@ const caseStudy: CaseStudy = {
   statusShort: "Living",
   tags: ["AI", "Revenue Management", "Growth Strategy"],
   ai: true,
+  summary: "Dynamic pricing for campground owners, built to show the why behind every AI suggestion.",
+  categories: ["legible", "trust", "ai"],
   problem: "Owners were leaving real revenue on the table because their pricing wasn't smart enough, and the existing tools weren't built for campgrounds.",
   solution: "A dual-interface system with a 'Strategic Dashboard' for high-literacy managers and a 'Guided Action' flow for novice owners, focusing on Explainable AI.",
   process: "Conducted intensive usability sessions focused on 'Trust Benchmarks'. Pivoted from a purely automated system to a 'Human-in-the-Loop' model based on feedback.",

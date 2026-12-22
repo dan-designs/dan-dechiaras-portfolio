@@ -30,6 +30,9 @@ import { capturePlace, projectPlace, restorePlace, sectionPlace } from './places
 import { HOME_INTRO, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
 import { ModeSwitch } from './ModeSwitch';
+import { CategoryMark } from './components/CategoryMark';
+import { CATEGORIES } from './content/categories';
+import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from './workFilter';
 import { LabHint } from './LabHint';
 
 const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
@@ -1895,6 +1898,7 @@ function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }
 
 function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
+  const filter = useWorkFilter();
 
   if (selectedProject !== null) {
     const project = PROJECTS.find(p => p.id === selectedProject);
@@ -2083,10 +2087,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           />
         )}
         <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Latest Projects</h1>
+        <WorkFilters />
       </div>
 
       <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8`}>
-        {PROJECTS.map(project => (
+        {PROJECTS.filter(project => inFilter(project, filter)).map(project => (
           <ProjectGridCard 
             key={project.id} 
             project={project} 
@@ -2094,6 +2099,36 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           />
         ))}
       </div>
+    </div>
+  );
+}
+
+const WORK_FILTERS: { id: WorkFilter, name: string }[] = [{ id: 'all', name: 'All' }, ...CATEGORIES];
+
+/** The same categories, and the same choice, as the Lab's pattern bank */
+function WorkFilters() {
+  const filter = useWorkFilter();
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <p id="work-filter-label" className="label-base text-body">Filter by</p>
+        <div role="group" aria-labelledby="work-filter-label" className="flex flex-wrap gap-2">
+          {WORK_FILTERS.map(({ id, name }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={filter === id}
+              onClick={() => setWorkFilter(id)}
+              className={`inline-flex items-center gap-2 min-h-11 px-4 border rounded-sm font-mono text-sm transition-colors ${FOCUS_RING} ${filter === id ? 'border-accent bg-accent/10 text-ink font-bold' : 'border-faint text-body hover:text-ink hover:border-body'}`}
+            >
+              {id !== 'all' && <CategoryMark id={id} />}
+              {name}
+              <span className="font-normal">{filterCount(id)}<span className="sr-only"> projects</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p role="status" className="body-sm text-muted">{filterStatus(filter)}</p>
     </div>
   );
 }
@@ -2285,8 +2320,8 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
             {project.title}
           </TextLink>
         </h3>
-        <p className="body-sm text-muted mb-6 flex-grow line-clamp-2">
-          {project.problem}
+        <p className="body-sm text-muted mb-6 flex-grow">
+          {project.summary}
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
@@ -2370,8 +2405,8 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
             {project.title}
           </TextLink>
         </h2>
-        <p className="body-base text-muted mb-6 flex-grow line-clamp-2">
-          {project.problem}
+        <p className="body-base text-muted mb-6 flex-grow">
+          {project.summary}
         </p>
         {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">

@@ -15,6 +15,12 @@
   --color-hover: #1a1a1a;
   --color-chip: #1e1e1e;
   --color-faint: #737373;
+  /* Work categories, in both modes. Never the accent or the Lab's orange, which mean "on" and "linked".
+     Each is at least 5.3:1 on every panel, and all four stay apart under red-green color blindness */
+  --color-cat-legible: #88CAFC;
+  --color-cat-infra: #FB658A;
+  --color-cat-trust: #9788FC;
+  --color-cat-ai: #42FAAD;
   /* Accent glow: no offset, soft falloff (shadow-glow-accent) */
   --shadow-glow-accent: 0 0 8px 1px color-mix(in srgb, var(--color-accent) 55%, transparent), 0 0 24px color-mix(in srgb, var(--color-accent) 35%, transparent), 0 0 56px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }

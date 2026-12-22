@@ -4,12 +4,18 @@ import { askAI } from '../ask/askEvents';
 import { OptimizedImage, SecondaryVideo, VideoToggle, useProjectVideo } from '../App';
 import { FULL_WIDTH_IMAGE_SIZES } from '../images';
 import type { CaseStudy, CaseStudyMetric } from '../content/types';
-import { PROJECTS, TRACKS, LANES, laneFor, meterLevel, padNumber, projectBySlug, sectionName, type TrackId, type SeqProject } from './data';
+import { PROJECTS, LANES, laneFor, meterLevel, padNumber, projectBySlug, sectionName, type SeqProject } from './data';
 import { Wire, XrayNotes } from './shared';
 import { ProjectList } from './ProjectList';
+import { PatternPreview } from './PatternPreview';
+import { CategoryMark } from '../components/CategoryMark';
+import { CATEGORIES } from '../content/categories';
+import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from '../workFilter';
 import { sectionPlace } from '../places';
 
 const SLOTS = 12;
+
+const FILTERS: { id: WorkFilter; name: string }[] = [{ id: 'all', name: 'All' }, ...CATEGORIES];
 
 /** A vertical LED meter, purely visual: the value and its label are always written out beside it */
 export function Meter({ level, leds = 16, dim = false }: { level: number; leds?: number; dim?: boolean }) {
@@ -29,10 +35,10 @@ export function Meter({ level, leds = 16, dim = false }: { level: number; leds?:
 /** Work: every case study as a pad in a bank; the channel strip reads out the selected one */
 export function SeqWork() {
   const [selected, setSelected] = useState(PROJECTS[2]?.slug ?? PROJECTS[0].slug);
-  const [filter, setFilter] = useState<TrackId | 'all'>('all');
+  const filter = useWorkFilter();
   const strip = useRef<HTMLElement>(null);
   const project = projectBySlug(selected) ?? PROJECTS[0];
-  const filterName = TRACKS.find(t => t.id === filter)?.short;
+  const filterName = CATEGORIES.find(c => c.id === filter)?.name;
 
   const choose = (slug: string) => {
     setSelected(slug);
@@ -47,8 +53,8 @@ export function SeqWork() {
     <>
     <div className="seq-work" data-place="head">
       <XrayNotes notes={[
-        { title: 'Pads Report State', description: 'Pads and track filters are buttons with aria-pressed, so screen readers hear which pattern is loaded and which filter is on.' },
-        { title: 'EN 301 549 Contrast', description: 'Pads outside the filter dim their LEDs and borders, never their text, so every label keeps at least 4.5:1 contrast.' },
+        { title: 'Pads Report State', description: 'Pads and filters are buttons with aria-pressed, so screen readers hear which pattern is loaded and which filter is on.' },
+        { title: 'EN 301 549 Contrast', description: 'Pads outside the filter go dark but keep their place, and their text keeps at least 4.5:1 contrast. Every category has a shape as well as a color.' },
       ]} />
 
       <section aria-labelledby="seq-bank-h" className="seq-panel seq-panel-deep seq-bank">
@@ -57,12 +63,18 @@ export function SeqWork() {
           <h1 id="seq-bank-h" className="seq-display seq-h1 seq-h1-sm" tabIndex={-1}>Pattern bank</h1>
           <p className="seq-legend">{PROJECTS.length} patterns · in the order they built on each other</p>
         </div>
-        <div className="seq-filters" role="group" aria-label="Filter by track">
-          {[{ id: 'all' as const, short: 'All' }, ...TRACKS].map(t => (
-            <button key={t.id} type="button" aria-pressed={filter === t.id} onClick={() => setFilter(t.id)}>{t.short}</button>
-          ))}
+        <div className="seq-filter-bar">
+          <p id="seq-filter-h" className="seq-eyebrow">Filter by</p>
+          <div className="seq-filters" role="group" aria-labelledby="seq-filter-h">
+            {FILTERS.map(f => (
+              <button key={f.id} type="button" data-cat={f.id === 'all' ? undefined : f.id} aria-pressed={filter === f.id} onClick={() => setWorkFilter(f.id)}>
+                {f.id !== 'all' && <CategoryMark id={f.id} />}{f.name} <span className="seq-filter-n">{filterCount(f.id)}<span className="sr-only"> projects</span></span>
+              </button>
+            ))}
+          </div>
+          <p role="status" className="seq-eyebrow seq-filter-count">{filterStatus(filter)}</p>
         </div>
-        <ol className="seq-bank-pads">
+        <ol className="seq-bank-pads" data-cat={filter === 'all' ? undefined : filter}>
           {Array.from({ length: SLOTS }, (_, i) => {
             const p = PROJECTS[i];
             if (!p) {
@@ -73,17 +85,22 @@ export function SeqWork() {
                 </li>
               );
             }
-            const match = filter === 'all' || p.track === filter;
+            const match = inFilter(p.study, filter);
             const isSelected = p.slug === selected;
             return (
               <li key={p.slug}>
-                <button type="button" className={`seq-bank-pad${match ? '' : ' is-out'}`} aria-pressed={isSelected} onClick={() => choose(p.slug)}>
+                <button type="button" className={`seq-bank-pad${match ? '' : ' is-out'}`} aria-pressed={isSelected} aria-labelledby={`pad-${p.slug}-t pad-${p.slug}-s`} aria-describedby={`pad-${p.slug}-d`} onClick={() => choose(p.slug)}>
                   <span className="seq-bank-pad-top">
                     <span>{padNumber(p.number)}</span>
                     <span className="seq-led-sq" aria-hidden="true" />
                   </span>
-                  <span className="seq-bank-pad-title">{p.study.title}</span>
-                  <span className="seq-bank-pad-status">{p.status}{!match && <span className="sr-only">, not in {filterName}</span>}</span>
+                  <span id={`pad-${p.slug}-t`} className="seq-bank-pad-title">{p.study.title}</span>
+                  <PatternPreview study={p.study} />
+                  <span id={`pad-${p.slug}-d`} className="seq-bank-pad-sum">{p.study.summary}</span>
+                  <span className="seq-bank-pad-cats" aria-hidden="true">
+                    {CATEGORIES.filter(c => p.study.categories.includes(c.id)).map(c => <span key={c.id} className={c.id === filter ? 'is-on' : undefined}><CategoryMark id={c.id} />{c.short}</span>)}
+                  </span>
+                  <span id={`pad-${p.slug}-s`} className="seq-bank-pad-status">{p.status}{!match && <span className="sr-only">, not in {filterName}</span>}</span>
                 </button>
               </li>
             );
@@ -96,7 +113,7 @@ export function SeqWork() {
         <div aria-live="polite" className="seq-strip-live">
           <p className="seq-eyebrow">Channel {padNumber(project.number)} · {project.status}</p>
           <h2 className="seq-display seq-strip-title">{project.study.title}</h2>
-          <p className="seq-strip-line">{project.line}</p>
+          <p className="seq-strip-line">{project.study.summary}</p>
           <div className="seq-strip-meter">
             <Meter level={meterLevel(project.metric).level || 0.8} dim={!meterLevel(project.metric).percent} />
             <p><strong className="seq-display">{project.metric}</strong><span>{project.metricLabel}</span></p>
@@ -112,8 +129,8 @@ export function SeqWork() {
     </div>
 
     <section aria-labelledby="seq-plain-h" className="seq-plain-section">
-      <h2 id="seq-plain-h" className="seq-display seq-note-h">Every pattern, written out</h2>
-      <ProjectList />
+      <h2 id="seq-plain-h" className="seq-display seq-note-h">{filter === 'all' ? 'Every pattern' : `${filterCount(filter)} of ${PROJECTS.length} patterns`}, written out</h2>
+      <ProjectList filter={filter} />
     </section>
     </>
   );

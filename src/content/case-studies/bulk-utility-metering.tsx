@@ -11,6 +11,8 @@ const caseStudy: CaseStudy = {
   status: "Shipped",
   statusShort: "Shipped",
   tags: ["Utility Metering", "Pro Workflows", "Feature Improvement"],
+  summary: "A spreadsheet-like grid for pros who enter hundreds of utility readings a day.",
+  categories: ["legible"],
   problem: "Early architecture relied on 'Wizards' that were great for beginners but a nightmare for pros who had to enter hundreds of utility readings daily.",
   solution: "A custom, high-density grid system that supported keyboard shortcuts, bulk-pasting, and real-time validation.",
   process: "Ran 'Speed Trials' against the old Wizard vs. the New Sheet UI. Added 'Bulk Error Highlighting' based on feedback.",

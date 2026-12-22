@@ -12,6 +12,8 @@ const caseStudy: CaseStudy = {
   statusShort: "Living",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
   ai: true,
+  summary: "One Claude agent that answers only from this site, cites every claim, and is held to 91 eval cases.",
+  categories: ["trust", "ai"],
   problem: "An AI assistant held to a test suite: 91 eval cases graded against written rubrics, 98.9% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
   llmsDetail: [
     "Eval suite: 91 cases run against the real model (every curated question, false premises, off-limits topics, prompt injection, page context, retracted-claim guards, and style rules), scripted checks plus a second Claude model grading against written rubrics.",

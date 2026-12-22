@@ -16,6 +16,8 @@ const caseStudy: CaseStudy = {
   status: "Shipped, still sold today",
   statusShort: "Shipped",
   tags: ["Biofeedback", "HRV", "iPad", "Industrial Design", "Hardware Integration"],
+  summary: "An iPad biofeedback trainer built around the fact that watching your own nervous system changes it.",
+  categories: ["legible"],
   problem: "SRTS, an iPad biofeedback trainer for US Army, Navy, and Air Force personnel, designed end to end around the fact that watching your own nervous system changes it. Still sold today.",
   cardMetric: { value: 11, suffix: " years", label: "Still sold today, through the App Store" },
   imageUrl: "/images/work/reading-your-own-nervous-system.webp",

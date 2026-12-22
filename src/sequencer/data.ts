@@ -1,24 +1,19 @@
-// What the Sequencer adds on top of the case studies: which track each
-// project plays on, which years it lights, and the guide's lines. Titles,
-// timeframes, metrics, and section bodies come from src/content/case-studies,
+// What the Sequencer adds on top of the case studies: each project's years on
+// the grid, its headline metric, and the guide's lines. Titles, summaries,
+// categories and section bodies come from src/content/case-studies,
 // so the two views never disagree. Every number keeps its qualifier (CLAUDE.md).
 import { CASE_STUDIES } from '../content/case-studies';
 import type { CaseStudy } from '../content/types';
+import { CATEGORIES, type CategoryId } from '../content/categories';
 import { EXPERIENCE, type ExperienceEntry } from '../content/resume';
 
 export const FIRST_YEAR = 2010;
 export const LAST_YEAR = 2026;
 export const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
-export type TrackId = 'legible' | 'infra' | 'trust' | 'ai';
-
-/** Tracks: what the work was about */
-export const TRACKS: { id: TrackId; name: string; short: string }[] = [
-  { id: 'legible', name: 'Legible systems', short: 'Legible' },
-  { id: 'infra', name: 'Infrastructure', short: 'Infra' },
-  { id: 'trust', name: 'Trust', short: 'Trust' },
-  { id: 'ai', name: 'AI · Agents', short: 'AI' },
-];
+/** Tracks are the site's categories; a project plays on its first one */
+export type TrackId = CategoryId;
+export const TRACKS = CATEGORIES;
 
 interface Cue {
   /** Index into the case study's content sections */
@@ -27,12 +22,9 @@ interface Cue {
 }
 
 interface SeqMeta {
-  track: TrackId;
   /** First and last year the project lights on the grid */
   from: number;
   to: number;
-  /** One line for the readout and channel strip */
-  line: string;
   /** Headline metric, always with its qualifier in the label */
   metric: string;
   metricLabel: string;
@@ -42,8 +34,7 @@ interface SeqMeta {
 
 const META: Record<string, SeqMeta> = {
   'calibrated-trust': {
-    track: 'trust', from: 2014, to: 2017,
-    line: 'Interfaces that move an operator\u2019s trust in automated cyber-defense recommendations toward what the system deserves.',
+    from: 2014, to: 2017,
     metric: '3', metricLabel: 'visualizations, presented at IEEE VizSec 2015',
     cues: [
       { section: 2, text: 'Three decisions carry the whole case: each display moves trust toward what the system actually deserves.' },
@@ -51,8 +42,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'reading-your-own-nervous-system': {
-    track: 'legible', from: 2014, to: 2017,
-    line: 'SRTS, an iPad biofeedback trainer for US Army, Navy and Air Force personnel.',
+    from: 2014, to: 2017,
     metric: '11 yrs', metricLabel: 'still sold today, through the App Store',
     cues: [
       { section: 1, text: 'The constraint that defined the design: watching your own nervous system changes it.' },
@@ -60,8 +50,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'global-scale-engine': {
-    track: 'infra', from: 2023, to: 2025,
-    line: 'The design system and front-end refactor he argued for before there was an AI case for either.',
+    from: 2023, to: 2025,
     metric: '56%', metricLabel: 'handoff time cut, roughly',
     cues: [
       { section: 2, text: 'The decision: fix the foundation before anyone could point to an AI reason to.' },
@@ -69,8 +58,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'integration-marketplace': {
-    track: 'infra', from: 2023, to: 2024,
-    line: 'Parks were leaving for competitors with more integrations, so he opened the platform up.',
+    from: 2023, to: 2024,
     metric: '77%', metricLabel: 'churn reduced, 15+ integrations unlocked',
     cues: [
       { section: 1, text: '97% of parks that left named a specific missing integration as the main reason. That set the target.' },
@@ -78,8 +66,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'ai-revenue-management': {
-    track: 'legible', from: 2024, to: 2026,
-    line: 'Pricing campground owners could trust enough to switch on.',
+    from: 2024, to: 2026,
     metric: '86%', metricLabel: 'upsell adoption, pre-launch',
     cues: [
       { section: 1, text: 'The opportunity: pricing tools were never built for campgrounds, so owners didn\u2019t trust them.' },
@@ -87,8 +74,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'expedition-guide-ai': {
-    track: 'ai', from: 2025, to: 2026,
-    line: 'Seven specialized Claude Code roles, connected through MCP to the team\u2019s tools.',
+    from: 2025, to: 2026,
     metric: '5 of 8', metricLabel: 'product team members running it',
     cues: [
       { section: 2, text: 'Two tiers, because adoption is a design problem before it is a capability problem.' },
@@ -96,8 +82,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'design-system-audit': {
-    track: 'infra', from: 2026, to: 2026,
-    line: 'Three-year-old guidance, re-tested with a controlled 90-session benchmark.',
+    from: 2026, to: 2026,
     metric: '54.3 \u2192 95.1%', metricLabel: 'first-pass adherence, controlled 90-session benchmark',
     cues: [
       { section: 2, text: 'This is the crux of the story: the number comes from a controlled benchmark, not a guess.' },
@@ -105,8 +90,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   infolines: {
-    track: 'ai', from: 2026, to: 2026,
-    line: 'Blank Figma canvas to the App Store in four weeks, solo.',
+    from: 2026, to: 2026,
     metric: '95%', metricLabel: 'first-pass logic accuracy',
     cues: [
       { section: 2, text: 'AI-assisted building treated as a systems discipline: 95% first-pass logic accuracy.' },
@@ -114,8 +98,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'ask-ai': {
-    track: 'trust', from: 2026, to: 2026,
-    line: 'One Claude agent, held to 91 eval cases, that cites every claim.',
+    from: 2026, to: 2026,
     metric: '98.9%', metricLabel: 'eval pass rate, latest run of 91 cases',
     cues: [
       { section: 3, text: 'Grounded, or nothing: every claim cites a real section of this site.' },
@@ -123,8 +106,7 @@ const META: Record<string, SeqMeta> = {
     ],
   },
   'bulk-utility-metering': {
-    track: 'legible', from: 2026, to: 2026,
-    line: 'Wizards replaced with a pro workflow for hundreds of readings a day.',
+    from: 2026, to: 2026,
     metric: '65%', metricLabel: 'time-on-task cut; data-entry errors cut 80%',
     cues: [
       { section: 1, text: 'Wizards were great for beginners. Pros entering hundreds of readings a day needed a sheet.' },
@@ -136,6 +118,7 @@ const META: Record<string, SeqMeta> = {
 export interface SeqProject extends SeqMeta {
   study: CaseStudy;
   slug: string;
+  track: TrackId;
   /** 1-based position in the pattern bank, the order the work built on itself */
   number: number;
   /** "SHIPPED · 2023–25" or "LIVING · SINCE 2025" */
@@ -156,6 +139,7 @@ export const PROJECTS: SeqProject[] = CASE_STUDIES.map((study, i) => {
     ...meta,
     study,
     slug: study.slug,
+    track: study.categories[0],
     number: i + 1,
     status: `${study.statusShort.toUpperCase()} \u00b7 ${span}`,
     years: yearSpan(meta.from, meta.to, living),

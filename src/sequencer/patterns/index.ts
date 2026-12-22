@@ -66,6 +66,8 @@ function check(p: Pattern) {
   }
 }
 
+// TODO(dan): patterns for the other eight case studies. Until then the Work page shows their
+// picture in the pattern's place, and the Design System Audit, which has no picture, an unlit grid.
 export const PATTERNS: Pattern[] = [infolines, aiRevenueManagement];
 PATTERNS.forEach(check);
 

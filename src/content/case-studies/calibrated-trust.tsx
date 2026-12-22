@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
   statusShort: "Shipped",
   tags: ["Data Visualization", "Human Factors", "Section 508", "AFRL", "Trust Calibration"],
   ai: true,
+  summary: "Interfaces that move an operator's trust in automated cyber defense toward what the system deserves.",
+  categories: ["trust"],
   problem: "Interfaces that move an operator's trust in automated cyber-defense recommendations toward what the system deserves, for the Air Force Research Laboratory.",
   cardMetric: { value: 3, label: "Trust-calibration visualizations, presented at IEEE VizSec 2015" },
   imageUrl: "/images/work/calibrated-trust.webp",

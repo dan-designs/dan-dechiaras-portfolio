@@ -242,7 +242,7 @@ export function SeqHome() {
             <>
           <p className="seq-eyebrow">Readout · {project.years}</p>
           <h2 className="seq-display seq-readout-title">{project.study.title}</h2>
-          <p className="seq-readout-line">{project.line}</p>
+          <p className="seq-readout-line">{project.study.summary}</p>
           <p className="seq-readout-metric"><strong>{project.metric}</strong> {project.metricLabel}</p>
           <Link href={caseStudyPath(project.slug)} className="seq-btn seq-btn-outline">
             Open case study<span className="sr-only">: {project.study.title}</span> ▸
