@@ -9,7 +9,7 @@
     <title>Dan Dechiara | Product Designer</title>
     <!-- Charts animate only when JavaScript runs; without it they render their final state (see "Charts" in index.css) -->
     <!-- The mode (Classic or Lab, src/mode.ts) is chosen here, before first paint: ?mode=classic|lab, then the saved choice, then Classic. ?variant= alone previews the Lab without saving. Older ?view=page|instrument links still work -->
-    <script>(function(d){d.classList.add('js');var q=new URLSearchParams(location.search),v=q.get('view'),m=q.get('mode')||(v==='instrument'?'lab':v==='page'?'classic':''),set=m==='lab'||m==='classic';try{if(set)localStorage.setItem('dd-mode',m);else m=q.has('variant')?'lab':localStorage.getItem('dd-mode')}catch(e){}m=m==='lab'?'lab':'classic';d.dataset.mode=m;if(m==='lab')d.classList.add('lab-pending')})(document.documentElement)</script>
+    <script>(function(d){d.classList.add('js');var q=new URLSearchParams(location.search),v=q.get('view'),m=q.get('mode')||(v==='instrument'?'lab':v==='page'?'classic':''),set=m==='lab'||m==='classic';try{if(set){if(m==='lab'&&localStorage.getItem('dd-mode')!=='lab')d.dataset.boot='on';localStorage.setItem('dd-mode',m)}else m=q.has('variant')?'lab':localStorage.getItem('dd-mode')}catch(e){}m=m==='lab'?'lab':'classic';d.dataset.mode=m;if(m==='lab')d.classList.add('lab-pending')})(document.documentElement)</script>
     <!-- Until the Lab has rendered, hide the prerendered Classic page rather than flash it; never for more than 3s -->
     <style>html[data-mode=lab]{background:#0B0C08}.lab-pending #root{visibility:hidden;animation:lab-reveal 0s 3s forwards}@keyframes lab-reveal{to{visibility:visible}}</style>
   </head>

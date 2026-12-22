@@ -36,7 +36,7 @@ export function persistMode(mode: Mode) {
 
 interface ModeContextValue {
   mode: Mode;
-  setMode: (mode: Mode) => void;
+  setMode: (mode: Mode) => void | Promise<void>;
 }
 
 export const ModeContext = createContext<ModeContextValue>({ mode: 'classic', setMode: () => {} });
@@ -61,6 +61,25 @@ export function powerDown(): Promise<void> {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
   document.documentElement.classList.add('lab-off');
   return new Promise(resolve => setTimeout(resolve, POWER_DOWN_MS));
+}
+
+/**
+ * The boot sequence plays once per entry into the Lab, not on every page load
+ * there. A switch asks for it; so does the script in index.html, when a
+ * ?mode=lab link brings in someone who wasn't in the Lab already.
+ */
+let bootAsked = false;
+export const requestBoot = () => { bootAsked = true; };
+export const bootPending = () => bootAsked || document.documentElement.dataset.boot === 'on';
+export const endBoot = () => {
+  bootAsked = false;
+  delete document.documentElement.dataset.boot;
+};
+
+/** Hands focus to the switch, or to the menu button if the switch is out of sight */
+export function focusSwitch() {
+  const controls = document.querySelectorAll<HTMLElement>('[data-mode-switch] input:checked, [data-mode-switch] button, [aria-label="Toggle navigation menu"]');
+  [...controls].find(el => el.offsetParent !== null)?.focus({ preventScroll: true });
 }
 
 /** Set just before a switch, so the new mode's switch takes focus when it mounts */

@@ -22,6 +22,8 @@ html[data-variant="sequencer"] {
   --seq-step: #1A1B12;
   --seq-lit: #5E6230;
   --seq-lit-edge: #7A7E3A;
+  --seq-head-h: 66px;
+  scroll-padding-top: var(--seq-head-h);
   --seq-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   --seq-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 
@@ -224,22 +226,28 @@ html[data-variant="sequencer"] body {
 }
 .seq-xray-rack > * { max-width: none; }
 /* The explainer card floats below the header and above the racked notes */
-.seq-main > .fixed[role="status"] { top: 104px; z-index: 45; }
+.seq-main > .fixed[role="status"] { top: calc(var(--seq-head-h) + 12px); z-index: 45; }
 
 /* ---------- Header ---------- */
 
 .seq-head {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr) auto;
-  gap: 14px;
-  min-height: 64px;
+  gap: 8px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Bleeds to the window edge, so nothing shows around it as the page scrolls under */
+  margin: -20px -20px -6px;
+  padding: 8px 20px;
+  background: var(--seq-bg);
 }
 
 .seq .seq-brand {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 10px 18px;
+  padding: 6px 18px;
   color: var(--seq-ink);
   text-decoration: none;
 }
@@ -281,27 +289,6 @@ html[data-variant="sequencer"] body {
 
 .seq-modes { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
 
-.seq-modeswitch { display: flex; margin: 0; padding: 0; border: 0; min-width: 0; }
-.seq-modeswitch-option {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--seq-line-2);
-  color: var(--seq-ink-2);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.seq-modeswitch-option + .seq-modeswitch-option { margin-left: -1px; }
-.seq-modeswitch-option:hover { color: var(--seq-ink); }
-.seq-modeswitch-option:has(input:checked) { z-index: 1; background: var(--seq-bg); color: var(--seq-signal); border-color: var(--seq-signal); }
-.seq-modeswitch-option:has(input:focus-visible) { z-index: 2; outline: 2px solid var(--seq-signal); outline-offset: 3px; }
-.seq-modeswitch-beta { font-size: 10px; letter-spacing: 0.04em; text-transform: none; color: var(--seq-ink-3); }
-
 .seq-xray-btn {
   display: inline-flex;
   align-items: center;
@@ -333,7 +320,8 @@ html[data-variant="sequencer"] body {
 .seq .seq-patchlist a { color: var(--seq-ink-2); text-decoration: none; font-size: 11px; }
 .seq .seq-patchlist ul ul a { color: var(--seq-ink-3); font-size: 10px; }
 .seq .seq-patchlist a:hover { color: var(--seq-signal); text-decoration: underline; text-underline-offset: 4px; }
-.seq .seq-rabbit { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; }
+/* Above the Ask AI button, which can float over this row on a phone */
+.seq .seq-socials .seq-rabbit { position: relative; z-index: 51; color: var(--seq-ink); }
 .seq-meters-panel { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
 .seq-meters-panel h2 { font-family: var(--seq-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.04em; }
 .seq-foot-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 14px 18px; }
@@ -529,7 +517,7 @@ html[data-variant="sequencer"] body {
 .seq-bank-pad.is-out .seq-bank-pad-title { color: var(--seq-ink-3); }
 .seq-bank-pad.is-out .seq-led-sq { background: #26271C; }
 
-.seq-strip { position: sticky; top: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 20px; }
+.seq-strip { position: sticky; top: calc(var(--seq-head-h) + 6px); padding: 22px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 20px; }
 .seq-strip-live { display: flex; flex-direction: column; gap: 16px; }
 .seq-strip-title { margin: 0; font-size: 36px; color: var(--seq-signal); }
 .seq-strip-line { margin: 0; font-size: 12px; line-height: 1.7; color: var(--seq-ink-2); }
@@ -554,7 +542,7 @@ html[data-variant="sequencer"] body {
 .seq-case-transport { flex-shrink: 0; }
 .seq-case-count { padding-left: 8px; white-space: nowrap; }
 
-.seq-arrangement { padding: 16px 18px; position: sticky; top: 0; z-index: 20; }
+.seq-arrangement { padding: 16px 18px; position: sticky; top: var(--seq-head-h); z-index: 20; }
 .seq-arr-scroll { overflow-x: auto; }
 .seq-arr { position: relative; min-width: 640px; }
 .seq-arr-row { display: grid; grid-template-columns: 96px repeat(var(--bars), minmax(0, 1fr)); gap: 4px; }
@@ -619,7 +607,7 @@ html[data-variant="sequencer"] body {
 .seq-prose code { font-family: var(--seq-mono); }
 .seq-prose .body-lg, .seq-prose .body-base, .seq-prose .body-sm { font-size: inherit; line-height: inherit; }
 
-.seq-case-rail { position: sticky; top: 170px; display: flex; flex-direction: column; gap: 14px; }
+.seq-case-rail { position: sticky; top: calc(var(--seq-head-h) + 164px); display: flex; flex-direction: column; gap: 14px; }
 .seq-mixer { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 .seq-mixer-channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
 .seq-mixer-channels li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
@@ -928,11 +916,16 @@ html[data-variant="sequencer"] body {
   94% { background: var(--seq-lit); }
 }
 
+/* The A11Y dashboard docks under this header, which is taller than Classic's */
+html[data-variant="sequencer"] aside[aria-label="Accessibility Dashboard"] { top: var(--seq-head-h); }
+
 /* ---------- Tablet ---------- */
 
 @media (max-width: 1199px) {
   .seq-head { grid-template-columns: minmax(0, 1fr) auto; }
   .seq-nav { grid-column: 1 / -1; grid-row: 2; }
+  /* The header stays pinned, so its second row is one line tall */
+  .seq .seq-key { min-height: 34px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 12px; }
   .seq-home { grid-template-columns: minmax(0, 1fr) 300px; }
   .seq-work { grid-template-columns: minmax(0, 1fr) 320px; }
   .seq-bank-pads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -969,15 +962,15 @@ html[data-variant="sequencer"] body {
 
 @media (max-width: 767px) {
   .seq { padding: 12px; gap: 10px; }
-  .seq-head { gap: 8px; }
-  .seq .seq-brand { padding: 10px 12px; }
+  .seq-head { gap: 6px; margin: -12px -12px -4px; padding: 6px 12px; }
+  .seq .seq-brand { padding: 4px 12px; }
   .seq-brand-name { font-size: 18px; letter-spacing: 0.03em; }
   .seq-brand-sub { display: none; }
   .seq-modes { padding: 0 8px; gap: 6px; }
-  .seq-modeswitch-option { padding: 0 8px; letter-spacing: 0.04em; }
   .seq-xray-btn { padding: 0 9px; }
-  .seq .seq-key { padding: 7px 8px; font-size: 11px; letter-spacing: 0.1em; }
-  .seq .seq-key[aria-current="page"]::after { top: 8px; right: 7px; }
+  .seq .seq-key { justify-content: center; padding: 0 4px; font-size: 11px; letter-spacing: 0.06em; }
+  .seq-key-k { display: none; }
+  .seq .seq-key[aria-current="page"]::after { display: none; }
 
   .seq-sequence { padding: 16px 0 14px 14px; min-height: 0; }
   .seq-sequence-head { flex-direction: column; align-items: flex-start; padding-right: 14px; }
@@ -1233,7 +1226,7 @@ html[data-variant="sequencer"] body {
 .seq-tdetail-actions :focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
 
 /* The story strip: stays at the top while the list is read */
-.seq-pstrip { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; gap: 18px; padding: 10px 18px; }
+.seq-pstrip { position: sticky; top: var(--seq-head-h); z-index: 15; display: flex; align-items: center; gap: 18px; padding: 10px 18px; }
 .seq-pstrip-sections { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .seq .seq-pattern .seq-pstrip-sections a { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--seq-ink-3); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
 .seq .seq-pattern .seq-pstrip-sections a:hover { color: var(--seq-ink); }
@@ -1329,3 +1322,7 @@ html[data-variant="sequencer"] body {
   .seq-pstrip-sections { justify-content: space-between; }
   .seq-pstrip-step:nth-child(4n) { margin-right: 2px; }
 }
+
+/* The mode switch, engraved in the panel's own lettering */
+.seq .mode-switch-option { font-family: var(--seq-display); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+.seq .mode-switch-beta { font-size: 9px; letter-spacing: 0; text-transform: none; }

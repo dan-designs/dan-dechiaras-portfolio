@@ -6,6 +6,8 @@ import { CASE_STUDIES } from '../content/case-studies';
 import { RESUME_PDF } from '../content/resume';
 import { AskLauncher } from '../ask/AskLauncher';
 import { ModeSwitch } from '../ModeSwitch';
+import { LabBoot } from '../lab/LabBoot';
+import { LabNote } from '../lab/LabNote';
 import { activeVariant, isoWeek } from '../lab/variants';
 import { LanguageKeys } from './Language';
 import { A11yDashboard, A11yExplainerCard, LighthouseFooter, ToolModal, WorkflowModal, useMediaQuery } from '../App';
@@ -61,6 +63,21 @@ export default function SequencerApp() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
+  // Everything pinned below the sticky header, and every jump to a section, clears its real height
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = head.current;
+    if (!el) return;
+    const measure = () => document.documentElement.style.setProperty('--seq-head-h', `${el.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty('--seq-head-h');
+    };
+  }, []);
+
   // The AI workflow and tool dialogs are Classic's own, opened by the same events
   const [tool, setTool] = useState<ProcessTool | null>(null);
   const [workflow, setWorkflow] = useState(false);
@@ -82,7 +99,8 @@ export default function SequencerApp() {
       <div className={`seq${xray ? ' seq-xray-on' : ''}`}>
         <a href="#main-content" className="seq-skip">Skip to main content</a>
 
-        <header data-site-header className="seq-head">
+        <LabBoot />
+        <header data-site-header ref={head} className="seq-head">
           <Link href={pagePath('welcome')} className="seq-panel seq-brand">
             <span className="seq-brand-name">Dan Dechiara</span>
             <span className="sr-only">, Home</span>
@@ -107,7 +125,7 @@ export default function SequencerApp() {
           </nav>
 
           <div className="seq-panel seq-modes">
-            <ModeSwitch id="seq-header" variant="lab" />
+            <ModeSwitch id="seq-header" />
             <button
               type="button"
               role="switch"
@@ -120,6 +138,7 @@ export default function SequencerApp() {
             </button>
           </div>
         </header>
+        <LabNote />
 
         <A11yDashboard isActive={xray} onClose={() => setXray(false)} isTablet={isTablet} isMobile={isMobile} />
 
@@ -155,12 +174,6 @@ export default function SequencerApp() {
                 <li><Link href={pagePath('connect')}>Connect</Link></li>
                 <li><Link href={pagePath('resume')}>Resume</Link></li>
                 <li><a href="/llms.txt">llms.txt</a></li>
-                <li>
-                  <Link href="/rabbit-hole" className="seq-rabbit">
-                    <Rabbit size={16} aria-hidden="true" />
-                    <span>Follow the white rabbit</span>
-                  </Link>
-                </li>
               </ul>
             </nav>
             <div className="seq-panel seq-meters-panel">
@@ -186,6 +199,9 @@ export default function SequencerApp() {
               </li>
               <li>
                 <Link href={pagePath('resume')} aria-label="Resume (web page)"><FileText size={18} aria-hidden="true" /></Link>
+              </li>
+              <li>
+                <Link href="/rabbit-hole" aria-label="Follow the white rabbit" title="Follow the white rabbit" className="seq-rabbit"><Rabbit size={18} aria-hidden="true" /></Link>
               </li>
             </ul>
             <p className="seq-copy">

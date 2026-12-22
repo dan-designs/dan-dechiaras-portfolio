@@ -25,7 +25,7 @@ import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 import { flushSync } from 'react-dom';
-import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestSwitchFocus, type Mode } from './mode';
+import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
 import { capturePlace, projectPlace, restorePlace, sectionPlace } from './places';
 import { HOME_INTRO, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
@@ -603,8 +603,12 @@ export default function App({ initialMode = 'classic' }: { initialMode?: Mode })
     if (next === mode || switching.current) return;
     switching.current = true;
     try {
-      if (next === 'lab') await loadLab();
-      else await powerDown();
+      if (next === 'lab') {
+        await loadLab();
+        requestBoot();
+      } else {
+        await powerDown();
+      }
       const pathname = window.location.pathname;
       const place = capturePlace(pathname);
       requestSwitchFocus();
@@ -818,7 +822,7 @@ function ClassicApp() {
               <span aria-hidden="true" className="flex items-center">
                 <span className="hidden lg:inline">Dan Dechiara</span>
                 <span className="lg:hidden">Dan D</span>
-                <div className="relative h-[1.2em] inline-flex lg:hidden min-[1400px]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
+                <div className="relative h-[1.2em] inline-flex max-md:hidden lg:hidden min-[87.5rem]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
                   <AnimatePresence mode="popLayout">
                     <m.span
                       key={titleIndex}
@@ -843,7 +847,7 @@ function ClassicApp() {
             )}
           </div>
           
-          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center lg:justify-start min-[1400px]:justify-center pointer-events-none lg:pl-[190px] min-[1400px]:pl-0">
+          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center lg:justify-start min-[87.5rem]:justify-center pointer-events-none lg:pl-[190px] min-[87.5rem]:pl-0">
             <ul className="flex space-x-3 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
@@ -851,7 +855,7 @@ function ClassicApp() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
-                  <House size={14} aria-hidden="true" className="shrink-0 hidden min-[1400px]:block" />
+                  <House size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Home
                 </Link>
               </li>
@@ -861,7 +865,7 @@ function ClassicApp() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
-                  <UserRound size={14} aria-hidden="true" className="shrink-0 hidden min-[1400px]:block" />
+                  <UserRound size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   About
                 </Link>
               </li>
@@ -871,7 +875,7 @@ function ClassicApp() {
                   className={`${PRESS} ${FOCUS_RING} py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
-                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0 hidden min-[1400px]:block" />
+                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
@@ -901,7 +905,7 @@ function ClassicApp() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
-                  <Newspaper size={14} aria-hidden="true" className="shrink-0 hidden min-[1400px]:block" />
+                  <Newspaper size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Blog
                 </Link>
               </li>
@@ -911,14 +915,14 @@ function ClassicApp() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
-                  <MessageCircle size={14} aria-hidden="true" className="shrink-0 hidden min-[1400px]:block" />
+                  <MessageCircle size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Connect
                 </Link>
               </li>
             </ul>
           </nav>
 
-          <div className="flex items-center gap-4 z-10">
+          <div className="flex items-center gap-3 md:gap-4 z-10">
             <div className="hidden lg:block relative">
               <button 
                 onClick={() => setIsI18nOpen(!isI18nOpen)}
@@ -948,9 +952,7 @@ function ClassicApp() {
               )}
             </div>
 
-            <div className="hidden md:block">
-              <ModeSwitch id="header" variant="classic" />
-            </div>
+            <ModeSwitch id="header" />
 
             <button 
               role="switch"
@@ -1082,10 +1084,6 @@ function ClassicApp() {
                   <MessageCircle size={22} aria-hidden="true" className="shrink-0" />
                   Connect
                 </Link>
-              </li>
-              <li className="md:hidden pt-4 border-t border-line flex items-center justify-between">
-                <span className="text-ink" aria-hidden="true">Mode</span>
-                <ModeSwitch id="mobile-menu" variant="classic" />
               </li>
               <li className="pt-4 border-t border-line">
                 <div className="flex flex-col">

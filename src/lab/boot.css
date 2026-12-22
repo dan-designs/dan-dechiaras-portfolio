@@ -1,0 +1,22 @@
+/* The Lab's boot sequence (LabBoot.tsx): 1350ms in all, and only transform and opacity move */
+.lab-boot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0B0C08; cursor: pointer; animation: lab-boot-out 200ms ease-in 1150ms forwards; }
+.lab-boot > * { grid-area: 1 / 1; }
+.lab-boot-line { width: min(560px, 84vw); height: 2px; background: #E9EADF; animation: lab-boot-line 260ms ease-out both; }
+.lab-boot-panel { width: min(560px, 84vw); padding: 40px 28px 28px; display: flex; flex-direction: column; align-items: center; gap: 36px; background: #16170F; border: 1px solid #3A3C2E; animation: lab-boot-wake 180ms ease-out 140ms both; }
+.lab-boot-logo { position: relative; width: 128px; height: 128px; }
+.lab-boot-logo img { position: absolute; left: 0; width: 128px; height: 128px; max-width: none; }
+.lab-boot-ghost { top: 0; opacity: 0.14; }
+.lab-boot-logo > span { position: absolute; left: 0; top: calc(var(--i) * 16px); width: 128px; height: 16px; overflow: hidden; animation: lab-boot-light 90ms steps(3) calc(280ms + var(--i) * 52ms) both; }
+.lab-boot-logo > span > img { top: calc(var(--i) * -16px); }
+.lab-boot-steps { position: relative; width: 100%; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; }
+.lab-boot-steps > span:not(.lab-boot-playhead) { aspect-ratio: 1; background: #1A1B12; border: 1px solid #2A2B20; }
+.lab-boot-steps > span > span { display: block; height: 100%; background: #D5DB56; animation: lab-boot-step 200ms ease-out calc(740ms + var(--i) * 25ms) both; }
+/* A full-width carrier moves by its own width, so the bar inside crosses the row on transform alone */
+.lab-boot-playhead { position: absolute; inset: auto 0 -10px; height: 3px; overflow: hidden; }
+.lab-boot-steps > .lab-boot-playhead > span { width: 6.25%; animation: lab-boot-sweep 400ms steps(16) 740ms both; }
+@keyframes lab-boot-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lab-boot-wake { from { transform: scaleY(0.01); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes lab-boot-light { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lab-boot-step { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0.4; } }
+@keyframes lab-boot-sweep { from { transform: translateX(0); opacity: 1; } to { transform: translateX(1600%); opacity: 1; } }
+@keyframes lab-boot-out { to { opacity: 0; } }

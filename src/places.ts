@@ -11,6 +11,7 @@ import { BLOG_POSTS } from './content/blog';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { groupByCompany } from './pages/Resume';
 import { parseRoute } from './router';
+import { bootPending } from './mode';
 
 export const projectPlace = (slug: string) => `project-${slug}`;
 export const postPlace = (slug: string) => `post-${slug}`;
@@ -125,7 +126,7 @@ function goToPlace(pathname: string, place: Place) {
     delta = box.top + place.block.fraction * box.height - readingLine();
   } else {
     // Same section, different layout: show its start, clear of the header
-    const clear = Math.max(headerHeight() + 16, parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    const clear = headerHeight() + Math.max(16, parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
     delta = el.getBoundingClientRect().top - Math.max(clear, Math.min(place.top, readingLine()));
   }
   window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' });
@@ -138,10 +139,14 @@ export function restorePlace(pathname: string, place: Place) {
   observer.observe(document.body);
   const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
   const stop = () => {
+    if (bootPending()) return; // skipping the boot isn't moving around the page
+    finish();
+  };
+  const finish = () => {
     observer.disconnect();
     clearTimeout(timer);
-    inputs.forEach(type => window.removeEventListener(type, stop));
+    inputs.forEach(type => window.removeEventListener(type, stop, true));
   };
-  const timer = setTimeout(stop, 1200);
-  inputs.forEach(type => window.addEventListener(type, stop, { passive: true }));
+  const timer = setTimeout(finish, 1200);
+  inputs.forEach(type => window.addEventListener(type, stop, { passive: true, capture: true }));
 }
