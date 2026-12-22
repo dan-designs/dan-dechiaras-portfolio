@@ -8,7 +8,14 @@ import {registerSequencer, type View} from './view';
 
 export {PRERENDER_ROUTES, UNLISTED_ROUTES} from './router';
 export {getPageMeta, renderHeadTags, SITE_URL} from './seo';
-export {renderLlmsTxt, renderArdManifest, renderWorkStatus} from './agentic';
+import {renderLlmsTxt as renderSiteLlmsTxt} from './agentic';
+import {renderPatternsLlms} from './sequencer/patterns/llms';
+export {renderArdManifest, renderWorkStatus} from './agentic';
+
+/** llms.txt: the site guide, then each case study told as a pattern, in plain-list form */
+export function renderLlmsTxt(): string {
+  return `${renderSiteLlmsTxt()}\n${renderPatternsLlms()}`;
+}
 
 registerSequencer(SequencerApp);
 

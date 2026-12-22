@@ -1048,7 +1048,7 @@ html[data-view="sequencer"] body {
 /* A key: an empty step is an outline; a beat is a filled key (shape and fill, not color alone) */
 .seq-pkey { display: block; min-height: 30px; background: var(--seq-step); border: 1px solid var(--seq-line); }
 .seq-pkey.is-trig { background: var(--seq-lit); border-color: var(--seq-lit-edge); position: relative; }
-.seq-pkey.is-trig::before { content: ""; position: absolute; top: 6px; left: 6px; width: 12px; height: 3px; background: var(--seq-ink-3); }
+.seq-pkey.is-trig::before { content: ""; position: absolute; top: 6px; left: 6px; width: 12px; height: 3px; background: var(--seq-ink-2); }
 .seq-pkey.is-trig:hover { border-color: var(--seq-ink-2); }
 .seq-pgrid a:focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
 
@@ -1100,7 +1100,7 @@ html[data-view="sequencer"] body {
 .seq-pattern[data-lens] .seq-pkey.is-trig { background: var(--seq-step); border-color: var(--seq-line-2); border-style: dashed; }
 .seq-pattern[data-lens] .seq-pkey.is-trig::before { background: var(--seq-ink-4); }
 .seq-pattern[data-lens] .seq-pkey.is-trig.is-cross { background: var(--seq-lit); border-color: var(--seq-lit-edge); border-style: solid; }
-.seq-pattern[data-lens] .seq-pkey.is-trig.is-cross::before { background: var(--seq-ink-3); }
+.seq-pattern[data-lens] .seq-pkey.is-trig.is-cross::before { background: var(--seq-ink-2); }
 .seq-pattern[data-lens="product"] .seq-pkey.is-trig.is-product,
 .seq-pattern[data-lens="design"] .seq-pkey.is-trig.is-design,
 .seq-pattern[data-lens="engineering"] .seq-pkey.is-trig.is-engineering { background: var(--seq-signal); border: 1px solid var(--seq-signal-hi); }
@@ -1210,8 +1210,9 @@ html[data-view="sequencer"] body {
 /* Locks: an amber padlock where another lane set the constraint; an ink padlock on a private beat */
 .seq-lock-mark { display: inline-block; flex-shrink: 0; margin-right: 6px; vertical-align: -1px; color: var(--seq-signal-2); }
 .seq-lock-mark.is-gated { color: var(--seq-ink-3); }
-.seq-pkey > .seq-lock-mark { position: absolute; top: 4px; right: 4px; margin: 0; }
-.seq-pkey > .seq-lock-mark:not(.is-gated) { color: var(--seq-signal-2); filter: drop-shadow(0 0 1px var(--seq-bg)); }
+/* On a key the padlock sits on a dark chip, so it reads on a neutral, lime or hatched key alike */
+.seq-pkey > .seq-lock-mark { position: absolute; top: 3px; right: 3px; margin: 0; padding: 2px; box-sizing: content-box; background: var(--seq-deep); }
+.seq-pkey > .seq-lock-mark:not(.is-gated) { color: var(--seq-signal-2); }
 .seq-pattern[data-lens] .seq-pkey.is-trig[data-lock] > .seq-lock-mark { color: var(--seq-signal-2); }
 .seq-beat-lock .seq-beat-k { color: var(--seq-signal-2); }
 .seq-tdetail-fields .is-lock dt { color: var(--seq-signal-2); }
@@ -1221,12 +1222,12 @@ html[data-view="sequencer"] body {
 
 /* X-ray patch cables from each lock to the lane that set it */
 .seq-pgrid { position: relative; }
-.seq-cables { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; pointer-events: none; }
-.seq-cable { fill: none; stroke: var(--seq-signal-2); stroke-width: 2; stroke-linecap: round; }
-.seq-cable-jack { fill: var(--seq-bg); stroke: var(--seq-signal-2); stroke-width: 1.5; }
+.seq-lock-cables { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; pointer-events: none; }
+.seq-lock-cable { fill: none; stroke: var(--seq-signal-2); stroke-width: 2; stroke-linecap: round; }
+.seq-lock-jack { fill: var(--seq-bg); stroke: var(--seq-signal-2); stroke-width: 1.5; }
 @media (prefers-reduced-motion: no-preference) {
-  .seq-cable { stroke-dasharray: 1; stroke-dashoffset: 1; animation: seq-cable-in 600ms ease-out forwards; }
-  @keyframes seq-cable-in { to { stroke-dashoffset: 0; } }
+  .seq-lock-cable { stroke-dasharray: 1; stroke-dashoffset: 1; animation: seq-lock-cable-in 600ms ease-out forwards; }
+  @keyframes seq-lock-cable-in { to { stroke-dashoffset: 0; } }
 }
 
 @media (max-width: 1023px) {

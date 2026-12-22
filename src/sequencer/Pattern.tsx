@@ -137,6 +137,7 @@ function PatternGrid({
         <h2 id="seq-pgrid-h" className="seq-eyebrow">The pattern</h2>
         <p id="seq-pgrid-hint" className="seq-pgrid-legend">
           Each lane is a line of sixteen steps. A lit key is a beat; select one to read it here.
+          <span className="sr-only"> Arrow keys move between steps and lanes, Enter or Space opens a beat, Escape closes it.</span>
           <span className="seq-pgrid-legend-cross" aria-hidden="true">◆ Lanes cross</span>
         </p>
       </div>
@@ -222,7 +223,17 @@ function PatternGrid({
           ))}
         </div>
       </div>
-      {open && <TrigDetail trig={open} lanes={cross.get(open.step)} onClose={() => onOpen(null)} />}
+      {open && (
+        <TrigDetail
+          trig={open}
+          lanes={cross.get(open.step)}
+          // Closing from inside the panel hands focus back to the beat's key, not to the page
+          onClose={() => {
+            onOpen(null);
+            gridRef.current?.querySelector<HTMLElement>(`[data-cell="${cellKey({ step: open.step, lane: open.lane })}"]`)?.focus();
+          }}
+        />
+      )}
     </section>
   );
 }
@@ -268,12 +279,12 @@ function LockCables({ pattern, gridRef }: { pattern: Pattern; gridRef: RefObject
   }, [gridRef, pattern]);
   if (!paths.length) return null;
   return (
-    <svg className="seq-cables" aria-hidden="true">
+    <svg className="seq-lock-cables" aria-hidden="true">
       {paths.map(p => (
         <g key={p.id}>
-          <path d={p.d} pathLength={1} className="seq-cable" />
-          <circle cx={p.from[0]} cy={p.from[1]} r="3.5" className="seq-cable-jack" />
-          <circle cx={p.to[0]} cy={p.to[1]} r="3.5" className="seq-cable-jack" />
+          <path d={p.d} pathLength={1} className="seq-lock-cable" />
+          <circle cx={p.from[0]} cy={p.from[1]} r="3.5" className="seq-lock-jack" />
+          <circle cx={p.to[0]} cy={p.to[1]} r="3.5" className="seq-lock-jack" />
         </g>
       ))}
     </svg>
