@@ -1,6 +1,10 @@
 # Screen check
 
-Pass: 0 problems in 0 of 29 files (every page, plus llms.txt).
+Fail: 1 problem in 1 of 29 files (every page, plus llms.txt).
+
+| Problem | Count | Pages |
+|---|---|---|
+| Run-together words | 1 | 1 |
 
 ## By page
 
@@ -62,7 +66,7 @@ Pass: 0 problems in 0 of 29 files (every page, plus llms.txt).
 
 ### index.html
 
-- No problems
+- **Run-together words:** workResume
 
 ### rabbit-hole.html
 
@@ -143,8 +147,7 @@ Hey 👋 I'm Dan!
 I'm a Staff Product Designer, builder, big wall climber, and techno DJ.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 I make complicated systems legible enough to act on.
-View Work
-AI Workflows
+View workResume
 One problem, 13+ years
 EN 301 549 guide (opens in a new tab) WCAG 2.2 reference (opens in a new tab)
 In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.

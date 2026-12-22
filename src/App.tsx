@@ -1535,7 +1535,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section data-place="hero" className={`min-h-[calc(100svh-57px)] flex flex-col justify-center relative pt-6 pb-12 ${showA11y ? 'lg:py-0' : 'md:py-0'}`} aria-labelledby="hero-heading">
+      <section data-place="hero" className={`relative pt-6 pb-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`} aria-labelledby="hero-heading">
         {showA11y && (
           <A11yTooltip 
             title="Semantic Structure & Nav" 
@@ -1572,11 +1572,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             </div>
             <div className="flex flex-wrap gap-4">
               <Button variant="primary" href={pagePath('work')}>
-                View Work
+                View work
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>
-              <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
-                AI Workflows
+              <Button variant="outline" href={pagePath('resume')}>
+                Resume
               </Button>
             </div>
           </div>
@@ -2096,7 +2096,12 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             position="top-center"
           />
         )}
-        <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Latest Projects</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h1 className="heading-2 text-ink" tabIndex={-1}>Latest Projects</h1>{' '}
+          <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
+            AI Workflows
+          </Button>
+        </div>
         <WorkFilters />
       </div>
 
