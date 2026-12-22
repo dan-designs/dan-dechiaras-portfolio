@@ -1,7 +1,7 @@
 import { Download } from 'lucide-react';
 import { Link, caseStudyPath } from '../router';
 import { jobPlace } from '../places';
-import { EXPERIENCE, HIGHLIGHTS, RESUME_PDF } from '../content/resume';
+import { EXPERIENCE, HIGHLIGHTS, RESUME_PDF, ROLE_TYPE_LABEL, type ExperienceEntry } from '../content/resume';
 
 const COLUMN = 'max-w-3xl mx-auto w-full';
 const LINK = 'text-accent underline underline-offset-2 hover:text-accent-dark rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
@@ -25,7 +25,7 @@ export const TEACHING = [
 
 /** Roles grouped under their company, in order of each company's most recent role */
 export function groupByCompany() {
-  const groups: { company: string; roles: { role: string; period: string }[] }[] = [];
+  const groups: { company: string; roles: ExperienceEntry[] }[] = [];
   for (const job of EXPERIENCE) {
     const group = groups.find(g => g.company === job.company);
     if (group) group.roles.push(job);
@@ -67,7 +67,8 @@ export function ResumePage() {
               {group.roles.map(r => (
                 <li key={r.period} className="flex flex-wrap justify-between gap-x-4 text-body">
                   <span>{r.role}</span>{' '}
-                  <span className="label-base text-muted">{r.period}</span>
+                  <span className="label-base text-muted">{r.period}{r.type && ` · ${ROLE_TYPE_LABEL[r.type]}`}</span>
+                  {r.outcome && <p className="w-full body-sm">{r.outcome}</p>}
                 </li>
               ))}
             </ul>

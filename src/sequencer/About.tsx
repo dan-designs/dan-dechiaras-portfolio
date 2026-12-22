@@ -1,7 +1,8 @@
 import { OptimizedImage } from '../App';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from '../content/about';
 import { HERO_PORTRAIT } from '../images';
-import { EXPERIENCE } from '../content/resume';
+import { EXPERIENCE, ROLE_TYPE_LABEL } from '../content/resume';
+import { MetricStatusTag } from '../components/Metric';
 import { Link, pagePath } from '../router';
 import { Wire, XrayNotes } from './shared';
 import { padNumber } from './data';
@@ -109,7 +110,7 @@ export function SeqAbout() {
           <h2 id="seq-about-teach-h" className="seq-display seq-note-h">Teaching</h2>
           <dl className="seq-stats">
             {TEACHING_STATS.map(stat => (
-              <div key={stat.label}><dt>{stat.label}</dt><dd className="seq-display">{stat.value}</dd></div>
+              <div key={stat.label}><dt>{stat.label}</dt><dd className="seq-display" data-status={stat.status}>{stat.value} <MetricStatusTag status={stat.status} className="seq-status" /></dd></div>
             ))}
           </dl>
           <div data-place-flow className="seq-prose">{TEACHING_STORY.map(line => <p key={line}>{line}</p>)}</div>
@@ -125,6 +126,8 @@ export function SeqAbout() {
                 <span className="seq-rack-role">{job.role}</span>
                 <span className="seq-rack-co">{job.company}</span>
                 <span className="seq-rack-when">{job.period}</span>
+                {job.type && <span className="seq-status">{ROLE_TYPE_LABEL[job.type]}</span>}
+                {job.outcome && <span className="seq-rack-outcome">{job.outcome}</span>}
               </li>
             ))}
           </ol>

@@ -4,7 +4,7 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 5,
   slug: "expedition-guide-ai",
-  cardMetric: { value: 5, suffix: " of 8", label: "Product team members running it", bar: 63 },
+  cardMetric: { value: "5 of 8", label: "Product team members running it", status: "measured", bar: 63 },
   title: "Expedition Guide AI",
   metric: "Multi-Agent Systems · Design Engineering · AI Governance",
   timeframe: "Since Dec 2025",
@@ -19,12 +19,12 @@ const caseStudy: CaseStudy = {
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png",
   altText: "The Expedition Guide AI repository open in VS Code: seven agent files from 1.pm.md to 7.tech-writer.md, command files such as sync-design-system.md and review-pr.md, a DESIGN.md color token reference in the editor, and a Claude Code panel.",
   metrics: [
-    { value: "7", label: "Specialized agents", description: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
-    { value: "2", label: "Deployment tiers", description: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
-    { value: "12 days", label: "Bulk utility metering, revival to shipped", description: "Including QA and 5 days of dev time, against a 12-month development estimate." },
-    { value: "5 of 8", label: "Product team adoption", description: "Product team members using Expedition Guide." },
-    { value: "12 months", label: "In production", description: "Running in production for 12 months." },
-    { value: "61%", label: "Support team adoption", description: "Share of the support team using Expedition Guide." },
+    { value: "7", label: "Specialized agents", status: "measured", detail: "Product management, UX research, design, frontend, code review, QA, and technical writing." },
+    { value: "2", label: "Deployment tiers", status: "measured", detail: "Full agent orchestration in the IDE, and a skills version with a far lower bar to entry." },
+    { value: "12 days", label: "Bulk utility metering, revival to shipped", status: "measured", detail: "Including QA and 5 days of dev time, against a 12-month development estimate." },
+    { value: "5 of 8", label: "Product team adoption", status: "measured", detail: "Product team members using Expedition Guide." },
+    { value: "12 months", label: "In production", status: "measured", detail: "Running in production for 12 months." },
+    { value: "61%", label: "Support team adoption", status: "measured", detail: "Share of the support team using Expedition Guide." },
   ],
   content: [
     {
@@ -51,7 +51,7 @@ const caseStudy: CaseStudy = {
             The agents connect through MCP to the tools the team already works in: Figma for design, Atlassian for Jira and Confluence, Dovetail for research, Miro, and Pendo. That connection is what separates this from a prompt library. The agents read from where the work actually lives rather than from a description of where the work lives.
           </p>
           <p>
-            I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
+            I have been experimenting with and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
           </p>
           <p>
             The proof I trust most is a feature I had carried for years. Bulk utility metering, the sheet-first workflow from <Link href="/work/bulk-utility-metering" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">Bulk Utility Metering &amp; Pro Workflows</Link>, was one of my first end-to-end 0-to-1 builds at Campspot. Every cycle I picked it back up, sharpened it with new patterns and components, and advanced the case for it. Six months of research and design had readied it for a development effort estimated at 12 months.

@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CategoryId } from './categories';
-
-export interface CaseStudyMetric {
-  value: string;
-  label: string;
-  description: string;
-}
+import type { HeadlineMetric, Metric } from './metrics';
 
 export interface CaseStudySection {
   title: string;
@@ -24,7 +19,7 @@ export interface CaseStudy {
   title: string;
   /** Short label shown on cards, e.g. "Design Architecture · AI Prototyping" */
   metric: string;
-  metrics?: CaseStudyMetric[];
+  metrics?: Metric[];
   /** When the work happened, e.g. "Aug 2023 – Jan 2025" or "Since Dec 2025" */
   timeframe: string;
   /** Where it stands now, e.g. "Living system" or "Shipped in 4 phases" */
@@ -48,7 +43,7 @@ export interface CaseStudy {
   /** Card media when there is no video or image, e.g. a compact chart */
   cardVisual?: ReactNode;
   /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
-  cardMetric?: CaseStudyCardMetric;
+  cardMetric?: HeadlineMetric;
   /** Extra lines under this case study's llms.txt entry */
   llmsDetail?: string[];
   /** Case study page only: a second Cloudinary video below the hero, in the same player */
@@ -69,17 +64,6 @@ export interface CaseStudy {
   images?: CaseStudyImage[];
   /** Membership in a multi-part story; renders arc markers and sibling links */
   arc?: CaseStudyArc;
-}
-
-export interface CaseStudyCardMetric {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
-  /** Must carry the metric's qualifier, e.g. "Upsell adoption, pre-launch" */
-  label: string;
-  /** Optional 0 to 100 fill for the magnitude bar */
-  bar?: number;
 }
 
 export interface CaseStudyArc {

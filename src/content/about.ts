@@ -1,5 +1,6 @@
 // The About page's copy. Classic and the Lab both read it from here.
 // Roles and dates are in resume.ts.
+import type { Metric } from './metrics';
 
 export const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
 export const DAN_KNOTS_URL = 'https://www.danknots.tech/';
@@ -16,11 +17,11 @@ export const STORY = [
   'Still taking things apart. The things are just bigger now.',
 ];
 
-export const TEACHING_STATS: { value: string; label: string }[] = [
-  { value: '12', label: 'Cohorts of three' },
-  { value: '36', label: 'Designers mentored in DAAS' },
-  { value: '12', label: 'Shipped projects' },
-  { value: '36 of 36', label: 'Landed a first job in the field' },
+export const TEACHING_STATS: Metric[] = [
+  { value: '12', label: 'Cohorts of three', status: 'measured' },
+  { value: '36', label: 'Designers mentored in DAAS', status: 'measured' },
+  { value: '12', label: 'Shipped projects', status: 'measured' },
+  { value: '36 of 36', label: 'Landed a first job in the field', status: 'measured' },
 ];
 
 export const TEACHING_STORY = [

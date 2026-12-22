@@ -985,6 +985,16 @@ html[data-variant="sequencer"]:has(.seq-home) { scroll-padding-top: calc(var(--s
 .seq-plain-text { margin: 0; max-width: 78ch; font-size: 13px; line-height: 1.75; color: var(--seq-ink-2); }
 .seq-plain-metric { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 11px; line-height: 1.5; color: var(--seq-ink-2); }
 .seq-plain-metric strong { font-size: 28px; color: var(--seq-ink); }
+/* Metric status and role type labels. Weight follows confidence: only a measured figure gets the largest size */
+.seq-status { align-self: flex-start; display: inline-block; padding: 2px 6px; border: 1px solid var(--seq-ink-3); font-family: var(--seq-mono, inherit); font-size: 10px; line-height: 1.4; letter-spacing: 0.04em; color: var(--seq-ink); }
+.seq-mixer-channels .seq-status { align-self: center; }
+.seq-plain-metric strong[data-status="pre-launch"] { font-size: 24px; }
+.seq-strip-meter strong[data-status="pre-launch"] { font-size: 36px; }
+.seq-mixer-value[data-status="pre-launch"] { font-size: 19px; }
+.seq-mixer-value[data-status="projected"], .seq-mixer-value[data-status="estimated"] { font-size: 16px; color: var(--seq-ink); }
+.seq-figure-note { font-size: 10px; line-height: 1.45; color: var(--seq-ink-3); }
+.seq-rack-outcome { grid-column: 1 / -1; color: var(--seq-ink-2); }
+.seq-rack .seq-status { justify-self: start; }
 
 .seq-pattern .seq-mixer-channels { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .seq-arc { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }

@@ -4,9 +4,10 @@ import { Link } from '../../navigation';
 const caseStudy: CaseStudy = {
   id: 4, 
   slug: "bulk-utility-metering",
-  cardMetric: { value: 65, suffix: "%", label: "Time-on-task cut", bar: 65 },
+  cardMetric: { value: "65%", label: "Time-on-task cut", status: "measured", bar: 65 },
   title: "Bulk Utility Metering & Pro Workflows", 
   metric: "Core Product • Optimization", 
+  // TODO(dan): confirm dates. The page says Dec 2022 to late Nov 2026, "three years", "12 months of active design", "six months of research and design", "a two-week sprint" and "12 days"
   timeframe: "Oct 2026",
   status: "Shipped",
   statusShort: "Shipped",
@@ -117,10 +118,10 @@ const caseStudy: CaseStudy = {
     }
   ],
   metrics: [
-    { label: "Time-on-Task", value: "-65%", description: "Reduction in time for monthly utility billing." },
-    { label: "Data Entry Errors", value: "-80%", description: "Reduction in errors through real-time validation." },
-    { label: "NPS", value: "Increased", description: "Significant increase from high-value customers." },
-    { label: "Build Time", value: "12 days", description: "Revival to shipped, including QA, against a 12-month development estimate." }
+    { value: "-65%", label: "Time-on-task", status: "measured", detail: "Reduction in time for monthly utility billing." }, // TODO(dan): confirm status, and which release it was measured on
+    { value: "-80%", label: "Data entry errors", status: "measured", detail: "Reduction in errors through real-time validation." }, // TODO(dan): confirm status, and which release it was measured on
+    { value: "Increased", label: "NPS", status: "measured", detail: "Significant increase from high-value customers." }, // TODO(dan): confirm status, and the score if it can be published
+    { value: "12 days", label: "Build time", status: "measured", detail: "Revival to shipped, including QA, against a 12-month development estimate." },
   ]
 };
 

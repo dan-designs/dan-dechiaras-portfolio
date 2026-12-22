@@ -1,6 +1,7 @@
 import { Link, caseStudyPath } from '../router';
 import { PROJECTS, ROLES, projectBySlug, type SeqProject } from './data';
 import { AiMark } from './shared';
+import { ROLE_TYPE_LABEL } from '../content/resume';
 
 function ProjectLinks({ projects, label }: { projects: SeqProject[]; label: string }) {
   return (
@@ -22,7 +23,9 @@ export function RoleList() {
           <div className="seq-plain-main">
             <h3 className="seq-display seq-plain-title">{role.role}</h3>
             <p className="seq-role-company">{role.company}{role.ai && <AiMark />}</p>
+            {role.type && <span className="seq-status">{ROLE_TYPE_LABEL[role.type]}</span>}
             {role.summary && <p className="seq-plain-text">{role.summary}</p>}
+            {role.outcome && <p className="seq-plain-text">{role.outcome}</p>}
             {role.projects.length > 0 && <ProjectLinks projects={role.projects.map(slug => projectBySlug(slug)!)} label={`Projects: ${role.role}, ${role.company}`} />}
           </div>
         </li>

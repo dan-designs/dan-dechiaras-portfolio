@@ -3,9 +3,10 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 3, 
   slug: "integration-marketplace",
-  cardMetric: { value: 77, suffix: "%", label: "Churn reduced", bar: 77 },
+  cardMetric: { value: "77%", label: "Churn reduced", status: "measured", bar: 77 },
   title: "The Integration Marketplace", 
   metric: "Growth Design • Platform Strategy", 
+  // TODO(dan): confirm the order. The page says this work got momentum behind the front-end refactor, but it starts Dec 2023 and The Global Scale Engine starts Aug 2023
   timeframe: "Dec 2023 – May 2024",
   status: "Shipped",
   statusShort: "Shipped",
@@ -52,7 +53,7 @@ const caseStudy: CaseStudy = {
       title: "3. Solution & Execution",
       body: (
         <ul className="list-disc pl-5 space-y-2 text-body">
-          <li><strong className="text-white">The Hypothesis:</strong> By utilizing middlewares and a standardized "App Store" UI, we could satisfy the majority of user requests while significantly reducing internal engineering strain.</li>
+          <li><strong className="text-white">The Hypothesis:</strong> By utilizing middleware and a standardized "App Store" UI, we could satisfy the majority of user requests while significantly reducing internal engineering strain.</li>
           <li><strong className="text-white">Systemic Thinking:</strong> I created a "Tiered Integration Framework," using Effort + Return vs. Request Volume to decide between a direct build or a middleware connection.</li>
           <li><strong className="text-white">Simplifying the Journey:</strong> I designed a self-service marketplace where users could discover, vet, and "Boomerang" back to our platform once their specific tool was supported.</li>
         </ul>
@@ -63,7 +64,7 @@ const caseStudy: CaseStudy = {
       body: (
         <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-white">The Testing:</strong> We launched a "Coming Soon" marketplace segment to track click-intent, using that data to prioritize which integrations to build next.</li>
-          <li><strong className="text-white">The Feedback:</strong> Partners found our initial API documentation too rigid. I led a redesign of the developer portal to lower the barrier for entry.</li>
+          <li><strong className="text-white">The Feedback:</strong> Partners found our initial API documentation too rigid. I led a redesign of the developer portal to lower the barrier to entry.</li>
           <li><strong className="text-white">The Pivot:</strong> We moved from a purely "Internal Setup" to a "Self-Service Install," allowing parks to manage their own connections and reducing support tickets by 40%.</li>
         </ul>
       )
@@ -83,7 +84,7 @@ const caseStudy: CaseStudy = {
       title: "6. Retrospective & Leadership Growth",
       body: (
         <ul className="list-disc pl-5 space-y-2 text-body">
-          <li><strong className="text-white">What Didn’t Go Well:</strong> We underestimated the "Quality Control" needed for 3rd party middlewares, which required a post-launch "Cleanup" phase for data consistency.</li>
+          <li><strong className="text-white">What Didn’t Go Well:</strong> We underestimated the "Quality Control" needed for 3rd party middleware, which required a post-launch "Cleanup" phase for data consistency.</li>
           <li><strong className="text-white">Next Steps:</strong> Opening the marketplace to 3rd party developers to create a truly decentralized "App Store" for the camping industry.</li>
           <li><strong className="text-white">The Leadership Takeaway:</strong> This project demonstrated my ability to make defensive strategic moves that turn into offensive market-share wins.</li>
         </ul>
@@ -91,9 +92,9 @@ const caseStudy: CaseStudy = {
     }
   ],
   metrics: [
-    { label: "Reduced Churn", value: "77%", description: "Churn reduction from letting parks connect the tools they already use." },
-    { label: "Integration Offerings", value: "15+", description: "New integrations unlocked, filling functional gaps." },
-    { label: "Engineering Hours", value: "-60%", description: "Reduction in manual engineering hours per integration." }
+    { value: "77%", label: "Reduced churn", status: "measured", detail: "Churn reduction from letting parks connect the tools they already use." }, // TODO(dan): confirm status, and the period it covers
+    { value: "15+", label: "Integration offerings", status: "measured", detail: "New integrations unlocked, filling functional gaps." },
+    { value: "-60%", label: "Engineering hours", status: "measured", detail: "Reduction in manual engineering hours per integration." }, // TODO(dan): confirm status
   ]
 };
 

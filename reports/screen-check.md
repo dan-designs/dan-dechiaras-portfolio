@@ -181,6 +181,8 @@ Design Systems · AI Context · Measurement
 Since Mar 2026 · Living system
 The Design System Audit
 A controlled 90-session benchmark took first-pass design system adherence from 54.3% to 95.1%.
+54.3% → 95.1% First-pass adherence
+Controlled 90-session benchmark, MVP vs. V2 guidance
 Read the Design System Audit case study
 A layered presentation of the Campspot Revenue Management dashboard. It includes an inventory grid for campsite management, performance charts showing occupancy and revenue impact, and the "Campspot Compass" AI side panel, which provides automated suggestions for adjusting base rates and stay lengths.
 Interface showing an inventory grid and the Campspot Compass AI panel for automated rate optimizations.
@@ -188,7 +190,7 @@ Core Product • AI/ML UX • Education
 Since Apr 2024 · Living product, V4 in build
 AI-Driven Revenue Management
 Dynamic pricing for campground owners, built to show the why behind every AI suggestion.
-86% Upsell adoption, pre-launch
+86% Pre-launch Upsell adoption
 Read the AI-Driven Revenue Management case study
 The CyberViz experiment workstation. On the left, a defensive strategy panel lists Cleansing, Network Maneuver, Remediation, and Firewall, each with duration and interval settings, above simulation settings and a Run Simulation button. On the right, a 3D network view shows routers as blue cubes linked to pink cylinders representing IP addresses, each labeled with its address.
 Decision Support · Trust in Automation · Defense Research

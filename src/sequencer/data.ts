@@ -1,9 +1,10 @@
 // What the Sequencer adds on top of the case studies: each project's years on
-// the grid, its headline metric, and the guide's lines. Titles, summaries,
+// the grid and the guide's lines. Titles, summaries, headline metrics,
 // categories and section bodies come from src/content/case-studies,
 // so the two views never disagree. Every number keeps its qualifier (CLAUDE.md).
 import { CASE_STUDIES } from '../content/case-studies';
 import type { CaseStudy } from '../content/types';
+import type { HeadlineMetric } from '../content/metrics';
 import { CATEGORIES, type CategoryId } from '../content/categories';
 import { EXPERIENCE, type ExperienceEntry } from '../content/resume';
 
@@ -25,9 +26,6 @@ interface SeqMeta {
   /** First and last year the project lights on the grid */
   from: number;
   to: number;
-  /** Headline metric, always with its qualifier in the label */
-  metric: string;
-  metricLabel: string;
   /** The guide's two cue notes on the case study page */
   cues: [Cue, Cue];
 }
@@ -35,7 +33,6 @@ interface SeqMeta {
 const META: Record<string, SeqMeta> = {
   'calibrated-trust': {
     from: 2014, to: 2017,
-    metric: '3', metricLabel: 'visualizations, presented at IEEE VizSec 2015',
     cues: [
       { section: 2, text: 'Three decisions carry the whole case: each display moves trust toward what the system actually deserves.' },
       { section: 4, text: 'The through-line: the same question comes back in his pricing work a decade later.' },
@@ -43,7 +40,6 @@ const META: Record<string, SeqMeta> = {
   },
   'reading-your-own-nervous-system': {
     from: 2014, to: 2017,
-    metric: '11 yrs', metricLabel: 'still sold today, through the App Store',
     cues: [
       { section: 1, text: 'The constraint that defined the design: watching your own nervous system changes it.' },
       { section: 3, text: 'He set the expectation up front instead of hiding the problem: 1 to 3 weeks to a reliable baseline.' },
@@ -51,7 +47,6 @@ const META: Record<string, SeqMeta> = {
   },
   'global-scale-engine': {
     from: 2023, to: 2025,
-    metric: '56%', metricLabel: 'handoff time cut, roughly',
     cues: [
       { section: 2, text: 'The decision: fix the foundation before anyone could point to an AI reason to.' },
       { section: 4, text: 'Handoff time fell by roughly 56%, and the machine-readable source of truth is what the agents build from later.' },
@@ -59,7 +54,6 @@ const META: Record<string, SeqMeta> = {
   },
   'integration-marketplace': {
     from: 2023, to: 2024,
-    metric: '77%', metricLabel: 'churn reduced, 15+ integrations unlocked',
     cues: [
       { section: 1, text: '97% of parks that left named a specific missing integration as the main reason. That set the target.' },
       { section: 4, text: 'Churn reduced by 77%, with 15+ integrations unlocked.' },
@@ -67,7 +61,6 @@ const META: Record<string, SeqMeta> = {
   },
   'ai-revenue-management': {
     from: 2024, to: 2026,
-    metric: '86%', metricLabel: 'upsell adoption, pre-launch',
     cues: [
       { section: 1, text: 'The opportunity: pricing tools were never built for campgrounds, so owners didn\u2019t trust them.' },
       { section: 4, text: 'Read the results with their qualifiers: 86% upsell adoption was measured pre-launch.' },
@@ -75,7 +68,6 @@ const META: Record<string, SeqMeta> = {
   },
   'expedition-guide-ai': {
     from: 2025, to: 2026,
-    metric: '5 of 8', metricLabel: 'product team members running it',
     cues: [
       { section: 2, text: 'Two tiers, because adoption is a design problem before it is a capability problem.' },
       { section: 4, text: 'Governance came before capability. It has been running in production for 12 months.' },
@@ -83,7 +75,6 @@ const META: Record<string, SeqMeta> = {
   },
   'design-system-audit': {
     from: 2026, to: 2026,
-    metric: '54.3 \u2192 95.1%', metricLabel: 'first-pass adherence, controlled 90-session benchmark',
     cues: [
       { section: 2, text: 'This is the crux of the story: the number comes from a controlled benchmark, not a guess.' },
       { section: 3, text: 'This is what he changed because of it.' },
@@ -91,7 +82,6 @@ const META: Record<string, SeqMeta> = {
   },
   infolines: {
     from: 2026, to: 2026,
-    metric: '95%', metricLabel: 'first-pass logic accuracy',
     cues: [
       { section: 2, text: 'AI-assisted building treated as a systems discipline: 95% first-pass logic accuracy.' },
       { section: 3, text: 'Four weeks from a blank canvas to the App Store, with 100% Figma-to-deployed parity.' },
@@ -99,7 +89,6 @@ const META: Record<string, SeqMeta> = {
   },
   'ask-ai': {
     from: 2026, to: 2026,
-    metric: '98.9%', metricLabel: 'eval pass rate, latest run of 91 cases',
     cues: [
       { section: 3, text: 'Grounded, or nothing: every claim cites a real section of this site.' },
       { section: 4, text: 'The tests are the training: 91 eval cases, 98.9% on the latest run.' },
@@ -107,7 +96,6 @@ const META: Record<string, SeqMeta> = {
   },
   'bulk-utility-metering': {
     from: 2026, to: 2026,
-    metric: '65%', metricLabel: 'time-on-task cut; data-entry errors cut 80%',
     cues: [
       { section: 1, text: 'Wizards were great for beginners. Pros entering hundreds of readings a day needed a sheet.' },
       { section: 6, text: 'Revived and shipped in 12 days, including QA, against a 12-month development estimate.' },
@@ -117,6 +105,8 @@ const META: Record<string, SeqMeta> = {
 
 export interface SeqProject extends SeqMeta {
   study: CaseStudy;
+  /** The same headline metric as Classic's card */
+  headline: HeadlineMetric;
   slug: string;
   track: TrackId;
   /** 1-based position in the pattern bank, the order the work built on itself */
@@ -133,11 +123,13 @@ const yearSpan = (from: number, to: number, living: boolean) =>
 export const PROJECTS: SeqProject[] = CASE_STUDIES.map((study, i) => {
   const meta = META[study.slug];
   if (!meta) throw new Error(`No Sequencer track for case study "${study.slug}" (src/sequencer/data.ts)`);
+  if (!study.cardMetric) throw new Error(`Case study "${study.slug}" has no cardMetric`);
   const living = study.statusShort === 'Living';
   const span = living ? `SINCE ${meta.from}` : meta.from === meta.to ? study.timeframe.toUpperCase() : `${meta.from}\u2013${String(meta.to).slice(2)}`;
   return {
     ...meta,
     study,
+    headline: study.cardMetric,
     slug: study.slug,
     track: study.categories[0],
     number: i + 1,

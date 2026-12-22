@@ -4,13 +4,13 @@ import { CategoryMark } from '../components/CategoryMark';
 import { CATEGORIES } from '../content/categories';
 import { inFilter, type WorkFilter } from '../workFilter';
 import { PROJECTS, padNumber } from './data';
-import { AiMark } from './shared';
+import { AiMark, HeadlineFigure } from './shared';
 
 /** Every project written out in full: the same facts as Classic's cards, readable without touching the grid */
 export function ProjectList({ filter = 'all' }: { filter?: WorkFilter }) {
   return (
     <ol className="seq-plain">
-      {PROJECTS.filter(p => inFilter(p.study, filter)).map(({ study, slug, number, metric, metricLabel }) => (
+      {PROJECTS.filter(p => inFilter(p.study, filter)).map(({ study, slug, number, headline }) => (
         <li key={slug} data-place={projectPlace(slug)} className="seq-panel seq-plain-item">
           <span className="seq-plain-n" aria-hidden="true">{padNumber(number)}</span>
           <div className="seq-plain-main">
@@ -25,7 +25,7 @@ export function ProjectList({ filter = 'all' }: { filter?: WorkFilter }) {
               {study.tags.map(tag => <li key={tag}>{tag}</li>)}
             </ul>
           </div>
-          <p className="seq-plain-metric"><strong className="seq-display">{metric}</strong><span>{metricLabel}</span></p>
+          <HeadlineFigure metric={headline} className="seq-plain-metric" />
         </li>
       ))}
     </ol>

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, caseStudyPath, pagePath } from '../router';
 import { askAI } from '../ask/askEvents';
 import { FIRST_YEAR, YEARS, TRACKS, PATTERNS, PROJECTS, ROLES, trackLanes, projectBySlug, type Pattern } from './data';
-import { AiMark, Wire, XrayNotes } from './shared';
+import { AiMark, HeadlineFigure, Wire, XrayNotes } from './shared';
+import { ROLE_TYPE_LABEL } from '../content/resume';
 import { OptimizedImage } from '../App';
 import { HERO_PORTRAIT } from '../images';
 import { RoleList } from './RoleList';
@@ -231,7 +232,9 @@ export function SeqHome() {
               <p className="seq-eyebrow">Role · {role.period}</p>
               <h2 className="seq-display seq-readout-title">{role.role}</h2>
               <p className="seq-readout-company">{role.company}{role.ai && <AiMark />}</p>
+              {role.type && <p><span className="seq-status">{ROLE_TYPE_LABEL[role.type]}</span></p>}
               {role.summary && <p className="seq-readout-line">{role.summary}</p>}
+              {role.outcome && <p className="seq-readout-line">{role.outcome}</p>}
               {role.projects.length > 0 && (
                 <ul className="seq-role-projects" aria-label="Projects in this role">
                   {role.projects.map(slug => <li key={slug}><Link href={caseStudyPath(slug)}>{projectBySlug(slug)!.study.title}</Link></li>)}
@@ -243,7 +246,7 @@ export function SeqHome() {
           <p className="seq-eyebrow">Readout · {project.years}</p>
           <h2 className="seq-display seq-readout-title">{project.study.title}</h2>
           <p className="seq-readout-line">{project.study.summary}</p>
-          <p className="seq-readout-metric"><strong>{project.metric}</strong> {project.metricLabel}</p>
+          <HeadlineFigure metric={project.headline} className="seq-readout-metric" />
           <Link href={caseStudyPath(project.slug)} className="seq-btn seq-btn-outline">
             Open case study<span className="sr-only">: {project.study.title}</span> ▸
           </Link>

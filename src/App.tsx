@@ -9,16 +9,17 @@ import {
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
 } from 'lucide-react';
 import { MetricCounter } from './components/charts';
+import { MetricNote, MetricStat, MetricStatusTag, metricSize } from './components/Metric';
 import lighthouse from './data/lighthouse.json';
 import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
-import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from './content/types';
+import type { CaseStudy, CaseStudySection, ProcessTool } from './content/types';
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { RabbitHolePage } from './pages/RabbitHole';
 import { ResumePage } from './pages/Resume';
-import { EXPERIENCE } from './content/resume';
+import { EXPERIENCE, ROLE_TYPE_LABEL, type RoleType } from './content/resume';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
@@ -1709,7 +1710,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               {TEACHING_STATS.map(stat => (
                 <div key={stat.label} className="bg-canvas border border-line rounded-xl p-4">
                   <dt className="label-base text-muted">{stat.label}</dt>
-                  <dd className="font-mono font-bold text-2xl text-accent mt-1">{stat.value}</dd>
+                  <dd className="font-mono font-bold mt-1"><span className={metricSize(stat.status, 'card')}>{stat.value}</span> <MetricStatusTag status={stat.status} /><MetricNote metric={stat} /></dd>
                 </div>
               ))}
             </dl>
@@ -1820,7 +1821,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             </div>
             <div className="space-y-6">
               {EXPERIENCE.map(job => (
-                <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} />
+                <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} type={job.type} outcome={job.outcome} />
               ))}
             </div>
             {/* Campspot scope, so the titles above have a sense of size */}
@@ -2043,13 +2044,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
               <h3 className="heading-5 mb-4 border-b border-line pb-2">Key Metrics</h3>
               {project.metrics ? (
                 <div className="space-y-6">
-                  {project.metrics.map((m: CaseStudyMetric, idx: number) => (
-                    <div key={idx}>
-                      <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>{' '}
-                      <div className="text-ink font-medium mb-1">{m.label}</div>{' '}
-                      <p className="text-muted text-sm">{m.description}</p>
-                    </div>
-                  ))}
+                  {project.metrics.map(m => <MetricStat key={m.label} metric={m} />)}
                 </div>
               ) : (
                 <>
@@ -2338,7 +2333,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
         <p className="body-sm text-muted mb-6 flex-grow">
           {project.summary}
         </p>
-        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
+        {project.cardMetric && <MetricCounter metric={project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
@@ -2423,7 +2418,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
         <p className="body-base text-muted mb-6 flex-grow">
           {project.summary}
         </p>
-        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
+        {project.cardMetric && <MetricCounter metric={project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
           <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
@@ -2439,14 +2434,16 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
   );
 }
 
-function ResumeItem({ role, company, period }: { role: string, company: string, period: string }) {
+function ResumeItem({ role, company, period, type, outcome }: { role: string, company: string, period: string, type?: RoleType, outcome?: string }) {
   return (
     <div className="border-l-2 border-line pl-4 relative">
       <div className="absolute w-2 h-2 bg-accent rounded-full -left-[5px] top-1.5"></div>
       <h3 className="text-sm font-bold text-ink">{role}</h3>
       <div className="flex flex-col mt-1 gap-1">
         <span className="text-sm text-muted">{company}</span>{' '}
-        <span className="label-base text-muted">{period}</span>
+        <span className="label-base text-muted">{period}</span>{' '}
+        {type && <span className="label-base text-body border border-faint rounded-sm px-1.5 py-0.5 self-start">{ROLE_TYPE_LABEL[type]}</span>}{' '}
+        {outcome && <p className="text-sm text-body">{outcome}</p>}
       </div>
     </div>
   );

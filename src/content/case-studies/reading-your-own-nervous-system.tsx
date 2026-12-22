@@ -19,14 +19,14 @@ const caseStudy: CaseStudy = {
   summary: "An iPad biofeedback trainer built around the fact that watching your own nervous system changes it.",
   categories: ["legible"],
   problem: "SRTS, an iPad biofeedback trainer for US Army, Navy, and Air Force personnel, designed end to end around the fact that watching your own nervous system changes it. Still sold today.",
-  cardMetric: { value: 11, suffix: " years", label: "Still sold today, through the App Store" },
+  cardMetric: { value: "11 years", label: "Still sold today, through the App Store", status: "measured" },
   imageUrl: "/images/work/reading-your-own-nervous-system.webp",
   altText: "A service member in uniform holding the SRTS iPad application, with the ear sensor clipped and its cable visible, on the cover of The Wire, March 2015.",
   figmaLink: SRTS_SITE,
   metrics: [
-    { value: "3", label: "Service branches", description: "Built for the US Army, US Navy, and US Air Force." },
-    { value: "1 to 3 weeks", label: "To a reliable baseline", description: "Set as the expectation up front, because early readings are distorted by watching them." },
-    { value: "11 years", label: "Still sold today", description: "SRTS is sold through the App Store." },
+    { value: "3", label: "Service branches", status: "measured", detail: "Built for the US Army, US Navy, and US Air Force." },
+    { value: "1 to 3 weeks", label: "To a reliable baseline", status: "measured", detail: "Set as the expectation up front, because early readings are distorted by watching them." }, // TODO(dan): confirm status (an expectation set for users, not a result)
+    { value: "11 years", label: "Still sold today", status: "measured", detail: "SRTS is sold through the App Store." },
   ],
   content: [
     {

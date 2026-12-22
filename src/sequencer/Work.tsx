@@ -3,9 +3,11 @@ import { Link, caseStudyPath, pagePath } from '../router';
 import { askAI } from '../ask/askEvents';
 import { OptimizedImage, SecondaryVideo, VideoToggle, useProjectVideo } from '../App';
 import { FULL_WIDTH_IMAGE_SIZES } from '../images';
-import type { CaseStudy, CaseStudyMetric } from '../content/types';
+import type { CaseStudy } from '../content/types';
 import { PROJECTS, LANES, laneFor, meterLevel, padNumber, projectBySlug, sectionName, type SeqProject } from './data';
-import { Wire, XrayNotes } from './shared';
+import { HeadlineFigure, Wire, XrayNotes } from './shared';
+import { MetricStatusTag } from '../components/Metric';
+import { metricNote } from '../content/metrics';
 import { ProjectList } from './ProjectList';
 import { PatternPreview } from './PatternPreview';
 import { CategoryMark } from '../components/CategoryMark';
@@ -115,8 +117,8 @@ export function SeqWork() {
           <h2 className="seq-display seq-strip-title">{project.study.title}</h2>
           <p className="seq-strip-line">{project.study.summary}</p>
           <div className="seq-strip-meter">
-            <Meter level={meterLevel(project.metric).level || 0.8} dim={!meterLevel(project.metric).percent} />
-            <p><strong className="seq-display">{project.metric}</strong><span>{project.metricLabel}</span></p>
+            <Meter level={meterLevel(project.headline.value).level || 0.8} dim={!meterLevel(project.headline.value).percent} />
+            <HeadlineFigure metric={project.headline} />
           </div>
           <ul className="seq-tags" aria-label="Tags">
             {project.study.tags.map(tag => <li key={tag}>{tag}</li>)}
@@ -401,8 +403,7 @@ export function SeqCase({ study }: { study: CaseStudy }) {
 
 /** The case study's key metrics as mixer channels: every value is written out with its label and qualifier */
 export function KeyMetrics({ study }: { study: CaseStudy }) {
-  const project = projectBySlug(study.slug) as SeqProject;
-  const metrics: CaseStudyMetric[] = study.metrics ?? (study.cardMetric ? [{ value: project.metric, label: project.metricLabel, description: '' }] : []);
+  const metrics = study.metrics ?? (study.cardMetric ? [study.cardMetric] : []);
   if (!metrics.length) return null;
   return (
     <section aria-labelledby="seq-mixer-h" className="seq-panel seq-panel-deep seq-mixer">
@@ -413,9 +414,11 @@ export function KeyMetrics({ study }: { study: CaseStudy }) {
           return (
             <li key={m.label}>
               <Meter level={level} leds={20} dim={!percent} />
-              <span className="seq-display seq-mixer-value">{m.value}</span>
-              <span className="seq-mixer-label">{m.label}</span>
-              {m.description && <span className="seq-mixer-desc">{m.description}</span>}
+              <span className="seq-display seq-mixer-value" data-status={m.status}>{m.value}</span>{' '}
+              <MetricStatusTag status={m.status} className="seq-status" />{' '}
+              <span className="seq-mixer-label">{m.label}</span>{' '}
+              {m.detail && <span className="seq-mixer-desc">{m.detail}</span>}{' '}
+              {metricNote(m) && <span className="seq-mixer-desc">{metricNote(m)}</span>}
             </li>
           );
         })}

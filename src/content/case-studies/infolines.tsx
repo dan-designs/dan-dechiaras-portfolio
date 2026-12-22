@@ -3,28 +3,17 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 0,
   slug: "infolines",
-  cardMetric: { value: 95, suffix: "%", label: "First-pass logic accuracy", bar: 95 },
+  cardMetric: { value: "95%", label: "First-pass logic accuracy", status: "measured", bar: 95 },
   title: "INFOLINES",
   metric: "Design Architecture · AI Prototyping",
+  // TODO(dan): confirm what four weeks covers. The card and intro say to the App Store; Key Metrics and the timeline say to TestFlight (Apr 7, 2026)
   timeframe: "Since Mar 2026",
   status: "Living product",
   statusShort: "Living",
   metrics: [
-    {
-      value: "95%",
-      label: "Logic Coverage via Gemini",
-      description: "Percentage of backend and state management code authored correctly by Gemini Pro upon first translation."
-    },
-    {
-      value: "4 weeks",
-      label: "Sprint Duration",
-      description: "From blank design canvas to full Apple TestFlight integration."
-    },
-    {
-      value: "100%",
-      label: "Fidelity Match",
-      description: "Visual parity between Figma designs and deployed React Native components via AI Studio bridge."
-    }
+    { value: "95%", label: "Logic coverage via Gemini", status: "measured", detail: "Percentage of backend and state management code authored correctly by Gemini Pro upon first translation." }, // TODO(dan): confirm status, and how it was counted
+    { value: "4 weeks", label: "Sprint duration", status: "measured", detail: "From blank design canvas to full Apple TestFlight integration." },
+    { value: "100%", label: "Fidelity match", status: "measured", detail: "Visual parity between Figma designs and deployed React Native components via AI Studio bridge." }, // TODO(dan): confirm status, and how it was compared
   ],
   tags: ["React Native", "Expo", "Vite", "Supabase", "Gemini Pro", "AI Studio"],
   ai: true,
