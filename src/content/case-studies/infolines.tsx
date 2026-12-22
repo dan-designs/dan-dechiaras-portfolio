@@ -27,6 +27,7 @@ const caseStudy: CaseStudy = {
     }
   ],
   tags: ["React Native", "Expo", "Vite", "Supabase", "Gemini Pro", "AI Studio"],
+  ai: true,
   problem: "How I took a B2B2C event discovery platform from a blank Figma canvas to the Apple App Store in four weeks, solo, with AI-assisted engineering and a decade of knowing the scene.",
   solution: "A dual-interface system...",
   process: "Utilized Google AI Studio as a visual translation bridge to overcome UI bottlenecks and Gemini Pro for logic wiring.",

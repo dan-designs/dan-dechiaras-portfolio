@@ -31,6 +31,8 @@ export interface CaseStudy {
   /** One word for narrow screens, where the full status would wrap */
   statusShort: 'Living' | 'Shipped';
   tags: string[];
+  /** The work itself is about AI, machine learning, or trust in automated recommendations. Only where the case study says so */
+  ai?: true;
   /** One-line summary shown on cards and used as the meta description */
   problem: string;
   solution?: string;

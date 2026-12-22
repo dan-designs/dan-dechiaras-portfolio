@@ -24,6 +24,8 @@ html[data-variant="sequencer"] {
   --seq-lit-edge: #7A7E3A;
   --seq-head-h: 66px;
   scroll-padding-top: var(--seq-head-h);
+  /* Focus scrolls clear of the floating Ask AI button */
+  scroll-padding-bottom: 100px;
   --seq-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   --seq-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 
@@ -343,12 +345,12 @@ html[data-variant="sequencer"] body {
 .seq-sequence { padding: 22px 22px 18px; display: flex; flex-direction: column; min-width: 0; }
 .seq-sequence-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 18px; }
 
-.seq-grid-scroll { position: relative; flex-grow: 1; display: flex; flex-direction: column; min-height: 0; }
-.seq-grid { flex-grow: 1; display: flex; flex-direction: column; gap: 6px; }
-.seq-grid-row { display: grid; grid-template-columns: 150px repeat(14, minmax(0, 1fr)); column-gap: 6px; row-gap: 4px; }
+.seq-grid-scroll { position: relative; overflow-x: auto; scroll-padding-left: 162px; flex-grow: 1; display: flex; flex-direction: column; min-height: 0; }
+.seq-grid { --label: 150px; flex-grow: 1; min-width: 840px; display: flex; flex-direction: column; gap: 6px; }
+.seq-grid-row { display: grid; grid-template-columns: var(--label) repeat(var(--years), minmax(0, 1fr)); column-gap: 6px; row-gap: 4px; }
 .seq-years span { font-size: 10px; text-align: center; letter-spacing: 0.06em; color: var(--seq-ink-4); }
 .seq-years span.is-on { color: var(--seq-signal); }
-.seq-track { flex: 1 1 0; min-height: 76px; }
+.seq-track { flex: 1 1 0; min-height: 64px; }
 .seq-track-name {
   grid-column: 1;
   grid-row: 1 / -1;
@@ -375,7 +377,7 @@ html[data-variant="sequencer"] body {
   background: var(--seq-lit);
   border: 1px solid var(--seq-lit-edge);
 }
-.seq-note:hover .seq-note-step { background: #737839; }
+.seq-note:hover .seq-note-step { background: #666B33; }
 .seq-note.is-path .seq-note-step { background: var(--seq-signal-2); border-color: #FFB980; }
 .seq-note[aria-pressed="true"] .seq-note-step {
   background: var(--seq-signal);
@@ -390,6 +392,87 @@ html[data-variant="sequencer"] body {
   font-weight: 600;
   color: var(--seq-bg);
 }
+/* Track names, and the photo that heads the Roles lane, stay put when the grid scrolls sideways */
+.seq-track-name, .seq-operator-cell { position: sticky; left: 0; z-index: 3; background: var(--seq-deep); }
+
+/* The Roles lane: real months, not whole years, so the clips meet where the jobs did */
+.seq-roles { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 6px; }
+.seq-operator-cell { grid-row: 1 / -1; margin: 0; height: 150px; border: 1px solid var(--seq-line-2); overflow: hidden; }
+.seq-operator-cell img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.seq-operator-cell figcaption { position: absolute; inset: auto 0 0; padding: 3px 8px; background: var(--seq-deep); border-top: 1px solid var(--seq-line-2); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--seq-ink-2); }
+.seq-years, .seq-clip-cells { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); column-gap: 6px; }
+.seq-clips { position: relative; }
+.seq-clip-cells { position: absolute; inset: 0; }
+.seq-clip-cells span { background: var(--seq-step); border: 1px solid #26271C; }
+.seq-role-clip {
+  container-type: inline-size;
+  position: absolute;
+  /* The grid plus one gap is a whole number of year columns, so fractions of it land on the year lines */
+  left: calc((100% + 6px) * var(--start));
+  width: min(calc((100% + 6px) * var(--length) - 2px), calc(100% - (100% + 6px) * var(--start)));
+  top: calc(var(--lane) * (50% + 2px));
+  height: calc(50% - 2px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 5px;
+  border: 1px solid var(--seq-lit-edge);
+  background: #2B2E17;
+  color: var(--seq-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.seq-role-clip:hover { background: #3A3E1E; }
+.seq-role-name { font-family: var(--seq-display); font-weight: 700; font-size: 14px; line-height: 1.1; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seq-role-title { font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--seq-ink-2); }
+.seq-role-clip .seq-ai-mark { position: absolute; top: 4px; right: 5px; margin: 0; }
+/* The role a selected project happened in */
+.seq-role-clip.is-context { border-color: var(--seq-signal); box-shadow: inset 0 -3px 0 var(--seq-signal); }
+.seq-role-clip[aria-pressed="true"], .seq-grid[data-ai] .seq-role-clip.is-ai { background: var(--seq-signal); border-color: var(--seq-signal); color: var(--seq-bg); }
+.seq-role-clip[aria-pressed="true"] .seq-role-title, .seq-grid[data-ai] .seq-role-clip.is-ai .seq-role-title { color: var(--seq-bg); }
+.seq-role-clip[aria-pressed="true"], .seq-grid[data-ai] .seq-note[aria-pressed="true"] .seq-note-step { box-shadow: inset 0 0 0 2px var(--seq-bg), 0 0 12px rgba(213, 219, 86, 0.55); }
+/* Short stays: the name runs up the clip, under its marker */
+@container (max-width: 60px) {
+  .seq-role-name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; font-size: 13px; letter-spacing: 0; }
+  .seq-role-title { display: none; }
+  .seq-role-clip > .seq-ai-mark { left: 0; right: 0; justify-content: center; gap: 3px; }
+  .seq-role-clip > .seq-role-name:has(~ .seq-ai-mark) { margin-top: 13px; font-size: 12px; }
+}
+/* The shortest one reaches into the gap before it, so it is never under 24px to press */
+@container (max-width: 14px) {
+  .seq-role-clip::before { content: ''; position: absolute; inset: 0 0 0 -7px; }
+}
+
+.seq-ai-mark { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; font-family: var(--seq-mono); font-size: 10px; line-height: 1; letter-spacing: 0; color: inherit; }
+.seq-ai-shape { width: 7px; height: 7px; flex-shrink: 0; background: currentColor; transform: rotate(45deg); }
+.seq-note-step .seq-ai-mark { position: absolute; right: 4px; bottom: 4px; gap: 3px; margin: 0; color: var(--seq-ink); }
+.seq-note.is-path .seq-ai-mark, .seq-note.is-role .seq-ai-mark, .seq-note[aria-pressed="true"] .seq-ai-mark, .seq-grid[data-ai] .seq-ai-mark { color: var(--seq-bg); }
+
+/* Selecting a role lights the projects that happened in it; the highlight lights everything marked AI */
+.seq-note.is-role .seq-note-step, .seq-grid[data-ai] .seq-note.is-ai .seq-note-step { background: var(--seq-signal); border-color: var(--seq-signal); }
+.seq-grid[data-ai] .seq-note:not(.is-ai):not([aria-pressed="true"]) .seq-note-step { background: #2B2E17; }
+
+/* Pinned under the site header while its section is on screen */
+.seq-grid-bar > .seq-eyebrow, .seq-ai-toggle { white-space: nowrap; }
+.seq-grid-bar { position: sticky; top: var(--seq-head-h); z-index: 20; display: flex; align-items: center; gap: 14px; margin: 0 -22px 10px; padding: 6px 22px; background: var(--seq-deep); }
+.seq-ai-count { margin: 0 0 0 auto; font-size: 11px; color: var(--seq-ink-2); }
+.seq-ai-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; padding: 0 12px; border: 1px solid var(--seq-line-2); background: var(--seq-panel); color: var(--seq-ink); font-size: 11px; cursor: pointer; }
+.seq-ai-toggle:hover { border-color: var(--seq-ink-3); }
+.seq-ai-toggle[aria-pressed="true"] { background: var(--seq-signal); border-color: var(--seq-signal); color: var(--seq-bg); }
+.seq-pin { position: sticky; top: var(--seq-head-h); z-index: 15; margin: 0 -20px; padding: 8px 20px; background: var(--seq-bg); }
+.seq-legend.seq-plain-intro { text-align: left; }
+.seq-plain-section .seq-plain-item { scroll-margin-top: 64px; }
+html[data-variant="sequencer"]:has(.seq-home) { scroll-padding-top: calc(var(--seq-head-h) + 56px); }
+
+.seq-readout-company, .seq-role-company { margin: 0; font-size: 13px; color: var(--seq-ink); }
+.seq-readout-company { margin-bottom: 10px; }
+.seq-plain-item.seq-role-item { grid-template-columns: 210px minmax(0, 1fr); }
+.seq-role-projects { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; }
+.seq-role-projects li { display: inline-flex; align-items: center; }
+.seq .seq-role-projects a { display: inline-block; padding: 4px 0; color: var(--seq-signal); text-decoration: underline; text-underline-offset: 4px; }
+
 .seq-playhead { height: 4px; }
 .seq-playhead-bar { grid-row: 1; background: var(--seq-signal); box-shadow: 0 0 8px var(--seq-signal); }
 
@@ -461,7 +544,7 @@ html[data-variant="sequencer"] body {
 }
 .seq-more:hover { border-color: var(--seq-signal); color: var(--seq-signal); }
 
-.seq-ask { margin-top: auto; display: flex; border: 1px solid var(--seq-line-2); }
+.seq-ask { display: flex; border: 1px solid var(--seq-line-2); }
 .seq-ask input {
   flex-grow: 1;
   min-width: 0;
@@ -893,7 +976,12 @@ html[data-variant="sequencer"] body {
   .seq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seq-plain-head { flex-direction: column; align-items: flex-start; }
   .seq-plain-head .seq-legend { text-align: left; }
-  .seq-plain-item { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
+  .seq-plain-item, .seq-plain-item.seq-role-item { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
+  .seq-pin { margin: 0 -12px; padding: 6px 12px; }
+  .seq-grid-bar { flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0 0 8px -14px; padding: 6px 14px; }
+  .seq-grid-bar > .seq-eyebrow { letter-spacing: 0.08em; }
+  .seq-ai-count { order: 3; width: 100%; margin: 0; }
+  .seq-ai-count:empty { display: none; }
 }
 
 /* ---------- Motion: only for visitors who haven't asked for less ---------- */
@@ -918,6 +1006,9 @@ html[data-variant="sequencer"] body {
 
 /* The A11Y dashboard docks under this header, which is taller than Classic's */
 html[data-variant="sequencer"] aside[aria-label="Accessibility Dashboard"] { top: var(--seq-head-h); }
+
+/* At the end of the page there is nothing left to scroll, so the last button keeps left of Ask AI */
+@media (min-width: 768px) { .seq-foot-bar { padding-right: 270px; } }
 
 /* ---------- Tablet ---------- */
 
@@ -961,6 +1052,7 @@ html[data-variant="sequencer"] aside[aria-label="Accessibility Dashboard"] { top
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
+  html[data-variant="sequencer"] { scroll-padding-bottom: 150px; }
   .seq { padding: 12px; gap: 10px; }
   .seq-head { gap: 6px; margin: -12px -12px -4px; padding: 6px 12px; }
   .seq .seq-brand { padding: 4px 12px; }
@@ -976,11 +1068,8 @@ html[data-variant="sequencer"] aside[aria-label="Accessibility Dashboard"] { top
   .seq-sequence-head { flex-direction: column; align-items: flex-start; padding-right: 14px; }
   .seq-legend { text-align: left; }
   /* The step grid scrolls sideways; track names stay pinned on the left */
-  .seq-grid-scroll { overflow-x: auto; padding-bottom: 6px; }
-  .seq-grid { min-width: 760px; padding-right: 14px; }
-  .seq-grid-row { grid-template-columns: 108px repeat(14, minmax(0, 1fr)); }
-  .seq-track { min-height: 68px; }
-  .seq-track-name, .seq-years > span:first-child { position: sticky; left: 0; z-index: 2; background: var(--seq-deep); padding-right: 6px; }
+  .seq-grid-scroll { scroll-padding-left: 120px; padding-bottom: 6px; }
+  .seq-grid { --label: 108px; min-width: 920px; padding-right: 14px; }
   .seq-track-name { letter-spacing: 0.06em; }
   .seq-note { min-height: 30px; }
 

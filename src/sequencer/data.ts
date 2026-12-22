@@ -4,8 +4,9 @@
 // so the two views never disagree. Every number keeps its qualifier (CLAUDE.md).
 import { CASE_STUDIES } from '../content/case-studies';
 import type { CaseStudy } from '../content/types';
+import { EXPERIENCE, type ExperienceEntry } from '../content/resume';
 
-export const FIRST_YEAR = 2013;
+export const FIRST_YEAR = 2010;
 export const LAST_YEAR = 2026;
 export const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
@@ -162,6 +163,62 @@ export const PROJECTS: SeqProject[] = CASE_STUDIES.map((study, i) => {
 });
 
 export const projectBySlug = (slug: string) => PROJECTS.find(p => p.slug === slug);
+
+export interface SeqRole extends ExperienceEntry {
+  id: string;
+  /** Company, short enough for a clip; the full name is on the button, the readout and the list */
+  name: string;
+  projects: string[];
+  /** Carries the AI marker because one of its projects does */
+  ai: boolean;
+  /** Years the role touches, for the playhead */
+  from: number;
+  to: number;
+  /** Where the clip starts and how long it runs, as fractions of the whole grid */
+  start: number;
+  length: number;
+  /** 0: the main line. 1: work that ran alongside it */
+  lane: 0 | 1;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const GRID_MONTHS = YEARS.length * 12;
+/** Months since the grid began, at mid-month, so a role that ends the month the next begins meets it exactly */
+const monthAt = (text: string) => {
+  const [month, year] = text.split(' ');
+  return (Number(year) - FIRST_YEAR) * 12 + MONTHS.indexOf(month) + 0.5;
+};
+const SHORT_NAMES: Record<string, string> = {
+  'Dan_Designs [Design Consultant]': 'Dan_Designs',
+  'Perceptronics Solutions': 'Perceptronics',
+  'Practimind Health': 'Practimind',
+  'Sawhill & Artworks Gallery (JMU)': 'JMU galleries',
+  'Teacup Tech Systems': 'Teacup',
+};
+/** Ran alongside a main-line role: the contract at Practimind, and Infolines */
+const ALONGSIDE = ['Practimind Health', 'Infolines'];
+
+/** Every role in resume.ts, placed on the grid by its real months */
+export const ROLES: SeqRole[] = EXPERIENCE.map(job => {
+  const [startText, endText] = job.period.split(' - ');
+  const start = monthAt(startText);
+  const end = endText === 'Present' ? GRID_MONTHS : monthAt(endText);
+  const projects = job.projects ?? [];
+  for (const slug of projects) if (!projectBySlug(slug)) throw new Error(`No case study "${slug}" for ${job.company} (src/content/resume.ts)`);
+  return {
+    ...job,
+    id: `${job.company} ${job.period}`,
+    name: SHORT_NAMES[job.company] ?? job.company,
+    projects,
+    ai: projects.some(slug => projectBySlug(slug)!.study.ai),
+    from: FIRST_YEAR + Math.floor(start / 12),
+    to: FIRST_YEAR + Math.floor((end - 0.01) / 12),
+    start: start / GRID_MONTHS,
+    length: (end - start) / GRID_MONTHS,
+    lane: ALONGSIDE.includes(job.company) ? 1 : 0,
+  };
+});
+
 export const padNumber = (n: number) => String(n).padStart(2, '0');
 
 /**

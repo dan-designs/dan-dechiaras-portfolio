@@ -5,20 +5,46 @@ export interface ExperienceEntry {
   role: string;
   company: string;
   period: string;
+  /** One line on the work, from copy already approved for this site. Absent where there is none yet */
+  summary?: string;
+  /** Case study slugs active during the role, by their published timeframes */
+  projects?: string[];
 }
 
+// TODO(dan): roles Jun 2013, Apr to Jul 2014, and Sep to Oct 2021. The timeline shows these months empty.
+// TODO(dan): did Bellum AI, Practimind Health, Teacup or Dan_Designs involve AI or machine learning?
+// TODO(dan): should "Reading Your Own Nervous System" carry the AI marker? It runs on HeartMath's algorithms.
+// TODO(dan): which role, if any, does Ask AI (Portfolio) belong under?
 /** Newest first, as shown on the About page */
 export const EXPERIENCE: ExperienceEntry[] = [
-  { role: 'Staff Product Designer', company: 'Campspot', period: 'Mar 2026 - Present' },
-  { role: 'Founder & Lead Design Engineer', company: 'Infolines', period: 'Mar 2026 - Present' },
-  { role: 'Senior Product Designer', company: 'Campspot', period: 'Aug 2022 - Mar 2026' },
-  { role: 'Founding Product Designer', company: 'Practimind Health', period: 'Nov 2021 - Dec 2022' },
-  { role: 'Senior Product Designer', company: 'Bellum AI', period: 'Feb 2022 - Aug 2022' },
-  { role: 'Senior Product Designer', company: 'Teacup Tech Systems', period: 'Aug 2019 - Aug 2021' },
-  { role: 'Founder & Principal Designer', company: 'Dan_Designs [Design Consultant]', period: 'Apr 2017 - Jul 2019' },
-  { role: 'UX/UI Designer', company: 'Perceptronics Solutions', period: 'Aug 2014 - Apr 2017' },
-  { role: 'UX/UI Designer', company: 'Bizy', period: 'Jul 2013 - Mar 2014' },
-  { role: 'Web Designer/Developer', company: 'Sawhill & Artworks Gallery (JMU)', period: 'Aug 2010 - May 2013' },
+  { role: 'Staff Product Designer', company: 'Campspot', period: 'Mar 2026 - Present',
+    summary: 'One of two staff product designers covering 6+ product surfaces alongside roughly 60 engineers.',
+    projects: ['design-system-audit', 'bulk-utility-metering', 'expedition-guide-ai', 'ai-revenue-management'],
+  },
+  { role: 'Founder & Lead Design Engineer', company: 'Infolines', period: 'Mar 2026 - Present',
+    summary: 'An event discovery platform, designed and built solo.',
+    projects: ['infolines'],
+  },
+  { role: 'Senior Product Designer', company: 'Campspot', period: 'Aug 2022 - Mar 2026',
+    summary: 'Design systems, an integration marketplace, and AI-driven revenue management.',
+    projects: ['global-scale-engine', 'integration-marketplace', 'ai-revenue-management', 'expedition-guide-ai'],
+  },
+  { role: 'Founding Product Designer', company: 'Practimind Health', period: 'Nov 2021 - Dec 2022',
+    summary: 'SureScout, a two-sided COVID auditing marketplace that went from concept to launch in one quarter.',
+  },
+  { role: 'Senior Product Designer', company: 'Bellum AI', period: 'Feb 2022 - Aug 2022' }, // TODO(dan): one line on the work at Bellum AI
+  { role: 'Senior Product Designer', company: 'Teacup Tech Systems', period: 'Aug 2019 - Aug 2021',
+    summary: 'Villagehub, a zero-to-one healthcare marketplace app built for Medavie Blue Cross.',
+  },
+  { role: 'Founder & Principal Designer', company: 'Dan_Designs [Design Consultant]', period: 'Apr 2017 - Jul 2019' }, // TODO(dan): one line on the work at Dan_Designs
+  { role: 'UX/UI Designer', company: 'Perceptronics Solutions', period: 'Aug 2014 - Apr 2017',
+    summary: 'Trust in automation, and biofeedback for US service members.',
+    projects: ['calibrated-trust', 'reading-your-own-nervous-system'],
+  },
+  { role: 'UX/UI Designer', company: 'Bizy', period: 'Jul 2013 - Mar 2014' }, // TODO(dan): one line on the work at Bizy
+  { role: 'Web Designer/Developer', company: 'Sawhill & Artworks Gallery (JMU)', period: 'Aug 2010 - May 2013',
+    summary: 'Ran the websites for the School of Art, Design and Art History galleries while studying industrial design.',
+  },
 ];
 
 export interface ResumeHighlight {
