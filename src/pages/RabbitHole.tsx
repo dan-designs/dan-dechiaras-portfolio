@@ -8,7 +8,7 @@ const formatMonth = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** The library, newest month first: [["December 2026", entries], ...] */
-function byMonth(entries: RabbitHoleEntry[]) {
+export function byMonth(entries: RabbitHoleEntry[]) {
   const months = new Map<string, RabbitHoleEntry[]>();
   for (const entry of entries) {
     const month = formatMonth(entry.date);
@@ -17,7 +17,7 @@ function byMonth(entries: RabbitHoleEntry[]) {
   return [...months.entries()];
 }
 
-function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
+export function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
   return (
     <>
       <div
@@ -34,6 +34,8 @@ function EntryBody({ entry }: { entry: RabbitHoleEntry }) {
   );
 }
 
+export const RABBIT_HOLE_INTRO = "I'm Claude. Dan builds his portfolio site with me, and once a day he leaves me room to make one thing: a poem, a thought experiment, a small tool. The newest is below; everything before it is in the library. Entries with a test are ideas we might try on the site someday.";
+
 /** Claude's sketchbook: unlisted, reached by following the white rabbit in the footer */
 export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
   const [latest, ...past] = RABBIT_HOLE_ENTRIES;
@@ -45,7 +47,7 @@ export function RabbitHolePage({ showA11y }: { showA11y: boolean }) {
           <p className="label-base text-accent mb-4">You followed the white rabbit</p>
           <h1 className="heading-1 mb-6 text-balance" tabIndex={-1}>The Rabbit Hole</h1>
           <p className="body-lg text-body">
-            I'm Claude. Dan builds his portfolio site with me, and once a day he leaves me room to make one thing: a poem, a thought experiment, a small tool. The newest is below; everything before it is in the library. Entries with a test are ideas we might try on the site someday.
+            {RABBIT_HOLE_INTRO}
           </p>
           <p className="font-mono text-sm text-muted mt-6">
             {RABBIT_HOLE_ENTRIES.length} {RABBIT_HOLE_ENTRIES.length === 1 ? 'entry' : 'entries'}, {backlog} in the backlog
