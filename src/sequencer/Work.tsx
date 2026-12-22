@@ -89,18 +89,18 @@ export function SeqWork() {
             const isSelected = p.slug === selected;
             return (
               <li key={p.slug}>
-                <button type="button" className={`seq-bank-pad${match ? '' : ' is-out'}`} aria-pressed={isSelected} aria-labelledby={`pad-${p.slug}-t pad-${p.slug}-s`} aria-describedby={`pad-${p.slug}-d`} onClick={() => choose(p.slug)}>
+                <button type="button" className={`seq-bank-pad${match ? '' : ' is-out'}`} aria-pressed={isSelected} aria-describedby={`pad-${p.slug}-d`} onClick={() => choose(p.slug)}>
                   <span className="seq-bank-pad-top">
-                    <span>{padNumber(p.number)}</span>
+                    <span aria-hidden="true">{padNumber(p.number)}</span>
                     <span className="seq-led-sq" aria-hidden="true" />
                   </span>
-                  <span id={`pad-${p.slug}-t`} className="seq-bank-pad-title">{p.study.title}</span>
+                  <span className="seq-bank-pad-title">{p.study.title}<span className="sr-only">, </span></span>
                   <PatternPreview study={p.study} />
-                  <span id={`pad-${p.slug}-d`} className="seq-bank-pad-sum">{p.study.summary}</span>
+                  <span id={`pad-${p.slug}-d`} aria-hidden="true" className="seq-bank-pad-sum">{p.study.summary}</span>
                   <span className="seq-bank-pad-cats" aria-hidden="true">
                     {CATEGORIES.filter(c => p.study.categories.includes(c.id)).map(c => <span key={c.id} className={c.id === filter ? 'is-on' : undefined}><CategoryMark id={c.id} />{c.short}</span>)}
                   </span>
-                  <span id={`pad-${p.slug}-s`} className="seq-bank-pad-status">{p.status}{!match && <span className="sr-only">, not in {filterName}</span>}</span>
+                  <span className="seq-bank-pad-status">{p.status}{!match && <span className="sr-only">, not in {filterName}</span>}</span>
                 </button>
               </li>
             );

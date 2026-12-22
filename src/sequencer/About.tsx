@@ -34,7 +34,7 @@ function ModuleCard({ m }: { m: Module }) {
   return (
     <li className={`seq-module${m.hot ? ' is-hot' : ''}${m.carries ? ' is-carry' : ''}`}>
       <p className="seq-module-meta"><span>{m.k}</span><span>{m.when}</span></p>
-      <h3 className="seq-display seq-module-title">{m.title}</h3>
+      <h2 className="seq-display seq-module-title">{m.title}</h2>
       <p className="seq-module-body">{m.body}</p>
       {m.carries && <p className="seq-module-carry"><span aria-hidden="true">● </span>Carries into the bus</p>}
     </li>

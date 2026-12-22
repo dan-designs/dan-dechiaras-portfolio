@@ -707,7 +707,7 @@ html[data-variant="sequencer"]:has(.seq-home) { scroll-padding-top: calc(var(--s
 .seq-prose h2, .seq-prose h3 { font-family: var(--seq-display); text-transform: uppercase; color: var(--seq-ink); line-height: 1.05; letter-spacing: 0.01em; }
 .seq-prose h3 { font-size: 22px; margin-top: 1.6em; }
 .seq-prose strong { color: var(--seq-ink); }
-.seq-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.seq-prose a, .seq-operator p a, .seq-bullets a, .seq-set-highlights a, .seq figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 .seq-prose ul { list-style: square; padding-left: 1.4em; }
 .seq-prose ol { list-style: decimal; padding-left: 1.6em; }
 .seq-prose li + li { margin-top: 0.5em; }
@@ -881,6 +881,7 @@ html[data-variant="sequencer"]:has(.seq-home) { scroll-padding-top: calc(var(--s
 .seq-resume-head > div:first-child p:not(.seq-eyebrow):not(.seq-lede) { font-size: 12px; line-height: 1.7; color: var(--seq-ink-2); }
 .seq-resume-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex-shrink: 0; }
 .seq-resume-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 11px; }
+.seq-resume-links a { display: inline-block; padding: 5px 0; }
 .seq-setlist { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
 .seq-setlist > ol { list-style: none; margin: 0; padding: 0; }
 .seq-set { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--seq-line); }
@@ -1019,13 +1020,14 @@ html[data-variant="sequencer"]:has(.seq-home) { scroll-padding-top: calc(var(--s
   /* Mute: patterns change state column by column, like a step sequence, in under 300ms */
   .seq-preview rect { transition: fill 60ms linear; transition-delay: calc(var(--col, 0) * 15ms); }
   .seq-preview-img img { transition: opacity 240ms steps(4), filter 240ms steps(4); }
-  .seq-playhead-bar { transition: grid-column 0s; animation: seq-pulse 2.4s ease-in-out infinite; }
+  .seq-playhead-bar { transition: grid-column 0s; animation: seq-pulse 2.4s ease-in-out 2; }
   .seq-arr-playhead { transition: left 180ms linear; }
   .seq-deck-tape span { transition: transform 120ms linear; }
   .seq-details-plus { transition: transform 200ms ease-out; }
-  .seq-note[aria-pressed="true"] .seq-note-step { animation: seq-pulse 2.4s ease-in-out infinite; }
-  .seq-404-grid span:nth-child(3n + 1) { animation: seq-flicker 3.2s steps(1) infinite; }
+  .seq-note[aria-pressed="true"] .seq-note-step { animation: seq-pulse 2.4s ease-in-out 2; }
+  .seq-404-grid span:nth-child(3n + 1) { animation: seq-flicker 1.6s steps(1) 3; }
 }
+/* Every loop above ends within five seconds, so nothing keeps moving beside text (WCAG 2.2.2) */
 @keyframes seq-pulse {
   0%, 100% { box-shadow: 0 0 12px rgba(213, 219, 86, 0.55); }
   50% { box-shadow: 0 0 4px rgba(213, 219, 86, 0.25); }

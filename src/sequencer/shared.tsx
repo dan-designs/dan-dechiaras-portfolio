@@ -28,6 +28,6 @@ export function XrayNotes({ notes }: { notes: { title: string; description: stri
 
 
 /** Marks work on AI, machine learning, or trust in automation: a shape and a word, so it never relies on color */
-export function AiMark() {
-  return <span className="seq-ai-mark"><span className="seq-ai-shape" aria-hidden="true" />AI</span>;
+export function AiMark({ silent }: { /** Inside a button whose name already says so */ silent?: boolean }) {
+  return <span className="seq-ai-mark" aria-hidden={silent}><span className="seq-ai-shape" aria-hidden="true" />AI</span>;
 }
