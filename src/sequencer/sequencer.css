@@ -1191,6 +1191,44 @@ html[data-view="sequencer"] body {
   @keyframes seq-tdetail-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 }
 
+/* Fill mode: a toggle beside the lens, pressed state shown by a filled lamp and the word state, not color alone */
+.seq-fill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 11px;
+  border: 1px solid var(--seq-line-2); background: var(--seq-step); cursor: pointer;
+  font: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--seq-ink-2);
+}
+.seq-fill::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--seq-ink-3); }
+.seq-fill[aria-pressed="true"] { border-color: var(--seq-signal); color: var(--seq-ink); }
+.seq-fill[aria-pressed="true"]::before { background: var(--seq-signal); border-color: var(--seq-signal); }
+.seq-fill:hover { border-color: var(--seq-ink-3); }
+.seq-fill:focus-visible { outline: 2px solid var(--seq-signal); outline-offset: 2px; }
+
+/* A folded beat: title only, tighter */
+.seq-beat.is-folded { padding: 10px 0; }
+.seq-beat.is-folded .seq-beat-h { margin: 0; font-size: 18px; }
+
+/* Locks: an amber padlock where another lane set the constraint; an ink padlock on a private beat */
+.seq-lock-mark { display: inline-block; flex-shrink: 0; margin-right: 6px; vertical-align: -1px; color: var(--seq-signal-2); }
+.seq-lock-mark.is-gated { color: var(--seq-ink-3); }
+.seq-pkey > .seq-lock-mark { position: absolute; top: 4px; right: 4px; margin: 0; }
+.seq-pkey > .seq-lock-mark:not(.is-gated) { color: var(--seq-signal-2); filter: drop-shadow(0 0 1px var(--seq-bg)); }
+.seq-pattern[data-lens] .seq-pkey.is-trig[data-lock] > .seq-lock-mark { color: var(--seq-signal-2); }
+.seq-beat-lock .seq-beat-k { color: var(--seq-signal-2); }
+.seq-tdetail-fields .is-lock dt { color: var(--seq-signal-2); }
+.seq-beat-gated { display: flex; align-items: center; }
+/* A private beat's key is hatched: it exists, but its detail is not on the page */
+.seq-pkey.is-trig.is-gated { background: repeating-linear-gradient(135deg, var(--seq-lit) 0 4px, var(--seq-step) 4px 8px); }
+
+/* X-ray patch cables from each lock to the lane that set it */
+.seq-pgrid { position: relative; }
+.seq-cables { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: visible; pointer-events: none; }
+.seq-cable { fill: none; stroke: var(--seq-signal-2); stroke-width: 2; stroke-linecap: round; }
+.seq-cable-jack { fill: var(--seq-bg); stroke: var(--seq-signal-2); stroke-width: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .seq-cable { stroke-dasharray: 1; stroke-dashoffset: 1; animation: seq-cable-in 600ms ease-out forwards; }
+  @keyframes seq-cable-in { to { stroke-dashoffset: 0; } }
+}
+
 @media (max-width: 1023px) {
   .seq-pattern-head { grid-template-columns: minmax(0, 1fr); }
   .seq-pattern-outcome { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--seq-line); }

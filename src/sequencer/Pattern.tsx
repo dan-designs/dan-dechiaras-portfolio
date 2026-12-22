@@ -1,4 +1,5 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { Lock } from 'lucide-react';
 import { Link, pagePath } from '../router';
 import { SecondaryVideo } from '../App';
 import type { CaseStudy } from '../content/types';
@@ -9,7 +10,7 @@ import {
   type Lane, type Pattern, type Section, type Trig,
 } from './patterns';
 import { Monitor, MorePatterns } from './Work';
-import { Wire, XrayNotes } from './shared';
+import { Wire, XrayNotes, useSeq } from './shared';
 
 /** Where each beat's detail lives in the plain list */
 const beatId = (t: Trig) => `beat-${t.id}`;
@@ -79,14 +80,16 @@ function sectionCrumb(step: number) {
  * of contents; once live, arrow keys move and Enter or Space opens a beat.
  */
 function PatternGrid({
-  pattern, cross, lens, onLens, live, focus, setFocus, open, onOpen, playhead, sweep,
+  pattern, cross, lens, onLens, fill, onFill, live, focus, setFocus, open, onOpen, playhead, sweep,
 }: {
-  pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void;
+  pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void; fill: boolean; onFill: (f: boolean) => void;
   live: boolean; focus: Cell; setFocus: (c: Cell) => void;
   open: Trig | null; onOpen: (t: Trig | null) => void;
   playhead: number | null; sweep: number | null;
 }) {
   const head = sweep ?? playhead;
+  const { xray } = useSeq();
+  const gridRef = useRef<HTMLDivElement>(null);
   const steps = Array.from({ length: STEPS }, (_, i) => i + 1);
 
   const moveTo = (grid: HTMLElement, next: Cell) => {
@@ -137,8 +140,9 @@ function PatternGrid({
           <span className="seq-pgrid-legend-cross" aria-hidden="true">◆ Lanes cross</span>
         </p>
       </div>
-      <LensSwitch pattern={pattern} cross={cross} lens={lens} onLens={onLens} />
-      <div className="seq-pgrid" onKeyDown={live ? onKeyDown : undefined}>
+      <LensSwitch pattern={pattern} cross={cross} lens={lens} onLens={onLens} fill={fill} onFill={onFill} />
+      <div className="seq-pgrid" ref={gridRef} onKeyDown={live ? onKeyDown : undefined}>
+        {xray && <LockCables pattern={pattern} gridRef={gridRef} />}
         {SECTION_ORDER.map((section, s) => (
           <a
             key={section}
@@ -175,7 +179,7 @@ function PatternGrid({
           </div>
           {LANE_ORDER.map((lane, l) => (
             <div role="row" key={lane} className="seq-contents">
-              <span role="rowheader" className={`seq-pgrid-lane is-${lane}`} style={place([l + 3, 1], [1, l + 2])}>
+              <span role="rowheader" data-lane={lane} className={`seq-pgrid-lane is-${lane}`} style={place([l + 3, 1], [1, l + 2])}>
                 {LANE_LABEL[lane]}
               </span>
               {steps.map(step => {
@@ -191,12 +195,20 @@ function PatternGrid({
                         href={`#${beatId(trig)}`}
                         data-cell={cellKey(cell)}
                         tabIndex={tabIndex}
-                        className={`seq-pkey is-trig is-${lane}${lanes ? ' is-cross' : ''}${open?.id === trig.id ? ' is-open' : ''}${hit}`}
+                        data-lock={isOpen(trig) && trig.lock ? trig.lock.by : undefined}
+                        className={`seq-pkey is-trig is-${lane}${lanes ? ' is-cross' : ''}${isOpen(trig) ? '' : ' is-gated'}${open?.id === trig.id ? ' is-open' : ''}${hit}`}
                         aria-expanded={live ? open?.id === trig.id : undefined}
                         aria-controls={live && open?.id === trig.id ? 'seq-tdetail' : undefined}
                         onClick={live ? e => { e.preventDefault(); setFocus(cell); onOpen(open?.id === trig.id ? null : trig); } : undefined}
                       >
-                        <span className="sr-only">{LANE_LABEL[lane]}, step {step}, {sectionCrumb(step)}: {trig.title}{lanes ? `, ${crossWith(lane, lanes)}` : ''}</span>
+                        <span className="sr-only">
+                          {LANE_LABEL[lane]}, step {step}, {sectionCrumb(step)}: {trig.title}
+                          {lanes ? `, ${crossWith(lane, lanes)}` : ''}
+                          {isOpen(trig) && trig.lock ? `, constraint set by ${LANE_LABEL[trig.lock.by]}` : ''}
+                          {isOpen(trig) ? '' : ', details on request'}
+                        </span>
+                        {isOpen(trig) && trig.lock && <LockMark />}
+                        {!isOpen(trig) && <LockMark gated />}
                       </a>
                     ) : (
                       <span data-cell={cellKey(cell)} tabIndex={tabIndex} className={`seq-pkey${hit}`} onClick={live ? () => setFocus(cell) : undefined}>
@@ -212,6 +224,59 @@ function PatternGrid({
       </div>
       {open && <TrigDetail trig={open} lanes={cross.get(open.step)} onClose={() => onOpen(null)} />}
     </section>
+  );
+}
+
+/**
+ * X-ray only: a patch cable from each lock marker to the lane that set the
+ * constraint, so the dependency between lanes is drawn, not just stated.
+ */
+function LockCables({ pattern, gridRef }: { pattern: Pattern; gridRef: RefObject<HTMLDivElement | null> }) {
+  const [paths, setPaths] = useState<{ id: string; d: string; from: [number, number]; to: [number, number] }[]>([]);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const measure = () => {
+      const box = grid.getBoundingClientRect();
+      const narrow = window.matchMedia(NARROW).matches;
+      const next = [];
+      for (const key of grid.querySelectorAll<HTMLElement>('[data-lock]')) {
+        const lane = grid.querySelector<HTMLElement>(`[data-lane="${key.dataset.lock}"]`);
+        const mark = key.querySelector('.seq-lock-mark');
+        if (!lane || !mark) continue;
+        const m = mark.getBoundingClientRect();
+        const l = lane.getBoundingClientRect();
+        const from: [number, number] = [m.left + m.width / 2 - box.left, m.top + m.height / 2 - box.top];
+        // Wide: into the right edge of the lane name. Narrow: into the bottom of the lane's column header
+        const to: [number, number] = narrow
+          ? [l.left + l.width / 2 - box.left, l.bottom - box.top]
+          : [l.right - 8 - box.left, l.top + l.height / 2 - box.top];
+        // A short arc up out of the lock and across into the lane, kept inside the grid
+        const d = narrow
+          ? `M ${from[0]} ${from[1]} C ${from[0] + 28} ${from[1] - 20}, ${to[0]} ${to[1] + 48}, ${to[0]} ${to[1]}`
+          : `M ${from[0]} ${from[1]} C ${from[0]} ${from[1] - 34}, ${to[0] + 70} ${to[1] - 18}, ${to[0]} ${to[1]}`;
+        next.push({ id: key.dataset.cell as string, d, from, to });
+      }
+      setPaths(next);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(grid);
+    // Fonts can shift label widths after first paint
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [gridRef, pattern]);
+  if (!paths.length) return null;
+  return (
+    <svg className="seq-cables" aria-hidden="true">
+      {paths.map(p => (
+        <g key={p.id}>
+          <path d={p.d} pathLength={1} className="seq-cable" />
+          <circle cx={p.from[0]} cy={p.from[1]} r="3.5" className="seq-cable-jack" />
+          <circle cx={p.to[0]} cy={p.to[1]} r="3.5" className="seq-cable-jack" />
+        </g>
+      ))}
+    </svg>
   );
 }
 
@@ -243,14 +308,14 @@ function TrigDetail({ trig, lanes, onClose }: { trig: Trig; lanes?: Lane[]; onCl
       {rows.length ? (
         <dl className="seq-tdetail-fields">
           {rows.map(([k, v]) => (
-            <div key={k} className={k === 'Evidence' ? 'is-evidence' : undefined}>
-              <dt>{k}</dt>
+            <div key={k} className={k === 'Evidence' ? 'is-evidence' : k.startsWith('Set by') ? 'is-lock' : undefined}>
+              <dt>{k.startsWith('Set by') && <LockMark />}{k}</dt>
               <dd>{v}</dd>
             </div>
           ))}
         </dl>
       ) : (
-        <p className="seq-beat-gated">Details available on request.</p>
+        <p className="seq-beat-gated"><LockMark gated />Details available on request.</p>
       )}
       <div className="seq-tdetail-actions">
         <a href={`#${beatId(trig)}`}>Read it in the story ▾</a>
@@ -347,7 +412,9 @@ function useLoadSweep(slug: string): number | null {
 }
 
 /** Read the pattern through one lane: a native radio group, kept in step with ?lens= */
-function LensSwitch({ pattern, cross, lens, onLens }: { pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void }) {
+function LensSwitch({ pattern, cross, lens, onLens, fill, onFill }: {
+  pattern: Pattern; cross: Crossings; lens: Lane | null; onLens: (l: Lane | null) => void; fill: boolean; onFill: (f: boolean) => void;
+}) {
   const options: (Lane | null)[] = [null, ...LANE_ORDER];
   const own = lens ? pattern.trigs.filter(t => t.lane === lens).length : 0;
   return (
@@ -367,40 +434,52 @@ function LensSwitch({ pattern, cross, lens, onLens }: { pattern: Pattern; cross:
           </label>
         ))}
       </fieldset>
+      {lens && (
+        <button type="button" className="seq-fill" aria-pressed={fill} onClick={() => onFill(!fill)}>
+          Show everything
+        </button>
+      )}
       <p className="seq-lens-status">
-        {lens
-          ? `${LANE_LABEL[lens]} lit: ${own} ${own === 1 ? 'beat' : 'beats'}. The other lanes are dimmed; the ${cross.size} crossover ${cross.size === 1 ? 'step stays' : 'steps stay'} lit.`
-          : `All three lanes at equal weight. ${cross.size} ${cross.size === 1 ? 'step is a crossover' : 'steps are crossovers'}, where lanes act together.`}
+        {!lens
+          ? `All three lanes at equal weight, every beat open. ${cross.size} ${cross.size === 1 ? 'step is a crossover' : 'steps are crossovers'}, where lanes act together.`
+          : fill
+            ? `${LANE_LABEL[lens]} lit: ${own} ${own === 1 ? 'beat' : 'beats'}. Show everything is on, so every beat below is open.`
+            : `${LANE_LABEL[lens]} lit: ${own} ${own === 1 ? 'beat' : 'beats'}, open below with the ${cross.size} crossover ${cross.size === 1 ? 'step' : 'steps'}. Other beats show their titles only.`}
       </p>
     </div>
   );
 }
 
+/** A small padlock: amber for a constraint another lane set, ink for a beat kept private */
+function LockMark({ gated = false }: { gated?: boolean }) {
+  return <Lock aria-hidden="true" className={`seq-lock-mark${gated ? ' is-gated' : ''}`} size={11} strokeWidth={2.25} />;
+}
+
 /** One beat, written out in full: the plain list is the whole story with no interaction */
-function Beat({ trig, lanes }: { trig: Trig; lanes?: Lane[] }) {
+function Beat({ trig, lanes, folded }: { trig: Trig; lanes?: Lane[]; folded: boolean }) {
   return (
-    <li id={beatId(trig)} data-step={trig.step} className={`seq-beat is-${trig.lane}${lanes ? ' is-cross' : ''}`}>
+    <li id={beatId(trig)} data-step={trig.step} className={`seq-beat is-${trig.lane}${lanes ? ' is-cross' : ''}${folded ? ' is-folded' : ''}`}>
       <p className="seq-eyebrow seq-beat-meta">
         <span className="seq-beat-led" aria-hidden="true" />Step {padNumber(trig.step)} · {LANE_LABEL[trig.lane]}
         {lanes && <span className="seq-beat-cross"><span aria-hidden="true">◆ </span>{crossWith(trig.lane, lanes).replace(/^c/, 'C')}</span>}
       </p>
       <h3 className="seq-display seq-beat-h">{trig.title}</h3>
-      {isOpen(trig) ? (
+      {folded ? null : isOpen(trig) ? (
         <div className="seq-beat-body">
           <p>{trig.what}</p>
           {trig.why && <p><span className="seq-beat-k">Why</span> {trig.why}</p>}
           {trig.tradeoff && <p><span className="seq-beat-k">Tradeoff</span> {trig.tradeoff}</p>}
-          {trig.lock && <p><span className="seq-beat-k">Set by {LANE_LABEL[trig.lock.by]}</span> {trig.lock.note}</p>}
+          {trig.lock && <p className="seq-beat-lock"><span className="seq-beat-k"><LockMark />Set by {LANE_LABEL[trig.lock.by]}</span> {trig.lock.note}</p>}
           {trig.evidence && <p className="seq-beat-evidence"><span className="seq-beat-k">Evidence</span> {trig.evidence}</p>}
         </div>
       ) : (
-        <p className="seq-beat-gated">Details available on request.</p>
+        <p className="seq-beat-gated"><LockMark gated />Details available on request.</p>
       )}
     </li>
   );
 }
 
-function PatternList({ pattern, cross, lens, playhead }: { pattern: Pattern; cross: Crossings; lens: Lane | null; playhead: number | null }) {
+function PatternList({ pattern, cross, lens, fill, playhead }: { pattern: Pattern; cross: Crossings; lens: Lane | null; fill: boolean; playhead: number | null }) {
   const beats = inOrder(pattern);
   return (
     <div className="seq-plist">
@@ -417,7 +496,15 @@ function PatternList({ pattern, cross, lens, playhead }: { pattern: Pattern; cro
               </p>
             </header>
             <ol className="seq-beats">
-              {inSection.map(t => <Beat key={t.id} trig={t} lanes={cross.get(t.step)} />)}
+              {inSection.map(t => (
+                <Beat
+                  key={t.id}
+                  trig={t}
+                  lanes={cross.get(t.step)}
+                  // A lens opens its own lane; crossovers never fold; Show everything opens the rest
+                  folded={!!lens && !fill && t.lane !== lens && !cross.has(t.step)}
+                />
+              ))}
             </ol>
           </section>
         );
@@ -458,6 +545,8 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
   const [lens, setLens] = useState<Lane | null>(null);
   useEffect(() => { setLens(readLens()); }, [study.slug]);
   const chooseLens = (next: Lane | null) => { setLens(next); writeLens(next); };
+  // Fill mode: with a lens on, open every beat on every lane
+  const [fill, setFill] = useState(false);
   // The grid becomes a keyboard widget once scripts run; until then its keys are plain links
   const [live, setLive] = useState(false);
   useEffect(() => { setLive(true); }, []);
@@ -478,6 +567,8 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
         { title: 'One Order at Every Width', description: 'On a phone the grid turns on its side instead of scrolling or paging. The markup is the same, so reading and tab order stay step by step at every width.' },
         { title: 'A Lens, Not a Filter', description: 'Focusing on a lane is a native radio group that brightens one lane and dims the rest without hiding anything. Lit and dimmed keys differ in fill and outline as well as color, and the choice is kept in the address so a link opens the same lens.' },
         { title: 'Where Lanes Cross', description: 'Steps where two lanes act together carry a diamond marker and an outline, and each key there is announced as a crossover with the other lane. Crossovers stay lit in every lens.' },
+        { title: 'Show Everything', description: 'With a lens on, beats outside it fold to their titles; crossovers never fold. Show everything is a native toggle button with aria-pressed that opens every beat again. Beats kept private render a placeholder only, so nothing hidden sits in the page.' },
+        { title: 'Patch Cables', description: 'A padlock marks a beat whose decision another lane constrained, and the key says so to screen readers. In X-ray, an amber cable runs from each padlock to the lane that set the constraint.' },
         { title: 'The Whole Story, Plainly', description: 'Under the grid, every beat is written out in step order with its lane and step, readable top to bottom without touching the grid.' },
       ]} />
 
@@ -495,11 +586,11 @@ export function SeqPattern({ study, pattern }: { study: CaseStudy; pattern: Patt
       </header>
 
       <PatternGrid
-        pattern={pattern} cross={cross} lens={lens} onLens={chooseLens}
+        pattern={pattern} cross={cross} lens={lens} onLens={chooseLens} fill={fill} onFill={setFill}
         live={live} focus={focus} setFocus={setFocus} open={open} onOpen={setOpen}
         playhead={playhead} sweep={sweep}
       />
-      <PatternList pattern={pattern} cross={cross} lens={lens} playhead={playhead} />
+      <PatternList pattern={pattern} cross={cross} lens={lens} fill={fill} playhead={playhead} />
       <WriteUp study={study} />
       <MorePatterns slug={study.slug} />
     </div>
