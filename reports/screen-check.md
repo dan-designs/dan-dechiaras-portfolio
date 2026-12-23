@@ -143,7 +143,7 @@ Hey 👋 I'm Dan!
 I'm a Staff Product Designer, builder, big wall climber, and techno DJ.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 I make complicated systems legible enough to act on.
-View work Resume
+View work
 One problem, 13+ years
 EN 301 549 guide (opens in a new tab) WCAG 2.2 reference (opens in a new tab)
 In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.

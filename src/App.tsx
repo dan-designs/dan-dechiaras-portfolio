@@ -1562,9 +1562,6 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
               <Button variant="primary" href={pagePath('work')}>
                 View work
                 <ArrowRight size={18} aria-hidden="true" />
-              </Button>{' '}
-              <Button variant="outline" href={pagePath('resume')}>
-                Resume
               </Button>
             </div>
           </div>
