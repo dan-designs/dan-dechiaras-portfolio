@@ -1413,8 +1413,8 @@ export function WorkflowModal({ onClose }: { onClose: () => void }) {
 function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section data-place="hero" className={`relative pt-6 pb-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`} aria-labelledby="hero-heading">
+      {/* Hero Section: at least the first screen, less the header (92px on phones, 57px from md) */}
+      <section data-place="hero" className={`min-h-[calc(100svh-92px)] md:min-h-[calc(100svh-57px)] flex flex-col justify-center relative pt-6 pb-12 ${showA11y ? 'lg:py-12' : 'md:py-12'}`} aria-labelledby="hero-heading">
         {showA11y && (
           <A11yTooltip 
             title="Semantic Structure & Nav" 
