@@ -165,13 +165,12 @@ const monthAt = (text: string) => {
   return (Number(year) - FIRST_YEAR) * 12 + MONTHS.indexOf(month) + 0.5;
 };
 const SHORT_NAMES: Record<string, string> = {
-  'Dan_Designs [Design Consultant]': 'Dan_Designs',
   'Perceptronics Solutions': 'Perceptronics',
   'Practimind Health': 'Practimind',
   'Sawhill & Artworks Gallery (JMU)': 'JMU galleries',
   'Teacup Tech Systems': 'Teacup',
 };
-/** Ran alongside a main-line role: the contract at Practimind, and Infolines */
+/** Ran alongside a main-line role: Practimind and Infolines */
 const ALONGSIDE = ['Practimind Health', 'Infolines'];
 
 /** Every role in resume.ts, placed on the grid by its real months */

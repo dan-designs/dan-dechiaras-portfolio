@@ -31,7 +31,7 @@ const HERO_LINE = 'I make complicated systems legible enough to act on.';
 const SUMMARY = `Dan Dechiara is a ${JOB_TITLE} at Campspot, focused on B2B SaaS, design systems, and agentic AI infrastructure. 13+ years across B2B SaaS platforms, consumer marketplaces, and defense research.`;
 
 /** What he has built, for agents: follows SUMMARY in llms.txt and the ARD description */
-const AGENT_DETAIL = 'He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
+const AGENT_DETAIL = 'He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.2 AA accessibility. Writes production React and TypeScript.';
 
 export function renderLlmsTxt(): string {
   const page = (path: string) => getPageMeta(path).description;

@@ -1,7 +1,7 @@
 // Work history and resume highlights: one source for the About page and /resume.
-// Titles and dates are locked facts (CLAUDE.md); keep them identical to the resume and LinkedIn.
+// Titles and dates are locked facts (CLAUDE.md). Dan's LinkedIn profile is the source of truth for them.
 
-/** Shown as a small label, so roles that overlap (Campspot and Infolines, Bellum AI and Practimind) are easy to tell apart */
+/** Shown as a small label, so roles that overlap (Campspot and Infolines, Bellum and Practimind) are easy to tell apart */
 export type RoleType = 'full-time' | 'contract' | 'advisory' | 'founder' | 'side-project';
 export const ROLE_TYPE_LABEL: Record<RoleType, string> = {
   'full-time': 'Full-time',
@@ -25,7 +25,7 @@ export interface ExperienceEntry {
 }
 
 // TODO(dan): roles Jun 2013, Apr to Jul 2014, and Sep to Oct 2021. The timeline shows these months empty.
-// TODO(dan): did Bellum AI, Practimind Health, Teacup or Dan_Designs involve AI or machine learning?
+// TODO(dan): did Bellum, Practimind Health, Teacup or Dan_Designs involve AI or machine learning?
 // TODO(dan): should "Reading Your Own Nervous System" carry the AI marker? It runs on HeartMath's algorithms.
 // TODO(dan): which role, if any, does Ask AI (Portfolio) belong under?
 /** Newest first, as shown on the About page */
@@ -49,21 +49,21 @@ export const EXPERIENCE: ExperienceEntry[] = [
   { role: 'Founding Product Designer', company: 'Practimind Health', period: 'Nov 2021 - Dec 2022',
     summary: 'SureScout, a two-sided COVID auditing marketplace that went from concept to launch in one quarter.',
   },
-  // TODO(dan): type and outcome, Bellum AI (Feb 2022 - Aug 2022)
-  { role: 'Senior Product Designer', company: 'Bellum AI', period: 'Feb 2022 - Aug 2022' }, // TODO(dan): one line on the work at Bellum AI
+  // TODO(dan): type and outcome, Bellum (Feb 2022 - Aug 2022)
+  { role: 'Senior Product Designer', company: 'Bellum', period: 'Feb 2022 - Aug 2022' }, // TODO(dan): one line on the work at Bellum
   // TODO(dan): type and outcome, Teacup Tech Systems (Aug 2019 - Aug 2021)
   { role: 'Senior Product Designer', company: 'Teacup Tech Systems', period: 'Aug 2019 - Aug 2021',
     summary: 'Villagehub, a zero-to-one healthcare marketplace app built for Medavie Blue Cross.',
   },
-  // TODO(dan): type and outcome, Dan_Designs [Design Consultant] (Apr 2017 - Jul 2019)
-  { role: 'Founder & Principal Designer', company: 'Dan_Designs [Design Consultant]', period: 'Apr 2017 - Jul 2019' }, // TODO(dan): one line on the work at Dan_Designs
+  // TODO(dan): type and outcome, Dan_Designs (Apr 2017 - Jul 2019)
+  { role: 'Founder & Principal Designer', company: 'Dan_Designs', period: 'Apr 2017 - Jul 2019' }, // TODO(dan): one line on the work at Dan_Designs
   // TODO(dan): type and outcome, Perceptronics Solutions (Aug 2014 - Apr 2017)
   { role: 'UX/UI Designer', company: 'Perceptronics Solutions', period: 'Aug 2014 - Apr 2017',
     summary: 'Trust in automation, and biofeedback for US service members.',
     projects: ['calibrated-trust', 'reading-your-own-nervous-system'],
   },
   // TODO(dan): type and outcome, Bizy (Jul 2013 - Mar 2014)
-  { role: 'UX/UI Designer', company: 'Bizy', period: 'Jul 2013 - Mar 2014' }, // TODO(dan): one line on the work at Bizy
+  { role: 'User Interface Designer', company: 'Bizy', period: 'Jul 2013 - Mar 2014' }, // TODO(dan): one line on the work at Bizy
   // TODO(dan): type and outcome, Sawhill & Artworks Gallery (JMU) (Aug 2010 - May 2013)
   { role: 'Web Designer/Developer', company: 'Sawhill & Artworks Gallery (JMU)', period: 'Aug 2010 - May 2013',
     summary: 'Ran the websites for the School of Art, Design and Art History galleries while studying industrial design.',

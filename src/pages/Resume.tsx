@@ -8,7 +8,7 @@ const COLUMN = 'max-w-3xl mx-auto w-full';
 const LINK = 'text-accent underline underline-offset-2 hover:text-accent-dark rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 export const SKILLS: { group: string; items: string[] }[] = [
-  { group: 'Design', items: ['0-to-1 product design', 'Design systems (tokens and governance)', 'Decision support and trust in automation', 'Accessibility (WCAG 2.1 AA, Section 508)', 'User research and testing', 'UX architecture and flows'] },
+  { group: 'Design', items: ['0-to-1 product design', 'Design systems (tokens and governance)', 'Decision support and trust in automation', 'Accessibility (WCAG 2.2 AA, Section 508)', 'User research and testing', 'UX architecture and flows'] },
   { group: 'AI and engineering', items: ['Claude, Claude Code, MCP', 'Multi-agent workflows and evals', 'React, TypeScript, Vite', 'Tailwind CSS, Sass', 'Storybook, GitHub, Vercel, CodeRabbit'] },
   { group: 'Product', items: ['Figma, FigJam, Miro', 'Jira, Confluence, Dovetail, Maze', 'Pendo, Mixpanel, Amplitude, Looker', 'Cross-functional leadership'] },
 ];

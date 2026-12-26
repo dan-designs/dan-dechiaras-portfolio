@@ -152,7 +152,7 @@ I build the surfaces that turn complexity into a decision. A pricing engine nobo
 Infrastructure that compounds
 Design systems, AI pipelines, and the connective tissue between them. Built right, each one makes the next thing cheaper to build. That compounding is how a year of planned work turns into a two-week sprint.
 Trust as a quality standard
-WCAG 2.1 AA, Section 508, and EN 301 549, built into the system rather than audited afterward. Accessibility and explainability are the same discipline: both decide who is allowed to act.
+WCAG 2.2 AA, Section 508, and EN 301 549, built into the system rather than audited afterward. Accessibility and explainability are the same discipline: both decide who is allowed to act.
 Latest Projects
 View All Projects
 Projects, in the order they built on each other.
