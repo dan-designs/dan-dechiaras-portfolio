@@ -1093,13 +1093,13 @@ function ClassicApp() {
               <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>{' '}
               <Link
                 href="/rabbit-hole"
-                className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-ink hover:underline underline-offset-4 focus-visible:text-ink focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
               >
                 <span className="whitespace-nowrap [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-out motion-reduce:transition-none">
                   Follow The White Rabbit
                 </span>
                 <span className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" aria-hidden="true">
-                  <Rabbit size={24} className="text-muted group-hover:text-white group-focus-visible:text-white transition-colors duration-500" />
+                  <Rabbit size={24} className="text-muted group-hover:text-ink group-focus-visible:text-ink transition-colors duration-500" />
                 </span>
               </Link>
             </div>

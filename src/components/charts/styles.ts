@@ -1,17 +1,17 @@
 /**
- * Shared chart styling, all from theme tokens: the accent pair, Tailwind's
- * neutral scale (the same grays the rest of the site uses), and the mono
- * label treatment from the label-* typography classes.
+ * Shared chart styling, all from the theme tokens in index.css: the accent pair,
+ * the text and line colors, and the mono label treatment from the label-*
+ * typography classes. The Lab remaps the same tokens, so charts match it too.
  */
 
 /** Mono, uppercase, letter-spaced, like .label-base */
-export const LABEL = 'font-mono uppercase tracking-wider font-bold fill-neutral-300';
+export const LABEL = 'font-mono uppercase tracking-wider font-bold fill-body';
 /** Secondary label, e.g. the measurement qualifier under a heading */
-export const NOTE = 'font-mono uppercase tracking-wider fill-neutral-300';
+export const NOTE = 'font-mono uppercase tracking-wider fill-body';
 /** Large numerals */
 export const NUMERAL = 'font-mono font-bold';
 /** Axes, baselines, guides */
-export const AXIS = 'stroke-neutral-700';
+export const AXIS = 'stroke-line-strong';
 /** The two accents */
 export const ACCENT_FILL = 'fill-accent';
 export const ACCENT_MUTED_FILL = 'fill-accent-dark';

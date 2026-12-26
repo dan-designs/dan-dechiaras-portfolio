@@ -103,7 +103,7 @@ const caseStudy: CaseStudy = {
           <p>
             In the controlled 90-session benchmark, correcting the guidance, matching token names to code and values to live Figma, took first-pass adherence from 54.3% to 95.1% and cut input token spend 59.6%. Those corrected files are now shipped in the plugin.
           </p>
-          <div className="border border-white/10 rounded-lg p-4 md:p-6">
+          <div className="border border-line rounded-lg p-4 md:p-6">
             <ReductionBar
               title="The corrected V2 guidance cut input token spend 59.6% against the MVP guidance"
               desc="In a controlled 90-session benchmark, sessions given the corrected V2 guidance used 59.6% fewer input tokens than sessions given the MVP guidance."
@@ -127,7 +127,7 @@ const caseStudy: CaseStudy = {
           <p>
             Color token adoption in the component library went from 45.7% to 73.8% over the following seven months.
           </p>
-          <div className="border border-white/10 rounded-lg p-4 md:p-6">
+          <div className="border border-line rounded-lg p-4 md:p-6">
             <TrendLine
               title="Color token adoption in the component library rose from 45.7% to 73.8% over the following seven months"
               desc="Color token adoption, measured in the component library at the start and end of the following seven months: 45.7%, then 73.8%."
