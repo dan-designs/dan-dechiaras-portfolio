@@ -217,8 +217,8 @@ export const XRAY_DATA = [
   },
   {
     title: "View Switch",
-    description: "The page and instrument icons are a radio group named 'Site view', each with a text label, so screen readers announce both choices and which one is on. The choice is applied before first paint.",
-    whyItMatters: "Icon-only controls are silent without text alternatives. Announcing the state tells a screen reader user what changed, and applying it before paint spares everyone a flash of the wrong layout.",
+    description: "The Classic and Lab switch is a radio group named 'Site mode', with a text label on each choice, so screen readers announce both and which one is on. The choice is applied before first paint.",
+    whyItMatters: "A switch that shows its state only by position or color is silent to a screen reader. Announcing the state says what changed, and applying it before paint spares everyone a flash of the wrong layout.",
     impact: "High"
   }
 ];
@@ -666,6 +666,8 @@ function ClassicApp() {
   const isMobile = useMediaQuery('(max-width: 767px)');
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   useEffect(() => { if (isDesktop) setIsMenuOpen(false); }, [isDesktop]);
+  // A case study with its own floating button: Ask AI sits above it, and the footer leaves room for both
+  const hasProjectButton = selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink;
 
   useEffect(() => {
     const handleOpenTool = (e: Event) => {
@@ -1059,11 +1061,11 @@ function ClassicApp() {
       </main>
 
       {currentPage !== 'ask' && (
-        <AskLauncher pageContext={path} raised={selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink} />
+        <AskLauncher pageContext={path} raised={hasProjectButton} />
       )}
 
       {/* Footer */}
-      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-24' : 'pb-12'}`}>
+      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${hasProjectButton ? 'pb-40' : 'pb-24'}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
           {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
