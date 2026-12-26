@@ -8,26 +8,22 @@ disable-model-invocation: true
 
 Work on a branch, never `main`. Do not modify accessibility code while doing this.
 
-## 1. Find where the scores live
+## 1. Note the current scores
 
-Locate the file that stores the Lighthouse scores and the footer component that renders them (and the report date). Do not assume paths; search the code (for example for "Lighthouse", "LighthouseFooter", "LighthouseGauge", "performance", "bestPractices"). Note the current values, the report date, and the exact format used, including the agentic browsing score.
+Read `src/data/lighthouse.json`. It holds separate scores for Classic and the Lab, each with mobile, desktop, Agentic Browsing (passed / total), and the report date. The footer and the A11Y X-Ray read them from there.
 
-## 2. Run Lighthouse against production
+## 2. Run the audit
 
-Audit `https://www.dandesigns.io` for **desktop and mobile**, covering performance, accessibility, best practices, and SEO. Use the Lighthouse CLI (`npx lighthouse <url> --output=json --quiet --chrome-flags="--headless"`, adding `--preset=desktop` for desktop). Audit the same pages the stored scores describe. Performance varies between runs: run each form factor three times and use the median, and say that you did.
+`npm run audit` tests the live site, so it scores what is published, not this branch. It runs Lighthouse three times for each view and device (12 runs, one at a time), takes the median of each score, and rewrites `src/data/lighthouse.json`, dates included. Never edit that file by hand. Leave the machine idle while it runs, because other work lowers the performance scores.
 
-## 3. Agentic browsing
+## 3. Check the result
 
-Check the agentic browsing criteria the site already tracks (find how the existing score is defined before measuring) and report that score in the same format currently used.
+Run `npm run build`, then confirm the footer shows the new scores and date in both views (`?mode=classic`, `?mode=lab`).
 
-## 4. Update the stored scores
+## 4. Report every change
 
-Write the new scores and set the report date to today in the format the file already uses. Run `npm run build` and confirm the footer renders the new values.
+List every score that changed as `view, category (device): old -> new`. List unchanged scores separately, in one line.
 
-## 5. Report every change
-
-List every score that changed as `category (form factor): old -> new`. List unchanged scores separately, in one line.
-
-## 6. Regressions first
+## 5. Regressions first
 
 If any category dropped below its previous value, the first line of the output must say so plainly, for example `REGRESSION: mobile performance dropped from 98 to 91`, one line per drop. Do not bury a drop in a summary.

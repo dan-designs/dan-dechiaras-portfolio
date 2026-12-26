@@ -2,7 +2,7 @@ The source for dandesigns.io, the portfolio of product designer Dan Dechiara.
 
 ## Ask about Dan
 
-An AI assistant that answers questions about Dan's work, grounded in this site, with checked citations. Floating launcher on every page (except `/ask` and the unlisted page), full page at `/ask`.
+An AI assistant that answers questions about Dan's work, grounded in this site, with checked citations. Floating launcher on every page except `/ask`, which is the full-page version.
 
 **How it fits together**
 
