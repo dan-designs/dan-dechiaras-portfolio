@@ -56,7 +56,7 @@ export default function BeforeAfterBars({
   const { ref, motion } = useChartMotion<SVGSVGElement>(trigger);
   const y = (value: number) => PLOT_BOTTOM - (value / max) * (PLOT_BOTTOM - PLOT_TOP);
   const bars = [
-    { ...before, x: BEFORE_X, fill: ACCENT_MUTED_FILL, numeral: 'fill-neutral-100' },
+    { ...before, x: BEFORE_X, fill: ACCENT_MUTED_FILL, numeral: 'fill-ink' },
     { ...after, x: AFTER_X, fill: ACCENT_FILL, numeral: 'fill-accent' },
   ];
   const yBefore = y(before.value);

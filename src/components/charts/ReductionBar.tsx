@@ -56,10 +56,10 @@ export default function ReductionBar({
       </text>{' '}
 
       <text x={0} y={BASELINE_Y - 6} fontSize={9} className={LABEL}>{baselineLabel}</text>{' '}
-      <rect x={0} y={BASELINE_Y} width={W} height={BAR_H} className="fill-neutral-700" />
+      <rect x={0} y={BASELINE_Y} width={W} height={BAR_H} className="fill-line-strong" />
 
       <text x={0} y={RESULT_Y - 6} fontSize={9} className={LABEL}>{resultLabel}</text>{' '}
-      <rect x={0} y={RESULT_Y} width={W} height={BAR_H} className="fill-neutral-800" />
+      <rect x={0} y={RESULT_Y} width={W} height={BAR_H} className="fill-line" />
       <rect x={0} y={RESULT_Y} width={W * share} height={BAR_H} className={ACCENT_FILL} style={shrinkFrom} data-anim="shrink-x" />
     </svg>
   );

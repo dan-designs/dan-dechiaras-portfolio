@@ -36,11 +36,11 @@ export default function MetricCounter({ metric, trigger = 'inview', className = 
           <span className={size}>{value}</span>
         )}{' '}
         <MetricStatusTag status={status} />{' '}
-        <span className="label-base text-neutral-300">{label}</span>
+        <span className="label-base text-body">{label}</span>
       </p>
       <MetricNote metric={metric} />
       {bar !== undefined && (
-        <div className="mt-2 h-1 rounded-full bg-neutral-800 overflow-hidden" aria-hidden="true">
+        <div className="mt-2 h-1 rounded-full bg-line overflow-hidden" aria-hidden="true">
           <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(Math.max(bar, 0), 100)}%` }} data-anim="reveal-x" />
         </div>
       )}

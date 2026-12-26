@@ -38,6 +38,7 @@ html[data-variant="sequencer"] {
   --color-body: #C9CBB8;
   --color-muted: #9A9C8A;
   --color-line: #2A2B20;
+  --color-line-strong: #3A3C2E;
   --color-surface: #16170F;
   --color-canvas: #0B0C08;
   --color-raised: #121309;

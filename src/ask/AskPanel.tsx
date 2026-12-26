@@ -100,7 +100,7 @@ function Sources({ citations, onSource }: { citations: Citation[]; onSource: () 
           <li key={c.id} className="body-sm text-muted flex gap-2">
             <span className="font-mono text-accent">{i + 1}</span>
             {c.href ? (
-              <Link href={c.href} onClick={() => { onSource(); scrollToSection(c.section); }} className="hover:text-ink underline underline-offset-2 decoration-[#404040] hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+              <Link href={c.href} onClick={() => { onSource(); scrollToSection(c.section); }} className="hover:text-ink underline underline-offset-2 decoration-line-strong hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
                 {c.title}{c.section && c.section !== c.title ? `: ${c.section}` : ''}
               </Link>
             ) : (
@@ -242,7 +242,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
                     aria-expanded={audience === a}
                     aria-controls="ask-audience-questions"
                     onClick={() => setAudience(audience === a ? null : a)}
-                    className={`body-sm rounded-full px-3 py-1.5 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${audience === a ? 'border-accent text-accent' : 'border-line text-body hover:border-[#404040]'}`}
+                    className={`body-sm rounded-full px-3 py-1.5 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${audience === a ? 'border-accent text-accent' : 'border-line text-body hover:border-line-strong'}`}
                   >
                     {AUDIENCE_LABELS[a]}
                   </button>
