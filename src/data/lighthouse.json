@@ -1,33 +1,68 @@
 {
-  "url": "https://www.dandesigns.io/",
-  "fetchTime": "2026-12-17T14:50:10.994Z",
-  "lighthouseVersion": "13.6.0",
-  "mobile": {
-    "performance": 93,
-    "accessibility": 100,
-    "best-practices": 100,
-    "seo": 100
-  },
-  "desktop": {
-    "performance": 100,
-    "accessibility": 100,
-    "best-practices": 100,
-    "seo": 100
-  },
-  "accessibilityChecks": {
-    "passed": 23,
-    "total": 24,
-    "colorContrast": true,
-    "headingOrder": true
-  },
-  "agenticBrowsing": {
+  "classic": {
+    "url": "https://www.dandesigns.io/",
+    "fetchTime": "2026-12-26T19:18:01.491Z",
+    "lighthouseVersion": "13.6.0",
     "mobile": {
-      "passed": 4,
-      "total": 4
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
     },
     "desktop": {
-      "passed": 4,
-      "total": 4
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "accessibilityChecks": {
+      "passed": 24,
+      "total": 25,
+      "colorContrast": true,
+      "headingOrder": true
+    },
+    "agenticBrowsing": {
+      "mobile": {
+        "passed": 4,
+        "total": 4
+      },
+      "desktop": {
+        "passed": 4,
+        "total": 4
+      }
+    }
+  },
+  "lab": {
+    "url": "https://www.dandesigns.io/?mode=lab",
+    "fetchTime": "2026-12-26T19:18:23.421Z",
+    "lighthouseVersion": "13.6.0",
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "accessibilityChecks": {
+      "passed": 28,
+      "total": 29,
+      "colorContrast": true,
+      "headingOrder": true
+    },
+    "agenticBrowsing": {
+      "mobile": {
+        "passed": 4,
+        "total": 4
+      },
+      "desktop": {
+        "passed": 4,
+        "total": 4
+      }
     }
   }
 }

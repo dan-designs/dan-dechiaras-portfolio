@@ -239,7 +239,7 @@ Home About
 Work
 The Global Scale Engine Expedition Guide AI The Design System Audit AI-Driven Revenue Management Calibrated Trust Reading Your Own Nervous System INFOLINES Ask AI (Portfolio) Bulk Utility Metering & Pro Workflows The Integration Marketplace
 Blog Connect llms.txt Follow The White Rabbit
-Audited via Google Lighthouse [Report from Dec 17, 2026, 2:50 PM UTC]
+Audited via Google Lighthouse [Report from Dec 26, 2026, 7:18 PM UTC]
 Desktop scores
 100
 Performance
@@ -252,7 +252,7 @@ SEO
 4/4
 Agentic Browsing
 Mobile scores
-93
+92
 Performance
 100
 Accessibility

@@ -26,7 +26,7 @@ import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 import { flushSync } from 'react-dom';
-import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
+import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, useMode, type Mode } from './mode';
 import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
 import { HOME_BODY, HOME_CLOSING, HOME_STATEMENT, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
@@ -96,7 +96,8 @@ export const LighthouseGauge = ({ score, label, fraction }: { score?: number, la
   );
 };
 
-// Scores and report date come from src/data/lighthouse.json, written by `npm run audit`
+// Scores and report dates come from src/data/lighthouse.json, written by `npm run audit`.
+// Classic and the Lab are audited separately, and each shows its own
 const LIGHTHOUSE_CATEGORIES = [
   { id: 'performance', label: 'Performance' },
   { id: 'accessibility', label: 'Accessibility' },
@@ -104,38 +105,39 @@ const LIGHTHOUSE_CATEGORIES = [
   { id: 'seo', label: 'SEO' },
 ] as const;
 
-const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en-US', {
+const lighthouseReportDate = (mode: Mode) => new Date(lighthouse[mode].fetchTime).toLocaleString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
 });
 
 /** One device's tiles. Desktop and mobile are separate, labeled groups, and each screen size shows one */
-const LighthouseScores = ({ device }: { device: 'desktop' | 'mobile' }) => (
+const LighthouseScores = ({ device, mode }: { device: 'desktop' | 'mobile', mode: Mode }) => (
   <>
     {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
       <div key={id} className="flex w-full">
-        <LighthouseGauge score={lighthouse[device][id]} label={label} />
+        <LighthouseGauge score={lighthouse[mode][device][id]} label={label} />
       </div>
     ))}
     <div className="flex col-span-2 w-full">
-      <LighthouseGauge fraction={lighthouse.agenticBrowsing[device]} label="Agentic Browsing" />
+      <LighthouseGauge fraction={lighthouse[mode].agenticBrowsing[device]} label="Agentic Browsing" />
     </div>
   </>
 );
 
 export const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
+  const { mode } = useMode();
   return (
     <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1 w-full`}>
-      <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
+      <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {lighthouseReportDate(mode)}]</h2>
       <div role="group" aria-labelledby="lighthouse-desktop" className={`hidden ${showA11y ? 'lg:block' : 'md:block'} w-full`}>
         <p id="lighthouse-desktop" className="text-sm text-muted mb-6">Desktop scores</p>
         <div className="flex flex-row justify-between gap-4 w-full">
-          <LighthouseScores device="desktop" />
+          <LighthouseScores device="desktop" mode={mode} />
         </div>
       </div>
       <div role="group" aria-labelledby="lighthouse-mobile" className={`${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
         <p id="lighthouse-mobile" className="text-sm text-muted text-center mb-6">Mobile scores</p>
         <div className="grid grid-cols-2 gap-y-8 gap-x-4 w-full">
-          <LighthouseScores device="mobile" />
+          <LighthouseScores device="mobile" mode={mode} />
         </div>
       </div>
     </div>
@@ -260,6 +262,8 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
 }
 
 export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: boolean, onClose: () => void, isTablet: boolean, isMobile: boolean }) {
+  const { mode } = useMode();
+  const report = lighthouse[mode];
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -311,19 +315,19 @@ export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isAct
   const renderSummaryItems = () => (
     <div className="grid grid-cols-2 gap-3 mb-6">
       <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.mobile.accessibility}</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{report.mobile.accessibility}</span>
         <span className="text-muted text-xs">Lighthouse A11y Score</span>
       </div>
       <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.passed}/{lighthouse.accessibilityChecks.total}</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{report.accessibilityChecks.passed}/{report.accessibilityChecks.total}</span>
         <span className="text-muted text-xs">Automated Checks Passed</span>
       </div>
       <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.colorContrast ? 'Pass' : 'Fail'}</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{report.accessibilityChecks.colorContrast ? 'Pass' : 'Fail'}</span>
         <span className="text-muted text-xs">Color Contrast</span>
       </div>
       <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
-        <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.headingOrder ? 'Pass' : 'Fail'}</span>
+        <span className="text-accent font-mono text-xl font-bold mb-1">{report.accessibilityChecks.headingOrder ? 'Pass' : 'Fail'}</span>
         <span className="text-muted text-xs">Heading Order</span>
       </div>
     </div>
@@ -1421,7 +1425,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
           {/* Left Column: Image */}
           <div className={`relative group overflow-hidden rounded-2xl aspect-[4/5] w-full ${showA11y ? 'lg:w-[72%] lg:max-w-[378px]' : 'md:w-[85%] md:max-w-[420px] lg:w-[72%] lg:max-w-[378px]'} mx-auto border-2 border-transparent group-hover:border-accent transition-colors duration-500`}>
             <OptimizedImage 
-              src={HERO_PORTRAIT.src}
+              src={HERO_PORTRAIT.croppedSrc}
               sizes={HERO_PORTRAIT.sizes}
               alt="A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera."
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500 ease-in-out"

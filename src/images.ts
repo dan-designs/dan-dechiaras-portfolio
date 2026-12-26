@@ -8,11 +8,13 @@ export const RESPONSIVE_WIDTHS = [96, 192, 320, 480, 640, 828, 1080, 1280, 1600,
 /**
  * format 'avif' is requested explicitly because f_auto on this Cloudinary account
  * returns WebP or JPEG even when the browser accepts AVIF; 'auto' is the fallback
- * for browsers without AVIF support.
+ * for browsers without AVIF support. A c_crop step already in the URL stays first, so
+ * the width applies to the cropped image.
  */
 export function cloudinaryUrl(src: string, width: number, format: 'avif' | 'auto' = 'auto'): string {
   const [base, path] = src.split('/upload/');
-  return `${base}/upload/f_${format},q_auto,c_limit,w_${width}/${path}`;
+  const [, crop = '', file] = path.match(/^(c_crop[^/]*\/)?(.*)$/)!;
+  return `${base}/upload/${crop}f_${format},q_auto,c_limit,w_${width}/${file}`;
 }
 
 export function cloudinarySrcSet(src: string, format: 'avif' | 'auto' = 'auto'): string {
@@ -22,6 +24,8 @@ export function cloudinarySrcSet(src: string, format: 'avif' | 'auto' = 'auto'):
 /** The homepage portrait: the largest image above the fold, preloaded on / */
 export const HERO_PORTRAIT = {
   src: 'https://res.cloudinary.com/datad8tms/image/upload/v1772823845/Dan-Dechiara_rdkrq2.png',
+  // The hero's 4:5 frame hides the sides of the square original, so Classic downloads only the part it shows
+  croppedSrc: 'https://res.cloudinary.com/datad8tms/image/upload/c_crop,w_0.8,h_1.0,g_center/v1772823845/Dan-Dechiara_rdkrq2.png',
   // Matches its container: 378px at lg, 420px max at md, full content width on phones
   sizes: '(min-width: 1024px) 378px, (min-width: 768px) 420px, calc(100vw - 48px)',
   width: 378,

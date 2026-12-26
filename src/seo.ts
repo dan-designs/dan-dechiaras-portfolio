@@ -192,7 +192,7 @@ export function getPageMeta(pathname: string): PageMeta {
     };
   }
 
-  const preloadImage = page === 'welcome' ? { srcset: cloudinarySrcSet(HERO_PORTRAIT.src, 'avif'), sizes: HERO_PORTRAIT.sizes } : undefined;
+  const preloadImage = page === 'welcome' ? { srcset: cloudinarySrcSet(HERO_PORTRAIT.croppedSrc, 'avif'), sizes: HERO_PORTRAIT.sizes } : undefined;
   return { ...PAGES[page], canonical, image: DEFAULT_IMAGE, imageAlt: DEFAULT_IMAGE_ALT, preloadImage, jsonLd: structuredData() };
 }
 

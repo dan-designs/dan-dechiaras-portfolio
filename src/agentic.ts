@@ -96,6 +96,7 @@ export function renderWorkStatus(): string {
  * ARD manifest. The site has no APIs, MCP servers, or agents, so its one entry
  * is the llms.txt guide: the resource an agent should read to understand the site.
  * text/plain matches how llms.txt is served; text/markdown is reserved by ARD for agent skills.
+ * ARD recommends two to five representative queries.
  */
 export function renderArdManifest(): string {
   const manifest = {
@@ -110,11 +111,8 @@ export function renderArdManifest(): string {
           'Staff product designer who writes production code',
           'Designers building multi-agent AI workflows',
           'Design system architecture and governance at scale',
-          'Product designer with MCP and Claude Code experience',
-          'Designer who benchmarks AI tooling',
           'Designing for trust in automated systems',
           'Who is Dan Dechiara?',
-          'Designer who maintains systems after launch',
         ],
         tags: ['portfolio', 'product design', 'design systems', 'agentic AI', 'case studies'],
       },
