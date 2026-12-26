@@ -28,12 +28,15 @@ const caseStudy: CaseStudy = {
     {
       title: "1. The Strategic Context",
       body: (
-        <ul className="list-disc pl-5 space-y-2 text-body">
-          <li><strong className="text-ink">The Role:</strong> I acted as the Lead Product Strategist, bridging the gap between Data Science and the end-user.</li>
-          <li><strong className="text-ink">The Team:</strong> 1 PM, 1 Product Designer, 2 Data Scientists, 2 Engineers, 1 QA.</li>
-          <li><strong className="text-ink">The Timeline:</strong> 0-to-1 build over 8 months Jan 2025 - Aug 2025, moving from raw data models to a live, predictive feedback loop.</li>
-          <li><strong className="text-ink">The Mission:</strong> To democratize sophisticated revenue management for campground owners, moving them from "gut-feeling" pricing to data-backed strategy.</li>
-        </ul>
+        <div className="space-y-4 text-body">
+          <p>Owners were not going to hand pricing over to software they did not understand. So I designed a system that shows its reasoning and leaves the final call with them. Upsell adoption among enterprise clients reached 86% pre-launch.</p>
+          <ul className="list-disc pl-5 space-y-2 text-body">
+            <li><strong className="text-ink">The Role:</strong> I acted as the Lead Product Strategist, bridging the gap between Data Science and the end-user.</li>
+            <li><strong className="text-ink">The Team:</strong> 1 PM, 1 Product Designer, 2 Data Scientists, 2 Engineers, 1 QA.</li>
+            <li><strong className="text-ink">The Timeline:</strong> 0-to-1 build over 8 months Jan 2025 - Aug 2025, moving from raw data models to a live, predictive feedback loop.</li>
+            <li><strong className="text-ink">The Mission:</strong> To democratize sophisticated revenue management for campground owners, moving them from "gut-feeling" pricing to data-backed strategy.</li>
+          </ul>
+        </div>
       )
     },
     {
@@ -87,7 +90,7 @@ const caseStudy: CaseStudy = {
           <ul className="list-disc pl-5 space-y-2 text-body">
             <li><strong className="text-ink">What Didn’t Go Well:</strong> The initial data visualizations were too academic. I had to learn to "speak hospitality" rather than "speak data science" to make the tool resonate.</li>
             <li><strong className="text-ink">Next Steps:</strong> Enhancing the ML model to include hyper-local event data (festivals, weather) to further refine predictive accuracy.</li>
-            <li><strong className="text-ink">The Leadership Takeaway:</strong> This project proved I can lead in the "AI/ML" space by focusing on Human-Centric Trust rather than just technical capability.</li>
+            <li><strong className="text-ink">The Leadership Takeaway:</strong> I designed for trust before capability: show the reasoning, let owners set the guardrails, and leave the final call with them.</li>
           </ul>
           <p>Two and a half years of continuous ownership. V4 is in development.</p>
         </div>
@@ -97,7 +100,7 @@ const caseStudy: CaseStudy = {
   metrics: [
     { value: "86%", label: "Upsell adoption rate", status: "pre-launch", detail: "Among enterprise clients." },
     { value: "+3%", label: "Booking fee revenue lift", status: "projected", detail: "Per reservation booked." },
-    { value: "981", label: "Properties using it", status: "measured", detail: "Properties that opened revenue management over the last 12 months; roughly 700 in the last 90 days." },
+    { value: "981", label: "Properties that opened it", status: "measured", detail: "Properties that opened revenue management over the last 12 months; roughly 700 in the last 90 days." },
     { value: "$0", label: "External API costs", status: "measured", detail: "Utilized proprietary ML model instead of 3rd party services." }, // TODO(dan): confirm status
   ]
 };

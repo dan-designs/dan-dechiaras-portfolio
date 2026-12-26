@@ -6,9 +6,9 @@ export const JOB_TITLE = 'Staff Product Designer';
 export const DISPLAY_TITLE = `${JOB_TITLE}, AI`;
 
 /** Who Dan is, in one line: Classic's home heading, the Lab's intro, and the resume's opening */
-export const HOME_STATEMENT = `${JOB_TITLE} focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.`;
-export const HOME_BODY = 'I make complicated systems legible enough to act on. I design the solution, write the code, and own what ships.';
-export const HOME_CLOSING = "Off the clock, I'm a big wall climber and techno DJ.";
+export const HOME_STATEMENT = `I'm a ${JOB_TITLE} at Campspot. I make complicated software easy to understand and use.`;
+export const HOME_BODY = 'I design it, write the code, and own what ships.';
+export const HOME_CLOSING = "Off the clock, I climb big walls and DJ techno.";
 
 export const ETHOS_TITLE = 'One problem, 13+ years';
 

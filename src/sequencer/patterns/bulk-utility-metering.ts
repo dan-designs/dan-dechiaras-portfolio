@@ -4,9 +4,6 @@ import type { Pattern } from './types';
  * Bulk Utility Metering as a pattern. DRAFT for Dan's review. Every beat is
  * mapped from the published case study (src/content/case-studies/bulk-utility-metering.tsx);
  * `source` names the section. Metrics use the locked wording from CLAUDE.md.
- *
- * Left out on purpose until Dan confirms it: the increase in NPS, which has no
- * number and is not among the locked metrics.
  */
 
 const S1 = '1. The Strategic Context';
