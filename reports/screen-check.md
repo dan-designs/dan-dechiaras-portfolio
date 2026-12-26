@@ -1,6 +1,6 @@
 # Screen check
 
-Pass: 0 problems in 0 of 29 files (every page, plus llms.txt).
+Pass: 0 problems in 0 of 30 files (every page, plus llms.txt).
 
 ## By page
 
@@ -41,6 +41,10 @@ Pass: 0 problems in 0 of 29 files (every page, plus llms.txt).
 - No problems
 
 ### blog/lighthouse-said-100.html
+
+- No problems
+
+### blog/making-it-snow.html
 
 - No problems
 
