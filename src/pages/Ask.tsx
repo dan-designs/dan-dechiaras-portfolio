@@ -15,7 +15,7 @@ export function AskPage() {
   return (
     <div className={`${COLUMN} py-12 md:py-20 flex flex-col gap-10`}>
       <header data-place="head" className="flex flex-col gap-4">
-        <h1 className="heading-1 text-ink">Ask AI about Dan</h1>
+        <h1 className="heading-1 text-ink" tabIndex={-1}>Ask AI about Dan</h1>
         <p className="label-sm text-muted">Powered by Claude</p>
         <p className="body-lg text-body">
           Questions about Dan's work, experience, and approach, answered from this site with sources you can check.
