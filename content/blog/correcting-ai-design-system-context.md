@@ -2,6 +2,7 @@
 title: "From 54.3% to 95.1%: correcting our AI's design system context"
 date: "2026-12-08"
 description: "I audited the design system before automating it, caught the context feeding every Claude session drifting from the codebase, and fixed it. In a controlled 90-session benchmark, first-pass adherence went from 54.3% to 95.1% and input token spend fell 59.6%."
+metaDescription: "Correcting the context our AI reads took first-pass design system adherence from 54.3% to 95.1% in a controlled 90-session benchmark."
 author: "Dan Dechiara"
 image: "https://images.unsplash.com/photo-1758873263563-5ba4aa330799"
 imageAlt: "Two hands reading a digital caliper as it measures a metal part on a workbench."

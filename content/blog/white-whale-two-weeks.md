@@ -2,6 +2,7 @@
 title: "My white whale was estimated at 12 to 18 months. It took two weeks."
 date: "2026-10-30"
 description: "Bulk utility metering was a feature I carried for years. When the chance came to build it, I bet on my agent pipeline and the design system underneath it. Here is how a 12 to 18 month estimate became two weeks of work."
+metaDescription: "Bulk utility metering was a feature I carried for years. Here is how a 12 to 18 month estimate became two weeks of work."
 author: "Dan Dechiara"
 image: "https://images.unsplash.com/photo-1450045439515-ff27c2f2e6b1"
 imageAlt: "A humpback whale's tail rising out of a deep blue ocean, water spraying off it, with clouds and mountains behind."

@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
-
-export interface CaseStudyMetric {
-  value: string;
-  label: string;
-  description: string;
-}
+import type { CategoryId } from './categories';
+import type { HeadlineMetric, Metric } from './metrics';
 
 export interface CaseStudySection {
   title: string;
@@ -23,7 +19,7 @@ export interface CaseStudy {
   title: string;
   /** Short label shown on cards, e.g. "Design Architecture · AI Prototyping" */
   metric: string;
-  metrics?: CaseStudyMetric[];
+  metrics?: Metric[];
   /** When the work happened, e.g. "Aug 2023 – Jan 2025" or "Since Dec 2025" */
   timeframe: string;
   /** Where it stands now, e.g. "Living system" or "Shipped in 4 phases" */
@@ -31,7 +27,13 @@ export interface CaseStudy {
   /** One word for narrow screens, where the full status would wrap */
   statusShort: 'Living' | 'Shipped';
   tags: string[];
-  /** One-line summary shown on cards and used as the meta description */
+  /** The work itself is about AI, machine learning, or trust in automated recommendations. Only where the case study says so */
+  ai?: true;
+  /** One sentence, 110 characters at most, from the case study's own copy: every card and list, in Classic and the Lab, and the meta description */
+  summary: string;
+  /** What the work was about, for the Work page's filters. The first is its home: the track it plays on in the Lab */
+  categories: [CategoryId, ...CategoryId[]];
+  /** The case study's opening line */
   problem: string;
   solution?: string;
   process?: string;
@@ -41,7 +43,7 @@ export interface CaseStudy {
   /** Card media when there is no video or image, e.g. a compact chart */
   cardVisual?: ReactNode;
   /** Home card: one headline metric, worded with its qualifier, counted up when the card scrolls into view */
-  cardMetric?: CaseStudyCardMetric;
+  cardMetric?: HeadlineMetric;
   /** Extra lines under this case study's llms.txt entry */
   llmsDetail?: string[];
   /** Case study page only: a second Cloudinary video below the hero, in the same player */
@@ -62,17 +64,6 @@ export interface CaseStudy {
   images?: CaseStudyImage[];
   /** Membership in a multi-part story; renders arc markers and sibling links */
   arc?: CaseStudyArc;
-}
-
-export interface CaseStudyCardMetric {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  decimals?: number;
-  /** Must carry the metric's qualifier, e.g. "Upsell adoption, pre-launch" */
-  label: string;
-  /** Optional 0 to 100 fill for the magnitude bar */
-  bar?: number;
 }
 
 export interface CaseStudyArc {

@@ -71,18 +71,18 @@ export default function BeforeAfterBars({
       data-motion={motion}
       className={`${SVG_CLASS} ${className}`}
     >
-      <title id={`${id}-title`}>{title}</title>
-      <desc id={`${id}-desc`}>{desc}</desc>
+      <title id={`${id}-title`}>{title}</title>{' '}
+      <desc id={`${id}-desc`}>{desc}</desc>{' '}
 
-      {heading && <text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>}
-      {note && <text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>}
+      {heading && <><text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>{' '}</>}
+      {note && <><text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>{' '}</>}
 
       <line x1={0} x2={W} y1={PLOT_BOTTOM} y2={PLOT_BOTTOM} strokeWidth={1} className={AXIS} />
 
       {reference && (
         <g>
           <line x1={0} x2={W} y1={y(reference.value)} y2={y(reference.value)} strokeWidth={1} strokeDasharray="4 4" className={AXIS} />
-          <text x={W} y={y(reference.value) - 5} fontSize={8} textAnchor="end" className={NOTE}>{reference.label}</text>
+          <text x={W} y={y(reference.value) - 5} fontSize={8} textAnchor="end" className={NOTE}>{reference.label}</text>{' '}
         </g>
       )}
 
@@ -91,8 +91,8 @@ export default function BeforeAfterBars({
           <rect x={bar.x} y={y(bar.value)} width={BAR_W} height={PLOT_BOTTOM - y(bar.value)} className={bar.fill} data-anim="grow-y" />
           <text x={bar.x + BAR_W / 2} y={y(bar.value) - 8} fontSize={t.numeral} textAnchor="middle" className={`${NUMERAL} ${bar.numeral}`} {...countAttributes(bar.value, decimals, '', suffix)}>
             {formatCount(bar.value, decimals, '', suffix)}
-          </text>
-          <text x={bar.x + BAR_W / 2} y={PLOT_BOTTOM + t.labelGap} fontSize={t.label} textAnchor="middle" className={LABEL}>{bar.label}</text>
+          </text>{' '}
+          <text x={bar.x + BAR_W / 2} y={PLOT_BOTTOM + t.labelGap} fontSize={t.label} textAnchor="middle" className={LABEL}>{bar.label}</text>{' '}
         </g>
       ))}
 
@@ -100,8 +100,8 @@ export default function BeforeAfterBars({
         <g data-anim="fade-after">
           <line x1={BEFORE_X + BAR_W} x2={BRACKET_X} y1={yBefore} y2={yBefore} strokeWidth={1} strokeDasharray="3 3" className={AXIS} />
           <path d={`M${BRACKET_X - 5} ${yAfter}H${BRACKET_X}V${yBefore}H${BRACKET_X - 5}`} fill="none" strokeWidth={1.5} className="stroke-accent" />
-          <text x={BRACKET_X + 8} y={(yBefore + yAfter) / 2} fontSize={t.delta} className={`${NUMERAL} fill-accent`}>{delta.value}</text>
-          <text x={BRACKET_X + 8} y={(yBefore + yAfter) / 2 + t.deltaGap} fontSize={t.deltaLabel} className={LABEL}>{delta.label}</text>
+          <text x={BRACKET_X + 8} y={(yBefore + yAfter) / 2} fontSize={t.delta} className={`${NUMERAL} fill-accent`}>{delta.value}</text>{' '}
+          <text x={BRACKET_X + 8} y={(yBefore + yAfter) / 2 + t.deltaGap} fontSize={t.deltaLabel} className={LABEL}>{delta.label}</text>{' '}
         </g>
       )}
     </svg>

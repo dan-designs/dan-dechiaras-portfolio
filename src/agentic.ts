@@ -3,10 +3,12 @@
 //   /llms.txt               https://llmstxt.org
 //   /.well-known/ard.json   https://agenticresourcediscovery.org/spec/
 // Descriptions are site copy (meta descriptions, the homepage hero, case study
-// summaries, post frontmatter), plus AGENT_SUMMARY, the one agent-facing description.
+// summaries, post frontmatter), plus AGENT_DETAIL, the one agent-facing description.
 
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
+import { JOB_TITLE } from './content/home';
+import { EXPERIENCE } from './content/resume';
 import { blogPostPath, caseStudyPath } from './router';
 import { getPageMeta, SITE_URL } from './seo';
 
@@ -25,17 +27,22 @@ const SRTS_SUMMARY = SRTS
 /** The homepage hero's positioning line */
 const HERO_LINE = 'I make complicated systems legible enough to act on.';
 
-/** Who Dan is, for agents: the ARD description, mirrored at the top of llms.txt */
-const AGENT_SUMMARY = 'Dan Dechiara is a Staff Product Designer who builds. 13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
+/** Who Dan is, in the hero's and the structured data's terms: name, title, employer, focus */
+const SUMMARY = `Dan Dechiara is a ${JOB_TITLE} at Campspot, focused on B2B SaaS, design systems, and agentic AI infrastructure. 13+ years across B2B SaaS platforms, consumer marketplaces, and defense research.`;
+
+/** What he has built, for agents: follows SUMMARY in llms.txt and the ARD description */
+const AGENT_DETAIL = 'He designs and ships agentic AI infrastructure: a multi-agent Claude Code pipeline connected through MCP to Figma, Jira, Confluence, and Dovetail, used by 5 of 8 product team members and running for 12 months, plus the controlled 90-session benchmark that took design system adherence from 54.3% to 95.1% and cut input token spend 59.6%. Design systems architecture and governance, 0-to-1 product design, dynamic pricing, decision support for the Air Force Research Laboratory, and WCAG 2.1 AA accessibility. Writes production React and TypeScript.';
 
 export function renderLlmsTxt(): string {
   const page = (path: string) => getPageMeta(path).description;
   return [
     '# Dan Dechiara',
     '',
-    `> ${AGENT_SUMMARY}`,
+    `> ${SUMMARY}`,
     '',
     `${HERO_LINE} This site is Dan Dechiara's portfolio: case studies, writing, and contact details.`,
+    '',
+    AGENT_DETAIL,
     '',
     '## Pages',
     '',
@@ -48,7 +55,11 @@ export function renderLlmsTxt(): string {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), `${c.problem} (${c.timeframe} · ${c.status})`), ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
+    ...CASE_STUDIES.flatMap(c => [link(c.title, caseStudyPath(c.slug), `${c.summary} (${c.timeframe} · ${c.status})`), `  - ${c.problem}`, ...(c.llmsDetail ?? []).map(d => `  - ${d}`)]),
+    '',
+    '## Roles',
+    '',
+    ...EXPERIENCE.map(job => `- ${job.role}, ${job.company} (${job.period})${job.summary ? `: ${job.summary}` : ''}`),
     '',
     '## Blog posts',
     '',
@@ -94,7 +105,7 @@ export function renderArdManifest(): string {
         displayName: 'Dan Dechiara portfolio guide (llms.txt)',
         type: 'text/plain',
         url: absolute('/llms.txt'),
-        description: `${AGENT_SUMMARY} ${LIVE_SYSTEMS} ${SRTS_SUMMARY}`,
+        description: `${SUMMARY} ${AGENT_DETAIL} ${LIVE_SYSTEMS} ${SRTS_SUMMARY}`,
         representativeQueries: [
           'Staff product designer who writes production code',
           'Designers building multi-agent AI workflows',

@@ -9,32 +9,44 @@ import {
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
 } from 'lucide-react';
 import { MetricCounter } from './components/charts';
+import { MetricNote, MetricStat, MetricStatusTag, metricSize } from './components/Metric';
 import lighthouse from './data/lighthouse.json';
 import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
-import type { CaseStudy, CaseStudyMetric, CaseStudySection, ProcessTool } from './content/types';
+import type { CaseStudy, CaseStudySection, ProcessTool } from './content/types';
 import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { RabbitHolePage } from './pages/RabbitHole';
 import { ResumePage } from './pages/Resume';
-import { EXPERIENCE } from './content/resume';
+import { EXPERIENCE, ROLE_TYPE_LABEL, type RoleType } from './content/resume';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
 import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
+import { flushSync } from 'react-dom';
+import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
+import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
+import { HOME_BODY, HOME_CLOSING, HOME_STATEMENT, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
+import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
+import { ModeSwitch } from './ModeSwitch';
+import { SiteDrawer } from './SiteDrawer';
+import { SettingsPanel } from './SettingsPanel';
+import { CategoryMark } from './components/CategoryMark';
+import { CATEGORIES } from './content/categories';
+import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from './workFilter';
+import { LabHint } from './LabHint';
+import { Logo } from './Logo';
 
-const TITLES = ['/ Design Engineer', '/ Product Builder', '/ Founding Designer'];
-
-const LANGUAGES = [
+export const LANGUAGES = [
   { name: 'English', flag: '🇺🇸', code: 'en' },
   { name: 'Français', flag: '🇫🇷', code: 'fr' },
   { name: 'Español', flag: '🇪🇸', code: 'es' },
   { name: '日本語', flag: '🇯🇵', code: 'ja' }
 ];
 
-const getInitialLanguage = () => {
+export const getInitialLanguage = () => {
   const match = document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
   if (match && match[1]) {
     const code = match[1].split('/')[2];
@@ -45,7 +57,7 @@ const getInitialLanguage = () => {
 };
 
 // `fraction` renders a passed/total count (e.g. Agentic Browsing "2/4") instead of a 0-100 score
-const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: string, fraction?: { passed: number, total: number } }) => {
+export const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: string, fraction?: { passed: number, total: number } }) => {
   const radius = 36;
   const circumference = 2 * Math.PI * radius;
   const ratio = fraction ? (fraction.total ? fraction.passed / fraction.total : 0) : (score ?? 0) / 100;
@@ -56,7 +68,7 @@ const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: st
       <div className="relative w-20 h-20 flex items-center justify-center">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
           <circle
-            className="text-[#262626]"
+            className="text-line"
             strokeWidth="8"
             stroke="currentColor"
             fill="transparent"
@@ -79,7 +91,7 @@ const LighthouseGauge = ({ score, label, fraction }: { score?: number, label: st
         </svg>
         <span className="absolute text-accent font-bold text-xl">{fraction ? `${fraction.passed}/${fraction.total}` : score}</span>
       </div>
-      <span className="text-xs font-mono text-[#a3a3a3] uppercase tracking-wider text-center leading-tight">{label}</span>
+      <span className="text-xs font-mono text-muted uppercase tracking-wider text-center leading-tight">{label}</span>
     </div>
   );
 };
@@ -96,42 +108,41 @@ const LIGHTHOUSE_REPORT_DATE = new Date(lighthouse.fetchTime).toLocaleString('en
   month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
 });
 
-const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
+/** One device's tiles. Desktop and mobile are separate, labeled groups, and each screen size shows one */
+const LighthouseScores = ({ device }: { device: 'desktop' | 'mobile' }) => (
+  <>
+    {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
+      <div key={id} className="flex w-full">
+        <LighthouseGauge score={lighthouse[device][id]} label={label} />
+      </div>
+    ))}
+    <div className="flex col-span-2 w-full">
+      <LighthouseGauge fraction={lighthouse.agenticBrowsing[device]} label="Agentic Browsing" />
+    </div>
+  </>
+);
+
+export const LighthouseFooter = ({ showA11y }: { showA11y?: boolean }) => {
   return (
-    <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} w-full`}>
-      <div className="w-full flex flex-col gap-6">
-        <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1`}>
-          <h2 className="text-sm font-bold text-[#f5f5f5]">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
-          <p className={`text-sm text-[#a3a3a3] text-center ${showA11y ? 'lg:text-left' : 'md:text-left'}`}>
-            <span className={`hidden ${showA11y ? 'lg:inline' : 'md:inline'}`}>Metrics based on desktop performance.</span>
-            <span className={showA11y ? 'lg:hidden' : 'md:hidden'}>Metrics based on mobile performance.</span>
-          </p>
+    <div className={`flex flex-col items-center ${showA11y ? 'lg:items-start' : 'md:items-start'} gap-1 w-full`}>
+      <h2 className="text-sm font-bold text-ink">Audited via Google Lighthouse [Report from {LIGHTHOUSE_REPORT_DATE}]</h2>
+      <div role="group" aria-labelledby="lighthouse-desktop" className={`hidden ${showA11y ? 'lg:block' : 'md:block'} w-full`}>
+        <p id="lighthouse-desktop" className="text-sm text-muted mb-6">Desktop scores</p>
+        <div className="flex flex-row justify-between gap-4 w-full">
+          <LighthouseScores device="desktop" />
         </div>
-        
-        <div className={`grid grid-cols-2 gap-y-8 gap-x-4 ${showA11y ? 'lg:flex lg:flex-row lg:justify-between lg:gap-4' : 'md:flex md:flex-row md:justify-between md:gap-4'} w-full`}>
-          {LIGHTHOUSE_CATEGORIES.map(({ id, label }) => (
-            <React.Fragment key={id}>
-              <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
-                <LighthouseGauge score={lighthouse.desktop[id]} label={label} />
-              </div>
-              <div className={`flex ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
-                <LighthouseGauge score={lighthouse.mobile[id]} label={label} />
-              </div>
-            </React.Fragment>
-          ))}
-          <div className={`hidden ${showA11y ? 'lg:flex' : 'md:flex'} w-full`}>
-            <LighthouseGauge fraction={lighthouse.agenticBrowsing.desktop} label="Agentic Browsing" />
-          </div>
-          <div className={`flex col-span-2 ${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
-            <LighthouseGauge fraction={lighthouse.agenticBrowsing.mobile} label="Agentic Browsing" />
-          </div>
+      </div>
+      <div role="group" aria-labelledby="lighthouse-mobile" className={`${showA11y ? 'lg:hidden' : 'md:hidden'} w-full`}>
+        <p id="lighthouse-mobile" className="text-sm text-muted text-center mb-6">Mobile scores</p>
+        <div className="grid grid-cols-2 gap-y-8 gap-x-4 w-full">
+          <LighthouseScores device="mobile" />
         </div>
       </div>
     </div>
   );
 };
 
-function useMediaQuery(query: string) {
+export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
@@ -147,7 +158,7 @@ function useMediaQuery(query: string) {
   return matches;
 }
 
-const XRAY_DATA = [
+export const XRAY_DATA = [
   { 
     title: "Accessible Animation", 
     description: "Animation is hidden from screen readers using aria-hidden. A static aria-label provides the full context once.",
@@ -201,6 +212,12 @@ const XRAY_DATA = [
     description: "Abstract image placeholders use role='img' and descriptive aria-labels so assistive technologies don't skip them as empty divs.",
     whyItMatters: "Images that convey meaning must have text alternatives so blind users understand the visual context.",
     impact: "Medium"
+  },
+  {
+    title: "View Switch",
+    description: "The page and instrument icons are a radio group named 'Site view', each with a text label, so screen readers announce both choices and which one is on. The choice is applied before first paint.",
+    whyItMatters: "Icon-only controls are silent without text alternatives. Announcing the state tells a screen reader user what changed, and applying it before paint spares everyone a flash of the wrong layout.",
+    impact: "High"
   }
 ];
 
@@ -209,7 +226,7 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
   const contentId = `a11y-feature-${item.title.replace(/\s+/g, '-').toLowerCase()}`;
 
   return (
-    <div className="bg-[#171717] border border-[#262626] rounded-xl overflow-hidden">
+    <div className="bg-raised border border-line rounded-xl overflow-hidden">
       <button 
         onClick={() => setIsExpanded(!isExpanded)}
         className="w-full flex items-center justify-between p-4 text-left hover:bg-[#1a1c05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -220,21 +237,21 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
           <CheckCircle2 size={16} className="text-accent shrink-0" aria-hidden="true" />
           <span className="font-mono text-sm text-accent font-semibold">{item.title}</span>
         </div>
-        {isExpanded ? <ChevronUp size={16} className="text-accent shrink-0" aria-hidden="true" /> : <ChevronDown size={16} className="text-[#a3a3a3] shrink-0" aria-hidden="true" />}
+        {isExpanded ? <ChevronUp size={16} className="text-accent shrink-0" aria-hidden="true" /> : <ChevronDown size={16} className="text-muted shrink-0" aria-hidden="true" />}
       </button>
       
       {isExpanded && (
-        <div id={contentId} className="p-4 pt-0 border-t border-[#262626] mt-2">
-          <p className="text-sm text-[#d4d4d4] mt-3 mb-4">{item.description}</p>
+        <div id={contentId} className="p-4 pt-0 border-t border-line mt-2">
+          <p className="text-sm text-body mt-3 mb-4">{item.description}</p>
           
-          <div className="bg-[#0C0D00] p-3 rounded-md border border-[#262626] mb-3">
+          <div className="bg-surface p-3 rounded-md border border-line mb-3">
             <strong className="text-xs font-mono text-accent block mb-1">Why it matters:</strong>
-            <p className="text-sm text-[#a3a3a3]">{item.whyItMatters}</p>
+            <p className="text-sm text-muted">{item.whyItMatters}</p>
           </div>
           
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono text-[#888]">Impact:</span>
-            <span className="text-xs font-mono bg-[#262626] text-[#d4d4d4] px-2 py-1 rounded-sm">{item.impact}</span>
+            <span className="text-xs font-mono bg-line text-body px-2 py-1 rounded-sm">{item.impact}</span>
           </div>
         </div>
       )}
@@ -242,7 +259,7 @@ function A11yFeatureItem({ item }: { item: typeof XRAY_DATA[0] }) {
   );
 }
 
-function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: boolean, onClose: () => void, isTablet: boolean, isMobile: boolean }) {
+export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: boolean, onClose: () => void, isTablet: boolean, isMobile: boolean }) {
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -293,21 +310,21 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
 
   const renderSummaryItems = () => (
     <div className="grid grid-cols-2 gap-3 mb-6">
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.mobile.accessibility}</span>
-        <span className="text-[#a3a3a3] text-xs">Lighthouse A11y Score</span>
+        <span className="text-muted text-xs">Lighthouse A11y Score</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.passed}/{lighthouse.accessibilityChecks.total}</span>
-        <span className="text-[#a3a3a3] text-xs">Automated Checks Passed</span>
+        <span className="text-muted text-xs">Automated Checks Passed</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.colorContrast ? 'Pass' : 'Fail'}</span>
-        <span className="text-[#a3a3a3] text-xs">Color Contrast</span>
+        <span className="text-muted text-xs">Color Contrast</span>
       </div>
-      <div className="bg-[#171717] p-3 rounded-xl border border-[#262626] flex flex-col justify-center items-center text-center">
+      <div className="bg-raised p-3 rounded-xl border border-line flex flex-col justify-center items-center text-center">
         <span className="text-accent font-mono text-xl font-bold mb-1">{lighthouse.accessibilityChecks.headingOrder ? 'Pass' : 'Fail'}</span>
-        <span className="text-[#a3a3a3] text-xs">Heading Order</span>
+        <span className="text-muted text-xs">Heading Order</span>
       </div>
     </div>
   );
@@ -315,12 +332,12 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
   if (isTablet) {
     if (!isActive) return null;
     return (
-      <aside aria-label="Accessibility Dashboard" className="fixed top-[57px] left-0 bottom-0 w-80 bg-[#0C0D00] border-r border-[#262626] overflow-y-auto z-40 p-6 shadow-2xl">
+      <aside aria-label="Accessibility Dashboard" className="fixed top-[57px] left-0 bottom-0 w-80 bg-surface border-r border-line overflow-y-auto z-40 p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-6">
           <h2 className="heading-4 text-accent flex items-center gap-2">
             <Eye size={20} /> A11Y X-RAY
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-[#1a1a1a] rounded-full text-[#a3a3a3] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+          <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
             <X size={20} />
           </button>
         </div>
@@ -328,7 +345,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
         {renderSummaryItems()}
         
         <div className="space-y-4" aria-live="polite">
-          <h3 className="heading-5 text-[#f5f5f5] mb-2">Active Features</h3>
+          <h3 className="heading-5 text-ink mb-2">Active Features</h3>
           {XRAY_DATA.map((item, idx) => (
             <A11yFeatureItem key={idx} item={item} />
           ))}
@@ -357,7 +374,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed bottom-[60px] left-0 right-0 bg-[#0C0D00] border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
+              className="fixed bottom-0 left-0 right-0 bg-surface border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
               role="dialog"
               aria-modal="true"
               aria-labelledby="sheet-title"
@@ -365,7 +382,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 id="sheet-title" className="heading-4 text-accent">A11Y X-RAY</h2>
-                <button onClick={onClose} className="p-2 hover:bg-[#1a1a1a] rounded-full text-[#a3a3a3] hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+                <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
                   <X size={20} />
                 </button>
               </div>
@@ -373,7 +390,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
               {renderSummaryItems()}
               
               <div className="space-y-4" aria-live="polite">
-                <h3 className="heading-5 text-[#f5f5f5] mb-2">Active Features</h3>
+                <h3 className="heading-5 text-ink mb-2">Active Features</h3>
                 {XRAY_DATA.map((item, idx) => (
                   <A11yFeatureItem key={idx} item={item} />
                 ))}
@@ -390,7 +407,7 @@ function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isActive: bo
 
 // Serves a small Cloudinary WebM/MP4 (q_auto, 800px wide) instead of the raw upload.
 // Loads nothing until on-screen, never autoplays under reduced motion, and pairs with VideoToggle.
-function useProjectVideo(src?: string) {
+export function useProjectVideo(src?: string) {
   const ref = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isOnScreen, setIsOnScreen] = useState(false);
@@ -443,7 +460,7 @@ function useProjectVideo(src?: string) {
   };
 }
 
-function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boolean, onToggle: (e: React.MouseEvent) => void, className?: string }) {
+export function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boolean, onToggle: (e: React.MouseEvent) => void, className?: string }) {
   return (
     <button
       onClick={onToggle}
@@ -455,7 +472,7 @@ function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying: boole
   );
 }
 
-function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string, ariaLabel: string, caption?: string, pausedSecret?: string }) {
+export function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string, ariaLabel: string, caption?: string, pausedSecret?: string }) {
   const video = useProjectVideo(url);
   // A Rabbit Hole entry that only appears when a visitor pauses the video themselves
   const secret = pausedSecret ? RABBIT_HOLE_ENTRIES.find(entry => entry.slug === pausedSecret) : undefined;
@@ -499,16 +516,23 @@ function SecondaryVideo({ url, ariaLabel, caption, pausedSecret }: { url: string
   );
 }
 
+/** The line at the foot of a card. The title is the card's one link, so this is a cue, named for whoever reads only the text */
+function CardCue({ title }: { title: string }) {
+  return <span>Read the <span className="sr-only">{title.replace(/^The /, '')} </span>case study</span>;
+}
+
 /** When the work happened and where it stands now, one quiet line under the category label */
 function CaseStudyTimeline({ project, className = '' }: { project: CaseStudy; className?: string }) {
+  // Narrow screens show statusShort, the status's first word; screen readers hear all of it at every width
+  const rest = project.status.startsWith(project.statusShort) ? project.status.slice(project.statusShort.length) : '';
   return (
     <p className={`label-sm text-muted ${className}`}>
-      {project.timeframe} · <span className="sm:hidden" aria-hidden="true">{project.statusShort}</span><span className="sr-only sm:not-sr-only">{project.status}</span>
+      {project.timeframe} · {rest ? <>{project.statusShort}<span className="max-sm:sr-only">{rest}</span></> : project.status}
     </p>
   );
 }
 
-function OptimizedImage({
+export function OptimizedImage({
   src,
   alt,
   className,
@@ -570,59 +594,74 @@ function OptimizedImage({
   );
 }
 
-export default function App() {
+/**
+ * Picks the mode: Classic below, or the Lab (src/lab/variants.ts), which loads
+ * as its own chunk. initialMode comes from the inline script in index.html in
+ * the browser, and from the prerender pass on the server.
+ */
+export default function App({ initialMode = 'classic' }: { initialMode?: Mode }) {
+  const [mode, setModeState] = useState<Mode>(initialMode);
+  const switching = useRef(false);
+  const Lab = getLab();
+
+  // The Lab renders after load, so the browser's own jump to a #section finds nothing: do it once the page is there
+  useEffect(() => {
+    if (initialMode !== 'lab' || window.location.hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) holdWhileSettling(() => target.scrollIntoView({ behavior: 'instant' }));
+  }, [initialMode]);
+
+  const setMode = async (next: Mode) => {
+    if (next === mode || switching.current) return;
+    switching.current = true;
+    try {
+      if (next === 'lab') {
+        await loadLab();
+        requestBoot();
+      } else {
+        await powerDown();
+      }
+      const pathname = window.location.pathname;
+      const place = capturePlace(pathname);
+      requestSwitchFocus();
+      persistMode(next);
+      applyMode(next);
+      // Rendered in one go, so the new page's own scroll-to-top has run before the place is restored
+      flushSync(() => setModeState(next));
+      restorePlace(pathname, place);
+    } catch (error) {
+      console.error('The Lab could not load; staying in Classic.', error);
+    } finally {
+      document.documentElement.classList.remove('lab-off');
+      switching.current = false;
+    }
+  };
+
+  return (
+    <ModeContext.Provider value={{ mode, setMode }}>
+      {mode === 'lab' && Lab ? <Lab /> : <ClassicApp />}
+    </ModeContext.Provider>
+  );
+}
+
+function ClassicApp() {
   // The URL is the source of truth for the current page and case study
   const { path } = useRouter();
   const { page: currentPage, projectId: selectedProject, postSlug } = parseRoute(path);
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
-  const [titleIndex, setTitleIndex] = useState(0);
 
   // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
   const [language, setLanguage] = useState('English');
   useEffect(() => setLanguage(getInitialLanguage()), []);
-  const [isI18nOpen, setIsI18nOpen] = useState(false);
   const [selectedTool, setSelectedTool] = useState<ProcessTool | null>(null);
   const [showWorkflowModal, setShowWorkflowModal] = useState(false);
 
   const isTablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
   const isMobile = useMediaQuery('(max-width: 767px)');
-
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setIsMobileMenuOpen(false);
-        
-        if (e.key === 'Tab') {
-          const menu = document.getElementById('mobile-menu');
-          if (!menu) return;
-          
-          const focusableElements = menu.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-          const firstElement = focusableElements[0] as HTMLElement;
-          const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-          if (e.shiftKey) {
-            if (document.activeElement === firstElement) {
-              lastElement.focus();
-              e.preventDefault();
-            }
-          } else {
-            if (document.activeElement === lastElement) {
-              firstElement.focus();
-              e.preventDefault();
-            }
-          }
-        }
-      };
-
-      document.addEventListener('keydown', handleKeyDown);
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.focus();
-      
-      return () => document.removeEventListener('keydown', handleKeyDown);
-    }
-  }, [isMobileMenuOpen]);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  useEffect(() => { if (isDesktop) setIsMenuOpen(false); }, [isDesktop]);
 
   useEffect(() => {
     const handleOpenTool = (e: Event) => {
@@ -666,7 +705,6 @@ export default function App() {
 
   const handleLanguageChange = (lang: typeof LANGUAGES[0]) => {
     setLanguage(lang.name);
-    setIsI18nOpen(false);
     
     const domain = window.location.hostname;
     const domainParts = domain.split('.');
@@ -705,20 +743,10 @@ export default function App() {
     window.location.reload();
   };
 
-  // Rotating title freezes on one title when the user prefers reduced motion
-  const prefersReducedMotion = useReducedMotion();
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % TITLES.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
-
   // Scroll to top on page change
   useEffect(() => {
     window.scrollTo(0, 0);
-    setIsMobileMenuOpen(false);
+    setIsMenuOpen(false);
     setIsMobileWorkOpen(false);
   }, [path]);
 
@@ -738,6 +766,63 @@ export default function App() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
+  // Language and the A11Y X-Ray: in the Settings panel on desktop, in the menu drawer below that
+  const settings = (inDrawer: boolean) => (
+    <>
+      <section aria-labelledby="settings-language">
+        <h3 id="settings-language" className="label-base text-body mb-4">Language</h3>
+        <div role="group" aria-labelledby="settings-language" className="grid grid-cols-2 gap-2 notranslate">
+          {LANGUAGES.map(lang => (
+            <button
+              key={lang.code}
+              type="button"
+              lang={lang.code}
+              aria-pressed={language === lang.name}
+              onClick={() => handleLanguageChange(lang)}
+              className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors duration-300 ${FOCUS_RING} ${language === lang.name ? 'border-accent text-accent bg-accent/10' : 'border-line text-ink bg-surface hover:border-accent hover:text-accent'}`}
+            >
+              <span className="w-5 font-mono text-xs" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
+              <span>{lang.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="settings-a11y">
+        <h3 id="settings-a11y" className="label-base text-body mb-4">Accessibility</h3>
+        <button 
+          role="switch"
+          aria-checked={showA11yFeatures}
+          onClick={() => {
+            // The drawer covers the page, so turning it on there closes the drawer to show the result
+            if (inDrawer && !showA11yFeatures) setIsMenuOpen(false);
+            setShowA11yFeatures(!showA11yFeatures);
+          }}
+          aria-describedby="settings-xray"
+          className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-3 transition-all duration-300 border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
+        >
+          <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
+          <span className="flex-1 text-left label-base cursor-pointer font-bold tracking-widest">
+            A11Y X-RAY
+          </span>
+          <div 
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
+          >
+            <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
+          </div>
+        </button>
+        <p id="settings-xray" className="body-sm text-muted mt-3">Shows how each page is built for assistive technology.</p>
+      </section>
+    </>
+  );
+  const controlClass = `flex items-center gap-2 rounded-full bg-hover text-sm font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING}`;
+  const xrayMarker = showA11yFeatures && (
+    <span className="flex items-center gap-1.5 text-accent">
+      <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+      <span className="sr-only">X-Ray on</span>
+    </span>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-accent selection:text-canvas font-sans">
       {/* Skip to main content link for keyboard users */}
@@ -749,33 +834,11 @@ export default function App() {
       </a>
 
       {/* Header */}
-      <header className="h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
-        <div className="w-full px-8 h-full flex justify-between items-center relative">
+      <header data-site-header className="h-[92px] md:h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
+        {/* On phones the title takes the first row, the switch and menu the second */}
+        <div className="w-full px-4 min-[360px]:px-6 md:px-8 h-full flex max-md:flex-col justify-center md:justify-between md:items-center gap-1 md:gap-4 relative">
           <div className="relative flex items-center">
-            <Link
-              href={pagePath('welcome')}
-              aria-label="Dan Dechiara, Design Engineer, Product Builder, Founding Designer - Home"
-              className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
-            >
-              <span aria-hidden="true" className="flex items-center">
-                <span className="hidden lg:inline">Dan Dechiara</span>
-                <span className="lg:hidden">Dan D</span>
-                <div className="relative h-[1.2em] inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
-                  <AnimatePresence mode="popLayout">
-                    <m.span
-                      key={titleIndex}
-                      initial={{ rotateX: 90, opacity: 0 }}
-                      animate={{ rotateX: 0, opacity: 1 }}
-                      exit={{ rotateX: -90, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                      className="absolute left-0 origin-center whitespace-nowrap"
-                    >
-                      {TITLES[titleIndex]}
-                    </m.span>
-                  </AnimatePresence>
-                </div>
-              </span>
-            </Link>
+            <Logo />
             {showA11yFeatures && (
               <A11yTooltip 
                 title="Accessible Animation" 
@@ -785,7 +848,7 @@ export default function App() {
             )}
           </div>
           
-          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none lg:pl-12 xl:pl-0">
+          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center lg:justify-start min-[87.5rem]:justify-center pointer-events-none lg:pl-[352px] xl:pl-[440px] min-[87.5rem]:pl-0">
             <ul className="flex space-x-3 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
@@ -793,7 +856,7 @@ export default function App() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'welcome' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'welcome' ? 'page' : undefined}
                 >
-                  <House size={14} aria-hidden="true" className="shrink-0" />
+                  <House size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Home
                 </Link>
               </li>
@@ -803,7 +866,7 @@ export default function App() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'about' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'about' ? 'page' : undefined}
                 >
-                  <UserRound size={14} aria-hidden="true" className="shrink-0" />
+                  <UserRound size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   About
                 </Link>
               </li>
@@ -813,7 +876,7 @@ export default function App() {
                   className={`${PRESS} ${FOCUS_RING} py-1 border-b-2 flex items-center gap-1 xl:gap-1.5 ${currentPage === 'work' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'work' ? 'page' : undefined}
                 >
-                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0" />
+                  <BriefcaseBusiness size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Work <ChevronDown size={14} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
                 <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
@@ -823,17 +886,18 @@ export default function App() {
                       className={`inline-block w-full text-left px-4 py-3 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line cursor-pointer`}
                     >
                       All Work ({PROJECTS.length})
-                    </Link>
-                    {PROJECTS.map(p => (
+                    </Link>{' '}
+                    {PROJECTS.flatMap(p => [
                       <Link
                         key={p.id}
                         href={caseStudyPath(p.slug)}
                         className={`w-full text-left px-4 py-3 pl-8 text-sm font-bold text-ink hover:text-accent hover:bg-hover ${PRESS} border-b border-line last:border-0 cursor-pointer flex items-center gap-2`}
                       >
-                        <span className="font-bold shrink-0">-</span>
+                        <span className="font-bold shrink-0" aria-hidden="true">-</span>{' '}
                         {p.title}
-                      </Link>
-                    ))}
+                      </Link>,
+                      ' ',
+                    ])}
                   </div>
                 </div>
               </li>
@@ -843,7 +907,7 @@ export default function App() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'blog' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'blog' ? 'page' : undefined}
                 >
-                  <Newspaper size={14} aria-hidden="true" className="shrink-0" />
+                  <Newspaper size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Blog
                 </Link>
               </li>
@@ -853,90 +917,39 @@ export default function App() {
                   className={`inline-flex items-center gap-1 xl:gap-1.5 ${PRESS} ${FOCUS_RING} py-1 border-b-2 ${currentPage === 'connect' ? 'text-accent border-accent font-bold' : 'border-transparent hover:text-accent font-semibold'}`}
                   aria-current={currentPage === 'connect' ? 'page' : undefined}
                 >
-                  <MessageCircle size={14} aria-hidden="true" className="shrink-0" />
+                  <MessageCircle size={14} aria-hidden="true" className="shrink-0 hidden min-[87.5rem]:block" />
                   Connect
                 </Link>
               </li>
             </ul>
           </nav>
 
-          <div className="flex items-center gap-4 z-10">
-            <div className="hidden lg:block relative">
-              <button 
-                onClick={() => setIsI18nOpen(!isI18nOpen)}
-                className="flex items-center gap-1 text-ink hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-xl notranslate"
-                aria-haspopup="menu"
-                aria-expanded={isI18nOpen}
-                aria-label="Select Language"
-                aria-controls={isI18nOpen ? "language-menu" : undefined}
-              >
-                <span>{LANGUAGES.find(l => l.name === language)?.flag || '🇺🇸'}</span>
-                <ChevronDown size={14} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-              {isI18nOpen && (
-                <div id="language-menu" role="menu" className="absolute top-full right-0 mt-2 w-32 bg-surface border border-line rounded-xl shadow-xl flex flex-col z-50 overflow-hidden notranslate">
-                  {LANGUAGES.map(lang => (
-                    <button
-                      key={lang.name}
-                      role="menuitem"
-                      onClick={() => handleLanguageChange(lang)}
-                      className={`text-left px-4 py-2 text-sm font-bold transition-all duration-300 hover:bg-hover flex items-center gap-2 ${language === lang.name ? 'text-accent bg-hover' : 'text-ink hover:text-accent'}`}
-                    >
-                      <span className="text-lg" aria-hidden="true">{lang.flag}</span>
-                      <span>{lang.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+          <div className="flex items-center max-md:justify-between gap-3 md:gap-4 z-10">
+            <ModeSwitch id="header" />
 
-            <button 
-              role="switch"
-              aria-checked={showA11yFeatures}
-              onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-              className={`hidden md:flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
-            >
-              {!showA11yFeatures && (
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-                </span>
-              )}
-              <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
-              <span className="label-base cursor-pointer font-bold tracking-widest">
-                A11Y X-RAY
-              </span>
-              <div 
-                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
-              >
-                <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
-              </div>
-            </button>
+            <SettingsPanel className={`${controlClass} relative justify-center h-10 w-10`} xrayOn={showA11yFeatures}>
+              {settings(false)}
+            </SettingsPanel>
 
-            <button 
-              className={`lg:hidden text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm p-1`}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle navigation menu"
+            {/* Below desktop the nav is hidden, so one menu holds the pages and the settings */}
+            <button
+              type="button"
+              className={`${controlClass} h-10 px-3 border border-faint hover:border-accent lg:hidden`}
+              onClick={() => setIsMenuOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={isMenuOpen}
             >
-              {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              <Menu size={18} aria-hidden="true" />{' '}
+              <span className="max-sm:sr-only">Menu</span>{' '}
+              {xrayMarker}
             </button>
           </div>
         </div>
+        <LabHint />
       </header>
 
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          id="mobile-menu"
-          tabIndex={-1}
-          role="dialog" 
-          aria-modal="true" 
-          aria-label="Mobile Menu"
-          className="fixed inset-0 top-[57px] bg-canvas z-40 lg:hidden flex flex-col px-6 py-8 border-t border-line overflow-y-auto focus:outline-none"
-          onClick={(e) => { if ((e.target as HTMLElement).closest('a[href]')) setIsMobileMenuOpen(false); }}
-        >
-          <nav aria-label="Mobile Navigation">
+      <SiteDrawer open={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
+          <nav aria-label="Mobile Navigation" className="lg:hidden">
             <ul className="flex flex-col space-y-6 text-xl font-bold">
               <li>
                 <Link
@@ -992,7 +1005,7 @@ export default function App() {
                           href={caseStudyPath(p.slug)}
                           className={`text-left text-lg font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 pl-4`}
                         >
-                          <span className="font-bold shrink-0">-</span>
+                          <span className="font-bold shrink-0" aria-hidden="true">-</span>{' '}
                           {p.title}
                         </Link>
                       ))}
@@ -1020,44 +1033,11 @@ export default function App() {
                   Connect
                 </Link>
               </li>
-              <li className="pt-4 border-t border-line">
-                <div className="flex flex-col">
-                  <div className="flex items-center justify-between">
-                    <span className="text-ink">Language</span>
-                    <button 
-                      onClick={() => setIsI18nOpen(!isI18nOpen)}
-                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 notranslate`}
-                      aria-expanded={isI18nOpen}
-                      aria-label="Select Language"
-                    >
-                      <span className="text-2xl">{LANGUAGES.find(l => l.name === language)?.flag || '🇺🇸'}</span>
-                      <ChevronDown size={24} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
-                  </div>
-                  {isI18nOpen && (
-                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-line notranslate">
-                      {LANGUAGES.map(lang => (
-                        <button
-                          key={lang.name}
-                          onClick={() => {
-                            handleLanguageChange(lang);
-                            setIsI18nOpen(false);
-                            setIsMobileMenuOpen(false);
-                          }}
-                          className={`text-left text-lg font-bold ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
-                        >
-                          <span className="text-2xl" aria-hidden="true">{lang.flag}</span>
-                          <span>{lang.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </li>
             </ul>
           </nav>
-        </div>
-      )}
+
+          {settings(true)}
+      </SiteDrawer>
 
       <A11yDashboard isActive={showA11yFeatures} onClose={() => setShowA11yFeatures(false)} isTablet={isTablet} isMobile={isMobile} />
 
@@ -1079,18 +1059,18 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
+      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-24' : 'pb-12'}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
           {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
             {/* Site map vertical */}
             <div className={`flex flex-col gap-4 text-sm font-mono ${showA11yFeatures ? 'lg:w-1/3' : 'md:w-1/3'}`}>
-              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>
-              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>
+              <TextLink variant="muted" href={pagePath('welcome')} className="text-left w-fit">Home</TextLink>{' '}
+              <TextLink variant="muted" href={pagePath('about')} className="text-left w-fit">About</TextLink>{' '}
               <div className="flex flex-col items-start gap-2">
                 <TextLink variant="muted" href={pagePath('work')} className="text-left w-fit">Work</TextLink>
                 <div className="flex flex-col items-start gap-2 pl-4 border-l-2 border-line ml-2 mt-2">
-                  {PROJECTS.map(p => (
+                  {PROJECTS.flatMap(p => [
                     <TextLink
                       key={p.id}
                       variant="muted"
@@ -1098,14 +1078,15 @@ export default function App() {
                       className="text-xs text-left"
                     >
                       {p.title}
-                    </TextLink>
-                  ))}
+                    </TextLink>,
+                    ' ',
+                  ])}
                 </div>
               </div>
-              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>
-              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>
+              <TextLink variant="muted" href={pagePath('blog')} className="text-left w-fit">Blog</TextLink>{' '}
+              <TextLink variant="muted" href={pagePath('connect')} className="text-left w-fit">Connect</TextLink>{' '}
               {/* Static file, not a route, so a plain anchor rather than Link */}
-              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>
+              <TextLink variant="muted" native href="/llms.txt" className="text-left w-fit">llms.txt</TextLink>{' '}
               <Link
                 href="/rabbit-hole"
                 className="group relative inline-flex items-center w-fit mt-2 text-muted hover:text-white hover:underline underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
@@ -1153,7 +1134,7 @@ export default function App() {
               </a>
             </div>
             <p className="flex flex-col items-center text-center text-sm text-muted">
-              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>
+              <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>{' '}
               <span>Built with accessibility in mind.</span>
             </p>
             <TextLink
@@ -1166,32 +1147,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Mobile A11y Bottom Bar */}
-      <aside aria-label="Mobile Accessibility Controls" className="md:hidden fixed bottom-0 left-0 right-0 h-[60px] z-50 transition-all duration-300">
-        <button 
-          role="switch"
-          aria-checked={showA11yFeatures}
-          onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-          className={`w-full h-full flex items-center justify-between px-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 border-t ${showA11yFeatures ? 'bg-surface border-transparent text-accent shadow-[0_-10px_40px_rgba(213,219,86,0.15)]' : 'bg-surface border-line text-ink'}`}
-        >
-          <div className="flex items-center gap-3">
-            {!showA11yFeatures && (
-              <span className="relative flex h-3 w-3">
-                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-              </span>
-            )}
-            <Accessibility size={20} className="text-current" aria-hidden="true" />
-            <span className="label-base font-bold tracking-widest">
-              A11Y X-RAY
-            </span>
-          </div>
-          <div className="flex items-center">
-            {showA11yFeatures ? <ChevronDown size={20} className="text-accent" /> : <ChevronUp size={20} className="text-accent" />}
-          </div>
-        </button>
-      </aside>
 
       <div id="google_translate_element" aria-hidden="true" style={{ display: 'none' }}></div>
       
@@ -1206,7 +1161,7 @@ export default function App() {
   );
 }
 
-function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () => void }) {
+export function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () => void }) {
   // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -1301,7 +1256,7 @@ function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () =>
   );
 }
 
-function WorkflowModal({ onClose }: { onClose: () => void }) {
+export function WorkflowModal({ onClose }: { onClose: () => void }) {
   // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -1453,7 +1408,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className={`min-h-[calc(100svh-57px)] flex flex-col justify-center relative pt-6 pb-12 ${showA11y ? 'lg:py-0' : 'md:py-0'}`} aria-labelledby="hero-heading">
+      <section data-place="hero" className={`relative pt-6 pb-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`} aria-labelledby="hero-heading">
         {showA11y && (
           <A11yTooltip 
             title="Semantic Structure & Nav" 
@@ -1479,28 +1434,17 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
 
           {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
-            <h1 id="hero-heading" className="sr-only" tabIndex={-1}>
-              Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
-            </h1>
-            <h2 className="heading-2 mb-6 text-ink">
-              Hey 👋 I'm <span className="text-accent">Dan!</span>
-            </h2>
-            <div className="body-base text-ink space-y-4 mb-8">
-              <p>
-                I'm a product designer, builder, big wall climber, and techno DJ.
-              </p>
-              <p>
-                Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
-              </p>
-              <p>
-                I make complicated systems legible enough to act on.
-              </p>
-            </div>
+            <p className="heading-2 mb-6 text-ink">
+              Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
+            </p>
+            <h1 id="hero-heading" className="heading-5 mb-4 text-ink" tabIndex={-1}>{HOME_STATEMENT}</h1>
+            <p className="body-base text-body mb-4">{HOME_BODY}</p>
+            <p className="body-sm text-muted mb-8">{HOME_CLOSING}</p>
             <div className="flex flex-wrap gap-4">
               <Button variant="primary" href={pagePath('work')}>
-                View Work
+                View work
                 <ArrowRight size={18} aria-hidden="true" />
-              </Button>
+              </Button>{' '}
               <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
                 AI Workflows
               </Button>
@@ -1510,11 +1454,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
       </section>
 
       {/* Ethos Section */}
-      <section className="py-20 border-t border-line relative" aria-labelledby="ethos-heading">
+      <section data-place="ethos" className="py-20 border-t border-line relative" aria-labelledby="ethos-heading">
         <div className="mb-12 flex flex-col items-start">
           <div className={`w-full flex flex-col ${showA11y ? 'lg:flex-row lg:items-center' : 'md:flex-row md:items-center'} justify-between gap-4 mb-6`}>
-            <h2 id="ethos-heading" className="heading-3 m-0">One problem, 13+ years</h2>
-            <div className="flex flex-row lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
+            <h2 id="ethos-heading" className="heading-3 m-0">{ETHOS_TITLE}</h2>
+            <div className="flex flex-row flex-wrap lg:flex-col items-center lg:items-end gap-4 lg:gap-2">
               <TextLink
                 variant="accent"
                 native
@@ -1523,7 +1467,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 rel="noopener noreferrer"
                 className="whitespace-nowrap"
               >
-                About EN 301 549 <ExternalLink size={16} />
+                EN 301 549 guide<span className="sr-only"> (opens in a new tab)</span> <ExternalLink size={16} aria-hidden="true" />
               </TextLink>
               <TextLink
                 variant="accent"
@@ -1533,37 +1477,34 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
                 rel="noopener noreferrer"
                 className="whitespace-nowrap"
               >
-                About W3C <ExternalLink size={16} />
+                WCAG 2.2 reference<span className="sr-only"> (opens in a new tab)</span> <ExternalLink size={16} aria-hidden="true" />
               </TextLink>
             </div>
           </div>
-          <p className="body-base text-muted max-w-3xl text-left">
-            In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.
-          </p>
-          <p className="body-base text-muted max-w-3xl text-left mt-4">
-            Every system eventually asks someone to act on what they can't see inside. I make that moment survivable.
-          </p>
+          {ETHOS.map((line, i) => (
+            <p key={line} className={`body-base text-muted max-w-3xl text-left${i > 0 ? ' mt-4' : ''}`}>{line}</p>
+          ))}
         </div>
 
         <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-8`}>
           <PrincipleCard 
             icon={<BarChart3 className="text-accent" size={24} aria-hidden="true" />}
-            title="Legible systems"
-            description="I build the surfaces that turn complexity into a decision. A pricing engine nobody trusts is shelfware. A dashboard that shows everything answers nothing. The work is deciding what a person needs to see at the moment they have to act."
+            title={PRINCIPLES[0].title}
+            description={PRINCIPLES[0].description}
             showA11y={showA11y}
             a11yNote="Icons are hidden from screen readers using aria-hidden='true' to reduce noise."
           />
           <PrincipleCard 
             icon={<Layers className="text-accent" size={24} aria-hidden="true" />}
-            title="Infrastructure that compounds"
-            description="Design systems, AI pipelines, and the connective tissue between them. Built right, each one makes the next thing cheaper to build. That compounding is how a year of planned work turns into a two-week sprint."
+            title={PRINCIPLES[1].title}
+            description={PRINCIPLES[1].description}
             showA11y={showA11y}
             a11yNote="High contrast ratios (#f5f5f5 on #0C0D00) exceed WCAG AAA requirements."
           />
           <PrincipleCard 
             icon={<Accessibility className="text-accent" size={24} aria-hidden="true" />}
-            title="Trust as a quality standard"
-            description="WCAG 2.1 AA, Section 508, and EN 301 549, built into the system rather than audited afterward. Accessibility and explainability are the same discipline: both decide who is allowed to act."
+            title={PRINCIPLES[2].title}
+            description={PRINCIPLES[2].description}
             showA11y={showA11y}
             a11yNote="Semantic markup ensures this grid is read as a list of principles by assistive tech."
           />
@@ -1575,11 +1516,11 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
         <div className="flex items-center justify-between mb-6">
           <h2 id="preview-heading" className="heading-2">Latest Projects</h2>
           <TextLink variant="accent" href={pagePath('work')}>
-            View All <ArrowRight size={16} strokeWidth={2.5} />
+            View All<span className="sr-only"> Projects</span> <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
           </TextLink>
         </div>
         <p className="body-base text-muted max-w-3xl text-left mb-12">
-          Projects, in the order they built on each other.
+          {PROJECTS_INTRO}
         </p>
 
         <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
@@ -1596,11 +1537,7 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
   );
 }
 
-// Outside of Work links. TODO(Dan): set DAN_KNOTS_URL; that link stays hidden until it's filled in
-// Tools the Expedition Guide agents reach through MCP (About page, AI Workflow)
-const MCP_CONNECTIONS = ['Figma', 'GitHub', 'Jira', 'Confluence', 'Dovetail', 'Pendo', 'Miro', 'Slack', 'Google Workspace', 'HubSpot'];
-const TIGHT_KNIT_URL = 'https://www.tightknit.io/';
-const DAN_KNOTS_URL = 'TODO_DAN_KNOTS_URL';
+export { TIGHT_KNIT_URL, DAN_KNOTS_URL };
 
 function AboutPage({ showA11y }: { showA11y: boolean }) {
   return (
@@ -1611,7 +1548,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             Main column: story, teaching, AI workflow, proficiencies. Sidebar: experience, outside of work. */}
         <div className={`flex flex-col gap-6 min-w-0 ${showA11y ? 'lg:col-span-2' : 'md:col-span-2'}`}>
           {/* The Story */}
-          <div className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
+          <div data-place="story" className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
             {showA11y && (
               <A11yTooltip 
                 title="Reading Order" 
@@ -1621,98 +1558,56 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
             )}
             <div className="flex items-center gap-3 mb-6 border-b border-line pb-4">
               <div className="w-12 h-12 rounded-full border border-line overflow-hidden" aria-hidden="true">
-                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
+                <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={48} height={48} />
               </div>
               <div>
                 <h1 className="heading-4" tabIndex={-1}>Dan Dechiara</h1>
-                <p className="label-base text-accent">My Story</p>
+                <h2 className="label-base text-accent">My Story</h2>
               </div>
             </div>
-            <div className="prose prose-invert max-w-none text-body space-y-4">
-              <p>
-                I started by taking things apart.
-              </p>
-              <p>
-                Before I had a design title I was SSHing into iPod Touches and iPhones, loading custom interfaces onto them. The manufacturer had decided what the screen could do. I disagreed. Changing it meant learning the system underneath, which is still how I work.
-              </p>
-              <p>
-                I studied Industrial and Product Design, which teaches you that how a thing is made and how it works are the same problem. By 2010 I was building websites for money.
-              </p>
-              <p>
-                Then three years at Perceptronics designing decision-support interfaces for the Air Force Research Laboratory, including a system built with Raytheon for calibrating how far an operator should trust an automated recommendation. When a system should assert. When it should show uncertainty. What it states versus what it suggests. In 2016 that was a research problem. It is now most of the industry.
-              </p>
-              <p>
-                Everything since has been a version of that question.
-              </p>
-              <p>
-                At Campspot, revenue management was the clearest case: operators were not going to hand pricing over to software they did not understand, so I built a system that shows its reasoning and leaves the final call with them. Upsell adoption reached 86% before launch.
-              </p>
-              <p>
-                Lately it has meant AI infrastructure. I built Expedition Guide, a multi-agent pipeline of seven Claude Code roles connected through MCP to the tools the team already uses, and shipped it in two tiers so using it did not require being able to have built it. Then I benchmarked it across 90 controlled sessions, because everyone is shipping AI features and almost nobody is measuring whether their own tooling works.
-              </p>
-              <p>
-                I DJ as Dan Knots, book talent at Pandora, and climb big walls. My cats are Mei and Puppet.
-              </p>
-              <p>
-                Still taking things apart. The things are just bigger now.
-              </p>
+            <div data-place-flow className="prose prose-invert max-w-none text-body space-y-4">
+              {STORY.map(line => <p key={line}>{line}</p>)}
             </div>
           </div>
 
           {/* Teaching */}
-          <section aria-labelledby="teaching-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
+          <section data-place="teaching" aria-labelledby="teaching-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
             <div className="flex items-center gap-2 mb-6 text-accent">
               <GraduationCap size={20} aria-hidden="true" />
               <h2 id="teaching-heading" className="heading-5 text-ink">Teaching</h2>
             </div>
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-              {[
-                { value: '12', label: 'Cohorts of three' },
-                { value: '36', label: 'Designers mentored in DAAS' },
-                { value: '12', label: 'Shipped projects' },
-                { value: '36 of 36', label: 'Landed a first job in the field' },
-              ].map(stat => (
+              {TEACHING_STATS.map(stat => (
                 <div key={stat.label} className="bg-canvas border border-line rounded-xl p-4">
                   <dt className="label-base text-muted">{stat.label}</dt>
-                  <dd className="font-mono font-bold text-2xl text-accent mt-1">{stat.value}</dd>
+                  <dd className="font-mono font-bold mt-1"><span className={metricSize(stat.status, 'card')}>{stat.value}</span> <MetricStatusTag status={stat.status} /><MetricNote metric={stat} /></dd>
                 </div>
               ))}
             </dl>
-            <div className="space-y-4 text-body">
-              <p>
-                I co-founded DAAS with Adriel, Armin, and Shelby: a structured cross-functional mentorship program for designers coming out of bootcamps. Twelve cohorts of three, thirty-six people, twelve shipped projects. Every participant landed their first job in the field.
-              </p>
-              <p>
-                Accessibility is the thing I teach earliest. Not because compliance is interesting, but because a designer who carries it from the start never has to retrofit it, and the habit shows up as better judgment on small decisions long before it shows up as a passed audit. All thirty-six went through it.
-              </p>
-              <p>
-                At Campspot I have made the same argument to sales, marketing, and the leadership team, in terms of long-term business exposure rather than standards. International expansion turned that from a quality position into a requirement. Starting the fight early is the reason it was already handled.
-              </p>
-              <p>
-                I have mentored thirty to forty designers over the years and hired two juniors who outgrew the role they were hired into.
-              </p>
+            <div data-place-flow className="space-y-4 text-body">
+              {TEACHING_STORY.map(line => <p key={line}>{line}</p>)}
             </div>
           </section>
 
           {/* AI Workflow */}
-          <section aria-labelledby="ai-workflow-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
+          <section data-place="ai-workflow" aria-labelledby="ai-workflow-heading" className="bg-surface border border-line rounded-2xl p-8 min-w-0">
             <div className="flex items-center gap-2 mb-6 text-accent">
               <Sparkles size={20} aria-hidden="true" />
               <h2 id="ai-workflow-heading" className="heading-5 text-ink">AI Workflow</h2>
             </div>
             <div className="space-y-6 text-body">
               <p>
-                I run a multi-agent pipeline of seven specialized Claude Code roles: product, research, design, frontend, code review, QA, and technical writing. They connect through MCP to Figma, Jira, Confluence, and Dovetail, so they work against the tools the team already uses rather than a parallel set of my own.
+                {AI_WORKFLOW.intro}
               </p>
 
               {/* The pipeline: each role inherits every decision made before it */}
               <div className="bg-canvas border border-line rounded-2xl p-4 md:p-5 space-y-4">
                 <p id="ai-workflow-agents" className="label-base text-muted">The agents, in handoff order</p>
                 <ol aria-labelledby="ai-workflow-agents" className="flex flex-wrap items-center gap-y-2">
-                  {['Product', 'Research', 'Design', 'Frontend', 'Code review', 'QA', 'Technical writing'].map((role, i, roles) => (
+                  {AI_WORKFLOW.agents.map((role, i, roles) => (
                     <li key={role} className="flex items-center">
                       <span className="flex items-center gap-2 border border-line bg-surface rounded-lg px-2.5 py-1.5 text-sm text-ink">
-                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>{' '}
                         {role}
                       </span>
                       {i < roles.length - 1 && <ArrowRight size={14} className="mx-1.5 text-muted shrink-0" aria-hidden="true" />}
@@ -1722,7 +1617,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 <div className="pt-4 border-t border-line">
                   <p id="ai-workflow-mcp" className="label-base text-muted mb-3">Connected through MCP</p>
                   <ul aria-labelledby="ai-workflow-mcp" className="flex flex-wrap gap-2">
-                    {MCP_CONNECTIONS.map(tool => (
+                    {AI_WORKFLOW.connections.map(tool => (
                       <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">{tool}</li>
                     ))}
                   </ul>
@@ -1732,39 +1627,37 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               {/* Two tiers */}
               <div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <li className="border border-line rounded-xl p-4">
-                    <p className="label-base text-accent mb-1">Tier 1</p>
-                    <p className="text-ink font-bold">Full IDE version</p>
-                    <p className="body-sm text-muted mt-1">Full agent orchestration with direct repository access.</p>
-                  </li>
-                  <li className="border border-line rounded-xl p-4">
-                    <p className="label-base text-accent mb-1">Tier 2</p>
-                    <p className="text-ink font-bold">Lighter skills version</p>
-                    <p className="body-sm text-muted mt-1">Packaged as skills, with a far lower bar to entry.</p>
-                  </li>
+                  {AI_WORKFLOW.tiers.map(tier => (
+                    <li key={tier.label} className="border border-line rounded-xl p-4">
+                      <p className="label-base text-accent mb-1">{tier.label}</p>
+                      <p className="text-ink font-bold">{tier.name}</p>
+                      <p className="body-sm text-muted mt-1">{tier.detail}</p>
+                    </li>
+                  ))}
                 </ul>
                 <p className="mt-3">
-                  I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 5 of 8 people on the product team run it.
+                  {AI_WORKFLOW.tiersNote}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
                 <ul className="flex flex-wrap gap-2" aria-labelledby="ai-workflow-stack">
-                  {['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'].map(tool => (
-                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>
-                  ))}
+                  {AI_WORKFLOW.stack.flatMap(tool => [
+                    <li key={tool} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{tool}</li>,
+                    ' ',
+                  ])}
                 </ul>
               </div>
 
               <p className="border-l-2 border-accent pl-4 text-ink">
-                Guidance drifts from the codebase, and drifted guidance costs you. I benchmark mine rather than assuming it works.
+                {AI_WORKFLOW.closing}
               </p>
             </div>
           </section>
 
           {/* Skills Grid */}
-          <div className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
+          <div data-place="proficiencies" className="bg-surface border border-line rounded-2xl p-8 relative min-w-0">
             {showA11y && (
               <A11yTooltip 
                 title="Reducing Audio Clutter" 
@@ -1777,105 +1670,62 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
               <h2 className="heading-5 text-ink">Proficiencies</h2>
             </div>
             <div className="grid sm:grid-cols-3 gap-6">
-              <div>
-                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Design & Strategy</h3>
-                <ul className="space-y-2 text-sm text-body">
-                  <li>0-to-1 Product Design</li>
-                  <li>Accessibility (WCAG 2.1 AA)</li>
-                  <li>Design Systems (Tokens & Governance)</li>
-                  <li>Dovetail</li>
-                  <li>FigJam / Miro</li>
-                  <li>Figma (Advanced / Systems)</li>
-                  <li>Growth & Revenue Modeling</li>
-                  <li>Maze</li>
-                  <li>User Research & Testing</li>
-                  <li>UserTesting.com</li>
-                  <li>UX Architecture & Flows</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Engineering & Dev</h3>
-                <ul className="space-y-2 text-sm text-body">
-                  <li>CSS3 / Tailwind CSS / Sass</li>
-                  <li>Git / Version Control</li>
-                  <li>HTML5 / Semantic Markup</li>
-                  <li>JavaScript / TypeScript</li>
-                  <li>React (Component Level)</li>
-                  <li>Storybook Integration</li>
-                  <li>Vite / Build Tooling</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">Product & Analytics</h3>
-                <ul className="space-y-2 text-sm text-body">
-                  <li>A/B Testing Platforms</li>
-                  <li>Agile / Scrum Methodologies</li>
-                  <li>Cross-functional Leadership</li>
-                  <li>Google Analytics</li>
-                  <li>Jira / Linear / Asana</li>
-                  <li>Looker</li>
-                  <li>Loom</li>
-                  <li>Mixpanel / Amplitude</li>
-                  <li>Pendo</li>
-                </ul>
-              </div>
+              {PROFICIENCIES.map(group => (
+                <div key={group.title}>
+                  <h3 className="label-lg text-muted mb-3 border-b border-line pb-2">{group.title}</h3>
+                  <ul className="space-y-2 text-sm text-body">
+                    {group.items.map(item => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-6 min-w-0">
           {/* The Resume */}
-          <div className="bg-surface border border-line rounded-2xl p-8">
+          <div data-place="experience" className="bg-surface border border-line rounded-2xl p-8">
             <div className="flex items-center gap-2 mb-6 text-accent">
               <Briefcase size={20} aria-hidden="true" />
               <h2 className="heading-5 text-ink">Experience</h2>
             </div>
             <div className="space-y-6">
               {EXPERIENCE.map(job => (
-                <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} />
+                <ResumeItem key={`${job.company} ${job.period}`} role={job.role} company={job.company} period={job.period} type={job.type} outcome={job.outcome} />
               ))}
             </div>
             {/* Campspot scope, so the titles above have a sense of size */}
             <div className="mt-8 bg-canvas border border-line rounded-2xl p-4">
               <h3 className="label-base text-muted mb-3">Campspot, for scale</h3>
               <ul className="space-y-2 text-sm text-body">
-                <li>A 117-person company</li>
-                <li>Two staff product designers covering 6+ product surfaces alongside roughly 60 engineers</li>
-                <li>3,500+ operator customers</li>
-                <li>~9,400 monthly users on the operator platform and internal tooling, plus a consumer marketplace and per-park booking surfaces serving hundreds of thousands of travelers monthly</li>
+                {CAMPSPOT_SCALE.map(line => <li key={line}>{line}</li>)}
               </ul>
             </div>
           </div>
 
           {/* Personal Interests */}
-          <section aria-labelledby="outside-heading" className="bg-surface border border-line rounded-2xl p-8">
+          <section data-place="outside" aria-labelledby="outside-heading" className="bg-surface border border-line rounded-2xl p-8">
             <div className="flex items-center gap-2 mb-4 text-accent">
               <Disc size={20} aria-hidden="true" />
               <h2 id="outside-heading" className="heading-5 text-ink">Outside of Work</h2>
             </div>
             <p className="body-sm text-body">
-              I perform as Dan Knots, a DJ and live act built on hardware synths and drum machines. I also co-founded Tight Knit, a Richmond electronic music collective. It's where I practice owning something end to end: the brand, the build, and the night itself.
+              {OUTSIDE.intro}
             </p>
 
             <h3 className="label-base text-muted mt-6 mb-3">What I've built there</h3>
             <ul className="space-y-2.5 text-sm text-body">
-              <li className="flex gap-3">
-                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                <span>A brand system across our event series</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                <span><a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent underline-offset-2 hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">tightknit.io<span className="sr-only"> (opens in a new tab)</span></a>, designed and shipped with Claude Code</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                <span>DMX stage lighting, run from a laptop</span>
-              </li>
+              {OUTSIDE.built.map(item => (
+                <li key={item.text} className="flex gap-3">
+                  <span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{item.link && <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent underline-offset-2 hover:text-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">{item.link.label}<span className="sr-only"> (opens in a new tab)</span></a>}{item.text}</span>
+                </li>
+              ))}
             </ul>
 
             <h3 id="outside-rig" className="label-base text-muted mt-6 mb-3">Rig</h3>
             <ul aria-labelledby="outside-rig" className="flex flex-wrap gap-2">
-              {['Syntakt', 'Digitakt II', 'MicroFreak', 'TB-03'].map(gear => (
+              {OUTSIDE.rig.map(gear => (
                 <li key={gear} className="text-xs font-mono border border-line px-2 py-1 text-body bg-canvas">{gear}</li>
               ))}
             </ul>
@@ -1904,7 +1754,7 @@ function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }
   const arc = project.arc;
   const parts = PROJECTS.filter(p => p.arc?.name === arc.name);
   return (
-    <nav aria-labelledby="arc-nav-heading" className="mt-16 border-t border-line pt-12">
+    <nav data-place="arc" aria-labelledby="arc-nav-heading" className="mt-16 border-t border-line pt-12">
       <p className="label-base text-accent mb-2">Story arc · {parts.length} case studies</p>
       <h2 id="arc-nav-heading" className="heading-3 mb-6">{arc.name}</h2>
       <ol className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-3' : 'md:grid-cols-3'} gap-4`}>
@@ -1933,6 +1783,7 @@ function ArcNav({ project, showA11y }: { project: CaseStudy, showA11y: boolean }
 
 function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedProject: number | null }) {
   const heroVideo = useProjectVideo(PROJECTS.find(p => p.id === selectedProject)?.videoUrl);
+  const filter = useWorkFilter();
 
   if (selectedProject !== null) {
     const project = PROJECTS.find(p => p.id === selectedProject);
@@ -1944,16 +1795,17 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           <ArrowLeft size={16} aria-hidden="true" /> Back to Work
         </TextLink>
 
-        <div className="mb-12">
+        <div data-place="head" className="mb-12">
           {project.arc && (
             <p className="label-base text-accent mb-4">{project.arc.name}</p>
           )}
           <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.map(tag => (
+            {project.tags.flatMap(tag => [
               <span key={tag} className="text-xs font-mono border border-line px-2 py-1 text-body bg-surface">
                 {tag}
-              </span>
-            ))}
+              </span>,
+              ' ',
+            ])}
           </div>
           <h1 className="heading-1 mb-6" tabIndex={-1}>{project.title}</h1>
           <div className="inline-block bg-accent/10 border border-accent/30 text-accent px-4 py-2 font-mono text-sm mb-3">
@@ -2024,11 +1876,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           <div className={`${showA11y ? 'lg:col-span-2' : 'md:col-span-2'} space-y-12 min-w-0`}>
             {project.content ? (
               project.content.map((section: CaseStudySection, index: number) => (
-                <section key={index}>
+                <section key={index} data-place={sectionPlace(index)}>
                   <h2 className="heading-3 mb-4 flex items-center gap-2">
                     <span className="text-accent font-mono text-sm">0{index + 1}.</span> {section.title.replace(/^\d+\.\s*/, '')}
                   </h2>
-                  <div className="body-lg text-body">{section.body}</div>
+                  <div data-place-flow className="body-lg text-body">{section.body}</div>
                 </section>
               ))
             ) : (
@@ -2062,13 +1914,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
               <h3 className="heading-5 mb-4 border-b border-line pb-2">Key Metrics</h3>
               {project.metrics ? (
                 <div className="space-y-6">
-                  {project.metrics.map((m: CaseStudyMetric, idx: number) => (
-                    <div key={idx}>
-                      <div className="text-3xl font-bold text-accent mb-1">{m.value}</div>
-                      <div className="text-ink font-medium mb-1">{m.label}</div>
-                      <p className="text-muted text-sm">{m.description}</p>
-                    </div>
-                  ))}
+                  {project.metrics.map(m => <MetricStat key={m.label} metric={m} />)}
                 </div>
               ) : (
                 <>
@@ -2091,7 +1937,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
 
         {/* FAB Button */}
         {project.figmaLink && (
-        <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
+        <div className="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50">
           <a 
             href={project.figmaLink}
             target="_blank"
@@ -2112,7 +1958,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
 
   return (
     <div className={`min-h-[calc(100svh-57px)] py-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`}>
-      <div className="mb-12 relative">
+      <div data-place="head" className="mb-12 relative">
         {showA11y && (
           <A11yTooltip 
             title="EN 301 549 Contrast" 
@@ -2121,10 +1967,11 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
           />
         )}
         <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Latest Projects</h1>
+        <WorkFilters />
       </div>
 
       <div className={`grid ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8`}>
-        {PROJECTS.map(project => (
+        {PROJECTS.filter(project => inFilter(project, filter)).map(project => (
           <ProjectGridCard 
             key={project.id} 
             project={project} 
@@ -2136,10 +1983,40 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
   );
 }
 
+const WORK_FILTERS: { id: WorkFilter, name: string }[] = [{ id: 'all', name: 'All' }, ...CATEGORIES];
+
+/** The same categories, and the same choice, as the Lab's pattern bank */
+function WorkFilters() {
+  const filter = useWorkFilter();
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <p id="work-filter-label" className="label-base text-body">Filter by</p>
+        <div role="group" aria-labelledby="work-filter-label" className="flex flex-wrap gap-2">
+          {WORK_FILTERS.map(({ id, name }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={filter === id}
+              onClick={() => setWorkFilter(id)}
+              className={`inline-flex items-center gap-2 min-h-11 px-4 border rounded-sm font-mono text-sm transition-colors ${FOCUS_RING} ${filter === id ? 'border-accent bg-accent/10 text-ink font-bold' : 'border-faint text-body hover:text-ink hover:border-body'}`}
+            >
+              {id !== 'all' && <CategoryMark id={id} />}
+              {name}
+              <span className="font-normal">{filterCount(id)}<span className="sr-only"> projects</span></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p role="status" className="body-sm text-muted">{filterStatus(filter)}</p>
+    </div>
+  );
+}
+
 function NotFoundPage() {
   return (
     <div className="w-full min-h-[calc(100svh-57px)] flex flex-col items-center justify-center text-center py-12">
-      <p className="label-base text-accent mb-4">404</p>
+      <p data-place="head" className="label-base text-accent mb-4">404</p>
       <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Page not found</h1>
       <p className="body-base text-muted mb-8">That page doesn't exist or has moved.</p>
       <Button variant="primary" href={pagePath('welcome')}>
@@ -2168,14 +2045,14 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
         </div>
       )}
       
-      <div className="w-full max-w-2xl text-center mb-10">
+      <div data-place="head" className="w-full max-w-2xl text-center mb-10">
         <div className="w-24 h-24 rounded-full mx-auto mb-6 overflow-hidden border border-line" aria-hidden="true">
-           <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="Dan Dechiara" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
+           <OptimizedImage src="https://res.cloudinary.com/datad8tms/image/upload/v1773070543/Circle_usgtys.png" alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" width={96} height={96} />
         </div>
         <h1 className="heading-3 mb-2" tabIndex={-1}>Dan Dechiara</h1>
       </div>
 
-      <div className={`w-full max-w-2xl grid grid-cols-1 ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-4`}>
+      <div data-place="links" className={`w-full max-w-2xl grid grid-cols-1 ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-4`}>
         <LinkTreeButton 
           icon={<Linkedin size={20} aria-hidden="true" />} 
           label="LinkedIn" 
@@ -2243,7 +2120,7 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
   // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
   const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="bg-surface border border-line rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
+    <article data-place={projectPlace(project.slug)} className="bg-surface border border-line rounded-2xl flex flex-col group relative hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
       {showA11y && project.id === 1 && (
         <A11yTooltip 
           title="Focus Management" 
@@ -2323,12 +2200,12 @@ function PreviewCard({ project, showA11y }: { project: CaseStudy, showA11y: bool
             {project.title}
           </TextLink>
         </h3>
-        <p className="body-sm text-muted mb-6 flex-grow line-clamp-2">
-          {project.problem}
+        <p className="body-sm text-muted mb-6 flex-grow">
+          {project.summary}
         </p>
-        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
+        {project.cardMetric && <MetricCounter metric={project.cardMetric} className="mb-6" />}
         <div className="mt-auto flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
-          View Project <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
       </div>
     </article>
@@ -2341,7 +2218,7 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
   // The title link's ::before covers the card, but its hover transform shrinks that overlay, so the card also navigates
   const openCaseStudy = (e: React.MouseEvent) => { if (!e.defaultPrevented) navigate(caseStudyPath(project.slug)); };
   return (
-    <article className="group relative flex flex-col bg-surface border border-line rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
+    <article data-place={projectPlace(project.slug)} className="group relative flex flex-col bg-surface border border-line rounded-2xl hover:border-accent transition-colors cursor-pointer" onClick={openCaseStudy}>
       <div className="aspect-video bg-raised border-b border-line relative flex items-center justify-center overflow-hidden rounded-t-2xl" role="img" aria-label={project.ariaLabel || `${project.title} preview`}>
         {project.videoUrl ? (
           <>
@@ -2408,12 +2285,12 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
             {project.title}
           </TextLink>
         </h2>
-        <p className="body-base text-muted mb-6 flex-grow line-clamp-2">
-          {project.problem}
+        <p className="body-base text-muted mb-6 flex-grow">
+          {project.summary}
         </p>
-        {project.cardMetric && <MetricCounter {...project.cardMetric} className="mb-6" />}
+        {project.cardMetric && <MetricCounter metric={project.cardMetric} className="mb-6" />}
         <div className="mt-auto mb-6 flex items-center text-sm text-muted group-hover:text-accent transition-colors font-mono uppercase tracking-wider">
-          Read More <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          <CardCue title={project.title} /> <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
         </div>
         <ul className="flex flex-wrap gap-2 relative z-10" aria-label="Technologies used">
           {project.tags.map((tag: string) => (
@@ -2427,14 +2304,16 @@ function ProjectGridCard({ project, showA11y }: { project: CaseStudy, showA11y: 
   );
 }
 
-function ResumeItem({ role, company, period }: { role: string, company: string, period: string }) {
+function ResumeItem({ role, company, period, type, outcome }: { role: string, company: string, period: string, type?: RoleType, outcome?: string }) {
   return (
     <div className="border-l-2 border-line pl-4 relative">
       <div className="absolute w-2 h-2 bg-accent rounded-full -left-[5px] top-1.5"></div>
       <h3 className="text-sm font-bold text-ink">{role}</h3>
       <div className="flex flex-col mt-1 gap-1">
-        <span className="text-sm text-muted">{company}</span>
-        <span className="label-base text-muted">{period}</span>
+        <span className="text-sm text-muted">{company}</span>{' '}
+        <span className="label-base text-muted">{period}</span>{' '}
+        {type && <span className="label-base text-body border border-faint rounded-sm px-1.5 py-0.5 self-start">{ROLE_TYPE_LABEL[type]}</span>}{' '}
+        {outcome && <p className="text-sm text-body">{outcome}</p>}
       </div>
     </div>
   );
@@ -2472,7 +2351,7 @@ function ExternalLink({ size, className }: { size: number, className?: string })
   );
 }
 
-function A11yTooltip({ title, description, position = 'top-right', className = '' }: { title: string, description: string, position?: 'top-right' | 'top-left' | 'top-right-inset' | 'top-left-inset' | 'top-center' | 'bottom' | 'static', className?: string }) {
+export function A11yTooltip({ title, description, position = 'top-right', className = '' }: { title: string, description: string, position?: 'top-right' | 'top-left' | 'top-right-inset' | 'top-left-inset' | 'top-center' | 'bottom' | 'static', className?: string }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const positionClasses = {
@@ -2486,7 +2365,7 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
   };
 
   return (
-    <div role="status" aria-live="polite" className={`${positionClasses[position]} ${className} hidden lg:block max-w-xs bg-[#171717] border border-accent p-4 shadow-2xl z-40`}>
+    <div role="status" aria-live="polite" className={`${positionClasses[position]} ${className} hidden lg:block max-w-xs bg-raised border border-accent p-4 shadow-2xl z-40`}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
           <CheckCircle2 className="text-accent shrink-0 mt-0.5" size={16} aria-hidden="true" />
@@ -2505,7 +2384,7 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
         </button>
       </div>
       {!isCollapsed && (
-        <p className="body-sm text-[#d4d4d4] mt-2">
+        <p className="body-sm text-body mt-2">
           {description}
         </p>
       )}
@@ -2513,11 +2392,11 @@ function A11yTooltip({ title, description, position = 'top-right', className = '
   );
 }
 
-function A11yExplainerCard() {
+export function A11yExplainerCard() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div role="status" aria-live="polite" className="fixed top-[80px] right-6 hidden lg:block max-w-sm bg-[#171717] border border-accent p-5 shadow-2xl z-40">
+    <div role="status" aria-live="polite" className="fixed top-[80px] right-6 hidden lg:block max-w-sm bg-raised border border-accent p-5 shadow-2xl z-40">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
           <Eye className="text-accent shrink-0 mt-0.5" size={18} aria-hidden="true" />
@@ -2538,21 +2417,21 @@ function A11yExplainerCard() {
       
       {!isCollapsed && (
         <>
-          <p className="body-sm text-[#d4d4d4] mb-4 mt-3">
+          <p className="body-sm text-body mb-4 mt-3">
             "A11Y" is a numeronym for Accessibility (A, followed by 11 letters, followed by Y). It represents the practice of making digital experiences usable by everyone, regardless of disability.
           </p>
           <div className="flex flex-col gap-3">
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">WCAG 2.2 AA</h5>
-              <p className="text-xs text-[#a3a3a3]">The global standard for web accessibility, ensuring content is perceivable, operable, understandable, and robust.</p>
+              <p className="text-xs text-muted">The global standard for web accessibility, ensuring content is perceivable, operable, understandable, and robust.</p>
             </div>
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">Section 508</h5>
-              <p className="text-xs text-[#a3a3a3]">US federal law requiring electronic and information technology to be accessible.</p>
+              <p className="text-xs text-muted">US federal law requiring electronic and information technology to be accessible.</p>
             </div>
-            <div className="border-l-2 border-[#262626] pl-3 hover:border-accent transition-colors">
+            <div className="border-l-2 border-line pl-3 hover:border-accent transition-colors">
               <h5 className="font-bold text-accent text-sm mb-1">EN 301 549</h5>
-              <p className="text-xs text-[#a3a3a3]">The European standard specifying accessibility requirements for ICT products.</p>
+              <p className="text-xs text-muted">The European standard specifying accessibility requirements for ICT products.</p>
             </div>
           </div>
         </>

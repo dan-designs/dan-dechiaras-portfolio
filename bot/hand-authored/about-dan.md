@@ -4,7 +4,7 @@
 CLAUDE.md. Lines containing TODO(Dan) are left out of the assistant's
 knowledge until Dan replaces them. -->
 
-Dan Dechiara (spelled with a lowercase "c") is a founding and staff-level product designer who takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. He is AI-native in his workflow and hands-on in code. In his framing, AI is the engine; the designer is the architect and the quality gate.
+Dan Dechiara (spelled with a lowercase "c") is a Staff Product Designer who takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. He is AI-native in his workflow and hands-on in code. In his framing, AI is the engine; the designer is the architect and the quality gate.
 
 ## Experience at a glance
 

@@ -2,6 +2,7 @@
 title: "Auditing my own numbers"
 date: "2026-12-10"
 description: "I re-checked every figure I had published about the design system benchmark. Three survived. Two came down. Here is the method, and the standard I am holding the rest of this site to."
+metaDescription: "I re-checked every figure I had published about the design system benchmark. Three survived. Two came down. Here is the method."
 author: "Dan Dechiara"
 image: "/images/blog/auditing-my-own-numbers.webp"
 imageWidth: "1280"

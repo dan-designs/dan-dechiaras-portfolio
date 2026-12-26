@@ -14,7 +14,7 @@ export function AskPage() {
 
   return (
     <div className={`${COLUMN} py-12 md:py-20 flex flex-col gap-10`}>
-      <header className="flex flex-col gap-4">
+      <header data-place="head" className="flex flex-col gap-4">
         <h1 className="heading-1 text-ink">Ask AI about Dan</h1>
         <p className="label-sm text-muted">Powered by Claude</p>
         <p className="body-lg text-body">
@@ -28,7 +28,7 @@ export function AskPage() {
         </Suspense>
       ) : placeholder}
 
-      <section aria-labelledby="ask-how" className="flex flex-col gap-4 body-base text-body">
+      <section data-place="how" data-place-flow aria-labelledby="ask-how" className="flex flex-col gap-4 body-base text-body">
         <h2 id="ask-how" className="heading-4 text-ink">How this works</h2>
         <p>
           Short version: a general AI model, Claude, reads this site and answers from it. Nothing was trained on Dan's data. What makes it reliable is the set of sources it's given, the rules it follows, and the tests it has to pass.
