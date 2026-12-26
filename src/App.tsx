@@ -6,7 +6,7 @@ import {
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
   Minus, Plus, RefreshCw, Pause, Play, Sparkles, GraduationCap,
-  House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle
+  House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle, Snowflake, Lightbulb
 } from 'lucide-react';
 import { MetricCounter } from './components/charts';
 import { MetricNote, MetricStat, MetricStatusTag, metricSize } from './components/Metric';
@@ -33,6 +33,11 @@ import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STO
 import { ModeSwitch } from './ModeSwitch';
 import { SiteDrawer } from './SiteDrawer';
 import { SettingsPanel } from './SettingsPanel';
+import { SNOW_ENABLED } from './snow/config';
+import { SnowGate, useSnowSetting } from './snow/SnowGate';
+import { LIGHTS_ENABLED } from './lights/config';
+import { LightsGate, useLightSettings } from './lights/LightsGate';
+import { SettingSwitch } from './components/SettingSwitch';
 import { CategoryMark } from './components/CategoryMark';
 import { CATEGORIES } from './content/categories';
 import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from './workFilter';
@@ -653,6 +658,8 @@ function ClassicApp() {
   const { path } = useRouter();
   const { page: currentPage, projectId: selectedProject, postSlug } = parseRoute(path);
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
+  const snow = useSnowSetting();
+  const lights = useLightSettings();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
 
@@ -772,7 +779,7 @@ function ClassicApp() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
-  // Language and the A11Y X-Ray: in the Settings panel on desktop, in the menu drawer below that
+  // Language, the A11Y X-Ray, and holiday extras: in the Settings panel on desktop, in the menu drawer below that
   const settings = (inDrawer: boolean) => (
     <>
       <section aria-labelledby="settings-language">
@@ -819,6 +826,42 @@ function ClassicApp() {
         </button>
         <p id="settings-xray" className="body-sm text-muted mt-3">Shows how each page is built for assistive technology.</p>
       </section>
+
+      {(SNOW_ENABLED || LIGHTS_ENABLED) && (
+        <section aria-labelledby="settings-holiday">
+          <h3 id="settings-holiday" className="label-base text-body mb-4">Holiday</h3>
+          <div className="space-y-5">
+            {SNOW_ENABLED && (
+              <SettingSwitch id="settings-snow" icon={Snowflake} label="Snow" help="Holiday snow on the home page" on={snow.on} onChange={on => {
+                // As with the X-Ray: on the home page, turning it on closes the drawer to show the result
+                if (inDrawer && on && currentPage === 'welcome') setIsMenuOpen(false);
+                snow.setOn(on);
+              }} />
+            )}
+            {LIGHTS_ENABLED && (
+              <SettingSwitch id="settings-lights" icon={Lightbulb} label="Christmas lights" help="Strung along the top of the home page and around the photo" on={lights.on} onChange={on => {
+                if (inDrawer && on && currentPage === 'welcome') setIsMenuOpen(false);
+                lights.setOn(on);
+              }} />
+            )}
+            {LIGHTS_ENABLED && lights.on && (
+              <div role="group" aria-label="Light color" className="grid grid-cols-2 gap-2">
+                {([['colored', 'Colored'], ['warm', 'Warm white']] as const).map(([color, name]) => (
+                  <button
+                    key={color}
+                    type="button"
+                    aria-pressed={lights.color === color}
+                    onClick={() => lights.setColor(color)}
+                    className={`rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors duration-300 ${FOCUS_RING} ${lights.color === color ? 'border-accent text-accent bg-accent/10' : 'border-line text-ink bg-surface hover:border-accent hover:text-accent'}`}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </>
   );
   const controlClass = `flex items-center gap-2 rounded-full bg-hover text-sm font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING}`;
@@ -1049,7 +1092,7 @@ function ClassicApp() {
 
       <main id="main-content" className={`flex-grow w-full max-w-6xl mx-auto px-6 flex flex-col transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''}`}>
         {showA11yFeatures && <A11yExplainerCard />}
-        {currentPage === 'welcome' && <WelcomePage showA11y={showA11yFeatures} />}
+        {currentPage === 'welcome' && <WelcomePage showA11y={showA11yFeatures} snow={SNOW_ENABLED && <SnowGate on={snow.on} still={snow.still} />} lights={LIGHTS_ENABLED && <LightsGate settings={lights} />} />}
         {currentPage === 'about' && <AboutPage showA11y={showA11yFeatures} />}
         {currentPage === 'work' && <WorkPage showA11y={showA11yFeatures} selectedProject={selectedProject} />}
         {currentPage === 'blog' && (postSlug ? <BlogPostPage slug={postSlug} showA11y={showA11yFeatures} /> : <BlogIndexPage showA11y={showA11yFeatures} />)}
@@ -1410,11 +1453,15 @@ export function WorkflowModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-function WelcomePage({ showA11y }: { showA11y: boolean }) {
+function WelcomePage({ showA11y, snow, lights }: { showA11y: boolean, snow?: React.ReactNode, lights?: React.ReactNode }) {
+  // The strings of lights and their controls need room above and below the photo
+  const heroPadding = LIGHTS_ENABLED
+    ? `pt-16 pb-12 ${showA11y ? 'lg:py-20' : 'md:py-20'}`
+    : `pt-6 pb-12 ${showA11y ? 'lg:py-12' : 'md:py-12'}`;
   return (
     <div className="flex flex-col">
       {/* Hero Section: at least the first screen, less the header (92px on phones, 57px from md) */}
-      <section data-place="hero" className={`min-h-[calc(100svh-92px)] md:min-h-[calc(100svh-57px)] flex flex-col justify-center relative pt-6 pb-12 ${showA11y ? 'lg:py-12' : 'md:py-12'}`} aria-labelledby="hero-heading">
+      <section data-place="hero" className={`min-h-[calc(100svh-92px)] md:min-h-[calc(100svh-57px)] flex flex-col justify-center relative ${heroPadding}`} aria-labelledby="hero-heading">
         {showA11y && (
           <A11yTooltip 
             title="Semantic Structure & Nav" 
@@ -1425,38 +1472,42 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
         
         <div className={`grid grid-cols-1 ${showA11y ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-8 items-center w-full`}>
           {/* Left Column: Image */}
-          <div className={`relative group overflow-hidden rounded-2xl aspect-[4/5] w-full ${showA11y ? 'lg:w-[72%] lg:max-w-[378px]' : 'md:w-[85%] md:max-w-[420px] lg:w-[72%] lg:max-w-[378px]'} mx-auto border-2 border-transparent group-hover:border-accent transition-colors duration-500`}>
-            <OptimizedImage 
-              src={HERO_PORTRAIT.croppedSrc}
-              sizes={HERO_PORTRAIT.sizes}
-              alt="A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera."
-              className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500 ease-in-out"
-              referrerPolicy="no-referrer"
-              priority={true}
-              width={378}
-              height={472}
-            />
+          <div className={`relative w-full ${showA11y ? 'lg:w-[72%] lg:max-w-[378px]' : 'md:w-[85%] md:max-w-[420px] lg:w-[72%] lg:max-w-[378px]'} mx-auto ${LIGHTS_ENABLED ? (showA11y ? 'mb-12 lg:mb-0' : 'mb-12 md:mb-0') : ''}`}>
+            <div data-snow-surface="image" className="relative group overflow-hidden rounded-2xl aspect-[4/5] w-full border-2 border-transparent group-hover:border-accent transition-colors duration-500">
+              <OptimizedImage 
+                src={HERO_PORTRAIT.croppedSrc}
+                sizes={HERO_PORTRAIT.sizes}
+                alt="A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera."
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500 ease-in-out"
+                referrerPolicy="no-referrer"
+                priority={true}
+                width={378}
+                height={472}
+              />
+            </div>
+            {lights}
           </div>
 
           {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
-            <p className="heading-2 mb-6 text-ink">
+            <p data-snow-surface="text" className="heading-2 mb-6 text-ink">
               Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
             </p>
-            <h1 id="hero-heading" className="body-base text-body mb-4" tabIndex={-1}>{HOME_STATEMENT}</h1>
-            <p className="body-base text-body mb-4">{HOME_BODY}</p>
-            <p className="body-base text-body mb-8">{HOME_CLOSING}</p>
+            <h1 id="hero-heading" data-snow-surface="text" className="body-base text-body mb-4" tabIndex={-1}>{HOME_STATEMENT}</h1>
+            <p data-snow-surface="text" className="body-base text-body mb-4">{HOME_BODY}</p>
+            <p data-snow-surface="text" className="body-base text-body mb-8">{HOME_CLOSING}</p>
             <div className="flex flex-wrap gap-4">
-              <Button variant="primary" href={pagePath('work')}>
+              <Button data-snow-surface="box" variant="primary" href={pagePath('work')}>
                 View work
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>{' '}
-              <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
+              <Button data-snow-surface="box" variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
                 AI Workflows
               </Button>
             </div>
           </div>
         </div>
+        {snow}
       </section>
 
       {/* Ethos Section */}
