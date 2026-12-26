@@ -13,12 +13,12 @@ Dan has 13+ years of professional design experience, starting with his first des
 - Staff Product Designer, Campspot (Mar 2026 to present)
 - Founder and Lead Design Engineer, Infolines (Mar 2026 to present)
 - Senior Product Designer, Campspot (Aug 2022 to Mar 2026)
-- Founding Product Designer (Contract), Practimind Health (Nov 2021 to Dec 2022)
-- Senior Product Designer, Bellum AI (Feb 2022 to Aug 2022)
+- Founding Product Designer, Practimind Health (Nov 2021 to Dec 2022)
+- Senior Product Designer, Bellum (Feb 2022 to Aug 2022)
 - Senior Product Designer, Teacup Tech Systems (Aug 2019 to Aug 2021)
 - Founder and Principal Designer, Dan_Designs (Apr 2017 to Jul 2019)
 - UX/UI Designer, Perceptronics Solutions (Aug 2014 to Apr 2017)
-- UX/UI Designer, Bizy (Jul 2013 to Mar 2014)
+- User Interface Designer, Bizy (Jul 2013 to Mar 2014)
 - Web Designer/Developer, Sawhill & Artworks Gallery at James Madison University (Aug 2010 to May 2013), while a student
 
 ## Education

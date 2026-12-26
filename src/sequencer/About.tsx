@@ -24,7 +24,7 @@ const INPUTS: Module[] = [
   { k: 'In 01', when: 'Pre-2010', title: 'Jailbroken iPhones', body: 'SSHing into iPhones to load custom interfaces, games and apps. The first interface he changed was one he wasn\u2019t supposed to.', carries: true },
   { k: 'In 02', when: '2010 \u2013 2013', title: 'Industrial design, JMU', body: 'Studied industrial design and ran the websites for the School of Art, Design and Art History galleries.' },
   { k: 'FX 01', when: '2014 \u2013 2017', title: 'Defense research', body: 'Perceptronics Solutions: trust in automation, and biofeedback for US service members.', carries: true },
-  { k: 'FX 02', when: '2017 \u2013 2022', title: 'Studio and startups', body: 'Dan_Designs, Teacup Tech, Bellum AI, and Practimind Health as founding product designer.' },
+  { k: 'FX 02', when: '2017 \u2013 2022', title: 'Studio and startups', body: 'Dan_Designs, Teacup Tech, Bellum, and Practimind Health as founding product designer.' },
 ];
 const OUTPUTS: Module[] = [
   { k: 'Bus', when: '2022 \u2013 Now', title: 'Campspot', body: 'Senior, then Staff Product Designer. Design systems, revenue management, agentic infrastructure.', hot: true },

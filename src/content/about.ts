@@ -49,7 +49,7 @@ export const AI_WORKFLOW = {
 export const PROFICIENCIES: { title: string; items: string[] }[] = [
   {
     title: 'Design & Strategy',
-    items: ['0-to-1 Product Design', 'Accessibility (WCAG 2.1 AA)', 'Design Systems (Tokens & Governance)', 'Dovetail', 'FigJam / Miro', 'Figma (Advanced / Systems)', 'Growth & Revenue Modeling', 'Maze', 'User Research & Testing', 'UserTesting.com', 'UX Architecture & Flows'],
+    items: ['0-to-1 Product Design', 'Accessibility (WCAG 2.2 AA)', 'Design Systems (Tokens & Governance)', 'Dovetail', 'FigJam / Miro', 'Figma (Advanced / Systems)', 'Growth & Revenue Modeling', 'Maze', 'User Research & Testing', 'UserTesting.com', 'UX Architecture & Flows'],
   },
   {
     title: 'Engineering & Dev',
