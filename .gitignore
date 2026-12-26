@@ -7,3 +7,7 @@ dist
 bot/generated/
 bot/sources/
 bot/evals/results/
+
+# Claude Code: this machine only
+.claude/worktrees/
+.claude/settings.local.json

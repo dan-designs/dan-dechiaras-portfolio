@@ -54,9 +54,10 @@ Positions step; only values glide.
 - Only transform and opacity move.
 - Reduced motion: no travel, sweeps or blinks. The end state shows at once, and
   every meaning is also carried by text or position.
-- Nothing that starts on its own runs past five seconds (WCAG 2.2.2). **To fix:**
-  the playhead pulse, the selected step pulse and the 404 flicker loop forever
-  today.
+- Nothing in the Lab that starts on its own runs past five seconds (WCAG 2.2.2).
+  The playhead pulse, the selected step pulse and the 404 flicker all stop by
+  then. The shared Ask AI button's glow is Dan's deliberate exception; it is
+  still for anyone who prefers reduced motion.
 - Numbers keep their qualifiers while they move. No counting up from zero, which
   would show figures that were never true.
 
