@@ -1,10 +1,10 @@
 {
   "classic": {
     "url": "https://www.dandesigns.io/",
-    "fetchTime": "2026-12-26T19:18:01.491Z",
+    "fetchTime": "2026-12-26T19:36:33.946Z",
     "lighthouseVersion": "13.6.0",
     "mobile": {
-      "performance": 92,
+      "performance": 93,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
@@ -16,7 +16,7 @@
       "seo": 100
     },
     "accessibilityChecks": {
-      "passed": 24,
+      "passed": 25,
       "total": 25,
       "colorContrast": true,
       "headingOrder": true
@@ -34,7 +34,7 @@
   },
   "lab": {
     "url": "https://www.dandesigns.io/?mode=lab",
-    "fetchTime": "2026-12-26T19:18:23.421Z",
+    "fetchTime": "2026-12-26T19:37:40.109Z",
     "lighthouseVersion": "13.6.0",
     "mobile": {
       "performance": 100,
@@ -49,7 +49,7 @@
       "seo": 100
     },
     "accessibilityChecks": {
-      "passed": 28,
+      "passed": 29,
       "total": 29,
       "colorContrast": true,
       "headingOrder": true
