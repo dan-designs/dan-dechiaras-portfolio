@@ -82,7 +82,6 @@ const caseStudy: CaseStudy = {
         <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-ink">Primary Metric:</strong> 65% reduction in time-on-task for monthly utility billing.</li>
           <li><strong className="text-ink">Efficiency Metric:</strong> 80% reduction in manual data entry errors through real-time validation.</li>
-          <li><strong className="text-ink">Secondary Metric:</strong> Significant increase in "NPS" from our highest-value, high-density park customers.</li>
           <li><strong className="text-ink">The Human Connection:</strong> We gave park managers hours of their lives back, removing the most hated part of their monthly operational cycle.</li>
         </ul>
       )
@@ -93,7 +92,7 @@ const caseStudy: CaseStudy = {
         <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-ink">What Didn’t Go Well:</strong> The "Keyboard-First" focus had a steep learning curve for our less technical users, requiring the addition of a "Hint Mode" toggle.</li>
           <li><strong className="text-ink">Next Steps:</strong> Fully automating the sheet via the Wild Energy API to move from "Efficient Entry" to "Zero Entry."</li>
-          <li><strong className="text-ink">The Leadership Takeaway:</strong> This project proved that Senior Design isn't just about simplification; it's about providing the right level of complexity and power for the professional user.</li>
+          <li><strong className="text-ink">The Leadership Takeaway:</strong> I chose density over simplicity. Pros entering hundreds of readings a day needed a faster tool, not a simpler one, and it cut time-on-task by 65%.</li>
         </ul>
       )
     },
@@ -120,7 +119,6 @@ const caseStudy: CaseStudy = {
   metrics: [
     { value: "-65%", label: "Time-on-task", status: "measured", detail: "Reduction in time for monthly utility billing." }, // TODO(dan): confirm status, and which release it was measured on
     { value: "-80%", label: "Data entry errors", status: "measured", detail: "Reduction in errors through real-time validation." }, // TODO(dan): confirm status, and which release it was measured on
-    { value: "Increased", label: "NPS", status: "measured", detail: "Significant increase from high-value customers." }, // TODO(dan): confirm status, and the score if it can be published
     { value: "12 days", label: "Build time", status: "measured", detail: "Revival to shipped, including QA, against a 12-month development estimate." },
   ]
 };

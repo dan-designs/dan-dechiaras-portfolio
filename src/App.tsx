@@ -1337,7 +1337,7 @@ export function WorkflowModal({ onClose }: { onClose: () => void }) {
               After validating prototypes with users via Maze, I transpose the prototype to Figma using MCP or code-to-Figma plugins to refine components, finalize designs, and prep files for handoff. This has empowered me to routinely deliver code snippets while ensuring developers retain full ownership of the production environment.
             </p>
             <p className="body-base text-body mb-4">
-              I have been experimenting and utilizing the MCP workflow defined at my 9-5. I successfully implemented design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a>, prepping the setup in a way that almost anyone can spin up an instance.
+              At Campspot I built design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a> through MCP, and set them up from a template so any coworker can run their own instance.
             </p>
             <img 
               src="https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png"
@@ -1399,7 +1399,7 @@ export function WorkflowModal({ onClose }: { onClose: () => void }) {
                   <CheckCircle2 size={16} /> Security & Privacy First
                 </h4>
                 <p className="text-sm text-muted">
-                  Security and privacy are foundational to my work. Most of my AI utilization is currently focused on experimentation and prototyping. Strict sign-off is always secured from the Head of Security, C-Suite, and Leadership to mitigate risk, ensure compliance, and protect proprietary data before any prompts are fed into AI tools and before AI-generated code reaches production environments.
+                  Security and privacy come first. The Head of Security, the C-suite, and leadership sign off before any prompt touches proprietary data, and before any AI-generated code reaches production.
                 </p>
               </div>
             </div>
@@ -1443,9 +1443,9 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
             <p className="heading-2 mb-6 text-ink">
               Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
             </p>
-            <h1 id="hero-heading" className="heading-5 mb-4 text-ink" tabIndex={-1}>{HOME_STATEMENT}</h1>
+            <h1 id="hero-heading" className="body-base text-body mb-4" tabIndex={-1}>{HOME_STATEMENT}</h1>
             <p className="body-base text-body mb-4">{HOME_BODY}</p>
-            <p className="body-sm text-muted mb-8">{HOME_CLOSING}</p>
+            <p className="body-base text-body mb-8">{HOME_CLOSING}</p>
             <div className="flex flex-wrap gap-4">
               <Button variant="primary" href={pagePath('work')}>
                 View work

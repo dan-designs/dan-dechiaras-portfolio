@@ -138,9 +138,9 @@ Settings
 Menu
 A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera.
 Hey 👋 I'm Dan!
-Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
-I make complicated systems legible enough to act on. I design the solution, write the code, and own what ships.
-Off the clock, I'm a big wall climber and techno DJ.
+I'm a Staff Product Designer at Campspot. I make complicated software easy to understand and use.
+I design it, write the code, and own what ships.
+Off the clock, I climb big walls and DJ techno.
 View work
 AI Workflows
 One problem, 13+ years

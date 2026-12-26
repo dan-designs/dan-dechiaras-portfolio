@@ -86,7 +86,7 @@ const caseStudy: CaseStudy = {
           <li><strong className="text-ink">What Didn’t Go Well:</strong> Managing a high ratio of contract resources required more documentation overhead than initially anticipated, which slightly delayed the initial Phase 1 rollout.</li>
           <li><strong className="text-ink">Next Steps:</strong> Following the September 2026 cut-over, my priority is to use this new architecture to launch a localized version of the platform specifically for the UK market.</li>
           <li><strong className="text-ink">The Payoff Nobody Forecast:</strong> I argued for the design system and the front-end refactor before there was an AI case for either. The payoff arrived in a form nobody was forecasting: when agent workflows became viable, we already had a machine-readable source of truth for them to build from. Teams without one spent that year producing it.</li>
-          <li><strong className="text-ink">The Leadership Takeaway:</strong> This project proved my ability to sell a technical "under-the-hood" initiative to executive leadership by anchoring it to growth and risk mitigation rather than just aesthetics.</li>
+          <li><strong className="text-ink">The Leadership Takeaway:</strong> I anchored an under-the-hood initiative to growth and risk, not aesthetics, and that is what made the case to leadership.</li>
         </ul>
       )
     }

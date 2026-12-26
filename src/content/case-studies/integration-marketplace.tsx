@@ -86,7 +86,7 @@ const caseStudy: CaseStudy = {
         <ul className="list-disc pl-5 space-y-2 text-body">
           <li><strong className="text-ink">What Didn’t Go Well:</strong> We underestimated the "Quality Control" needed for 3rd party middleware, which required a post-launch "Cleanup" phase for data consistency.</li>
           <li><strong className="text-ink">Next Steps:</strong> Opening the marketplace to 3rd party developers to create a truly decentralized "App Store" for the camping industry.</li>
-          <li><strong className="text-ink">The Leadership Takeaway:</strong> This project demonstrated my ability to make defensive strategic moves that turn into offensive market-share wins.</li>
+          <li><strong className="text-ink">The Leadership Takeaway:</strong> I answered churn by opening the platform up rather than building every integration ourselves. Parks connect the tools they already use, and churn was reduced by 77%.</li>
         </ul>
       )
     }
