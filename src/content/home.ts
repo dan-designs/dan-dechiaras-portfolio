@@ -1,13 +1,14 @@
 // The home page's copy. Classic and the Lab both read it from here.
 
-/** Dan's one title: the logo, page titles, metadata, structured data, and llms.txt all read it from here */
+/** Dan's formal title: headings, descriptions, structured data, and llms.txt all read it from here */
 export const JOB_TITLE = 'Staff Product Designer';
+/** The display title: only the header and the home page's own title */
+export const DISPLAY_TITLE = `${JOB_TITLE}, AI`;
 
-export const HOME_INTRO = [
-  "I'm a Staff Product Designer, builder, big wall climber, and techno DJ.",
-  'Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.',
-  'I make complicated systems legible enough to act on.',
-];
+/** Who Dan is, in one line: Classic's home heading, the Lab's intro, and the resume's opening */
+export const HOME_STATEMENT = `${JOB_TITLE} focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.`;
+export const HOME_BODY = 'I make complicated systems legible enough to act on. I design the solution, write the code, and own what ships.';
+export const HOME_CLOSING = "Off the clock, I'm a big wall climber and techno DJ.";
 
 export const ETHOS_TITLE = 'One problem, 13+ years';
 

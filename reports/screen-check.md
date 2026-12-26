@@ -126,24 +126,23 @@ Each block-level element starts a new line. A tool that strips tags without addi
 
 ```text
 Skip to main content
-Dan Dechiara
-/ Staff Product Designer
+Dan Dechiara / Staff Product Designer, AI
 Home
 About
 Work
 All Work (10) - The Global Scale Engine - Expedition Guide AI - The Design System Audit - AI-Driven Revenue Management - Calibrated Trust - Reading Your Own Nervous System - INFOLINES - Ask AI (Portfolio) - Bulk Utility Metering & Pro Workflows - The Integration Marketplace
 Blog
 Connect
-EN
 Site mode Classic Lab beta
-A11Y X-RAY
+Settings
+Menu
 A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera.
-Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
 Hey 👋 I'm Dan!
-I'm a Staff Product Designer, builder, big wall climber, and techno DJ.
 Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
-I make complicated systems legible enough to act on.
+I make complicated systems legible enough to act on. I design the solution, write the code, and own what ships.
+Off the clock, I'm a big wall climber and techno DJ.
 View work
+AI Workflows
 One problem, 13+ years
 EN 301 549 guide (opens in a new tab) WCAG 2.2 reference (opens in a new tab)
 In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.
@@ -265,5 +264,4 @@ SEO
 Agentic Browsing
 © 2026 Dan Dechiara Built with accessibility in mind.
 Get in touch
-A11Y X-RAY
 ```

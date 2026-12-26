@@ -1,6 +1,7 @@
 import { OptimizedImage } from '../App';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from '../content/about';
 import { HERO_PORTRAIT } from '../images';
+import { JOB_TITLE } from '../content/home';
 import { EXPERIENCE, ROLE_TYPE_LABEL } from '../content/resume';
 import { MetricStatusTag } from '../components/Metric';
 import { Link, pagePath } from '../router';
@@ -96,7 +97,7 @@ export function SeqAbout() {
               <a href={TIGHT_KNIT_URL} target="_blank" rel="noopener noreferrer">Tight Knit<span className="sr-only"> (opens in a new tab)</span></a>.
             </p>
             <p>
-              Staff Product Designer, 13+ years in. He takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. AI is the engine; the designer is the architect and the quality gate.
+              {JOB_TITLE}, 13+ years in. He takes products 0-to-1, then builds the systems, growth levers, and practices that scale them. AI is the engine; the designer is the architect and the quality gate.
             </p>
           </div>
         </section>

@@ -28,18 +28,16 @@ import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_
 import { flushSync } from 'react-dom';
 import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, type Mode } from './mode';
 import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
-import { HOME_INTRO, JOB_TITLE, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
+import { HOME_BODY, HOME_CLOSING, HOME_STATEMENT, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
 import { ModeSwitch } from './ModeSwitch';
+import { SiteDrawer } from './SiteDrawer';
+import { SettingsPanel } from './SettingsPanel';
 import { CategoryMark } from './components/CategoryMark';
 import { CATEGORIES } from './content/categories';
 import { filterCount, filterStatus, inFilter, setWorkFilter, useWorkFilter, type WorkFilter } from './workFilter';
 import { LabHint } from './LabHint';
-
-// Decorative: played once in the browser, then the logo settles on JOB_TITLE. The prerendered
-// HTML and the logo's accessible name only ever hold JOB_TITLE.
-const LOGO_LABELS = ['Design Engineer', 'Product Builder', 'Founding Designer'];
-const LOGO_LABEL_MS = 1100;
+import { Logo } from './Logo';
 
 export const LANGUAGES = [
   { name: 'English', flag: '🇺🇸', code: 'en' },
@@ -376,7 +374,7 @@ export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isAct
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed bottom-[60px] left-0 right-0 bg-surface border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
+              className="fixed bottom-0 left-0 right-0 bg-surface border-t border-accent rounded-t-3xl z-[49] max-h-[80vh] overflow-y-auto p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] focus:outline-none"
               role="dialog"
               aria-modal="true"
               aria-labelledby="sheet-title"
@@ -651,54 +649,19 @@ function ClassicApp() {
   const { path } = useRouter();
   const { page: currentPage, projectId: selectedProject, postSlug } = parseRoute(path);
   const [showA11yFeatures, setShowA11yFeatures] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
-  const [logoLabel, setLogoLabel] = useState(JOB_TITLE);
 
   // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
   const [language, setLanguage] = useState('English');
   useEffect(() => setLanguage(getInitialLanguage()), []);
-  const [isI18nOpen, setIsI18nOpen] = useState(false);
   const [selectedTool, setSelectedTool] = useState<ProcessTool | null>(null);
   const [showWorkflowModal, setShowWorkflowModal] = useState(false);
 
   const isTablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
   const isMobile = useMediaQuery('(max-width: 767px)');
-
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setIsMobileMenuOpen(false);
-        
-        if (e.key === 'Tab') {
-          const menu = document.getElementById('mobile-menu');
-          if (!menu) return;
-          
-          const focusableElements = menu.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-          const firstElement = focusableElements[0] as HTMLElement;
-          const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-          if (e.shiftKey) {
-            if (document.activeElement === firstElement) {
-              lastElement.focus();
-              e.preventDefault();
-            }
-          } else {
-            if (document.activeElement === lastElement) {
-              firstElement.focus();
-              e.preventDefault();
-            }
-          }
-        }
-      };
-
-      document.addEventListener('keydown', handleKeyDown);
-      const menu = document.getElementById('mobile-menu');
-      if (menu) menu.focus();
-      
-      return () => document.removeEventListener('keydown', handleKeyDown);
-    }
-  }, [isMobileMenuOpen]);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  useEffect(() => { if (isDesktop) setIsMenuOpen(false); }, [isDesktop]);
 
   useEffect(() => {
     const handleOpenTool = (e: Event) => {
@@ -742,7 +705,6 @@ function ClassicApp() {
 
   const handleLanguageChange = (lang: typeof LANGUAGES[0]) => {
     setLanguage(lang.name);
-    setIsI18nOpen(false);
     
     const domain = window.location.hostname;
     const domainParts = domain.split('.');
@@ -781,22 +743,10 @@ function ClassicApp() {
     window.location.reload();
   };
 
-  // The logo runs through its labels once, under five seconds, and stays on the title.
-  // It never leaves the title when the user prefers reduced motion
-  const prefersReducedMotion = useReducedMotion();
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const timers = [...LOGO_LABELS, JOB_TITLE].map((label, i) => setTimeout(() => setLogoLabel(label), (i + 1) * LOGO_LABEL_MS));
-    return () => {
-      timers.forEach(clearTimeout);
-      setLogoLabel(JOB_TITLE);
-    };
-  }, [prefersReducedMotion]);
-
   // Scroll to top on page change
   useEffect(() => {
     window.scrollTo(0, 0);
-    setIsMobileMenuOpen(false);
+    setIsMenuOpen(false);
     setIsMobileWorkOpen(false);
   }, [path]);
 
@@ -816,6 +766,63 @@ function ClassicApp() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
+  // Language and the A11Y X-Ray: in the Settings panel on desktop, in the menu drawer below that
+  const settings = (inDrawer: boolean) => (
+    <>
+      <section aria-labelledby="settings-language">
+        <h3 id="settings-language" className="label-base text-body mb-4">Language</h3>
+        <div role="group" aria-labelledby="settings-language" className="grid grid-cols-2 gap-2 notranslate">
+          {LANGUAGES.map(lang => (
+            <button
+              key={lang.code}
+              type="button"
+              lang={lang.code}
+              aria-pressed={language === lang.name}
+              onClick={() => handleLanguageChange(lang)}
+              className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors duration-300 ${FOCUS_RING} ${language === lang.name ? 'border-accent text-accent bg-accent/10' : 'border-line text-ink bg-surface hover:border-accent hover:text-accent'}`}
+            >
+              <span className="w-5 font-mono text-xs" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
+              <span>{lang.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="settings-a11y">
+        <h3 id="settings-a11y" className="label-base text-body mb-4">Accessibility</h3>
+        <button 
+          role="switch"
+          aria-checked={showA11yFeatures}
+          onClick={() => {
+            // The drawer covers the page, so turning it on there closes the drawer to show the result
+            if (inDrawer && !showA11yFeatures) setIsMenuOpen(false);
+            setShowA11yFeatures(!showA11yFeatures);
+          }}
+          aria-describedby="settings-xray"
+          className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-3 transition-all duration-300 border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
+        >
+          <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
+          <span className="flex-1 text-left label-base cursor-pointer font-bold tracking-widest">
+            A11Y X-RAY
+          </span>
+          <div 
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
+          >
+            <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
+          </div>
+        </button>
+        <p id="settings-xray" className="body-sm text-muted mt-3">Shows how each page is built for assistive technology.</p>
+      </section>
+    </>
+  );
+  const controlClass = `flex items-center gap-2 rounded-full bg-hover text-sm font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING}`;
+  const xrayMarker = showA11yFeatures && (
+    <span className="flex items-center gap-1.5 text-accent">
+      <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+      <span className="sr-only">X-Ray on</span>
+    </span>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-accent selection:text-canvas font-sans">
       {/* Skip to main content link for keyboard users */}
@@ -827,32 +834,11 @@ function ClassicApp() {
       </a>
 
       {/* Header */}
-      <header data-site-header className="h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
-        <div className="w-full px-8 h-full flex justify-between items-center relative">
+      <header data-site-header className="h-[92px] md:h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
+        {/* On phones the title takes the first row, the switch and menu the second */}
+        <div className="w-full px-4 min-[360px]:px-6 md:px-8 h-full flex max-md:flex-col justify-center md:justify-between md:items-center gap-1 md:gap-4 relative">
           <div className="relative flex items-center">
-            <Link
-              href={pagePath('welcome')}
-              aria-label={`Dan Dechiara, ${JOB_TITLE} - Home`}
-              className="font-bold text-xl tracking-tight hover:text-accent transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent z-10 flex items-center relative group notranslate"
-            >
-              <span aria-hidden="true" className="flex items-center">
-                <span>Dan D<span className="hidden lg:inline">echiara</span></span>{' '}
-                <div className="relative h-[1.2em] inline-flex max-[50rem]:hidden lg:hidden min-[87.5rem]:inline-flex text-accent text-left items-center justify-start min-w-[180px] ml-1 [perspective:1000px]">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <m.span
-                      key={logoLabel}
-                      initial={{ rotateX: 90, opacity: 0 }}
-                      animate={{ rotateX: 0, opacity: 1 }}
-                      exit={{ rotateX: -90, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                      className="absolute left-0 origin-center whitespace-nowrap"
-                    >
-                      {`/ ${logoLabel}`}
-                    </m.span>
-                  </AnimatePresence>
-                </div>
-              </span>
-            </Link>
+            <Logo />
             {showA11yFeatures && (
               <A11yTooltip 
                 title="Accessible Animation" 
@@ -862,7 +848,7 @@ function ClassicApp() {
             )}
           </div>
           
-          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center lg:justify-start min-[87.5rem]:justify-center pointer-events-none lg:pl-[190px] min-[87.5rem]:pl-0">
+          <nav aria-label="Main Navigation" className="hidden lg:flex absolute inset-0 items-center lg:justify-start min-[87.5rem]:justify-center pointer-events-none lg:pl-[352px] xl:pl-[440px] min-[87.5rem]:pl-0">
             <ul className="flex space-x-3 xl:space-x-8 text-sm pointer-events-auto">
               <li>
                 <Link
@@ -938,80 +924,32 @@ function ClassicApp() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4 z-10">
-            <div className="hidden lg:block relative">
-              <button 
-                onClick={() => setIsI18nOpen(!isI18nOpen)}
-                className="flex items-center gap-1 text-ink hover:text-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm p-1 text-sm font-bold notranslate"
-                aria-haspopup="menu"
-                aria-expanded={isI18nOpen}
-                aria-label={`${(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}, Select Language`}
-                aria-controls={isI18nOpen ? "language-menu" : undefined}
-              >
-                <span>{(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}</span>
-                <ChevronDown size={14} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-              {isI18nOpen && (
-                <div id="language-menu" role="menu" className="absolute top-full right-0 mt-2 w-32 bg-surface border border-line rounded-xl shadow-xl flex flex-col z-50 overflow-hidden notranslate">
-                  {LANGUAGES.map(lang => (
-                    <button
-                      key={lang.name}
-                      role="menuitem"
-                      onClick={() => handleLanguageChange(lang)}
-                      className={`text-left px-4 py-2 text-sm font-bold transition-all duration-300 hover:bg-hover flex items-center gap-2 ${language === lang.name ? 'text-accent bg-hover' : 'text-ink hover:text-accent'}`}
-                    >
-                      <span className="w-6 text-xs font-mono text-muted" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
-                      <span>{lang.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
+          <div className="flex items-center max-md:justify-between gap-3 md:gap-4 z-10">
             <ModeSwitch id="header" />
 
-            <button 
-              role="switch"
-              aria-checked={showA11yFeatures}
-              onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-              className={`hidden md:flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
-            >
-              <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
-              <span className="label-base cursor-pointer font-bold tracking-widest">
-                A11Y X-RAY
-              </span>
-              <div 
-                className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
-              >
-                <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
-              </div>
-            </button>
+            <SettingsPanel className={`${controlClass} relative justify-center h-10 w-10`} xrayOn={showA11yFeatures}>
+              {settings(false)}
+            </SettingsPanel>
 
-            <button 
-              className={`lg:hidden text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm p-1`}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle navigation menu"
+            {/* Below desktop the nav is hidden, so one menu holds the pages and the settings */}
+            <button
+              type="button"
+              className={`${controlClass} h-10 px-3 border border-faint hover:border-accent lg:hidden`}
+              onClick={() => setIsMenuOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={isMenuOpen}
             >
-              {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              <Menu size={18} aria-hidden="true" />{' '}
+              <span className="max-sm:sr-only">Menu</span>{' '}
+              {xrayMarker}
             </button>
           </div>
         </div>
         <LabHint />
       </header>
 
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          id="mobile-menu"
-          tabIndex={-1}
-          role="dialog" 
-          aria-modal="true" 
-          aria-label="Mobile Menu"
-          className="fixed inset-0 top-[57px] bg-canvas z-40 lg:hidden flex flex-col px-6 py-8 border-t border-line overflow-y-auto focus:outline-none"
-          onClick={(e) => { if ((e.target as HTMLElement).closest('a[href]')) setIsMobileMenuOpen(false); }}
-        >
-          <nav aria-label="Mobile Navigation">
+      <SiteDrawer open={isMenuOpen} onClose={() => setIsMenuOpen(false)}>
+          <nav aria-label="Mobile Navigation" className="lg:hidden">
             <ul className="flex flex-col space-y-6 text-xl font-bold">
               <li>
                 <Link
@@ -1095,44 +1033,11 @@ function ClassicApp() {
                   Connect
                 </Link>
               </li>
-              <li className="pt-4 border-t border-line">
-                <div className="flex flex-col">
-                  <div className="flex items-center justify-between">
-                    <span className="text-ink">Language</span>
-                    <button 
-                      onClick={() => setIsI18nOpen(!isI18nOpen)}
-                      className={`p-2 text-ink hover:text-accent ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-2 notranslate`}
-                      aria-expanded={isI18nOpen}
-                      aria-label={`${(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}, Select Language`}
-                    >
-                      <span className="text-lg font-bold">{(LANGUAGES.find(l => l.name === language)?.code ?? 'en').toUpperCase()}</span>
-                      <ChevronDown size={24} className={`transition-transform ${isI18nOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
-                  </div>
-                  {isI18nOpen && (
-                    <div className="flex flex-col pl-4 mt-4 space-y-4 border-l-2 border-line notranslate">
-                      {LANGUAGES.map(lang => (
-                        <button
-                          key={lang.name}
-                          onClick={() => {
-                            handleLanguageChange(lang);
-                            setIsI18nOpen(false);
-                            setIsMobileMenuOpen(false);
-                          }}
-                          className={`text-left text-lg font-bold ${PRESS} ${FOCUS_RING} rounded-sm flex items-center gap-3 ${language === lang.name ? 'text-accent' : 'text-ink hover:text-accent'}`}
-                        >
-                          <span className="w-8 text-sm font-mono text-muted" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
-                          <span>{lang.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </li>
             </ul>
           </nav>
-        </div>
-      )}
+
+          {settings(true)}
+      </SiteDrawer>
 
       <A11yDashboard isActive={showA11yFeatures} onClose={() => setShowA11yFeatures(false)} isTablet={isTablet} isMobile={isMobile} />
 
@@ -1154,7 +1059,7 @@ function ClassicApp() {
       )}
 
       {/* Footer */}
-      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-[108px]' : 'pb-12'}`}>
+      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${isMobile ? 'pb-24' : 'pb-12'}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
           {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
@@ -1242,26 +1147,6 @@ function ClassicApp() {
           </div>
         </div>
       </footer>
-
-      {/* Mobile A11y Bottom Bar */}
-      <aside aria-label="Mobile Accessibility Controls" className="md:hidden fixed bottom-0 left-0 right-0 h-[60px] z-50 transition-all duration-300">
-        <button 
-          role="switch"
-          aria-checked={showA11yFeatures}
-          onClick={() => setShowA11yFeatures(!showA11yFeatures)}
-          className={`w-full h-full flex items-center justify-between px-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 border-t ${showA11yFeatures ? 'bg-surface border-transparent text-accent shadow-[0_-10px_40px_rgba(213,219,86,0.15)]' : 'bg-surface border-line text-ink'}`}
-        >
-          <div className="flex items-center gap-3">
-            <Accessibility size={20} className="text-current" aria-hidden="true" />
-            <span className="label-base font-bold tracking-widest">
-              A11Y X-RAY
-            </span>
-          </div>
-          <div className="flex items-center">
-            {showA11yFeatures ? <ChevronDown size={20} className="text-accent" /> : <ChevronUp size={20} className="text-accent" />}
-          </div>
-        </button>
-      </aside>
 
       <div id="google_translate_element" aria-hidden="true" style={{ display: 'none' }}></div>
       
@@ -1549,19 +1434,19 @@ function WelcomePage({ showA11y }: { showA11y: boolean }) {
 
           {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
-            <h1 id="hero-heading" className="sr-only" tabIndex={-1}>
-              Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.
-            </h1>
-            <h2 className="heading-2 mb-6 text-ink">
+            <p className="heading-2 mb-6 text-ink">
               Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
-            </h2>
-            <div className="body-base text-ink space-y-4 mb-8">
-              {HOME_INTRO.map(line => <p key={line}>{line}</p>)}
-            </div>
+            </p>
+            <h1 id="hero-heading" className="heading-5 mb-4 text-ink" tabIndex={-1}>{HOME_STATEMENT}</h1>
+            <p className="body-base text-body mb-4">{HOME_BODY}</p>
+            <p className="body-sm text-muted mb-8">{HOME_CLOSING}</p>
             <div className="flex flex-wrap gap-4">
               <Button variant="primary" href={pagePath('work')}>
                 View work
                 <ArrowRight size={18} aria-hidden="true" />
+              </Button>{' '}
+              <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
+                AI Workflows
               </Button>
             </div>
           </div>
@@ -2052,7 +1937,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
 
         {/* FAB Button */}
         {project.figmaLink && (
-        <div className="fixed bottom-[84px] md:bottom-8 right-6 md:right-8 z-50">
+        <div className="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50">
           <a 
             href={project.figmaLink}
             target="_blank"
@@ -2081,12 +1966,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             position="top-center"
           />
         )}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-          <h1 className="heading-2 text-ink" tabIndex={-1}>Latest Projects</h1>{' '}
-          <Button variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
-            AI Workflows
-          </Button>
-        </div>
+        <h1 className="heading-2 mb-4 text-ink" tabIndex={-1}>Latest Projects</h1>
         <WorkFilters />
       </div>
 

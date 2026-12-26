@@ -1,5 +1,5 @@
 import { CASE_STUDIES } from './content/case-studies';
-import { JOB_TITLE } from './content/home';
+import { DISPLAY_TITLE, JOB_TITLE } from './content/home';
 import { findPost, postImageUrl, isSelfHosted } from './content/blog';
 import { parseRoute, normalizePath } from './router';
 import { cloudinarySrcSet, HERO_PORTRAIT } from './images';
@@ -89,7 +89,7 @@ const DEFAULT_IMAGE_ALT = 'Dan Dechiara outdoors among large grey boulders, wear
 
 const PAGES = {
   welcome: {
-    title: `${SITE_NAME} | ${JOB_TITLE}`,
+    title: `${SITE_NAME} | ${DISPLAY_TITLE}`,
     description: `Dan Dechiara is a ${JOB_TITLE} at Campspot, focused on B2B SaaS, design systems, and agentic AI infrastructure. 13+ years of experience.`,
     ogType: 'website',
   },

@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import { Link, caseStudyPath } from '../router';
 import { jobPlace } from '../places';
+import { HOME_STATEMENT } from '../content/home';
 import { EXPERIENCE, HIGHLIGHTS, RESUME_PDF, ROLE_TYPE_LABEL, type ExperienceEntry } from '../content/resume';
 
 const COLUMN = 'max-w-3xl mx-auto w-full';
@@ -14,7 +15,7 @@ export const SKILLS: { group: string; items: string[] }[] = [
 
 /** The resume's opening lines, shared with the Lab's resume */
 export const RESUME_SUMMARY = [
-  'Staff Product Designer focused on B2B SaaS, design systems, and agentic AI infrastructure. Currently at Campspot.',
+  HOME_STATEMENT,
   '13+ years across B2B SaaS platforms, consumer marketplaces, and defense research. I make complicated systems legible enough to act on, and I write production React and TypeScript.',
 ];
 

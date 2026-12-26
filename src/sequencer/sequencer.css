@@ -1460,6 +1460,26 @@ html[data-variant="sequencer"] aside[aria-label="Accessibility Dashboard"] { top
   .seq-pstrip-step:nth-child(4n) { margin-right: 2px; }
 }
 
+/* On phones the switch shares a row with the name and X-Ray, so it is drawn smaller */
+@media (max-width: 767px) {
+  .seq .mode-switch { --fader-w: 30px; --fader-cap: 12px; }
+  .seq .mode-switch-option { gap: 5px; padding: 0 3px; }
+  .seq .mode-switch-icon { width: 15px; height: 12px; }
+  .seq .mode-switch-fader { margin: 0 3px; }
+  .seq .mode-switch-name { line-height: 1.1; }
+  .seq .mode-switch-beta { display: block; margin: 0; }
+}
+@media (max-width: 359px) {
+  .seq .mode-switch-icon { display: none; }
+}
+/* The smallest phones: the name and the switch share one row without clipping */
+@media (max-width: 389px) {
+  .seq .seq-brand { padding: 4px 8px; }
+  .seq-brand-name { font-size: 15px; }
+  .seq .seq-xray-btn { padding-left: 6px; padding-right: 6px; }
+}
+
 /* The mode switch, engraved in the panel's own lettering */
+.seq .mode-switch { --fader-r: 0px; }
 .seq .mode-switch-option { font-family: var(--seq-display); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
 .seq .mode-switch-beta { font-size: 9px; letter-spacing: 0; text-transform: none; }

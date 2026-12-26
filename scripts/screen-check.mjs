@@ -18,6 +18,7 @@ if (!existsSync(join(dist, 'index.html'))) {
 }
 
 const TITLE = 'Staff Product Designer';
+const DISPLAY_TITLE = `${TITLE}, AI`; // the header and home's own title only
 // Any of these in an identity position is a second title. The lookbehind lets the real one through
 const OTHER_TITLES = /(?<!Staff )\bProduct Designer\b|\bDesign Engineer\b|\bProduct Builder\b|\bFounding (?:Product )?Designer\b|\b(?:founding and )?staff-level product designer\b|\bUX\/UI Designer\b/gi;
 const GENERIC_LINK = /^(read more|click here|learn more|view project|view more|read post|see more|more|here|view all)$/i;
@@ -109,6 +110,10 @@ function check(file) {
   for (const [where, text] of Object.entries(identity)) {
     const other = [...new Set((text ?? '').match(OTHER_TITLES) ?? [])];
     if (other.length) fail('Second job title', `${where}: ${other.join(', ')}`);
+  }
+  const shows = file === join(dist, 'index.html') ? ['page title', 'og:title', 'twitter:title', 'logo text', 'logo name'] : ['logo text', 'logo name'];
+  for (const where of shows) {
+    if (identity[where] && !identity[where].includes(DISPLAY_TITLE)) fail('Display title', `${where}: ${identity[where]}`);
   }
   const person = ld.find((item) => item['@type'] === 'Person');
   if (ld.length && person?.jobTitle !== TITLE) fail('Structured data', `no Person with the title ${TITLE}`);
