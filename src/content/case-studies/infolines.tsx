@@ -3,39 +3,31 @@ import type { CaseStudy } from '../types';
 const caseStudy: CaseStudy = {
   id: 0,
   slug: "infolines",
-  cardMetric: { value: 95, suffix: "%", label: "First-pass logic accuracy", bar: 95 },
+  cardMetric: { value: "95%", label: "First-pass logic accuracy", status: "measured", bar: 95 },
   title: "INFOLINES",
   metric: "Design Architecture · AI Prototyping",
+  // TODO(dan): confirm what four weeks covers. The card and intro say to the App Store; Key Metrics and the timeline say to TestFlight (Apr 7, 2026)
   timeframe: "Since Mar 2026",
   status: "Living product",
   statusShort: "Living",
   metrics: [
-    {
-      value: "95%",
-      label: "Logic Coverage via Gemini",
-      description: "Percentage of backend and state management code authored correctly by Gemini Pro upon first translation."
-    },
-    {
-      value: "4 weeks",
-      label: "Sprint Duration",
-      description: "From blank design canvas to full Apple TestFlight integration."
-    },
-    {
-      value: "100%",
-      label: "Fidelity Match",
-      description: "Visual parity between Figma designs and deployed React Native components via AI Studio bridge."
-    }
+    { value: "95%", label: "Logic coverage via Gemini", status: "measured", detail: "Percentage of backend and state management code authored correctly by Gemini Pro upon first translation." }, // TODO(dan): confirm status, and how it was counted
+    { value: "4 weeks", label: "Sprint duration", status: "measured", detail: "From blank design canvas to full Apple TestFlight integration." },
+    { value: "100%", label: "Fidelity match", status: "measured", detail: "Visual parity between Figma designs and deployed React Native components via AI Studio bridge." }, // TODO(dan): confirm status, and how it was compared
   ],
   tags: ["React Native", "Expo", "Vite", "Supabase", "Gemini Pro", "AI Studio"],
+  ai: true,
+  summary: "An event discovery platform, taken from a blank Figma canvas to the App Store in four weeks, solo.",
+  categories: ["ai"],
   problem: "How I took a B2B2C event discovery platform from a blank Figma canvas to the Apple App Store in four weeks, solo, with AI-assisted engineering and a decade of knowing the scene.",
   solution: "A dual-interface system...",
   process: "Utilized Google AI Studio as a visual translation bridge to overcome UI bottlenecks and Gemini Pro for logic wiring.",
   impact: "V1 shipped to the Apple App Store in 4 weeks.",
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Main-Hero_on_home_and_top_kdcrn1.png",
-  altText: "Infolines Case Study Hero",
-  ariaLabel: "Infolines - Engineering Trust in an Algorithmic Age",
+  altText: "The INFOLINES website home page in green terminal type on black. The headline reads The Underground, Digitized, above buttons to download the iOS app and read the lore.",
+  ariaLabel: "The INFOLINES website home page",
   ariaDescribedBy: "infolines-desc",
-  ariaDescription: "The Infolines application showing the feed and event discovery platform.",
+  ariaDescription: "Green terminal type on black. The headline reads The Underground, Digitized, above buttons to download the iOS app and read the lore.",
   figmaLink: "https://www.infolines.io",
   content: [
     {
@@ -57,7 +49,7 @@ const caseStudy: CaseStudy = {
           <p className="text-body">
             The vision: a <strong>two-sided marketplace</strong> that gives independent promoters simple publishing tools and gives attendees a curated, chronological, location-aware discovery feed, built with the same intent as the original.
           </p>
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Splitscreen-left_and_right_ux8kce.png" alt="Vintage flyer versus modern app interface" className="w-full rounded-lg my-8 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Splitscreen-left_and_right_ux8kce.png" alt="Left, a printed rave flyer from 2000 listing DJs, rooms, and set times. Right, the Infolines app on a phone, listing events the same way in green terminal type." className="w-full rounded-lg my-8 border border-white/10" />
         </div>
       )
     },
@@ -124,7 +116,7 @@ const caseStudy: CaseStudy = {
             Similarly, the <strong>Vite + React</strong> stack for the Promoter PWA was a deliberate pivot away from the initially planned Next.js. After early testing, Next.js introduced routing overhead that created unnecessary friction for a lightweight promoter dashboard. Vite delivered a leaner, faster build with lower cognitive load for deployment.
           </p>
 
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/infolines_architecture_diagram_1_ajgi2k.png" alt="Infolines Architecture Map" className="w-full rounded-lg my-8 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/infolines_architecture_diagram_1_ajgi2k.png" alt="Architecture diagram. A promoter dashboard, built with Vite and React and hosted on Vercel, and an attendee app, built with Expo for iOS and Android, both connect to Supabase for the database, authentication, and real-time data. Resend sends the email." className="w-full rounded-lg my-8 border border-white/10" />
         </div>
       )
     },
@@ -174,9 +166,9 @@ const caseStudy: CaseStudy = {
             ))}
           </div>
 
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/design_vs_live_bi3wuc.png" alt="Figma design vs Expo live simulator" className="w-full rounded-lg my-6 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/design_vs_live_bi3wuc.png" alt="Two phone screens side by side. Left, the Figma design of the event feed with placeholder names. Right, the live app with the same layout and real events." className="w-full rounded-lg my-6 border border-white/10" />
 
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Prompt_workflow_oc26p7.png" alt="Prompt workflow visualization" className="w-full rounded-lg my-6 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/Prompt_workflow_oc26p7.png" alt="Flowchart of the prompt workflow in four stages: architecture and back end in Gemini Pro, design translation in Google AI Studio, interface and logic combined in VS Code, then integration into the production app." className="w-full rounded-lg my-6 border border-white/10" />
         </div>
       )
     },
@@ -207,7 +199,7 @@ const caseStudy: CaseStudy = {
             ))}
           </div>
 
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847230/Timeline_aupcwn.png" alt="Visual 4-week sprint timeline" className="w-full rounded-lg my-10 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847230/Timeline_aupcwn.png" alt="Build sprint timeline from March 1 to April 7. Three wins, foundation, AI velocity sprint, and TestFlight live, and two blockers, security friction and the Android beta wall." className="w-full rounded-lg my-10 border border-white/10" />
         </div>
       )
     },
@@ -264,7 +256,7 @@ const caseStudy: CaseStudy = {
             </table>
           </div>
 
-          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/side_by_side_mphhvj.png" alt="Infolines dual interfaces" className="w-full rounded-lg my-6 border border-white/10" />
+          <img src="https://res.cloudinary.com/datad8tms/image/upload/v1777847231/side_by_side_mphhvj.png" alt="The two Infolines interfaces: the promoter dashboard on a desktop monitor, listing future and past events, and the attendee app on a phone, showing an upcoming event." className="w-full rounded-lg my-6 border border-white/10" />
 
           
         </div>

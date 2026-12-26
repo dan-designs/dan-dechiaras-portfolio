@@ -2,6 +2,7 @@
 title: "Calibrated trust, ten years early"
 date: "2026-12-10"
 description: "The design question behind agentic AI, when to accept what an automated system tells you, was specified in defense research a decade before the industry needed it. I spent three years designing interfaces for it."
+metaDescription: "When to accept what an automated system tells you was a defense research question a decade before agentic AI. I spent three years designing for it."
 author: "Dan Dechiara"
 image: "/images/blog/calibrated-trust-ten-years-early.webp"
 imageWidth: "1280"

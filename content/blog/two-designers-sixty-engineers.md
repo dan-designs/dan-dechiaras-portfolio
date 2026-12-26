@@ -2,6 +2,7 @@
 title: "Two designers, sixty engineers"
 date: "2026-12-10"
 description: "At Campspot, two staff product designers cover 6+ product surfaces alongside roughly 60 engineers. At that ratio, a design system and an agent pipeline are not nice-to-haves. They are the only way the surface area gets covered."
+metaDescription: "At Campspot, two staff product designers cover 6+ product surfaces alongside roughly 60 engineers. A design system and an agent pipeline make it work."
 author: "Dan Dechiara"
 image: "/images/blog/two-designers-sixty-engineers.webp"
 imageWidth: "1280"

@@ -9,8 +9,10 @@ import {marked} from 'marked';
  */
 function markdownPosts(): Plugin {
   const REQUIRED = ['title', 'date', 'description'];
+  let building = false;
   return {
     name: 'markdown-posts',
+    configResolved(config) { building = config.command === 'build'; },
     transform(source, id) {
       if (!id.endsWith('.md')) return null;
       const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -23,6 +25,9 @@ function markdownPosts(): Plugin {
       const missing = REQUIRED.filter(key => !frontmatter[key]);
       if (missing.length) throw new Error(`${id}: frontmatter is missing ${missing.join(', ')}`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(frontmatter.date)) throw new Error(`${id}: date must be YYYY-MM-DD`);
+      // content/blog/drafts is readable on the dev server only: a build gets nothing, so no text can leak
+      if (building && id.includes('/drafts/')) return {code: 'export default null;', map: null};
+      if (building && match[2].includes('TODO(')) throw new Error(`${id}: published with a TODO still in it`);
       const html = marked.parse(match[2], {async: false});
       return {code: `export default ${JSON.stringify({frontmatter, html})};`, map: null};
     },

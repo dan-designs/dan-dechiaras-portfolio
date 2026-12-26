@@ -6,13 +6,19 @@ const caseStudy: CaseStudy = {
   slug: "design-system-audit",
   title: "The Design System Audit",
   metric: "Design Systems · AI Context · Measurement",
+  // TODO(dan): confirm dates. The card starts Mar 2026; the page places the audit in late 2026 and token adoption over "the following seven months"
   timeframe: "Since Mar 2026",
   status: "Living system",
   statusShort: "Living",
   tags: ["Design Systems", "Design Tokens", "AI Context", "Benchmarking"],
+  ai: true,
+  summary: "A controlled 90-session benchmark took first-pass design system adherence from 54.3% to 95.1%.",
+  categories: ["infra", "ai"],
   problem: "A three-year-old design system had accumulated guidance nobody had re-tested. A controlled 90-session benchmark took first-pass adherence from 54.3% to 95.1% while cutting input token spend 59.6%.",
   arc: { name: "Maturing the Campspot Ecosystem" },
   ariaLabel: "Chart: in a controlled 90-session benchmark, first-pass design system adherence rose from 54.3% with the MVP guidance to 95.1% with the V2 guidance, up 40.8 points.",
+  cardMetric: { value: "54.3% → 95.1%", label: "First-pass adherence", status: "measured", method: "Controlled 90-session benchmark, MVP vs. V2 guidance" },
+  // TODO(dan): image. Until there is one, this chart is the card's picture
   cardVisual: (
     <BeforeAfterBars
       title="First-pass design system adherence rose from 54.3% to 95.1%, up 40.8 points"
@@ -37,9 +43,9 @@ const caseStudy: CaseStudy = {
     />
   ),
   metrics: [
-    { value: "54.3% → 95.1%", label: "First-pass design system adherence", description: "In a controlled 90-session benchmark, MVP guidance vs. V2 guidance." },
-    { value: "-59.6%", label: "Input token spend", description: "In a controlled 90-session benchmark, V2 guidance vs. MVP guidance." },
-    { value: "45.7% → 73.8%", label: "Color token adoption", description: "Measured in the component library over seven months." },
+    { value: "54.3% → 95.1%", label: "First-pass design system adherence", status: "measured", method: "In a controlled 90-session benchmark, MVP guidance vs. V2 guidance." },
+    { value: "-59.6%", label: "Input token spend", status: "measured", method: "In a controlled 90-session benchmark, V2 guidance vs. MVP guidance." },
+    { value: "45.7% → 73.8%", label: "Color token adoption", status: "measured", method: "Measured in the component library over seven months." },
   ],
   content: [
     {

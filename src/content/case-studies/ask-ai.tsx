@@ -11,19 +11,22 @@ const caseStudy: CaseStudy = {
   status: "Living system",
   statusShort: "Living",
   tags: ["Claude", "Agent Design", "Prompt Caching", "Evals", "Accessibility"],
+  ai: true,
+  summary: "One Claude agent that answers only from this site, cites every claim, and is held to 91 eval cases.",
+  categories: ["trust", "ai"],
   problem: "An AI assistant held to a test suite: 91 eval cases graded against written rubrics, 98.9% on the latest run, guarding one Claude agent that answers only from this site and cites every claim.",
   llmsDetail: [
     "Eval suite: 91 cases run against the real model (every curated question, false premises, off-limits topics, prompt injection, page context, retracted-claim guards, and style rules), scripted checks plus a second Claude model grading against written rubrics.",
     "Pass rate: 98.9% on the latest run (90 of 91), up from 84% on the first run. The suite runs before any change to the assistant or the content it cites ships.",
     "Grounding: Claude Haiku 5.5 reads the whole compiled site on every question, cites each claim, and the server drops any citation it cannot verify.",
   ],
-  cardMetric: { value: 98.9, decimals: 1, suffix: "%", label: "Eval pass rate, latest run of 91 cases", bar: 98.9 },
+  cardMetric: { value: "98.9%", label: "Eval pass rate, latest run of 91 cases", status: "measured", bar: 98.9 },
   imageUrl: "https://res.cloudinary.com/datad8tms/image/upload/v1796852512/Ask_AI_mlynet.png",
   altText: "The Ask AI about Dan page on this site. Under the heading and a Powered by Claude label, a chat panel titled Start with a question offers three quick overview questions, buttons for recruiters, hiring managers, and designers or engineers, and a field to ask your own question. Below it, a How this works section begins.",
   metrics: [
-    { value: "84% → 98.9%", label: "Eval pass rate", description: "First run vs. latest run of the suite, now 91 cases, graded against written rubrics." },
-    { value: "~1.4s", label: "Median answer time", description: "Across the full eval suite, with the site's knowledge read from cache." },
-    { value: "+2 KB", label: "First-load JavaScript", description: "Gzipped. The chat panel loads only when someone opens it." },
+    { value: "84% → 98.9%", label: "Eval pass rate", status: "measured", denominator: "90 of 91 cases on the latest run", method: "First run vs. latest run of the suite, graded against written rubrics." },
+    { value: "~1.4s", label: "Median answer time", status: "measured", method: "Across the full eval suite, with the site's knowledge read from cache." },
+    { value: "+2 KB", label: "First-load JavaScript", status: "measured", detail: "Gzipped. The chat panel loads only when someone opens it." },
   ],
   content: [
     {

@@ -36,3 +36,9 @@ export const CASE_STUDIES: CaseStudy[] = [
 if (CASE_STUDIES.length > MAX_CASE_STUDIES) {
   throw new Error(`CASE_STUDIES has ${CASE_STUDIES.length} entries; the site is sized for ${MAX_CASE_STUDIES}.`);
 }
+
+/** Cards are laid out for a summary this long */
+const MAX_SUMMARY = 110;
+for (const { slug, summary } of CASE_STUDIES) {
+  if (summary.length > MAX_SUMMARY) throw new Error(`The summary of "${slug}" is ${summary.length} characters; the limit is ${MAX_SUMMARY}.`);
+}

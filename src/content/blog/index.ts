@@ -4,9 +4,13 @@ export interface BlogPost {
   /** URL segment, from the file name: content/blog/<slug>.md -> /blog/<slug> */
   slug: string;
   title: string;
+  /** Not published: the file is in content/blog/drafts, which only the dev server reads */
+  draft: boolean;
   /** YYYY-MM-DD */
   date: string;
   description: string;
+  /** For search results and link previews, 155 characters at most; the description, unless that is too long */
+  metaDescription: string;
   /** Rendered at build time by the markdown-posts plugin in vite.config.ts */
   html: string;
   /** Byline; defaults to the site owner */
@@ -19,7 +23,7 @@ export interface BlogPost {
 
 interface MarkdownModule {
   frontmatter: {
-    title: string; date: string; description: string; author?: string; tags?: string;
+    title: string; date: string; description: string; metaDescription?: string; author?: string; tags?: string;
     image?: string; imageAlt?: string; imageCredit?: string; imageCreditUrl?: string;
     /** Where the photo came from (Unsplash, Pexels) and its page there; plus the self-hosted file's pixel size */
     imageSource?: string; imageSourceUrl?: string; imageWidth?: string; imageHeight?: string;
@@ -30,14 +34,18 @@ interface MarkdownModule {
 }
 
 const modules = import.meta.glob<MarkdownModule>('/content/blog/*.md', { eager: true, import: 'default' });
+const drafts = import.meta.env.DEV
+  ? import.meta.glob<MarkdownModule>('/content/blog/drafts/*.md', { eager: true, import: 'default' })
+  : {};
 
-/** Every post in content/blog, newest first */
-export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
+const ALL_POSTS: BlogPost[] = Object.entries({ ...modules, ...drafts })
   .map(([file, { frontmatter, html }]) => ({
     slug: file.split('/').pop()!.replace(/\.md$/, ''),
     title: frontmatter.title,
+    draft: file.includes('/drafts/'),
     date: frontmatter.date,
     description: frontmatter.description,
+    metaDescription: frontmatter.metaDescription || frontmatter.description,
     html,
     author: frontmatter.author || 'Dan Dechiara',
     tags: (frontmatter.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),
@@ -52,6 +60,12 @@ export const BLOG_POSTS: BlogPost[] = Object.entries(modules)
       : undefined,
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
+
+/** Every published post in content/blog, newest first */
+export const BLOG_POSTS = ALL_POSTS.filter(post => !post.draft);
+
+/** One post by its URL. On the dev server this finds drafts too, so they can be read in place */
+export const findPost = (slug: string) => ALL_POSTS.find(post => post.slug === slug);
 
 /** "2026-11-30" -> "Nov 30, 2026", fixed to UTC so prerendered HTML matches hydration */
 export const formatPostDate = (date: string) =>

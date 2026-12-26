@@ -88,7 +88,7 @@ function pageChunks(route, html) {
   main.querySelectorAll('script,style,svg,button,video,form,nav,[aria-hidden="true"]').forEach((n) => n.remove());
   // Keep adjacent inline elements ("Campspot" + "Mar 2026") from running together
   main.querySelectorAll('span,time,a').forEach((n) => n.insertAdjacentHTML('afterend', ' '));
-  const title = clean(root.querySelector('title')?.text || route).replace(/ \| Dan Dechiara$/, '');
+  const title = clean(root.querySelector('title')?.text || route).replace(/ \| Dan Dechiara(?:, .*)?$/, '');
   const used = new Set();
   const sections = sectionsOf(main).filter(({ heading, chars, linkChars }) =>
     chars > 0 && linkChars / chars <= MAX_LINK_SHARE && !EXCLUDED_SECTIONS.has(`${route}#${heading}`));

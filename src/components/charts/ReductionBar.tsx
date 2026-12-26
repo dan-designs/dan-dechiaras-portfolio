@@ -46,19 +46,19 @@ export default function ReductionBar({
       data-motion={motion}
       className={`${SVG_CLASS} ${className}`}
     >
-      <title id={`${id}-title`}>{title}</title>
-      <desc id={`${id}-desc`}>{desc}</desc>
+      <title id={`${id}-title`}>{title}</title>{' '}
+      <desc id={`${id}-desc`}>{desc}</desc>{' '}
 
-      <text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>
-      {note && <text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>}
+      <text x={0} y={12} fontSize={11} className={LABEL}>{heading}</text>{' '}
+      {note && <><text x={0} y={27} fontSize={9} className={NOTE}>{note}</text>{' '}</>}
       <text x={W} y={30} fontSize={26} textAnchor="end" className={`${NUMERAL} fill-accent`} {...countAttributes(reduction, decimals, '-', '%')}>
         {formatCount(reduction, decimals, '-', '%')}
-      </text>
+      </text>{' '}
 
-      <text x={0} y={BASELINE_Y - 6} fontSize={9} className={LABEL}>{baselineLabel}</text>
+      <text x={0} y={BASELINE_Y - 6} fontSize={9} className={LABEL}>{baselineLabel}</text>{' '}
       <rect x={0} y={BASELINE_Y} width={W} height={BAR_H} className="fill-neutral-700" />
 
-      <text x={0} y={RESULT_Y - 6} fontSize={9} className={LABEL}>{resultLabel}</text>
+      <text x={0} y={RESULT_Y - 6} fontSize={9} className={LABEL}>{resultLabel}</text>{' '}
       <rect x={0} y={RESULT_Y} width={W} height={BAR_H} className="fill-neutral-800" />
       <rect x={0} y={RESULT_Y} width={W * share} height={BAR_H} className={ACCENT_FILL} style={shrinkFrom} data-anim="shrink-x" />
     </svg>
