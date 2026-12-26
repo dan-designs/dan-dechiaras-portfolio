@@ -451,7 +451,7 @@ html[data-variant="sequencer"] body {
   .seq-role-name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; font-size: 13px; letter-spacing: 0; }
   .seq-role-title { display: none; }
   .seq-role-clip > .seq-ai-mark { left: 0; right: 0; justify-content: center; gap: 3px; }
-  .seq-role-clip > .seq-role-name:has(~ .seq-ai-mark) { margin-top: 13px; font-size: 12px; }
+  .seq-role-clip > .seq-ai-mark ~ .seq-role-name { margin-top: 13px; font-size: 12px; }
 }
 /* The shortest one reaches into the gap before it, so it is never under 24px to press */
 @container (max-width: 14px) {

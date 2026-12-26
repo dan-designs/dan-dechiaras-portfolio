@@ -162,13 +162,14 @@ export function SeqHome() {
                     type="button"
                     className={`seq-role-clip${r.ai ? ' is-ai' : ''}${!role && r.projects.includes(selected) ? ' is-context' : ''}`}
                     aria-pressed={r.id === roleId}
-                    aria-label={`${r.name}, ${r.role}${r.ai ? ', AI work included' : ''}, ${r.company === r.name ? '' : `${r.company}, `}${r.period.replace(' - ', ' to ')}`}
+                    aria-label={`${r.ai ? 'AI: ' : ''}${r.name}, ${r.role}, ${r.company === r.name ? '' : `${r.company}, `}${r.period.replace(' - ', ' to ')}`}
                     onClick={() => chooseRole(r.id)}
                     style={{ ['--start' as string]: r.start, ['--length' as string]: r.length, ['--lane' as string]: r.lane }}
                   >
+                    {/* First, as in the label: narrow clips hide the title, and what shows must still match what is announced */}
+                    {r.ai && <AiMark silent />}{' '}
                     <span className="seq-role-name">{r.name}</span>{' '}
-                    <span className="seq-role-title">{r.role}</span>{' '}
-                    {r.ai && <AiMark silent />}
+                    <span className="seq-role-title">{r.role}</span>
                   </button>
                 ))}
               </div>
