@@ -14,8 +14,9 @@ export const PATTERNS = [
 export type Pattern = (typeof PATTERNS)[number]['id'];
 export type LightColor = 'colored' | 'warm';
 
-/** Steady to start, so nothing moves until the visitor picks a pattern (WCAG 2.2.2) */
-export const DEFAULT_PATTERN: Pattern = 'steady';
+/** Dan's pick. It moves on its own, so the arrows under the photo, one of which goes straight to Steady,
+ *  and the switch in Settings are what let a visitor stop it (WCAG 2.2.2). With reduced motion the lights hold still */
+export const DEFAULT_PATTERN: Pattern = 'twinkle';
 export const DEFAULT_COLOR: LightColor = 'colored';
 
 // ---------- Look ----------

@@ -70,12 +70,3 @@ export interface CaseStudyArc {
   /** Shared by every part of the arc, e.g. "Maturing the Campspot Ecosystem" */
   name: string;
 }
-
-export interface ProcessTool {
-  tool: string;
-  use: string;
-  step: number;
-  type: string;
-  description: string;
-  strengths: string;
-}

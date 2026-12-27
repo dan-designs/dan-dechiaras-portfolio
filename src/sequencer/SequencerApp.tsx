@@ -10,8 +10,7 @@ import { LabBoot } from '../lab/LabBoot';
 import { LabNote } from '../lab/LabNote';
 import { activeVariant, isoWeek } from '../lab/variants';
 import { LanguageKeys } from './Language';
-import { A11yDashboard, A11yExplainerCard, LighthouseFooter, ToolModal, WorkflowModal, useMediaQuery } from '../App';
-import type { ProcessTool } from '../content/types';
+import { A11yDashboard, A11yExplainerCard, LighthouseFooter, useMediaQuery } from '../App';
 import { SeqContext, Wire } from './shared';
 // The Sequencer's fonts and styles travel with this chunk, so Classic never loads them.
 // On a prerendered Sequencer page, scripts/prerender.mjs links the same file in the <head> before first paint.
@@ -75,20 +74,6 @@ export default function SequencerApp() {
     return () => {
       observer.disconnect();
       document.documentElement.style.removeProperty('--seq-head-h');
-    };
-  }, []);
-
-  // The AI workflow and tool dialogs are Classic's own, opened by the same events
-  const [tool, setTool] = useState<ProcessTool | null>(null);
-  const [workflow, setWorkflow] = useState(false);
-  useEffect(() => {
-    const onTool = (e: Event) => setTool((e as CustomEvent).detail);
-    const onWorkflow = () => setWorkflow(true);
-    window.addEventListener('open-tool', onTool);
-    window.addEventListener('open-workflow', onWorkflow);
-    return () => {
-      window.removeEventListener('open-tool', onTool);
-      window.removeEventListener('open-workflow', onWorkflow);
     };
   }, []);
 
@@ -212,8 +197,6 @@ export default function SequencerApp() {
             <Link href={pagePath('connect')} className="seq-btn seq-btn-outline">Get in touch ▸</Link>
           </div>
         </footer>
-        {tool && <ToolModal tool={tool} onClose={() => setTool(null)} />}
-        {workflow && <WorkflowModal onClose={() => setWorkflow(false)} />}
       </div>
     </SeqContext.Provider>
   );
