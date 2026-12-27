@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, caseStudyPath, pagePath } from '../router';
+import { Link, blogPostPath, caseStudyPath, pagePath } from '../router';
 import { askAI } from '../ask/askEvents';
 import { FIRST_YEAR, YEARS, TRACKS, PATTERNS, PROJECTS, ROLES, trackLanes, projectBySlug, type Pattern } from './data';
 import { AiMark, HeadlineFigure, Wire, XrayNotes } from './shared';
@@ -8,6 +8,7 @@ import { OptimizedImage } from '../App';
 import { HERO_PORTRAIT } from '../images';
 import { RoleList } from './RoleList';
 import { ProjectList } from './ProjectList';
+import { BLOG_POSTS } from '../content/blog';
 import { ETHOS, ETHOS_TITLE, HOME_BODY, HOME_CLOSING, HOME_STATEMENT, PRINCIPLES, PROJECTS_INTRO } from '../content/home';
 
 const STEP_MS = 5000;
@@ -305,7 +306,7 @@ export function SeqHome() {
       <section aria-labelledby="seq-intro-h" className="seq-panel seq-note-panel">
         <h2 id="seq-intro-h" className="seq-display seq-note-h">Hey, I'm Dan!</h2>
         <div className="seq-prose">{[HOME_STATEMENT, HOME_BODY, HOME_CLOSING].map(line => <p key={line}>{line}</p>)}</div>
-        <button type="button" className="seq-btn seq-btn-outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>AI Workflows ▸</button>
+        <Link href={blogPostPath(BLOG_POSTS[0].slug)} className="seq-btn seq-btn-outline">Read the latest post ▸</Link>
       </section>
 
       <section aria-labelledby="seq-ethos-h" data-place="ethos" className="seq-panel seq-note-panel">

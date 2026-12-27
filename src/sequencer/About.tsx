@@ -151,7 +151,7 @@ export function SeqAbout() {
               <li key={tier.label}><p className="seq-eyebrow">{tier.label}</p><p className="seq-display seq-principle-h">{tier.name}</p><p>{tier.detail}</p></li>
             ))}
           </ul>
-          <div className="seq-prose"><p>{AI_WORKFLOW.tiersNote}</p></div>
+          <div className="seq-prose"><p>{AI_WORKFLOW.tiersNote}</p><p>{AI_WORKFLOW.prototyping}</p></div>
           <h3 id="seq-stack-h" className="seq-eyebrow">Stack</h3>
           <ul aria-labelledby="seq-stack-h" className="seq-tags">{AI_WORKFLOW.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
           <div className="seq-prose"><p><strong>{AI_WORKFLOW.closing}</strong></p></div>

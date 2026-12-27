@@ -63,8 +63,8 @@ the work from the start.
   choice.
 - If your system asks for reduced motion, the snow starts off and the lights
   hold still.
-- The lights start steady. They only move if you pick a pattern, with the arrows
-  under my photo.
+- The lights twinkle to start. The arrows under my photo change the pattern, and
+  Steady stops the motion.
 - Links, buttons and text selection all work through the snow.
 - Both load after the page does, so nobody waits on a snowflake.
 

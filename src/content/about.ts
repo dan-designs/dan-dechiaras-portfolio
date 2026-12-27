@@ -42,7 +42,8 @@ export const AI_WORKFLOW = {
     { label: 'Tier 2', name: 'Lighter skills version', detail: 'Packaged as skills, with a far lower bar to entry.' },
   ],
   tiersNote: 'I ship it in two tiers, a full IDE version and a lighter skills version, so using it does not require being able to have built it. 5 of 8 people on the product team run it.',
-  stack: ['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Dovetail', 'Maze'],
+  prototyping: 'I use AI to build live, functional prototypes, because testing on a Figma prototype limits what you can learn. Once users have validated one in Maze, I bring it back into Figma through MCP or a code-to-Figma plugin to refine components, finalize the design, and prep the handoff. Developers get code snippets and keep full ownership of the production environment.',
+  stack: ['Claude', 'Claude Code', 'MCP', 'Figma', 'GitHub', 'VS Code', 'Storybook', 'Vercel', 'CodeRabbit', 'Jira', 'Confluence', 'Rovo', 'Dovetail', 'Maze', 'Gemini', 'Google AI Studio', 'ChatGPT', 'Grammarly'],
   closing: 'Guidance drifts from the codebase, and drifted guidance costs you. I benchmark mine rather than assuming it works.',
 };
 

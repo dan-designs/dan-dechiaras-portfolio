@@ -1,20 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
-  Eye, Zap, ArrowRight, CheckCircle2, 
+  Eye, ArrowRight, CheckCircle2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
-  Minus, Plus, RefreshCw, Pause, Play, Sparkles, GraduationCap,
+  Minus, Plus, Pause, Play, Sparkles, GraduationCap,
   House, UserRound, BriefcaseBusiness, Newspaper, MessageCircle, Snowflake, Lightbulb
 } from 'lucide-react';
 import { MetricCounter } from './components/charts';
 import { MetricNote, MetricStat, MetricStatusTag, metricSize } from './components/Metric';
 import lighthouse from './data/lighthouse.json';
-import { PROCESS_TOOLS } from './content/process-tools';
 import { CASE_STUDIES as PROJECTS } from './content/case-studies';
-import type { CaseStudy, CaseStudySection, ProcessTool } from './content/types';
-import { Link, useRouter, parseRoute, pagePath, caseStudyPath } from './router';
+import type { CaseStudy, CaseStudySection } from './content/types';
+import { Link, useRouter, parseRoute, pagePath, caseStudyPath, blogPostPath } from './router';
+import { BLOG_POSTS } from './content/blog';
 import { getPageMeta } from './seo';
 import { BlogIndexPage, BlogPostPage } from './pages/Blog';
 import { RabbitHolePage } from './pages/RabbitHole';
@@ -666,8 +666,6 @@ function ClassicApp() {
   // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
   const [language, setLanguage] = useState('English');
   useEffect(() => setLanguage(getInitialLanguage()), []);
-  const [selectedTool, setSelectedTool] = useState<ProcessTool | null>(null);
-  const [showWorkflowModal, setShowWorkflowModal] = useState(false);
 
   const isTablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
   const isMobile = useMediaQuery('(max-width: 767px)');
@@ -675,22 +673,6 @@ function ClassicApp() {
   useEffect(() => { if (isDesktop) setIsMenuOpen(false); }, [isDesktop]);
   // A case study with its own floating button: Ask AI sits above it, and the footer leaves room for both
   const hasProjectButton = selectedProject !== null && !!PROJECTS.find(p => p.id === selectedProject)?.figmaLink;
-
-  useEffect(() => {
-    const handleOpenTool = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      setSelectedTool(customEvent.detail);
-    };
-    const handleOpenWorkflow = () => setShowWorkflowModal(true);
-    
-    window.addEventListener('open-tool', handleOpenTool);
-    window.addEventListener('open-workflow', handleOpenWorkflow);
-    
-    return () => {
-      window.removeEventListener('open-tool', handleOpenTool);
-      window.removeEventListener('open-workflow', handleOpenWorkflow);
-    };
-  }, []);
 
   useEffect(() => {
     const addGoogleTranslateScript = () => {
@@ -1198,257 +1180,6 @@ function ClassicApp() {
       </footer>
 
       <div id="google_translate_element" aria-hidden="true" style={{ display: 'none' }}></div>
-      
-      {selectedTool && (
-        <ToolModal tool={selectedTool} onClose={() => setSelectedTool(null)} />
-      )}
-      
-      {showWorkflowModal && (
-        <WorkflowModal onClose={() => setShowWorkflowModal(false)} />
-      )}
-    </div>
-  );
-}
-
-export function ToolModal({ tool, onClose }: { tool: ProcessTool | null, onClose: () => void }) {
-  // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-
-  useEffect(() => {
-    if (!tool) return;
-    
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current();
-      
-      if (e.key === 'Tab') {
-        const modal = document.getElementById('tool-modal');
-        if (!modal) return;
-        
-        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        const firstElement = focusableElements[0] as HTMLElement;
-        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            lastElement.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            firstElement.focus();
-            e.preventDefault();
-          }
-        }
-      }
-    };
-
-    // Remember the control that opened the modal so focus can return to it on close
-    const trigger = document.activeElement as HTMLElement | null;
-    document.addEventListener('keydown', handleKeyDown);
-    
-    // Focus the modal when it opens
-    const modal = document.getElementById('tool-modal');
-    if (modal) modal.focus();
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      trigger?.focus();
-    };
-  }, [tool]);
-
-  if (!tool) return null;
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tool-modal-title">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true"></div>
-      <div id="tool-modal" tabIndex={-1} className="relative bg-surface border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
-        <div className="sticky top-0 bg-surface/90 backdrop-blur-md border-b border-line p-4 sm:p-6 flex justify-between items-center z-10">
-          <div className="flex items-center gap-3">
-            {tool.step > 0 && (
-              <div className="w-8 h-8 bg-line text-accent rounded-full flex items-center justify-center font-bold text-sm" aria-hidden="true">
-                {tool.step}
-              </div>
-            )}
-            <h2 id="tool-modal-title" className="heading-4 text-ink">{tool.tool}</h2>
-          </div>
-          <button 
-            onClick={onClose}
-            className="p-2 text-muted hover:text-accent hover:bg-hover rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            aria-label="Close modal"
-          >
-            <X size={24} aria-hidden="true" />
-          </button>
-        </div>
-        
-        <div className="p-6 space-y-6">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 bg-accent/10 border border-accent/20 text-accent rounded-full text-xs font-mono uppercase tracking-widest">
-              {tool.type}
-            </span>
-            <span className="text-sm text-muted uppercase tracking-wider font-bold">
-              {tool.use}
-            </span>
-          </div>
-          
-          <div>
-            <h3 className="text-lg font-bold text-ink mb-2">Overview</h3>
-            <p className="body-base text-body">{tool.description}</p>
-          </div>
-          
-          <div>
-            <h3 className="text-lg font-bold text-ink mb-2">Strengths in Workflow</h3>
-            <p className="body-base text-body">{tool.strengths}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function WorkflowModal({ onClose }: { onClose: () => void }) {
-  // Keep onClose in a ref so parent re-renders don't re-run the effect and steal focus
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current();
-      
-      if (e.key === 'Tab') {
-        const modal = document.getElementById('workflow-modal');
-        if (!modal) return;
-        
-        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        const firstElement = focusableElements[0] as HTMLElement;
-        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            lastElement.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            firstElement.focus();
-            e.preventDefault();
-          }
-        }
-      }
-    };
-
-    // Remember the control that opened the modal so focus can return to it on close
-    const trigger = document.activeElement as HTMLElement | null;
-    document.addEventListener('keydown', handleKeyDown);
-    
-    // Focus the modal when it opens
-    const modal = document.getElementById('workflow-modal');
-    if (modal) modal.focus();
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      trigger?.focus();
-    };
-  }, []);
-
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="workflow-modal-title">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} aria-hidden="true"></div>
-      <div id="workflow-modal" tabIndex={-1} className="relative bg-surface border border-line rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl focus:outline-none">
-        <div className="sticky top-0 bg-surface/90 backdrop-blur-md border-b border-line p-4 sm:p-6 flex justify-between items-center z-10">
-          <div className="flex items-center gap-2 text-accent">
-            <Zap size={24} aria-hidden="true" />
-            <h2 id="workflow-modal-title" className="heading-4 text-ink">AI Tooling & Workflows</h2>
-          </div>
-          <button 
-            onClick={onClose}
-            className="p-2 text-muted hover:text-accent hover:bg-hover rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            aria-label="Close modal"
-          >
-            <X size={24} aria-hidden="true" />
-          </button>
-        </div>
-        
-        <div className="p-6 space-y-8">
-          <div>
-            <p className="body-base text-body mb-4">
-              I run AI across the entire product process, from ideation through prototyping, code refinement, and research synthesis. AI is the engine. The designer is still the architect, the reviewer, and the quality gate.
-            </p>
-            <p className="body-base text-body mb-4">
-              The point of these workflows is to produce live, functional prototypes for rigorous testing and validation, sidestepping the constraints that come with testing on Figma prototypes. I have shipped production products this way, and what I bring is the methodology, not the tool list.
-            </p>
-            <p className="body-base text-body mb-4">
-              After validating prototypes with users via Maze, I transpose the prototype to Figma using MCP or code-to-Figma plugins to refine components, finalize designs, and prep files for handoff. This has empowered me to routinely deliver code snippets while ensuring developers retain full ownership of the production environment.
-            </p>
-            <p className="body-base text-body mb-4">
-              At Campspot I built design-to-code and <a href="https://blog.bytebytego.com/p/figma-design-to-code-code-to-design?utm_campaign=post&utm_medium=web" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">code-to-design workflows</a> through MCP, and set them up from a template so any coworker can run their own instance.
-            </p>
-            <img 
-              src="https://res.cloudinary.com/datad8tms/image/upload/v1777920710/Screenshot_2026-05-04_at_2.50.36_PM_byv8vw.png"
-              alt="Multi-agent AI workflow routing and configuration using MCP" 
-              className="w-full rounded-xl border border-line shadow-md my-6"
-            />
-            <p className="body-base text-body mb-6">
-              While adapting to these workflows, I am shifting design strategies to best integrate AI tools while respecting compliance, security, and privacy when doing sensitive work. This paradigm shift was a driving factor behind the <span className="text-accent font-bold">INFOLINES</span> project, which was a 1-month sprint utilizing purely Gemini and Google AI Studio to achieve an efficient generation and prototyping flow.
-            </p>
-          </div>
-          
-          <div>
-            <h3 className="heading-5 text-ink mb-4 border-b border-line pb-2">Toolkit</h3>
-            <div className="flex flex-wrap gap-2">
-              {PROCESS_TOOLS.filter(t => t.tool !== 'Claude Design / Figma').sort((a, b) => a.tool.localeCompare(b.tool)).map(tool => (
-                <button 
-                  key={tool.tool} 
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-tool', { detail: tool }))}
-                  className="px-3 py-1 bg-canvas border border-line rounded-full text-xs font-mono text-muted hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  {tool.tool}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="heading-5 text-ink mb-4 border-b border-line pb-2">The Process Loop</h3>
-            <ol className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                PROCESS_TOOLS.find(t => t.tool === 'Gemini'),
-                PROCESS_TOOLS.find(t => t.tool === 'Claude Design / Figma'),
-                PROCESS_TOOLS.find(t => t.tool === 'Grammarly'),
-                PROCESS_TOOLS.find(t => t.tool === 'Claude Code'),
-                PROCESS_TOOLS.find(t => t.tool === 'VS Code'),
-                PROCESS_TOOLS.find(t => t.tool === 'GitHub'),
-                PROCESS_TOOLS.find(t => t.tool === 'Vercel'),
-                PROCESS_TOOLS.find(t => t.tool === 'Maze'),
-                PROCESS_TOOLS.find(t => t.tool === 'Dovetail')
-              ].map((step) => step && (
-                <li 
-                  key={step.tool} 
-                  className="text-left bg-canvas border border-[#333] p-4 rounded-lg shadow-md relative"
-                >
-                  <div className="absolute -top-2 -left-2 w-5 h-5 bg-line text-muted rounded-full flex items-center justify-center font-bold text-[10px]" aria-hidden="true">
-                    {step.step}
-                  </div>
-                  <h4 className="font-bold text-ink text-sm mt-1">{step.tool}</h4>
-                  <p className="text-[10px] text-muted mt-1 uppercase tracking-wider">{step.use}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-6 flex flex-col items-center gap-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 border border-accent/20 text-accent rounded-full text-xs font-mono uppercase tracking-widest">
-                <RefreshCw size={12} /> Loop & Refine
-              </div>
-              <div className="bg-canvas border border-accent/20 rounded-xl p-4 w-full max-w-2xl">
-                <h4 className="font-bold text-accent mb-2 flex items-center gap-2">
-                  <CheckCircle2 size={16} /> Security & Privacy First
-                </h4>
-                <p className="text-sm text-muted">
-                  Security and privacy come first. The Head of Security, the C-suite, and leadership sign off before any prompt touches proprietary data, and before any AI-generated code reaches production.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -1493,16 +1224,16 @@ function WelcomePage({ showA11y, snow, lights }: { showA11y: boolean, snow?: Rea
             <p data-snow-surface="text" className="heading-2 mb-6 text-ink">
               Hey <span aria-hidden="true">👋</span> I'm <span className="text-accent">Dan!</span>
             </p>
-            <h1 id="hero-heading" data-snow-surface="text" className="body-base text-body mb-4" tabIndex={-1}>{HOME_STATEMENT}</h1>
-            <p data-snow-surface="text" className="body-base text-body mb-4">{HOME_BODY}</p>
-            <p data-snow-surface="text" className="body-base text-body mb-8">{HOME_CLOSING}</p>
+            <h1 id="hero-heading" data-snow-surface="text" className="body-base font-bold text-body mb-4" tabIndex={-1}>{HOME_STATEMENT}</h1>
+            <p data-snow-surface="text" className="body-base font-bold text-body mb-4">{HOME_BODY}</p>
+            <p data-snow-surface="text" className="body-base font-bold text-body mb-8">{HOME_CLOSING}</p>
             <div className="flex flex-wrap gap-4">
               <Button data-snow-surface="box" variant="primary" href={pagePath('work')}>
                 View work
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>{' '}
-              <Button data-snow-surface="box" variant="outline" onClick={() => window.dispatchEvent(new CustomEvent('open-workflow'))}>
-                AI Workflows
+              <Button data-snow-surface="box" variant="outline" href={blogPostPath(BLOG_POSTS[0].slug)}>
+                Read the latest post
               </Button>
             </div>
           </div>
@@ -1696,6 +1427,10 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                   {AI_WORKFLOW.tiersNote}
                 </p>
               </div>
+
+              <p>
+                {AI_WORKFLOW.prototyping}
+              </p>
 
               <div className="flex flex-wrap items-center gap-2">
                 <span id="ai-workflow-stack" className="text-xs font-mono text-muted">Stack:</span>
