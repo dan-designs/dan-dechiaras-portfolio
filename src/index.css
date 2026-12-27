@@ -253,7 +253,6 @@ body {
    always show. */
 html { scroll-padding-top: 57px; } /* the sticky header */
 html { scroll-padding-bottom: 150px; } /* the floating buttons, so keyboard focus never lands behind one (WCAG 2.4.11) */
-@media (max-width: 767px) { html:not([data-mode="lab"]) { scroll-padding-top: 92px; } }
 /* Its own controls are already in view, so focusing one must not scroll the page to clear that padding */
 [data-site-header] :is(a, button, input) { scroll-margin-top: -200px; }
 .mode-switch {
@@ -311,6 +310,8 @@ html { scroll-padding-bottom: 150px; } /* the floating buttons, so keyboard focu
   transform: translateX(calc(var(--at) * (var(--fader-w) - var(--fader-cap))));
 }
 .mode-switch-cap::after { content: ''; position: absolute; top: 3px; bottom: 3px; left: 50%; width: 2px; margin-left: -1px; background: var(--color-canvas); }
+/* In the menu the switch fills the row, so the tip under Lab stays inside the drawer */
+.site-drawer .mode-switch { display: flex; justify-content: space-between; }
 /* The gap above the text belongs to the tip, so the pointer can cross onto it */
 .mode-tip { position: absolute; top: 100%; right: 0; z-index: 60; width: 270px; padding-top: 10px; white-space: normal; font-weight: 400; cursor: default; }
 .mode-tip[hidden] { display: none; }

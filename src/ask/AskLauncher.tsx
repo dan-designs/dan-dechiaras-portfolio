@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { ASK_EVENT, type AskRequest } from './askEvents';
+import { ASK_EVENT, announcePanel, onOtherPanel, type AskRequest } from './askEvents';
 
 // The panel, its question catalog, and the chat client load on first use, so
 // they add nothing to the first-load bundle
@@ -45,6 +45,13 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
     if (!open && returnFocus.current) { returnFocus.current = false; buttonRef.current?.focus(); }
   }, [open]);
 
+  // Classic's settings panel and this one never show together. Focus stays with the settings button
+  useEffect(() => { if (open) announcePanel('ask'); }, [open]);
+  useEffect(() => onOtherPanel('ask', () => {
+    setOpen(false);
+    try { sessionStorage.setItem(OPEN_KEY, '0'); } catch { /* private mode */ }
+  }), []);
+
   // "Try it" buttons anywhere on the page open the panel with their question asked
   useEffect(() => {
     const onAsk = (e: Event) => {
@@ -73,7 +80,7 @@ export function AskLauncher({ pageContext, raised }: { pageContext?: string; rai
         aria-expanded={open}
         aria-controls="ask-panel"
         data-snow-surface="box"
-        className={`fixed right-6 md:right-8 z-50 group flex items-center gap-2.5 rounded-full border border-line bg-surface text-ink pl-1.5 pr-4 py-1.5 shadow-glow-accent hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${raised ? 'bottom-24' : 'bottom-6 md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
+        className={`fixed right-6 md:right-8 z-50 group flex items-center gap-2.5 rounded-xl border border-line bg-surface text-ink pl-1.5 pr-4 py-1.5 shadow-glow-accent hover:border-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${raised ? 'bottom-24' : 'bottom-6 md:bottom-8'} ${open ? 'max-md:hidden' : ''}`}
       >
         <span className="ask-orb flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-surface text-accent" aria-hidden="true">
           <Sparkles size={18} fill="currentColor" strokeWidth={1.5} />

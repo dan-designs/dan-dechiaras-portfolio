@@ -85,7 +85,7 @@ export function BlogIndexPage({ showA11y }: { showA11y: boolean }) {
               {/* Icon-only; the accessible name stays "Filters" */}
               <span className="sr-only">Filters</span>
               {activeCount > 0 && (
-                <span className="absolute -top-2 -right-2 min-w-5 px-1.5 rounded-full bg-accent text-canvas text-xs font-mono font-bold leading-5 text-center">
+                <span className="absolute -top-2 -right-2 min-w-5 px-1.5 rounded-sm bg-accent text-canvas text-xs font-mono font-bold leading-5 text-center">
                   <span className="sr-only">, </span>{activeCount}<span className="sr-only"> active</span>
                 </span>
               )}

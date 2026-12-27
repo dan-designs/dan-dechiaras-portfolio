@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
-  Eye, ArrowRight, CheckCircle2, 
+  Eye, ArrowRight, Check, CheckCircle2, 
   Briefcase, Disc, Wrench, Mail, Phone, Linkedin, Globe, 
   ChevronRight, ArrowLeft, BarChart3, Layers, Accessibility, Rabbit,
   Menu, X, ChevronDown, ChevronUp, FileText, Download, Github, Instagram, Youtube,
@@ -26,7 +26,7 @@ import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
 import { flushSync } from 'react-dom';
-import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, useMode, type Mode } from './mode';
+import { ModeContext, applyMode, getLab, loadLab, persistMode, powerDown, requestBoot, requestSwitchFocus, takeSwitchFocus, useMode, type Mode } from './mode';
 import { capturePlace, holdWhileSettling, projectPlace, restorePlace, sectionPlace } from './places';
 import { HOME_BODY, HOME_CLOSING, HOME_STATEMENT, ETHOS, ETHOS_TITLE, PRINCIPLES, PROJECTS_INTRO } from './content/home';
 import { AI_WORKFLOW, CAMPSPOT_SCALE, DAN_KNOTS_URL, OUTSIDE, PROFICIENCIES, STORY, TEACHING_STATS, TEACHING_STORY, TIGHT_KNIT_URL } from './content/about';
@@ -346,7 +346,7 @@ export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isAct
           <h2 className="heading-4 text-accent flex items-center gap-2">
             <Eye size={20} /> A11Y X-RAY
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+          <button onClick={onClose} className="p-2 hover:bg-hover rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
             <X size={20} />
           </button>
         </div>
@@ -391,7 +391,7 @@ export function A11yDashboard({ isActive, onClose, isTablet, isMobile }: { isAct
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 id="sheet-title" className="heading-4 text-accent">A11Y X-RAY</h2>
-                <button onClick={onClose} className="p-2 hover:bg-hover rounded-full text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
+                <button onClick={onClose} className="p-2 hover:bg-hover rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close dashboard">
                   <X size={20} />
                 </button>
               </div>
@@ -473,7 +473,7 @@ export function VideoToggle({ isPlaying, onToggle, className = '' }: { isPlaying
   return (
     <button
       onClick={onToggle}
-      className={`absolute z-10 flex items-center justify-center w-11 h-11 rounded-full bg-surface/90 border border-faint text-ink hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      className={`absolute z-10 flex items-center justify-center w-11 h-11 rounded-lg bg-surface/90 border border-faint text-ink hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
       aria-label={isPlaying ? 'Pause video' : 'Play video'}
     >
       {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
@@ -662,6 +662,12 @@ function ClassicApp() {
   const lights = useLightSettings();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileWorkOpen, setIsMobileWorkOpen] = useState(false);
+  // Below desktop the Classic/Lab switch is inside the closed menu, so after a switch the menu button takes focus for it
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = menuButtonRef.current;
+    if (button && button.offsetParent !== null && takeSwitchFocus()) requestAnimationFrame(() => button.focus({ preventScroll: true }));
+  }, []);
 
   // Starts as English so prerendered HTML and hydration match; the googtrans cookie is read after mount
   const [language, setLanguage] = useState('English');
@@ -761,44 +767,24 @@ function ClassicApp() {
     document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
   }, [path]);
 
-  // Language, the A11Y X-Ray, and holiday extras: in the Settings panel on desktop, in the menu drawer below that
-  const settings = (inDrawer: boolean) => (
+  // The X-Ray and holiday extras, in the Settings panel at every size
+  const settings = (closePanel: () => void) => (
     <>
-      <section aria-labelledby="settings-language">
-        <h3 id="settings-language" className="label-base text-body mb-4">Language</h3>
-        <div role="group" aria-labelledby="settings-language" className="grid grid-cols-2 gap-2 notranslate">
-          {LANGUAGES.map(lang => (
-            <button
-              key={lang.code}
-              type="button"
-              lang={lang.code}
-              aria-pressed={language === lang.name}
-              onClick={() => handleLanguageChange(lang)}
-              className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors duration-300 ${FOCUS_RING} ${language === lang.name ? 'border-accent text-accent bg-accent/10' : 'border-line text-ink bg-surface hover:border-accent hover:text-accent'}`}
-            >
-              <span className="w-5 font-mono text-xs" aria-hidden="true">{lang.code.toUpperCase()}</span>{' '}
-              <span>{lang.name}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="settings-a11y">
-        <h3 id="settings-a11y" className="label-base text-body mb-4">Accessibility</h3>
+      <div>
         <button 
           role="switch"
           aria-checked={showA11yFeatures}
           onClick={() => {
-            // The drawer covers the page, so turning it on there closes the drawer to show the result
-            if (inDrawer && !showA11yFeatures) setIsMenuOpen(false);
+            // On phones the X-Ray opens a sheet over this corner, so the panel makes way for it
+            if (isMobile && !showA11yFeatures) closePanel();
             setShowA11yFeatures(!showA11yFeatures);
           }}
           aria-describedby="settings-xray"
-          className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-3 transition-all duration-300 border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
+          className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-xl px-4 py-3 transition-all duration-300 border relative ${showA11yFeatures ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(213,219,86,0.3)]' : 'bg-hover border-[#333] text-ink hover:border-[#555] hover:bg-[#222]'}`}
         >
           <Accessibility size={16} className={showA11yFeatures ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
           <span className="flex-1 text-left label-base cursor-pointer font-bold tracking-widest">
-            A11Y X-RAY
+            Accessibility X-Ray
           </span>
           <div 
             className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showA11yFeatures ? 'bg-accent group-hover:bg-accent-dark' : 'bg-faint group-hover:bg-[#8a8a8a]'}`}
@@ -806,25 +792,18 @@ function ClassicApp() {
             <span className={`inline-block h-3 w-3 transform rounded-full bg-canvas transition-transform ${showA11yFeatures ? 'translate-x-5' : 'translate-x-1'}`} />
           </div>
         </button>
-        <p id="settings-xray" className="body-sm text-muted mt-3">Shows how each page is built for assistive technology.</p>
-      </section>
+        <p id="settings-xray" className="body-sm text-muted mt-3">Labels this page to show how it's built for accessibility.</p>
+      </div>
 
       {(SNOW_ENABLED || LIGHTS_ENABLED) && (
         <section aria-labelledby="settings-holiday">
           <h3 id="settings-holiday" className="label-base text-body mb-4">Holiday</h3>
           <div className="space-y-5">
             {SNOW_ENABLED && (
-              <SettingSwitch id="settings-snow" icon={Snowflake} label="Snow" help="Holiday snow on the home page" on={snow.on} onChange={on => {
-                // As with the X-Ray: on the home page, turning it on closes the drawer to show the result
-                if (inDrawer && on && currentPage === 'welcome') setIsMenuOpen(false);
-                snow.setOn(on);
-              }} />
+              <SettingSwitch id="settings-snow" icon={Snowflake} label="Snow" help="Holiday snow on the home page" on={snow.on} onChange={snow.setOn} />
             )}
             {LIGHTS_ENABLED && (
-              <SettingSwitch id="settings-lights" icon={Lightbulb} label="Christmas lights" help="Strung along the top of the home page and around the photo" on={lights.on} onChange={on => {
-                if (inDrawer && on && currentPage === 'welcome') setIsMenuOpen(false);
-                lights.setOn(on);
-              }} />
+              <SettingSwitch id="settings-lights" icon={Lightbulb} label="Christmas lights" help="Strung along the top of the home page and around the photo" on={lights.on} onChange={lights.setOn} />
             )}
             {LIGHTS_ENABLED && lights.on && (
               <div role="group" aria-label="Light color" className="grid grid-cols-2 gap-2">
@@ -846,13 +825,6 @@ function ClassicApp() {
       )}
     </>
   );
-  const controlClass = `flex items-center gap-2 rounded-full bg-hover text-sm font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING}`;
-  const xrayMarker = showA11yFeatures && (
-    <span className="flex items-center gap-1.5 text-accent">
-      <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-      <span className="sr-only">X-Ray on</span>
-    </span>
-  );
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-accent selection:text-canvas font-sans">
@@ -865,9 +837,8 @@ function ClassicApp() {
       </a>
 
       {/* Header */}
-      <header data-site-header className="h-[92px] md:h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
-        {/* On phones the title takes the first row, the switch and menu the second */}
-        <div className="w-full px-4 min-[360px]:px-6 md:px-8 h-full flex max-md:flex-col justify-center md:justify-between md:items-center gap-1 md:gap-4 relative">
+      <header data-site-header className="h-[57px] border-b border-line sticky top-0 bg-canvas/90 backdrop-blur-md z-50">
+        <div className="w-full px-4 min-[360px]:px-6 md:px-8 h-full flex justify-between items-center gap-4 relative">
           <div className="relative flex items-center">
             <Logo />
             {showA11yFeatures && (
@@ -955,24 +926,23 @@ function ClassicApp() {
             </ul>
           </nav>
 
-          <div className="flex items-center max-md:justify-between gap-3 md:gap-4 z-10">
-            <ModeSwitch id="header" />
+          <div className="flex items-center z-10">
+            <div className="hidden lg:block">
+              <ModeSwitch id="header" />
+            </div>
 
-            <SettingsPanel className={`${controlClass} relative justify-center h-10 w-10`} xrayOn={showA11yFeatures}>
-              {settings(false)}
-            </SettingsPanel>
-
-            {/* Below desktop the nav is hidden, so one menu holds the pages and the settings */}
+            {/* Below desktop the nav is hidden, so one menu holds the pages and the Classic/Lab switch */}
             <button
+              ref={menuButtonRef}
               type="button"
-              className={`${controlClass} h-10 px-3 border border-faint hover:border-accent lg:hidden`}
+              data-menu-button
+              className={`flex items-center gap-2 rounded-lg bg-hover text-sm font-bold text-ink hover:text-accent ${PRESS} ${FOCUS_RING} h-10 px-3 border border-faint hover:border-accent lg:hidden`}
               onClick={() => setIsMenuOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={isMenuOpen}
             >
               <Menu size={18} aria-hidden="true" />{' '}
-              <span className="max-sm:sr-only">Menu</span>{' '}
-              {xrayMarker}
+              <span className="max-sm:sr-only">Menu</span>
             </button>
           </div>
         </div>
@@ -1067,7 +1037,9 @@ function ClassicApp() {
             </ul>
           </nav>
 
-          {settings(true)}
+          <div className="lg:hidden border-t border-line pt-8">
+            <ModeSwitch id="menu" />
+          </div>
       </SiteDrawer>
 
       <A11yDashboard isActive={showA11yFeatures} onClose={() => setShowA11yFeatures(false)} isTablet={isTablet} isMobile={isMobile} />
@@ -1085,12 +1057,26 @@ function ClassicApp() {
         {currentPage === 'not-found' && <NotFoundPage />}
       </main>
 
+      <SettingsPanel
+        xrayOn={showA11yFeatures}
+        raised={hasProjectButton}
+        xrayLabel={
+          <A11yTooltip
+            title="Named Icon Button"
+            description="The gear has no visible text, so hidden text names it for screen readers, and aria-expanded says whether its panel is open."
+            position="static"
+          />
+        }
+      >
+        {settings}
+      </SettingsPanel>
+
       {currentPage !== 'ask' && (
         <AskLauncher pageContext={path} raised={hasProjectButton} />
       )}
 
       {/* Footer */}
-      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${hasProjectButton ? 'pb-40' : 'pb-24'}`}>
+      <footer data-place="footer" className={`border-t border-line bg-canvas pt-12 mt-auto transition-all duration-300 ${isTablet && showA11yFeatures ? 'pl-[344px]' : ''} ${hasProjectButton ? 'pb-40' : 'pb-24'} ${showA11yFeatures ? 'lg:pb-60' : ''}`}>
         <div className="max-w-6xl mx-auto px-6 flex flex-col gap-12">
           {/* Row 1: site map and Lighthouse audit */}
           <div className={`flex flex-col ${showA11yFeatures ? 'lg:flex-row' : 'md:flex-row'} justify-between items-start gap-12`}>
@@ -1136,7 +1122,7 @@ function ClassicApp() {
             </div>
           </div>
 
-          {/* Row 2: social links, copyright, and micro CTA on one line; stacked and centered on small screens */}
+          {/* Row 2: social links, copyright, and languages on one line; stacked and centered on small screens */}
           <div className={`flex flex-col items-center gap-6 ${showA11yFeatures ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : 'md:grid md:grid-cols-[1fr_auto_1fr]'} pt-8 border-t border-line`}>
             <div className={`flex flex-wrap items-center justify-center ${showA11yFeatures ? 'lg:justify-start' : 'md:justify-start'} gap-4 font-mono text-sm`}>
               <a href="https://www.linkedin.com/in/dan-dechiara-b6131566/" target="_blank" rel="noopener noreferrer" className="p-3 -m-3 text-muted hover:text-accent transition-all duration-300 hover:scale-[1.05] active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm" aria-label="LinkedIn">
@@ -1168,13 +1154,21 @@ function ClassicApp() {
               <span>&copy; {new Date().getFullYear()} Dan Dechiara</span>{' '}
               <span>Built with accessibility in mind.</span>
             </p>
-            <TextLink
-              variant="accent"
-              href={pagePath('connect')}
-              className={showA11yFeatures ? 'lg:justify-self-end' : 'md:justify-self-end'}
-            >
-              Get in touch <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-            </TextLink>
+            <div role="group" aria-label="Select Language" className={`flex flex-wrap justify-center gap-2 notranslate ${showA11yFeatures ? 'lg:justify-end' : 'md:justify-end'}`}>
+              {LANGUAGES.map(lang => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  lang={lang.code}
+                  aria-pressed={language === lang.name}
+                  onClick={() => handleLanguageChange(lang)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors ${FOCUS_RING} ${language === lang.name ? 'border-accent text-accent font-bold' : 'border-line text-ink hover:border-accent hover:text-accent'}`}
+                >
+                  {language === lang.name && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                  {lang.name}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
@@ -1191,8 +1185,8 @@ function WelcomePage({ showA11y, snow, lights }: { showA11y: boolean, snow?: Rea
     : `pt-6 pb-12 ${showA11y ? 'lg:py-12' : 'md:py-12'}`;
   return (
     <div className="flex flex-col">
-      {/* Hero Section: at least the first screen, less the header (92px on phones, 57px from md) */}
-      <section data-place="hero" className={`min-h-[calc(100svh-92px)] md:min-h-[calc(100svh-57px)] flex flex-col justify-center relative ${heroPadding}`} aria-labelledby="hero-heading">
+      {/* Hero Section: at least the first screen, less the 57px header */}
+      <section data-place="hero" className={`min-h-[calc(100svh-57px)] flex flex-col justify-center relative ${heroPadding}`} aria-labelledby="hero-heading">
         {showA11y && (
           <A11yTooltip 
             title="Semantic Structure & Nav" 
@@ -1233,7 +1227,7 @@ function WelcomePage({ showA11y, snow, lights }: { showA11y: boolean, snow?: Rea
                 <ArrowRight size={18} aria-hidden="true" />
               </Button>{' '}
               <Button data-snow-surface="box" variant="outline" href={blogPostPath(BLOG_POSTS[0].slug)}>
-                Read the latest post
+                Read latest blog post
               </Button>
             </div>
           </div>
@@ -1527,7 +1521,7 @@ function AboutPage({ showA11y }: { showA11y: boolean }) {
                 { label: 'Tight Knit', href: TIGHT_KNIT_URL },
                 { label: 'Dan Knots', href: DAN_KNOTS_URL },
               ].filter(link => !link.href.startsWith('TODO')).map(link => (
-                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-line rounded-full px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-line rounded-lg px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                   {link.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
@@ -1734,7 +1728,7 @@ function WorkPage({ showA11y, selectedProject }: { showA11y: boolean, selectedPr
             href={project.figmaLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-accent text-[#050505] px-6 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(242,125,38,0.3)] hover:shadow-[0_0_30px_rgba(242,125,38,0.5)] hover:scale-105 transition-all duration-300"
+            className="flex items-center gap-2 bg-accent text-[#050505] px-6 py-3 rounded-xl font-bold shadow-[0_0_20px_rgba(242,125,38,0.3)] hover:shadow-[0_0_30px_rgba(242,125,38,0.5)] hover:scale-105 transition-all duration-300"
           >
             {!project.figmaLink.includes('figma.com') ? (
               <><Globe size={18} />Visit Website</>

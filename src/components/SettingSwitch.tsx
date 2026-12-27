@@ -10,7 +10,7 @@ export function SettingSwitch({ id, icon: Icon, label, help, on, onChange }: { i
         aria-checked={on}
         aria-describedby={id}
         onClick={() => onChange(!on)}
-        className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-full px-4 py-3 transition-all duration-300 border relative ${on ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_color-mix(in_srgb,var(--color-accent)_30%,transparent)]' : 'bg-hover border-line-strong text-ink hover:border-faint hover:bg-chip'}`}
+        className={`flex w-full items-center gap-3 group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 rounded-xl px-4 py-3 transition-all duration-300 border relative ${on ? 'bg-accent/10 border-accent text-accent shadow-[0_0_15px_color-mix(in_srgb,var(--color-accent)_30%,transparent)]' : 'bg-hover border-line-strong text-ink hover:border-faint hover:bg-chip'}`}
       >
         <Icon size={16} className={on ? 'text-accent' : 'text-muted group-hover:text-ink'} aria-hidden="true" />
         <span className="flex-1 text-left label-base cursor-pointer font-bold tracking-widest">{label}</span>

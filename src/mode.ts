@@ -78,7 +78,7 @@ export const endBoot = () => {
 
 /** Hands focus to the switch, or to the menu button if the switch is out of sight */
 export function focusSwitch() {
-  const controls = document.querySelectorAll<HTMLElement>('[data-mode-switch] input:checked, [data-mode-switch] button, [aria-label="Toggle navigation menu"]');
+  const controls = document.querySelectorAll<HTMLElement>('[data-mode-switch] input:checked, [data-mode-switch] button, [data-menu-button]');
   [...controls].find(el => el.offsetParent !== null)?.focus({ preventScroll: true });
 }
 

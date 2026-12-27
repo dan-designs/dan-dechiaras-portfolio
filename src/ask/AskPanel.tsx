@@ -242,7 +242,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
                     aria-expanded={audience === a}
                     aria-controls="ask-audience-questions"
                     onClick={() => setAudience(audience === a ? null : a)}
-                    className={`body-sm rounded-full px-3 py-1.5 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${audience === a ? 'border-accent text-accent' : 'border-line text-body hover:border-line-strong'}`}
+                    className={`body-sm rounded-lg px-3 py-1.5 border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${audience === a ? 'border-accent text-accent' : 'border-line text-body hover:border-line-strong'}`}
                   >
                     {AUDIENCE_LABELS[a]}
                   </button>
@@ -266,7 +266,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
                     <p>{ERROR_COPY[m.error]}</p>
                     <p className="text-muted">You can always email Dan at <a href={`mailto:${EMAIL}`} className="text-accent underline underline-offset-2">{EMAIL}</a>.</p>
                     {(m.error === 'unavailable' || m.error === 'rate_limited') && i === messages.length - 1 && (
-                      <button type="button" onClick={retry} className="self-start label-sm text-accent border border-accent rounded-full px-3 py-1.5 hover:bg-accent hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Try again</button>
+                      <button type="button" onClick={retry} className="self-start label-sm text-accent border border-accent rounded-lg px-3 py-1.5 hover:bg-accent hover:text-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Try again</button>
                     )}
                   </div>
                 )}
