@@ -138,14 +138,13 @@ All Work (10) - The Global Scale Engine - Expedition Guide AI - The Design Syste
 Blog
 Connect
 Site mode Classic Lab beta
-Settings
 Menu
 A portrait of Dan Dechiara, a smiling man with light skin, outdoors amongst large grey boulders. He is wearing a black Patagonia zip-up hoodie over a purple shirt, a tan and orange baseball cap, and climbing gear including a harness and chalk bag. He is positioned between two rocks, looking directly at the camera.
 Hey 👋 I'm Dan!
 I'm a Staff Product Designer at Campspot. I make complicated software easy to understand and use.
-I design it, write the code, and own what ships.
+I design it, I write the code, and I own what ships.
 Off the clock, I climb big walls and DJ techno.
-View work Read the latest post
+View work Read latest blog post
 One problem, 13+ years
 EN 301 549 guide (opens in a new tab) WCAG 2.2 reference (opens in a new tab)
 In 2016 I built a system that told cyber operators how far to trust an algorithm. Today it's whether an owner switches on dynamic pricing. The surface changes. The question doesn't.
@@ -237,6 +236,7 @@ The Integration Marketplace
 Parks were leaving over missing integrations, so I opened the platform up: churn reduced by 77%.
 77% Churn reduced
 Read the Integration Marketplace case study
+Settings
 Ask AI about Dan Powered by Claude
 Home About
 Work
@@ -266,5 +266,8 @@ SEO
 4/4
 Agentic Browsing
 © 2026 Dan Dechiara Built with accessibility in mind.
-Get in touch
+English
+Français
+Español
+日本語
 ```

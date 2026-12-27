@@ -32,7 +32,7 @@ export default function LightsEffect({ settings }: { settings: LightSettings }) 
   const at = PATTERNS.findIndex(p => p.id === pattern);
   const step = (by: number) => setPattern(PATTERNS[(at + by + PATTERNS.length) % PATTERNS.length].id);
   // From md up the arrows are clear of the Ask AI button, so focusing one needn't scroll the page past the header's string
-  const arrow = `flex h-8 w-8 md:-scroll-mb-28 items-center justify-center rounded-full text-muted hover:text-accent transition-colors ${FOCUS_RING}`;
+  const arrow = `flex h-8 w-8 md:-scroll-mb-28 items-center justify-center rounded-lg text-muted hover:text-accent transition-colors ${FOCUS_RING}`;
 
   // Under the snow (z-30), over the hero's content
   return (

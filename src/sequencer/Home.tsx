@@ -306,7 +306,7 @@ export function SeqHome() {
       <section aria-labelledby="seq-intro-h" className="seq-panel seq-note-panel">
         <h2 id="seq-intro-h" className="seq-display seq-note-h">Hey, I'm Dan!</h2>
         <div className="seq-prose">{[HOME_STATEMENT, HOME_BODY, HOME_CLOSING].map(line => <p key={line}>{line}</p>)}</div>
-        <Link href={blogPostPath(BLOG_POSTS[0].slug)} className="seq-btn seq-btn-outline">Read the latest post ▸</Link>
+        <Link href={blogPostPath(BLOG_POSTS[0].slug)} className="seq-btn seq-btn-outline">Read latest blog post ▸</Link>
       </section>
 
       <section aria-labelledby="seq-ethos-h" data-place="ethos" className="seq-panel seq-note-panel">
