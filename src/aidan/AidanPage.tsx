@@ -23,6 +23,9 @@ export function AidanPage({ cameFrom }: { cameFrom: string | null }) {
     if (cameFrom !== null) heading.current?.focus({ preventScroll: true });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Holds the Alpha line at the bottom until the rest arrives
+  const space = <div className="order-2 flex-1" />;
+
   return (
     <main id="main-content" className="relative flex h-dvh min-h-[520px] flex-col overflow-hidden bg-canvas font-sans text-ink">
       <div className="relative z-10 order-1 flex items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8 pointer-events-none">
@@ -46,11 +49,7 @@ export function AidanPage({ cameFrom }: { cameFrom: string | null }) {
           <X size={18} aria-hidden="true" />Close
         </Link>
       </div>
-      {mounted && (
-        <Suspense fallback={null}>
-          <AidanStage />
-        </Suspense>
-      )}
+      {mounted ? <Suspense fallback={space}><AidanStage /></Suspense> : space}
       <p className="relative z-10 order-3 mx-auto w-full max-w-2xl px-6 pb-4 pt-2 text-center text-xs text-muted">
         Alpha. {DISPLAY_NAME} is an {AIDAN_TAGLINE}. Answers are AI-generated, voice is robotic.
       </p>

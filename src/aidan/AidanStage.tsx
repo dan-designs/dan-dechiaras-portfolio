@@ -284,7 +284,7 @@ export default function AidanStage() {
             maxLength={MAX_QUESTION_CHARS}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder={`Ask ${DISPLAY_NAME} about Dan's work`}
+            placeholder={`Ask ${DISPLAY_NAME} a question`}
             className={`${FIELD} h-12 flex-1 px-4 text-base`}
           />
           <button type="submit" disabled={!draft.trim()} aria-label="Send question" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-canvas hover:bg-accent-dark disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
