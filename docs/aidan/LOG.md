@@ -40,6 +40,10 @@ Commits: "Add the Aidan brief, design map and engine" and the ones after it on t
 - **Names.** No internal names in anything visitors receive. The page is out of the sitemap and `llms.txt`, and marked noindex.
 - **Still not tested by Claude:** sound, a real phone, Safari, a screen reader.
 
+## 2026-12-27, 19:17: turned on
+
+The first merge left Aidan off on the live site until `VITE_AIDAN` was set in Vercel. Dan looked for him there, found a 404, and asked for him to be turned on. He is now on by default; setting `VITE_AIDAN` to `off` and redeploying hides him.
+
 ## Entry template
 
 Date and time, commits. What changed, in plain words. Decisions, with who proposed each. What failed or was thrown away. Real measurements only. What was not tested. Screenshots to take now.

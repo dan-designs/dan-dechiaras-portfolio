@@ -1,10 +1,9 @@
 import { DISPLAY_NAME } from './name';
 
 /**
- * The off switch. VITE_AIDAN is "on" or "off"; without it, Aidan is on for the dev
- * server and Vercel previews and off in production (vite.config.ts). Off removes the
- * ways in and the route, and api/chat.ts, which reads the same variable, stops
- * answering as Aidan. Changing it takes a redeploy, not a code change.
+ * The off switch. Aidan is on unless VITE_AIDAN is set to "off" (vite.config.ts).
+ * Off removes the ways in and the route, and api/chat.ts, which reads the same
+ * variable, stops answering as Aidan. It takes a redeploy, not a code change.
  */
 export const AIDAN_ENABLED = import.meta.env.VITE_AIDAN === 'on';
 

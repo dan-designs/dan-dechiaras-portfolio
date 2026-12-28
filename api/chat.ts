@@ -152,8 +152,8 @@ export class AnswerFilter {
   }
 }
 
-/** The same switch as AIDAN_ENABLED in src/aidan/config.ts: without VITE_AIDAN, on only for previews and local work */
-const aidanEnabled = () => (process.env.VITE_AIDAN ?? (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV !== 'production' ? 'on' : 'off')) === 'on';
+/** The same switch as AIDAN_ENABLED in src/aidan/config.ts: on unless VITE_AIDAN says otherwise */
+const aidanEnabled = () => (process.env.VITE_AIDAN ?? 'on') === 'on';
 
 type Validated = { ok: true; question: string; questionId?: string; pageContext?: string; history: Turn[]; aidan: boolean } | { ok: false; status: number; error: string };
 

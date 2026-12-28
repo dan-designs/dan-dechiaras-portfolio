@@ -96,19 +96,15 @@ test("Aidan's layer sits on top of the shared prompt, and only when asked for", 
 });
 
 test('the off switch stops Aidan and leaves the normal chatbot alone', () => {
-  const { VITE_AIDAN, VERCEL_ENV, NODE_ENV } = process.env;
+  const { VITE_AIDAN } = process.env;
   try {
     process.env.VITE_AIDAN = 'off';
     assert.equal((validate({ question: 'hi', persona: 'aidan' }) as any).error, 'bad_request');
     assert.equal(validate({ question: 'hi' }).ok, true);
     delete process.env.VITE_AIDAN;
-    delete process.env.VERCEL_ENV;
-    process.env.NODE_ENV = 'production';
-    assert.equal(validate({ question: 'hi', persona: 'aidan' }).ok, false);
-    process.env.VERCEL_ENV = 'preview';
     assert.equal(validate({ question: 'hi', persona: 'aidan' }).ok, true);
   } finally {
-    for (const [key, value] of Object.entries({ VITE_AIDAN, VERCEL_ENV, NODE_ENV })) if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    if (VITE_AIDAN === undefined) delete process.env.VITE_AIDAN; else process.env.VITE_AIDAN = VITE_AIDAN;
   }
 });
 
