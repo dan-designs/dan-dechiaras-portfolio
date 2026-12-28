@@ -66,13 +66,8 @@ function devApi(): Plugin {
   };
 }
 
-/**
- * Aidan's switch (src/aidan/config.ts). Without VITE_AIDAN he is off in production, meaning
- * Vercel's production build and any local `npm run build`, and on for previews and the dev server.
- */
-const aidan = (command: string) => process.env.VITE_AIDAN ?? (command === 'serve' || process.env.VERCEL_ENV === 'preview' ? 'on' : 'off');
-
-export default defineConfig(({command}) => ({
+export default defineConfig({
   plugins: [markdownPosts(), react(), tailwindcss(), devApi()],
-  define: {'import.meta.env.VITE_AIDAN': JSON.stringify(aidan(command))},
-}));
+  // Aidan's switch (src/aidan/config.ts): on unless VITE_AIDAN says otherwise
+  define: {'import.meta.env.VITE_AIDAN': JSON.stringify(process.env.VITE_AIDAN ?? 'on')},
+});
