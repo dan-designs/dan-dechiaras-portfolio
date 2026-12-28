@@ -31,6 +31,15 @@ Commits: "Add the Aidan brief, design map and engine" and the ones after it on t
 - **Not tested.** Sound: the test browser plays none. A real phone, Safari, and a screen reader.
 - **Screenshots to take now:** the sand at rest, the thinking figures, the face part way through an answer, and Ask AI with the new link.
 
+## 2026-12-27, 19:13: final review, verdict SHIP
+
+- Dan replied "ship" after the preview went up. His phone results were not recorded.
+- **Cost.** About $0.0007 for a typical answer, and about $0.007 for the first one after a quiet spell. One visitor asking at the rate limit all day would cost about $2 to $3.
+- **Private data.** No keys, photos or database addresses in the branch or the bundle. The base head is MakeHuman, CC0.
+- **Other pages.** About 0.1 KB more JavaScript, compressed. The engine and the face load only on Aidan's page.
+- **Names.** No internal names in anything visitors receive. The page is out of the sitemap and `llms.txt`, and marked noindex.
+- **Still not tested by Claude:** sound, a real phone, Safari, a screen reader.
+
 ## Entry template
 
 Date and time, commits. What changed, in plain words. Decisions, with who proposed each. What failed or was thrown away. Real measurements only. What was not tested. Screenshots to take now.
