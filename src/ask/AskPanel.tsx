@@ -2,23 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp, RotateCcw, X } from 'lucide-react';
 import { Link } from '../navigation';
 import { AUDIENCE_LABELS, questionsFor, type Audience } from '../../bot/questions';
-import { MAX_QUESTION_CHARS, useAskChat, type Citation, type ErrorCode, type Message } from './useAskChat';
+import { CHIP, ERROR_COPY, MAX_QUESTION_CHARS, useAskChat, type Citation, type Message } from './useAskChat';
 import type { AskRequest } from './askEvents';
+import { TextLink } from '../components/ui';
+import { AIDAN_ENABLED, AIDAN_ENTRY, AIDAN_PATH } from '../aidan/config';
 
 const EMAIL = 'danpdech@gmail.com';
 
 /** Size of the eval suite (npm run eval); keep in step with the Ask AI case study */
 const EVAL_CASE_COUNT = 91;
-
-const ERROR_COPY: Record<ErrorCode, string> = {
-  unavailable: "I couldn't answer that just now. Try again in a moment.",
-  declined: "I can't help with that one. Try one of the questions below.",
-  turn_limit: "That's the end of this conversation. Start over to keep asking.",
-  question_too_long: `That question is a bit long. Try it in ${MAX_QUESTION_CHARS} characters or fewer.`,
-  rate_limited: "You're asking faster than I can keep up. Give it a minute, then try again.",
-};
-
-const chip = 'text-left body-sm text-body border border-line bg-raised hover:border-accent hover:text-ink rounded-xl px-3 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:pointer-events-none';
 
 /** After the router renders the cited page, bring the cited section into view */
 function scrollToSection(section: string) {
@@ -195,10 +187,10 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
       <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-line">
         <div className="flex flex-col gap-1">
           <h2 id="ask-heading" ref={headingRef} tabIndex={-1} className="heading-5 text-ink focus:outline-none">{isOverlay ? 'Ask AI about Dan' : 'Start with a question'}</h2>
-          <Link href="/work/ask-ai" onClick={() => onSourceClick?.()} className="self-start text-xs text-muted underline underline-offset-2 decoration-line hover:text-ink hover:decoration-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-            Built with Claude. {EVAL_CASE_COUNT} evals. Read how.
-          </Link>
-          <p className="body-sm text-muted">I'm still learning!</p>
+          <div className="flex flex-wrap items-center gap-x-3">
+            {AIDAN_ENABLED && <TextLink variant="accent" href={AIDAN_PATH} onClick={() => onClose?.()} className="-ml-1">{AIDAN_ENTRY}</TextLink>}{' '}
+            <p className="body-sm text-muted">I'm still learning!</p>
+          </div>
         </div>
         <div className="flex items-center gap-1">
           {messages.length > 0 && (
@@ -223,13 +215,13 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
             {projectQuestions.length > 0 && (
               <div className="flex flex-col gap-2">
                 <p className="label-sm text-muted">About this project</p>
-                {projectQuestions.map(q => <button key={q.id} type="button" className={chip} onClick={() => choose(q)}>{q.label}</button>)}
+                {projectQuestions.map(q => <button key={q.id} type="button" className={CHIP} onClick={() => choose(q)}>{q.label}</button>)}
               </div>
             )}
 
             <div className="flex flex-col gap-2">
               <p className="label-sm text-muted">Quick overview</p>
-              {questionsFor('overview').map(q => <button key={q.id} type="button" className={chip} onClick={() => choose(q)}>{q.label}</button>)}
+              {questionsFor('overview').map(q => <button key={q.id} type="button" className={CHIP} onClick={() => choose(q)}>{q.label}</button>)}
             </div>
 
             <div className="flex flex-col gap-2">
@@ -249,7 +241,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
                 ))}
               </div>
               <div id="ask-audience-questions" className="flex flex-col gap-2">
-                {audience && questionsFor(audience).map(q => <button key={q.id} type="button" className={chip} onClick={() => choose(q)}>{q.label}</button>)}
+                {audience && questionsFor(audience).map(q => <button key={q.id} type="button" className={CHIP} onClick={() => choose(q)}>{q.label}</button>)}
               </div>
             </div>
           </div>
@@ -275,7 +267,7 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
                   <div className="flex flex-col gap-2 mt-4">
                     <p className="label-sm text-muted">Keep going</p>
                     {m.followups.filter(f => !f.id || !asked.has(f.id)).map(f => (
-                      <button key={f.id ?? f.label} type="button" className={chip} onClick={() => choose(f)}>{f.label}</button>
+                      <button key={f.id ?? f.label} type="button" className={CHIP} onClick={() => choose(f)}>{f.label}</button>
                     ))}
                   </div>
                 )}
@@ -317,6 +309,9 @@ export default function AskPanel({ mode, active = true, pageContext, onClose, on
           AI-generated from this site and can make mistakes. Conversations are logged anonymously to improve answers.{' '}
           {mode === 'overlay' && <Link href="/ask" onClick={() => onSourceClick?.()} className="underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">How this works</Link>}
         </p>
+        <Link href="/work/ask-ai" onClick={() => onSourceClick?.()} className="self-start text-[11px] leading-snug text-muted underline underline-offset-2 decoration-line hover:text-ink hover:decoration-accent rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Built with Claude. {EVAL_CASE_COUNT} evals. Read how.
+        </Link>
         <span className="sr-only" aria-live="polite">{announcement}</span>
         {turns > 0 && <span className="sr-only">{`Question ${turns} of 12`}</span>}
       </div>

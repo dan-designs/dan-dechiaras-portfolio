@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import { Link, caseStudyPath, pagePath } from '../router';
 import { askAI } from '../ask/askEvents';
+import { AIDAN_ENABLED, AIDAN_ENTRY, AIDAN_PATH, AIDAN_TAGLINE } from '../aidan/config';
 import { OptimizedImage } from '../App';
 import { AskPage } from '../pages/Ask';
 import { EntryBody, byMonth, RABBIT_HOLE_INTRO } from '../pages/RabbitHole';
@@ -68,6 +69,16 @@ export function SeqConnect() {
               <span className="seq-jack-detail">Answers from this site, with sources</span>
             </button>
           </li>
+          {AIDAN_ENABLED && (
+            <li>
+              <Link href={AIDAN_PATH} className="seq-jack">
+                <span className="seq-jack-socket is-signal" aria-hidden="true"><span /></span>
+                <span className="seq-eyebrow" aria-hidden="true">Alpha</span>
+                <span className="seq-display seq-jack-label">{AIDAN_ENTRY}</span>
+                <span className="seq-jack-detail">{AIDAN_TAGLINE}</span>
+              </Link>
+            </li>
+          )}
         </ul>
       </section>
     </div>

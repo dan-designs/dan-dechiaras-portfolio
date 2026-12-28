@@ -10,6 +10,19 @@ export type Message =
 
 export const MAX_QUESTION_CHARS = 300;
 export const MAX_TURNS = 12;
+
+/** What a visitor reads when there is no answer */
+export const ERROR_COPY: Record<ErrorCode, string> = {
+  unavailable: "I couldn't answer that just now. Try again in a moment.",
+  declined: "I can't help with that one. Try one of the questions below.",
+  turn_limit: "That's the end of this conversation. Start over to keep asking.",
+  question_too_long: `That question is a bit long. Try it in ${MAX_QUESTION_CHARS} characters or fewer.`,
+  rate_limited: "You're asking faster than I can keep up. Give it a minute, then try again.",
+};
+
+/** A question to tap */
+export const CHIP = 'text-left body-sm text-body border border-line bg-raised hover:border-accent hover:text-ink rounded-xl px-3 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:pointer-events-none';
+
 const STORAGE_KEY = 'ask-dan:conversation:v1';
 
 const readStored = (): Message[] => {
@@ -22,7 +35,7 @@ const readStored = (): Message[] => {
   }
 };
 
-const knownError = (code: unknown): ErrorCode =>
+export const knownError = (code: unknown): ErrorCode =>
   code === 'declined' || code === 'turn_limit' || code === 'question_too_long' || code === 'rate_limited' ? code : 'unavailable';
 
 /**

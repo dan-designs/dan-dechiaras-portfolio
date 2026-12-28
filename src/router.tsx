@@ -1,8 +1,9 @@
 import { normalizePath } from './navigation';
 import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS, findPost } from './content/blog';
+import { AIDAN_ENABLED, AIDAN_PATH } from './aidan/config';
 
-export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'ask' | 'rabbit-hole' | 'resume' | 'not-found';
+export type Page = 'welcome' | 'about' | 'work' | 'blog' | 'connect' | 'ask' | 'rabbit-hole' | 'resume' | 'aidan' | 'not-found';
 
 export interface Route {
   page: Page;
@@ -20,6 +21,7 @@ export function parseRoute(pathname: string): Route {
   if (rest.length === 0 && second === undefined && (first === 'about' || first === 'work' || first === 'blog' || first === 'connect' || first === 'ask' || first === 'rabbit-hole' || first === 'resume')) {
     return { page: first, ...none };
   }
+  if (AIDAN_ENABLED && first === 'aidan' && second === undefined) return { page: 'aidan', ...none };
   if (first === 'work' && second && rest.length === 0) {
     const caseStudy = CASE_STUDIES.find(c => c.slug === second);
     if (caseStudy) return { page: 'work', ...none, projectId: caseStudy.id };
@@ -48,7 +50,7 @@ export const PRERENDER_ROUTES: string[] = [
   ...BLOG_POSTS.map(p => blogPostPath(p.slug)),
 ];
 
-/** Prerendered like any page, but kept out of the sitemap: the white rabbit in the footer */
-export const UNLISTED_ROUTES: string[] = ['/rabbit-hole'];
+/** Prerendered like any page, but kept out of the sitemap: the white rabbit in the footer, and Aidan while he is in alpha */
+export const UNLISTED_ROUTES: string[] = ['/rabbit-hole', ...(AIDAN_ENABLED ? [AIDAN_PATH] : [])];
 
 export { normalizePath, useRouter, Router, Link } from './navigation';

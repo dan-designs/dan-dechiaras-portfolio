@@ -22,6 +22,8 @@ import { ResumePage } from './pages/Resume';
 import { EXPERIENCE, ROLE_TYPE_LABEL, type RoleType } from './content/resume';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { AskPage } from './pages/Ask';
+import { AidanPage } from './aidan/AidanPage';
+import { AIDAN_ENABLED, AIDAN_ENTRY, AIDAN_PATH, AIDAN_TAGLINE } from './aidan/config';
 import { AskLauncher } from './ask/AskLauncher';
 import { Button, TextLink, PRESS, FOCUS_RING } from './components/ui';
 import { cloudinaryUrl, cloudinarySrcSet, HERO_PORTRAIT, CARD_IMAGE_SIZES, FULL_WIDTH_IMAGE_SIZES } from './images';
@@ -646,9 +648,21 @@ export default function App({ initialMode = 'classic' }: { initialMode?: Mode })
     }
   };
 
+  // Aidan takes the whole screen in either mode. The page around him is new again on the way
+  // out, so its heading gets the focus it would after any other in-app link
+  const { path } = useRouter();
+  const onAidan = parseRoute(path).page === 'aidan';
+  const lastPath = useRef<string | null>(null);
+  const wasOnAidan = useRef(onAidan);
+  useEffect(() => {
+    if (wasOnAidan.current && !onAidan) document.querySelector<HTMLElement>('#main-content h1')?.focus({ preventScroll: true });
+    wasOnAidan.current = onAidan;
+    if (!onAidan) lastPath.current = path;
+  }, [path, onAidan]);
+
   return (
     <ModeContext.Provider value={{ mode, setMode }}>
-      {mode === 'lab' && Lab ? <Lab /> : <ClassicApp />}
+      {onAidan ? <AidanPage cameFrom={lastPath.current} /> : mode === 'lab' && Lab ? <Lab /> : <ClassicApp />}
     </ModeContext.Provider>
   );
 }
@@ -1869,6 +1883,16 @@ function ConnectPage({ showA11y }: { showA11y: boolean }) {
           subtext="804.513.1200"
           href="tel:8045131200" 
         />
+        {AIDAN_ENABLED && (
+          <Link href={AIDAN_PATH} className={`${LINK_TREE_CARD} ${showA11y ? 'lg:col-span-2' : 'md:col-span-2'}`}>
+            <span className="mr-4 text-accent group-hover:text-canvas transition-colors"><MessageCircle size={20} aria-hidden="true" /></span>
+            <span className="flex-grow text-left">
+              <span className="block font-bold">{AIDAN_ENTRY}</span>{' '}
+              <span className="block text-xs font-mono text-muted group-hover:text-canvas/70 transition-colors">{AIDAN_TAGLINE}</span>
+            </span>
+            <ArrowRight size={18} aria-hidden="true" className="opacity-0 group-hover:opacity-100 transition-opacity" />
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -2105,6 +2129,8 @@ function ResumeItem({ role, company, period, type, outcome }: { role: string, co
   );
 }
 
+const LINK_TREE_CARD = 'flex items-center p-4 bg-surface border border-line rounded-2xl hover:border-accent hover:bg-accent hover:text-canvas transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas';
+
 function LinkTreeButton({ icon, label, subtext, href, download }: { icon: React.ReactNode, label: string, subtext: string, href: string, download?: boolean | string }) {
   return (
     <a 
@@ -2112,7 +2138,7 @@ function LinkTreeButton({ icon, label, subtext, href, download }: { icon: React.
       target="_blank"
       rel="noopener noreferrer"
       download={download}
-      className="flex items-center p-4 bg-surface border border-line rounded-2xl hover:border-accent hover:bg-accent hover:text-canvas transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+      className={LINK_TREE_CARD}
     >
       <div className="mr-4 text-accent group-hover:text-canvas transition-colors">
         {icon}

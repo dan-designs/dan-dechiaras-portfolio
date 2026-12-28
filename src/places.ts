@@ -10,7 +10,7 @@ import { CASE_STUDIES } from './content/case-studies';
 import { BLOG_POSTS } from './content/blog';
 import { RABBIT_HOLE_ENTRIES } from './content/rabbit-hole';
 import { groupByCompany } from './pages/Resume';
-import { parseRoute } from './router';
+import { parseRoute, type Page } from './router';
 import { bootPending } from './mode';
 
 export const projectPlace = (slug: string) => `project-${slug}`;
@@ -23,10 +23,12 @@ const PROJECT_PLACES = CASE_STUDIES.map(c => projectPlace(c.slug));
 /** Every place on a route, in reading order */
 export function placesFor(pathname: string): string[] {
   const { page, projectId, postSlug } = parseRoute(pathname);
+  // One full-screen page for both modes, with no footer and nothing to switch between
+  if (page === 'aidan') return [];
   return [...pagePlaces(), 'footer'];
 
   function pagePlaces(): string[] {
-    switch (page) {
+    switch (page as Exclude<Page, 'aidan'>) {
       //                      Classic                              Lab (Sequencer)
       case 'welcome': return [
         'hero',            // portrait and introduction            step grid, readout and guide

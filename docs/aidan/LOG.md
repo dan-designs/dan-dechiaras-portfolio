@@ -19,6 +19,18 @@ Newest last. Never edit earlier entries. Leave out keys, private data and employ
 - Dan found the last colour cut went too far, so half of it was given back. The turtleneck collar was refitted to hug the neck, and the drift at rest made 15% faster.
 - Dan renamed the feature Aidan, with the "Ai" set apart in the title. An earlier working name was dropped before any code was written.
 
+## 2026-12-27, 19:08: built, ready for the phone test
+
+Commits: "Add the Aidan brief, design map and engine" and the ones after it on the `aidan` branch.
+
+- **What changed.** A full-screen page at `/aidan`, answering through the existing chatbot's endpoint with its own instructions on top. "Talk to Aidan" is in the Ask AI panel and on Connect, in both modes. The line about how Ask AI was built moved under its disclosure. A switch, `VITE_AIDAN`, turns all of it off; without a value, Aidan is on for previews and off in production.
+- **Dan decided:** the "Talk to Aidan" wording, typing only, the chat box centered at the bottom, "X Close" at the top right, publishing these files in the public repo, and letting the sand move for longer than the site's five-second rule.
+- **Claude proposed:** one page for both modes, the switch, and holding the sand still with reduced motion until a question is asked.
+- **What failed first.** He read Dan's email address aloud, said "13 years" instead of "13+ years", and ran a few words over the limit. All three were fixed in his instructions, with a filter as backup for the email. A browser that ends speech without starting it cut answers short; those now carry on as captions. The server's switch would have defaulted to on if the host had not named its environment; it now defaults to off.
+- **Measured.** Answers from the model took 0.8 to 1.3 seconds in 28 tries. Opening and closing the page 10 times released all 10 graphics contexts. The normal chatbot's prompt, questions and sources are identical to the live site's, so its 91-case eval was not rerun.
+- **Not tested.** Sound: the test browser plays none. A real phone, Safari, and a screen reader.
+- **Screenshots to take now:** the sand at rest, the thinking figures, the face part way through an answer, and Ask AI with the new link.
+
 ## Entry template
 
 Date and time, commits. What changed, in plain words. Decisions, with who proposed each. What failed or was thrown away. Real measurements only. What was not tested. Screenshots to take now.
