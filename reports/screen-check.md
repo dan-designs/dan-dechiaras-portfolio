@@ -1,6 +1,6 @@
 # Screen check
 
-Pass: 0 problems in 0 of 30 files (every page, plus llms.txt).
+Pass: 0 problems in 0 of 31 files (every page, plus llms.txt).
 
 ## By page
 
@@ -9,6 +9,10 @@ Pass: 0 problems in 0 of 30 files (every page, plus llms.txt).
 - No problems
 
 ### about.html
+
+- No problems
+
+### aidan.html
 
 - No problems
 

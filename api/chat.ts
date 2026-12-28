@@ -30,17 +30,18 @@ interface Chunk { id: string; route: string | null; title: string; section: stri
 interface CatalogEntry { id: string; label: string; audience: string; contextRoutes?: string[] }
 interface Assistant {
   config: {
-    model: string; effort: 'low' | 'medium' | 'high'; maxOutputTokens: number; maxQuestionChars: number;
+    model: string; effort: 'low' | 'medium' | 'high'; maxOutputTokens: number; aidanMaxOutputTokens: number; maxQuestionChars: number;
     maxTurns: number; maxHistoryChars: number; maxFollowups: number;
     rateLimit: { requests: number; window: `${number} ${'s' | 'm' | 'h'}` };
   };
   systemPrompt: string;
+  aidanPrompt: string;
   catalog: CatalogEntry[];
   chunks: Chunk[];
 }
 
 export interface Turn { role: 'user' | 'assistant'; text: string }
-export interface ChatRequest { questionId?: string; question?: string; pageContext?: string; history?: Turn[] }
+export interface ChatRequest { questionId?: string; question?: string; pageContext?: string; history?: Turn[]; persona?: 'aidan' }
 export interface Citation { id: string; href: string | null; title: string; section: string }
 export type Followup = { id: string; label: string } | { id: null; label: string };
 export type ChatEvent =
@@ -151,12 +152,16 @@ export class AnswerFilter {
   }
 }
 
-type Validated = { ok: true; question: string; questionId?: string; pageContext?: string; history: Turn[] } | { ok: false; status: number; error: string };
+/** The same switch as AIDAN_ENABLED in src/aidan/config.ts: without VITE_AIDAN, on only for previews and local work */
+const aidanEnabled = () => (process.env.VITE_AIDAN ?? (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV !== 'production' ? 'on' : 'off')) === 'on';
+
+type Validated = { ok: true; question: string; questionId?: string; pageContext?: string; history: Turn[]; aidan: boolean } | { ok: false; status: number; error: string };
 
 export function validate(body: unknown): Validated {
   const a = assistant();
   if (!body || typeof body !== 'object') return { ok: false, status: 400, error: 'bad_request' };
-  const { questionId, question, pageContext, history = [] } = body as ChatRequest;
+  const { questionId, question, pageContext, history = [], persona } = body as ChatRequest;
+  if (persona !== undefined && (persona !== 'aidan' || !aidanEnabled())) return { ok: false, status: 400, error: 'bad_request' };
   if (!Array.isArray(history) || history.some((t) => !t || (t.role !== 'user' && t.role !== 'assistant') || typeof t.text !== 'string')) {
     return { ok: false, status: 400, error: 'bad_request' };
   }
@@ -179,6 +184,7 @@ export function validate(body: unknown): Validated {
     questionId: typeof questionId === 'string' && questionId ? questionId : undefined,
     pageContext: page,
     history: history.map((t) => ({ role: t.role, text: t.text.slice(0, a.config.maxHistoryChars) })),
+    aidan: persona === 'aidan',
   };
 }
 
@@ -223,10 +229,11 @@ export async function* answer(req: Extract<Validated, { ok: true }>, client = ne
   try {
     const stream = client.messages.stream({
       model: a.config.model,
-      max_tokens: a.config.maxOutputTokens,
+      max_tokens: req.aidan ? a.config.aidanMaxOutputTokens : a.config.maxOutputTokens,
       thinking: { type: 'disabled' },
       output_config: { effort: a.config.effort },
-      system: a.system,
+      // Aidan's layer comes after the cached prefix, so he and the normal chatbot share one cache
+      system: req.aidan ? [...a.system, { type: 'text', text: a.aidanPrompt }] : a.system,
       messages,
     });
     for await (const event of stream) {

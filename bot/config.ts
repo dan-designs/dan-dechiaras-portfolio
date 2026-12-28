@@ -5,6 +5,8 @@ export const ASSISTANT_CONFIG = {
   /** Short grounded answers need no extended thinking; low effort keeps latency down */
   effort: 'low',
   maxOutputTokens: 700,
+  /** Aidan's answers are spoken: 45 words, plus source ids and follow-ups */
+  aidanMaxOutputTokens: 300,
   /** Longest free-text question, in characters */
   maxQuestionChars: 300,
   /** Visitor questions per conversation */

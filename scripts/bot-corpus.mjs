@@ -13,7 +13,7 @@ import { parse } from 'node-html-parser';
 
 /** Pages the assistant learns from. Index pages repeat card copy; the easter egg stays a secret. */
 // /connect is left out on purpose: contact goes through faq.md, which publishes the email only
-const EXCLUDED_ROUTES = new Set(['/work', '/blog', '/connect', '/rabbit-hole', '/404']);
+const EXCLUDED_ROUTES = new Set(['/work', '/blog', '/connect', '/rabbit-hole', '/aidan', '/404']);
 
 /** Interface text that says nothing about Dan */
 const NOISE_LINES = new Set(['Back to Work', '← All posts', 'Back to Blog', 'View Work', 'View Project', 'Read Post']);
@@ -167,9 +167,12 @@ export async function writeBotCorpus(pages, repoRoot, generated = {}) {
   const { QUESTIONS } = await import(join(repoRoot, 'bot', 'questions.ts'));
   const { ASSISTANT_CONFIG } = await import(join(repoRoot, 'bot', 'config.ts'));
   const prompt = readFileSync(join(repoRoot, 'bot', 'system-prompt.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
+  // Added to the prompt only for requests from Aidan's page
+  const { DISPLAY_NAME } = await import(join(repoRoot, 'src', 'aidan', 'name.ts'));
+  const aidanPrompt = readFileSync(join(repoRoot, 'bot', 'aidan-prompt.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim().replaceAll('{{NAME}}', DISPLAY_NAME);
   const systemPrompt = [prompt, ...Object.values(promptOnly)].join('\n\n');
   const catalog = QUESTIONS.map(({ id, label, audience, contextRoutes }) => ({ id, label, audience, contextRoutes }));
-  writeFileSync(join(out, 'assistant.json'), JSON.stringify({ config: ASSISTANT_CONFIG, systemPrompt, catalog, chunks }));
+  writeFileSync(join(out, 'assistant.json'), JSON.stringify({ config: ASSISTANT_CONFIG, systemPrompt, aidanPrompt, catalog, chunks }));
   const pagesUsed = new Set(chunks.filter((c) => c.route).map((c) => c.route)).size;
   console.log(`wrote bot/generated/corpus.json (${chunks.length} chunks from ${pagesUsed} pages + hand-authored, ~${tokens} tokens, ${todos} TODO(Dan) lines left out)`);
   return { chunks, tokens, todos };

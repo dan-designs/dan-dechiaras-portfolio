@@ -1,3 +1,4 @@
+import { DISPLAY_NAME } from './aidan/name';
 import { CASE_STUDIES } from './content/case-studies';
 import { DISPLAY_TITLE, JOB_TITLE } from './content/home';
 import { findPost, postImageUrl, isSelfHosted } from './content/blog';
@@ -122,6 +123,12 @@ const PAGES = {
     title: `Resume | ${TITLE_SUFFIX}`,
     description: `Resume of Dan Dechiara, ${JOB_TITLE} at Campspot: 13+ years across B2B SaaS, consumer marketplaces, and defense research.`,
     ogType: 'profile',
+  },
+  aidan: {
+    title: `${DISPLAY_NAME} | ${TITLE_SUFFIX}`,
+    description: `Ask ${DISPLAY_NAME}, an AI version of Dan Dechiara, about Dan's work. Alpha: answers are AI-generated and the voice is robotic.`,
+    ogType: 'website',
+    noindex: true,
   },
   'rabbit-hole': {
     title: `The Rabbit Hole | ${TITLE_SUFFIX}`,
