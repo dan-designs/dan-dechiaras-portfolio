@@ -79,6 +79,39 @@ test('answer() streams filtered events with a fake model', async () => {
   assert.deepEqual(sent.messages.map((m: any) => m.role), ['user', 'assistant', 'user']);
 });
 
+test("Aidan's layer sits on top of the shared prompt, and only when asked for", async () => {
+  let sent: any;
+  const fake = { messages: { stream(params: any) {
+    sent = params;
+    return { async *[Symbol.asyncIterator]() {}, finalMessage: async () => ({ stop_reason: 'end_turn' }) };
+  } } } as any;
+  const send = async (body: object) => { for await (const _ of answer(validate(body) as any, fake)) { /* run it */ } return sent; };
+  const plain = await send({ question: 'hi' });
+  const aidan = await send({ question: 'hi', persona: 'aidan' });
+  assert.deepEqual(aidan.system.slice(0, -1), plain.system);
+  assert.match(aidan.system.at(-1).text, /You are Aidan/);
+  assert.doesNotMatch(aidan.system.at(-1).text, /{{NAME}}|<!--/);
+  assert.ok(aidan.max_tokens < plain.max_tokens);
+  assert.equal((validate({ question: 'hi', persona: 'pirate' }) as any).error, 'bad_request');
+});
+
+test('the off switch stops Aidan and leaves the normal chatbot alone', () => {
+  const { VITE_AIDAN, VERCEL_ENV, NODE_ENV } = process.env;
+  try {
+    process.env.VITE_AIDAN = 'off';
+    assert.equal((validate({ question: 'hi', persona: 'aidan' }) as any).error, 'bad_request');
+    assert.equal(validate({ question: 'hi' }).ok, true);
+    delete process.env.VITE_AIDAN;
+    delete process.env.VERCEL_ENV;
+    process.env.NODE_ENV = 'production';
+    assert.equal(validate({ question: 'hi', persona: 'aidan' }).ok, false);
+    process.env.VERCEL_ENV = 'preview';
+    assert.equal(validate({ question: 'hi', persona: 'aidan' }).ok, true);
+  } finally {
+    for (const [key, value] of Object.entries({ VITE_AIDAN, VERCEL_ENV, NODE_ENV })) if (value === undefined) delete process.env[key]; else process.env[key] = value;
+  }
+});
+
 test('provider errors become a generic event', async () => {
   const fake = { messages: { stream() { throw new Error('secret provider detail'); } } } as any;
   const events: ChatEvent[] = [];
