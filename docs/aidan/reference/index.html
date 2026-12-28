@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aidan motion study</title>
+<meta name="claude:search" content="Interactive 3D motion study of a talking figure made of sand. Grains rest as a bed, open into eight stacked layers of symmetrical vibration figures while thinking, then gather into a bearded face with rounded hexagon glasses that blinks and speaks. Speaks aloud in a robotic browser voice. Has buttons for each state, drag to look around, a line to speak, tuning sliders and copyable settings. Also: particle face, Chladni pattern, cymatics, avatar prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#121316,#f1f1ee);--mute:light-dark(#5c5f66,#a3a6ad);--line:light-dark(#d5d7da,#33363b);--red:light-dark(#d62c1a,#ff5a45);--blue:light-dark(#1f46b0,#7c99ed);--yel:light-dark(#d8a41e,#edc249)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1{font-size:24px;line-height:1.1;font-weight:400;margin:0}h1 b{font-weight:600}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}h2{font-size:32px;line-height:1.05;font-weight:600;margin:0 0 16px}p{margin:0;max-width:62ch}
+button,input,output{font:inherit;color:inherit}
+button{min-height:48px;padding:8px 16px;background:none;border:1.5px solid var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{position:relative;overflow:hidden;background:radial-gradient(75% 65% at 50% 42%,light-dark(#fff,#24272d),light-dark(#d3d6da,#060708));display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100svh;min-height:600px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px 8px}
+#stage{pointer-events:none}#app>*{position:relative}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}header{pointer-events:none}header button{pointer-events:auto;background:var(--bg)}#states button{background:var(--bg)}
+#cap{position:absolute;left:24px;right:24px;bottom:8px;min-height:56px;text-align:center;pointer-events:none}
+#cap{text-shadow:0 0 4px var(--bg),0 0 8px var(--bg),0 0 12px var(--bg)}#cap b{display:block;font-weight:600}#cap span{display:block;margin:auto;max-width:56ch}
+#cap mark{background:none;color:inherit}#cap i{font-style:normal;opacity:.35}
+#steps{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;padding:8px 24px}
+#steps i{height:8px;background:var(--line)}#steps i:nth-child(4n+1){background:var(--mute)}#steps i.on{background:var(--c,var(--ink))}
+#states{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 24px 24px}
+#states button{border-bottom-width:8px;font-weight:500;line-height:1.15}
+#states button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#states [data-s=ask]{border-bottom-color:var(--yel)}#states [data-s=gen]{border-bottom-color:var(--blue)}
+@media(max-width:600px){header{padding:16px 16px 8px}#steps{padding:8px 16px}#states{grid-template-columns:1fr 1fr;padding:8px 16px 16px}h1{font-size:20px}}
+</style>
+<main>
+<section id="app" aria-label="Motion study">
+<canvas id="c" role="img" aria-label="Grains of sand forming layered patterns and a speaking face"></canvas>
+<header><h1><span class="sr">Aidan motion study</span><span aria-hidden="true"><b>Ai</b>dan motion study</span></h1><button id="pause" aria-pressed="false">Pause</button></header>
+<div id="stage"><div id="cap" aria-live="polite"></div></div>
+<div><div id="steps" aria-hidden="true"></div>
+<div id="states">
+<button data-s="idle">At rest</button><button data-s="ask">Working it out</button><button data-s="gen">Answer</button><button data-s="seq">Play all</button>
+</div></div>
+</section>
+<style>
+#tune{border-top:1.5px solid var(--ink);padding:48px 24px 64px}
+#tune>div{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+label{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 0}label input{grid-column:1/-1}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue)}input[type=text]{min-height:48px;padding:8px 12px;background:var(--bg);border:1.5px solid var(--ink);width:100%}
+select{grid-column:1/-1;min-height:48px;padding:8px 12px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--ink);width:100%}.chk{grid-template-columns:auto 1fr;align-items:center;min-height:48px}.chk input{grid-column:auto;width:24px;height:24px;accent-color:var(--blue)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 16px}dt{font-weight:600}dd{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:600px){#tune{padding:40px 16px 56px}#tune>div{grid-template-columns:1fr}}
+</style>
+<section id="tune"><div>
+<div><h2>Voice</h2>
+<label id="vrow">Pick a voice<select id="voice"></select></label>
+<div class="row" style="margin:8px 0 8px"><button id="test">Test voice</button></div>
+<p id="vmsg" role="status" style="color:var(--mute);margin-bottom:40px">Looking for voices on this device.</p>
+<h2>Tune the feel</h2>
+<label>Weight<output id="o-weight"></output><input type="range" id="weight" min="0" max="100" value="19"></label>
+<label>Settling time<output id="o-settle"></output><input type="range" id="settle" min="0" max="100" value="88"></label>
+<label>Overshoot<output id="o-over"></output><input type="range" id="over" min="0" max="100" value="85"></label>
+<label>Grain size<output id="o-grain"></output><input type="range" id="grain" min="0" max="100" value="14"></label>
+<label>Tempo<output id="o-bpm"></output><input type="range" id="bpm" min="60" max="140" value="130"></label>
+<label>Surroundings<output id="o-per"></output><input type="range" id="per" min="5" max="100" value="40"></label>
+<label>Line to speak<input type="text" id="line" maxlength="140" value="" placeholder="Leave empty for the sample lines"></label>
+<label class="chk"><input type="checkbox" id="snd" checked>Speak answers aloud</label>
+<div class="row"><button id="copy">Copy settings</button><button id="reset">Reset</button></div></div>
+<div><h2>What to judge</h2><dl>
+<dt>Working it out</dt><dd>The plate opens into eight layers, each a slice through one changing volume. Drag to look around. Does it feel like a place?</dd>
+<dt>Answer</dt><dd>The face locks together ring by ring, then speaks in the browser's own robotic voice. Do the lips keep up?</dd>
+<dt>Around the face</dt><dd>Now at 40% of the last round. Use the Surroundings slider if you want more or less.</dd>
+<dt>Release</dt><dd>Go back to rest. The sand should fall, not fade.</dd></dl>
+<p style="margin-top:24px;color:var(--mute)">Aidan is a likeness fitted to photos of Dan, built on a public domain head from MakeHuman (CC0). Lip movement is estimated from spelling and corrected as each word is spoken, where the browser reports it. Voices differ by device.</p></div>
+</div></section></main>
+<script type="module">
+import{createAidan,DEFAULTS}from'./aidan.js';import{createRobotVoice}from'./voice.js';
+const $=i=>document.getElementById(i),voice=createRobotVoice(),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sample="Hi, I am Aidan, an AI version of Dan. I have his face, but the voice is all machine.";
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const col=v=>{probe.style.color=`var(${v})`;return(getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(x=>x/255)};
+$('steps').innerHTML='<i></i>'.repeat(16);const cells=[...$('steps').children];let run=0,r;
+const ids={weight:'weight',settle:'settle',over:'overshoot',grain:'grain',bpm:'tempo',per:'periphery'};
+const val=()=>Object.fromEntries(Object.entries(ids).map(([k,n])=>[n,+$(k).value]));
+const show=()=>{for(const k in ids)$('o-'+k).textContent=$(k).value+(k==='bpm'?' bpm':k==='per'?'%':'');r?.setSettings(val())};
+const cap=(t,b)=>{$('cap').innerHTML='<b></b>'+(b?'<span><mark></mark><i></i></span>':'');$('cap').querySelector('b').textContent=t;if(b)$('cap').querySelector('i').textContent=b};
+const press=k=>document.querySelectorAll('#states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+try{r=createAidan($('c'),{voice,headUrl:'./head.json',
+ onVoiceBlocked(){msg('The voice did not start. Try Test voice.')},onStep(n){cells.forEach((c,i)=>c.className=i===n?'on':'')},
+ onState(s){$('steps').style.setProperty('--c',`var(${{ask:'--yel',answer:'--blue'}[s]||'--ink'})`);if(s==='idle')$('cap').innerHTML='';if(s==='ask')cap('Working it out')},
+ onProgress(i,t){const m=$('cap').querySelector('mark');if(m){m.textContent=t.slice(0,i);m.nextSibling.textContent=t.slice(i)}}})}catch{$('cap').textContent='This study needs WebGL, which is turned off in this browser.'}
+const theme=()=>{const ink=col('--ink');r?.setColors({ink,think:col('--yel'),answer:col('--blue')},ink[0]>.5)};theme();show();
+const mo=new MutationObserver(theme);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+const wait=s=>new Promise(d=>setTimeout(d,s*1000));
+const say=speak=>{const t=$('line').value.trim()||sample;cap('Aidan, AI answer',t);return r.answer(t,{speak:speak&&$('snd').checked})};
+async function go(k,sound=true){const me=++run;setP(false);press(k);
+ if(k==='idle')return r.rest();if(k==='ask')return r.think();
+ if(k==='seq'){r.rest();await wait(2.4);if(me!==run)return;r.think();await wait(6);if(me!==run)return}
+ const how=await say(sound);if(me===run&&how==='done'){r.rest();press('idle')}}
+let paused=false;function setP(v){paused=v;$('pause').textContent=v?'Resume':'Pause';$('pause').setAttribute('aria-pressed',v);v?r.pause():r.resume()}
+$('pause').onclick=()=>setP(!paused);
+$('states').onclick=e=>{const b=e.target.closest('button');if(!b||!r)return;if($('snd').checked)voice.unlock();go(b.dataset.s)};
+$('tune').addEventListener('input',show);
+const msg=t=>$('vmsg').textContent=t,none='This browser is not offering any voices to this page. Open the page in Safari or Chrome itself. Captions still work.';
+voice.onVoices(()=>{const v=voice.voices(),c=voice.current();$('voice').replaceChildren(...v.map(n=>new Option(n,n,n===c,n===c)));$('voice').disabled=!v.length;msg(v.length?`${v.length} voices on this device. Your pick is remembered here.`:'Looking for voices on this device.')});
+setTimeout(()=>{if(!voice.voices().length)msg(none)},3000);
+$('voice').onchange=e=>{voice.choose(e.target.value);msg('Saved. Tap Test voice to hear it.')};
+$('test').onclick=()=>{msg('Starting…');voice.speak('Hi, I am Aidan. Can you hear me?',{onStart(){msg(`Speaking as ${voice.current()||'the default voice'}. If you hear nothing, check volume and silent mode.`)},onBlocked(){msg(voice.voices().length?'The browser did not start speaking. Check silent mode, or open the page in Safari or Chrome itself.':none)}})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({...val(),voice:voice.current()},null,2));$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked'}setTimeout(()=>$('copy').textContent='Copy settings',1600)};
+$('reset').onclick=()=>{for(const k in ids)$(k).value=DEFAULTS[ids[k]];show()};
+self.study={r,go};
+r?.loaded.then(()=>{self.studyReady=true;if(!RM&&!self.noAuto)go('seq',false)}).catch(()=>{$('cap').textContent='The head could not load. Reload to try again.'});
+</script>
+<script type="module">const h=self.claude?.hot,I=['weight','settle','over','grain','bpm','per','line'];addEventListener('input',()=>h?.snapshot(()=>({v:I.map(i=>document.getElementById(i).value)})),true);h?.ready?.(d=>d?.v?.forEach((v,i)=>{const e=document.getElementById(I[i]);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}))</script>
+</body></html>
